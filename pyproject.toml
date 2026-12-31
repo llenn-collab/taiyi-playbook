@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "taiyi"
+version = "0.1.0"
+description = "Tai-Yi annual and hourly chart calculator"
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6",
+    "astronomy-engine>=2.1.19,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "jsonschema",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/taiyi"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
