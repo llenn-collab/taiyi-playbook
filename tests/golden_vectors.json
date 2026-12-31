@@ -1,6 +1,6 @@
 {
   "description": "Conformance vectors and invariants for the Tai-Yi Tier-1 playbook. Expected values are tagged expected_origin in {primary_text, hand_derivation, oracle}; none comes from agent code. chart_id is a content address (sha256 of RFC 8785 JCS of {boundary_params, inputs, lineage_profile}), not a tradition-expected value.",
-  "spec_draft": "RUN-0005",
+  "spec_draft": "RUN-0007",
   "expected_path_syntax": "JSON Pointer (RFC 6901) into ChartState",
   "match_semantics": "Default: the value at the pointer equals value. match = contains: the array at the pointer contains every element of value (the witness names a subset of the flags).",
   "vectors": [
@@ -95,6 +95,26 @@
           "value": 5,
           "expected_origin": "hand_derivation",
           "origin_ref": "K7.2: (3 x 5) mod 10 = 5"
+        },
+        "/board/zhu_suan_class": {
+          "value": "za_chong_yin",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 24"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 24 (class za_chong_yin)"
+        },
+        "/board/ke_suan_class": {
+          "value": "men_du",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 25"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 25 (class men_du)"
         }
       }
     },
@@ -1417,6 +1437,26 @@
           "value": 9,
           "expected_origin": "hand_derivation",
           "origin_ref": "K7.2: (3 x 3) mod 10 = 9"
+        },
+        "/board/zhu_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 7"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 7 (class wu_tian)"
+        },
+        "/board/ke_suan_class": {
+          "value": "za_chong_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 13"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 13 (class za_chong_yang)"
         }
       }
     },
@@ -1521,6 +1561,26 @@
           "value": 7,
           "expected_origin": "hand_derivation",
           "origin_ref": "K7.2: (3 x 9) mod 10 = 7"
+        },
+        "/board/zhu_suan_class": {
+          "value": "za_chong_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 13"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 13 (class za_chong_yang)"
+        },
+        "/board/ke_suan_class": {
+          "value": "chun_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 39"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 39 (class chun_yang)"
         }
       }
     },
@@ -1625,6 +1685,26 @@
           "value": 5,
           "expected_origin": "hand_derivation",
           "origin_ref": "K7.2: (3 x 5) mod 10 = 5"
+        },
+        "/board/zhu_suan_class": {
+          "value": "dan_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 10"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 10 (class dan_yang)"
+        },
+        "/board/ke_suan_class": {
+          "value": "men_du",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 25"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 25 (class men_du)"
         }
       }
     },
@@ -1729,6 +1809,26 @@
           "value": 2,
           "expected_origin": "hand_derivation",
           "origin_ref": "K7.2: (3 x 4) mod 10 = 2"
+        },
+        "/board/zhu_suan_class": {
+          "value": "men_du",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 25"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 25 (class men_du)"
+        },
+        "/board/ke_suan_class": {
+          "value": "shang_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 14"
+        },
+        "/board/ke_suan_he": {
+          "value": true,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 14 (class shang_he)"
         }
       }
     },
@@ -1831,6 +1931,26 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋關: 主大將四宫 … 客大將在四宫 … 爲之關囚",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 4"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 4 (class wu_tian)"
+        },
+        "/board/ke_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 4"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 4 (class wu_tian)"
         }
       }
     },
@@ -1911,6 +2031,16 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋擊: 主大將九宫囚，擊始在大神，爲擊",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "ci_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 29"
+        },
+        "/board/zhu_suan_he": {
+          "value": true,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 29 (class ci_he)"
         }
       }
     },
@@ -2003,6 +2133,26 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 主太將七宫，客狹囚",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "xia_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 27"
+        },
+        "/board/zhu_suan_he": {
+          "value": true,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 27 (class xia_he)"
+        },
+        "/board/ke_suan_class": {
+          "value": "xia_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 12"
+        },
+        "/board/ke_suan_he": {
+          "value": true,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 12 (class xia_he)"
         }
       }
     },
@@ -2111,6 +2261,26 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 主𭆤捋在九宫，囚 … 客大將四宫，内迫 … 客參將二宫，外迫",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "dan_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 30"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 30 (class dan_yang)"
+        },
+        "/board/ke_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 4"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾 (寧康十年): 客算得單四，算得短，不和"
         }
       }
     },
@@ -2203,6 +2373,26 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋執提: 大將住二宫，格",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 2"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 2 (class wu_tian)"
+        },
+        "/board/ke_suan_class": {
+          "value": "yin_zhong_chong_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 17"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 17 (class yin_zhong_chong_yang)"
         }
       }
     },
@@ -2303,6 +2493,26 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固: 主(參)將在六 … 與客大將相關 … 大將在六宫，與主參將相關",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "xia_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 12"
+        },
+        "/board/zhu_suan_he": {
+          "value": true,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 12 (class xia_he)"
+        },
+        "/board/ke_suan_class": {
+          "value": "chun_yin",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 26"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 26 (class chun_yin)"
         }
       }
     },
@@ -2388,6 +2598,26 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 主大將在六宫，内宫迫，主參將八宫，外宫迫",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "xia_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 16"
+        },
+        "/board/zhu_suan_he": {
+          "value": true,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 16 (class xia_he)"
+        },
+        "/board/ke_suan_class": {
+          "value": "men_du",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫 (元始五年): 客筭得一十五，八門杜"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 15 (class men_du)"
         }
       }
     },
@@ -2465,6 +2695,26 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋格: 客大將四宫格",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "men_du",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋格 (大中十二年): 主筭得三十五，主大小將門杜閉塞"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 35 (class men_du)"
+        },
+        "/board/ke_suan_class": {
+          "value": "xia_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 34"
+        },
+        "/board/ke_suan_he": {
+          "value": true,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 34 (class xia_he)"
         }
       }
     },
@@ -2540,6 +2790,16 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋囚: 文昌在和德 … 爲關囚，主大將三宫亦囚",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 3"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 3 (class wu_tian)"
         }
       }
     },
@@ -2620,6 +2880,16 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 文昌在天道外辰迫 … 主大將在九宫，内宫迫",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "chun_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 39"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 39 (class chun_yang)"
         }
       }
     },
@@ -2687,6 +2957,16 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 客參將七宫，内官(宫)迫",
           "match": "contains"
+        },
+        "/board/ke_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 9"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 9 (class wu_tian)"
         }
       }
     },
@@ -2774,6 +3054,26 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜: 主大將在一宫，囚",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "za_chong_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 31"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 31 (class za_chong_yang)"
+        },
+        "/board/ke_suan_class": {
+          "value": "za_chong_yin",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 28"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 28 (class za_chong_yin)"
         }
       }
     },
@@ -2886,6 +3186,16 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋掩: 唐昭宗天福二年壬戍歲 … 第十一局，太乙在四宫，文昌在高叢，犯太乙宫，日(曰)囚 … 客筭得四，客太捋犯太乙",
           "match": "contains"
+        },
+        "/board/ke_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 4"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 4 (class wu_tian)"
         }
       }
     },
@@ -3106,6 +3416,16 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋囚: 後鿄末帝龍德二年壬午歲，太乙入第六紀，壬子元第三十一局，太乙在三宫，文昌在大炅 … 主大將三宫囚 … 客筭得單十，客參將三宫亦囚",
           "match": "contains"
+        },
+        "/board/ke_suan_class": {
+          "value": "dan_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 10"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 10 (class dan_yang)"
         }
       }
     },
@@ -3173,6 +3493,16 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋擊: 後唐莊宗同光元年癸未歲，太乙入第六紀，壬子元第三十二局，太乙在三宫，文昌在大神，主筭得二十五 … 始擊在地主，内宫擊",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "men_du",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋擊 (同光元年): 主筭得二十五，八門杜"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 25 (class men_du)"
         }
       }
     },
@@ -3240,6 +3570,16 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋對: 後唐閔帝天福五年庚子歲，太乙入第六紀，壬子元四十九局。太乙在一宫，文昌在大炅，與太乙相衝爲對。始擊在太陽，客筭得二十五",
           "match": "contains"
+        },
+        "/board/ke_suan_class": {
+          "value": "men_du",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋對 (天福五年): 客筭得二十五，客大小將杜塞無門"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 25 (class men_du)"
         }
       }
     },
@@ -3320,6 +3660,16 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固: 魏邵陵厲公嘉平六年甲戍歲，太乙入第一紀，甲子元第十一局，太乙在四宫，文昌在(高)叢，囚於太乙宫，主算得單四 … 客大將在四宫，囚，客參將在二宫",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 4"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固 (嘉平六年): 主算得單四不和"
         }
       }
     },
@@ -3395,6 +3745,16 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固: 魏高貴鄉公甘露五年庚辰歲 … 甲子元第十七局，太乙在七宫，文昌枉(在)大武 … 主美(筭)單七 … 主大將在七宫，囚 … 客大將七宫，囚",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 7"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固 (甘露五年): 主美(筭)單七不和"
         }
       }
     },
@@ -3501,6 +3861,16 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜: 建安[image]年甲申歲，太乙入第三紀，丙子元第六十九局，在乙任(太乙在)八宫，文昌在大威 … 主大將在六宫，發，主參將在八宫，囚，始擊在和德，擊，客筭得三十二，客大將在二宫，格，端畚(客參)將在六宫，與主大將相(關)",
           "match": "contains"
+        },
+        "/board/ke_suan_class": {
+          "value": "ci_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 32"
+        },
+        "/board/ke_suan_he": {
+          "value": true,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 32 (class ci_he)"
         }
       }
     }
@@ -3599,6 +3969,15 @@
       "statement": "For every astronomical year Y: ba_men_year(Y+30) is the next gate in gate_order after ba_men_year(Y) when (E mod 30) is held fixed.",
       "rule_refs": [
         "N4.1"
+      ]
+    },
+    {
+      "id": "INV-12",
+      "scope": "core_kernel",
+      "statement": "For every count c in 1..40, suan_class(c) is exactly one of the twelve classes, and suan_he(c) is true exactly for shang_he, ci_he and xia_he (14 counts: 12, 14, 16, 18, 21, 23, 27, 29, 32, 34, 36, 38).",
+      "rule_refs": [
+        "K9.1",
+        "K9.2"
       ]
     }
   ]

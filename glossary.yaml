@@ -268,6 +268,23 @@ terms:
   - {id: resolution_run5, zh: 五輪定讞, pinyin: wǔ lún dìng yàn, en: "apparatus field: resolution added in RUN-0005", kind: apparatus}
   - {id: sourcing_run6, zh: 六輪補源, pinyin: liù lún bǔ yuán, en: "apparatus field: sources read in RUN-0006", kind: apparatus}
   - {id: rule_check_run6, zh: 六輪驗規, pinyin: liù lún yàn guī, en: "apparatus field: rule retest in RUN-0006", kind: apparatus}
+  - {id: suan_class, zh: 筭類, pinyin: suàn lèi, en: "K9.1 function: the class of a count 1-40", kind: function}
+  - {id: zhu_suan_class, zh: 主筭類, pinyin: zhǔ suàn lèi, en: "class of the host count (K9.1)", kind: field}
+  - {id: ke_suan_class, zh: 客筭類, pinyin: kè suàn lèi, en: "class of the guest count (K9.1)", kind: field}
+  - {id: zhu_suan_he, zh: 主筭和, pinyin: zhǔ suàn hé, en: "true when the host count is 和 (K9.2)", kind: field}
+  - {id: ke_suan_he, zh: 客筭和, pinyin: kè suàn hé, en: "true when the guest count is 和 (K9.2)", kind: field}
+  - {id: men_du, zh: 八門杜塞, pinyin: bā mén dù sè, en: "count class: 5, 15, 25, 35 (gates blocked)", kind: count_class}
+  - {id: wu_tian, zh: 無天, pinyin: wú tiān, en: "count class: single-digit counts other than 5", kind: count_class}
+  - {id: dan_yang, zh: 單陽, pinyin: dān yáng, en: "count class: 10, 30", kind: count_class}
+  - {id: gu_yin, zh: 孤陰, pinyin: gū yīn, en: "count class: 20, 40", kind: count_class}
+  - {id: shang_he, zh: 上和, pinyin: shàng hé, en: "count class: 14, 18 (和)", kind: count_class}
+  - {id: ci_he, zh: 次和, pinyin: cì hé, en: "count class: 23, 29, 32, 36 (和)", kind: count_class}
+  - {id: xia_he, zh: 下和, pinyin: xià hé, en: "count class: 12, 16, 21, 27, 34, 38 (和)", kind: count_class}
+  - {id: chun_yang, zh: 純陽 / 重陽, pinyin: chún yáng, en: "count class: 33, 39", kind: count_class}
+  - {id: chun_yin, zh: 純陰 / 重陰, pinyin: chún yīn, en: "count class: 22, 26", kind: count_class}
+  - {id: yin_zhong_chong_yang, zh: 陰中重陽, pinyin: yīn zhōng chóng yáng, en: "count class: 11, 17", kind: count_class}
+  - {id: za_chong_yang, zh: 雜重陽, pinyin: zá chóng yáng, en: "count class: 13, 19, 31, 37", kind: count_class}
+  - {id: za_chong_yin, zh: 雜重陰, pinyin: zá chóng yīn, en: "count class: 24, 28", kind: count_class}
   - {id: weight_of_evidence, zh: 證據權衡, pinyin: zhèng jù quán héng, en: "apparatus field: count of witnesses on each side", kind: apparatus}
   - {id: attestation, zh: 例證, pinyin: lì zhèng, en: "apparatus field: worked examples that bear on the locus", kind: apparatus}
   - {id: items, zh: 條目, pinyin: tiáo mù, en: "apparatus field: list of separate slips grouped under one entry", kind: apparatus}

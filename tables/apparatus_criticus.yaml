@@ -112,5 +112,5 @@ entries:
     gap_id: GAP-017
     sourcing_run6: "RUN-0006 (AUTHORIZE_SOURCING on DEV-001): 統宗 卷三 read. It states the same 張良 positional test and gives complete class lists, with the digit reasoning (明太乙陰陽相資爲用術): 上和 14, 18; 次和 23, 29, 32, 36; 下和 12, 16, 21, 27, 34, 38; 純陽 33, 39; 純陰 22, 26; 陰中重陽 11, 17; 雜重陽 13, 19, 31, 37; 雜重陰 24, 28; 單陽 10, 30; 孤陰 20, 40; 無天 1–9; 八門杜 5, 15, 25, 35 (秘書 identical). 金鏡 卷二 page image (Page 880) prints 上和 十四 十八 三十三 and omits 21 and 36; its own earlier line lists 三十三 as 重陽, so 三十三 in 上和 reads as a slip for 三十六. One more dated verdict: 統宗 卷三 唐武德二年 (局16) 主筭得單一，筭和."
     rule_check_run6: "Class lists (統宗 version) as the verdict: 10 of 13 verdicts in 金鏡 and 統宗 (misses: 金鏡 陰37 主一和; 統宗 甘露五年 客二七不和; 統宗 武德二年 單一筭和), 13 of 25 overall (秘書 often calls single counts 和). Class lists for two-digit counts plus the positional test for single counts: 8 of 13. The stated positional test alone: 12 of 24."
-    resolution: null
-    selected_profile: null
+    resolution: "RUN-0007: Tanish chose 'Adopt the count lists' (DEV-002, SWITCH_LINEAGE, 2026-12-31 09:32 UTC). ADR-0004: the 統宗 卷三 class lists are normative for both profiles (core_kernel.md K9.1); 和 = 上和, 次和 or 下和 (K9.2). Recorded, not followed: 金鏡 卷三 陰局 37 主一和; 統宗 卷四 甘露五年 客二七不和; 統宗 卷三 武德二年 主單一筭和; 秘書's single-count 和 verdicts; the positional parity test as a rule. 金鏡's 上和 三十三 read as 三十六."
+    selected_profile: both

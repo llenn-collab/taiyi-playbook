@@ -4,10 +4,10 @@ scope:
   included_scales: ["nian_jia", "shi_jia"]
   excluded: ["yue_jia", "ri_jia", "ming_fa", "fen_jia", "fu_zhou_ritual", "prose_interpretation", "ui"]
 
-status: "PAUSED_NEEDS_WAIVER"   # ACTIVE | PAUSED_NEEDS_SOURCE | PAUSED_NEEDS_WAIVER | COMPLETE
-last_run_id: "RUN-0006"
-next_run_number: 7
-updated_at: "2026-12-31"   # RUN-0006
+status: "ACTIVE"   # ACTIVE | PAUSED_NEEDS_SOURCE | PAUSED_NEEDS_WAIVER | COMPLETE
+last_run_id: "RUN-0007"
+next_run_number: 8
+updated_at: "2026-12-31"   # RUN-0007
 
 locked_baselines:
   nian_jia:
@@ -30,8 +30,8 @@ min_primary_vectors:
 # A user may override either value with an explicit integer (see active_blocker.resume_predicate).
 
 retry_budget_max: 3
-retry_counts:
-  GAP-017: 3                    # RUN-0005 (RUN-0006 sourcing pass added 2 more tested readings; no new budget): 5 和/不和 rules falsified (eye parity, Tai-Yi parity, both, 王希明 list, single-count + eye parity); budget max 3 reached
+retry_counts: {}               # GAP-017 closed by ADR-0004 in RUN-0007; its count was 3
+#  GAP-017: 3                    # RUN-0005 (RUN-0006 sourcing pass added 2 more tested readings; no new budget): 5 和/不和 rules falsified (eye parity, Tai-Yi parity, both, 王希明 list, single-count + eye parity); budget max 3 reached
 
 active_blocker: null            # BLK-002 cleared in RUN-0003 by user override of min_primary_vectors.shi_jia
 # Expected shape when paused:
@@ -45,39 +45,25 @@ active_blocker: null            # BLK-002 cleared in RUN-0003 by user override o
 #   origin_memo_id: null                 # Set when transitioning from AUTHORIZE_SOURCING
 #   cleared: false
 
-active_deviation_memo:
-  id: "DEV-002"
-  gap_id: "GAP-017"
-  severity: "LINEAGE_DISPUTED"
-  origin_memo_id: "DEV-001"        # DEV-001 resolved AUTHORIZE_SOURCING by Tanish, 2026-12-31 09:27 UTC ("Read more sources first"); sourcing done in RUN-0006
-  title: "和/不和 of a count: adopt the shared class lists?"
-  attempts_summary:
-    - "RUN-0005: H1 eye parity 14/24; H2 Tai-Yi parity 10/24; H3 stated positional test 12/24; H4 金鏡 list 13/24; H5 single-count 不和 + H1 15/24"
-    - "RUN-0006: H4' 統宗 complete class lists 10/13 on 金鏡 + 統宗, 13/25 overall; H8 class lists for two-digit counts + H3 for single counts 8/13 on 金鏡 + 統宗"
-  evidence: "統宗 卷三 (明太乙主客陰陽不和之數術; 明太乙陰陽相資爲用術), 金鏡 卷二 Page 880 page image, 秘書 主客算. All three books give the same class lists except 金鏡's 上和 三十三 (a slip for 三十六; 金鏡 also lists 33 as 重陽) and its missing 21 and 36. APP-010."
-  blast_radius: { scales: ["nian_jia", "shi_jia"], date_ranges: ["all"], fields: ["proposed board.zhu_suan_class and board.ke_suan_class; nothing emitted today"] }
-  quantified_delta: "Recommended option agrees with 10 of 13 verdicts printed by the base witness and its same-lineage witness; the 3 misses are 金鏡 陰37 主一和, 統宗 甘露五年 客二七不和 and 統宗 武德二年 單一筭和."
-  options: ["APPROVE_WAIVER", "SWITCH_LINEAGE", "AUTHORIZE_SOURCING"]
-  option_notes:
-    APPROVE_WAIVER: "Not available: the mission allows it only for BOUNDARY_PRECISION."
-    SWITCH_LINEAGE: "Adopt the 統宗 class lists (shared by 秘書 and, apart from one slip, by 金鏡) as normative for both profiles: board.zhu_suan_class / ke_suan_class, with 和 = 上和, 次和 or 下和. The 3 contrary verdicts and 秘書's practice go in the apparatus."
-    AUTHORIZE_SOURCING: "Keep looking: 統宗 卷五 (明數有孤單 … ) and 卷十八 (局 tables), which the book's contents list now shows."
-  resolution: null            # Set by user to resume (they may also say to leave 和/不和 out of the spec)
+active_deviation_memo: null     # DEV-002 resolved SWITCH_LINEAGE (Tanish, 2026-12-31 09:32 UTC, "Adopt the count lists") -> adr/ADR-0004; DEV-001 resolved AUTHORIZE_SOURCING (09:27 UTC)
+resolved_deviation_memos:
+  - {id: "DEV-001", gap_id: "GAP-017", resolution: "AUTHORIZE_SOURCING", resolved_in: "RUN-0006"}
+  - {id: "DEV-002", gap_id: "GAP-017", resolution: "SWITCH_LINEAGE", adr: "adr/ADR-0004-count-classes-and-he.md", resolved_in: "RUN-0007"}
 
 waived_tolerances: []           # Only user-approved waivers live here
 
-exit_gate_metrics:               # as of RUN-0006 (no spec change since RUN-0005)
-  tier1_formulas_cited_pct: 100    # 28 of 28 NORMATIVE clauses written so far carry citations; 提挾/四郭/執提, count classes, 定算 and all shi_jia rules are not yet written
-  output_affecting_provisional_or_blocked: 169   # 26 PROVISIONAL clauses (K7.1, K7.2 VERIFIED_PRIMARY) + 143 table items still OCR-grade
-  open_high_severity_gaps: 8       # CORE_STRUCTURAL and OPEN: GAP-001, 003, 005, 006, 007, 009, 012, 014 (GAP-017 is LINEAGE_DISPUTED and BLOCKED on DEV-001)
+exit_gate_metrics:               # as of RUN-0007
+  tier1_formulas_cited_pct: 100    # 30 of 30 NORMATIVE clauses written so far carry citations; 提挾/四郭/執提, 定算 and all shi_jia rules are not yet written
+  output_affecting_provisional_or_blocked: 171   # 28 PROVISIONAL clauses (K7.1, K7.2 VERIFIED_PRIMARY) + 143 table items still OCR-grade
+  open_high_severity_gaps: 8       # CORE_STRUCTURAL and OPEN: GAP-001, 003, 005, 006, 007, 009, 012, 014 (GAP-017 closed by ADR-0004)
   schemas_validated: true          # both schemas pass the 2020-12 meta-schema; 69 ChartStates and a sample trace validate; zero trace keys in ChartState
   jcs_chart_id_verified: true      # 69 of 69 fixture chart_ids recomputed
-  table_and_branch_coverage_pct: 90   # 27 of 30 rule branches exercised (K8 flags and the 中五 no-flag case added); the 3 yin_dun branches (K2-K4) need shi_jia vectors
+  table_and_branch_coverage_pct: 91   # 31 of 34 rule branches exercised (K9 men_du, wu_tian, 和 and 不和 added); the 3 yin_dun branches (K2-K4) need shi_jia vectors
   primary_vectors_nian_jia: 65
   primary_vectors_shi_jia: 0
-  expected_origin_valid: true      # 365 primary_text + 49 hand_derivation expectations; 0 from code
+  expected_origin_valid: true      # 372 primary_text + 116 hand_derivation expectations; 0 from code
   golden_vectors_passed: 69
   golden_vectors_total: 69
-  invariants_passed: 11
-  invariants_total: 11
+  invariants_passed: 12
+  invariants_total: 12
   glossary_complete: true          # closed-symbol lint: 0 unresolved identifiers across tables, schemas, specs and vectors

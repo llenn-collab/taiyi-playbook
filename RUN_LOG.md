@@ -10,6 +10,7 @@ Append-only audit trail of every run and deviation memo.
 | RUN-0004 | 2026-12-31 | ACTIVE → ACTIVE | Clusters: scan check of the disputed 局 rows (GAP-003/004/014) and generals (GAP-010). All 12 disputed rows print as transcribed on the 文淵閣 page images (witness errors, not OCR); 陰27 → 29, 陽39 → 35, 陽50 → 16 selected; 陽41 reads 戌. Kernel K7.1/K7.2 written; 12 dated vectors from 統宗 卷四. 59/59 vectors, 9/9 invariants pass; lint clean. GAP-004, GAP-010 closed; GAP-017, 018 opened. Exit gate not met. |
 | RUN-0005 | 2026-12-31 | ACTIVE → PAUSED_NEEDS_WAIVER | Clusters: positional flags (GAP-009) and count classes (GAP-017). Kernel K8 written (掩 擊 迫 囚 關 格 對), matching 21 of 22 dated 統宗 examples; 10 new dated vectors, 22 vectors assert flags; 69/69 vectors, 11/11 invariants. New witness 太乙秘書 settles 7 more disputed 陰局 rows. 和/不和: 5 rules falsified (best 15/24) → DEV-001. |
 | RUN-0006 | 2026-12-31 | PAUSED_NEEDS_WAIVER → ACTIVE → PAUSED_NEEDS_WAIVER | DEV-001 resolved AUTHORIZE_SOURCING. Read 統宗 卷三 and the 金鏡 卷二 page image: one shared set of count classes (金鏡 has a 33/36 slip). As the 和 verdict it fits 10 of 13 senior verdicts, 13 of 25 overall. New memo DEV-002 asks whether to adopt it. No spec change. |
+| RUN-0007 | 2026-12-31 | PAUSED_NEEDS_WAIVER → ACTIVE | DEV-002 resolved SWITCH_LINEAGE ("Adopt the count lists"). ADR-0004; core_kernel.md K9.1 (12 count classes) and K9.2 (和 = 上/次/下和); schema fields; 74 new expectations on 37 sides of 24 vectors (7 from printed labels); INV-12. GAP-017 closed by ADR. 69/69 vectors, 12/12 invariants. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -199,3 +200,22 @@ user's instruction the choice goes back: DEV-002 (adopt the shared class lists, 
 **Spec, vectors, invariants:** unchanged (69/69, 11/11).
 
 **Exit gate:** not met; paused on DEV-002.
+
+## RUN-0007 (2026-12-31) — count classes and 和/不和
+
+**Gate:** `status == PAUSED_NEEDS_WAIVER`, DEV-002. Tanish chose "Adopt the count lists" (2026-12-31 09:32 UTC), recorded
+as SWITCH_LINEAGE with `adr/ADR-0004-count-classes-and-he.md`; status → ACTIVE.
+
+**Spec:** core_kernel.md K9.1 (`suan_class`, 12 classes from 統宗 卷三, corroborated by 秘書 and 金鏡 卷二) and K9.2
+(`*_suan_he` true for 上和, 次和, 下和). Positional parity test not emitted. Pending table moved to K10.
+
+**Schema:** `board` requires `zhu_suan_class`, `ke_suan_class`, `zhu_suan_he`, `ke_suan_he`; `$defs/suan_class` enum.
+
+**Vectors:** every vector that asserts a count now asserts its class and 和 flag (74 expectations). 7 are primary_text
+from labels printed in 統宗 卷四 (單四不和 ×2, 單七不和, 八門杜 ×4); the rest are hand derivations from the printed count.
+No vector asserts a verdict the ADR overrides. INV-12 added (classes partition 1–40; 14 counts are 和).
+
+**Checks:** 69/69 vectors, 12/12 invariants, 0 unresolved glossary symbols, coverage 31 of 34 branches.
+
+**Next:** 提挾/挾 (秘書's definition is transcribed; 金鏡's is not yet), then 門具/將發 (need the 八門 placement per 局),
+then the 定算 scope question (GAP-012).

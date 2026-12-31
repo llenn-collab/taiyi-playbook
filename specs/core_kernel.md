@@ -15,7 +15,8 @@ reads a date.
 **K0.1 NORMATIVE.** The kernel input is `ju` (integer 1–72) and `dun` (`yang_dun` | `yin_dun`).
 The kernel output is the `board` object of `ChartState`: `taiyi_palace`, `tianmu`, `jishen`, `shiji`,
 `zhu_suan`, `ke_suan`, `zhu_da_jiang`, `zhu_can_jiang`, `ke_da_jiang`, `ke_can_jiang` (K7, RUN-0004)
-and `flags` (K8, RUN-0005). 提挾, 四郭, 執提, count classes and 定算 are NOT yet specified (GAP-009, GAP-017,
+and `flags` (K8, RUN-0005), `zhu_suan_class`, `ke_suan_class`, `zhu_suan_he`, `ke_suan_he` (K9, RUN-0007).
+提挾, 四郭, 執提 and 定算 are NOT yet specified (GAP-009,
 GAP-012) and MUST NOT be emitted by an implementation claiming conformance to this draft.
 - provenance: structural decision; see ADR-0001/0002.
 
@@ -176,10 +177,42 @@ has no ring position and carries no flag. `R = ring_of_palace(taiyi_palace)` and
 draft does not emit: 掩 of 天目 (秘書 陰局 67), 關 between an eye and a general (統宗 卷四 quoting 宋琨), 二目關
 (文昌 with 始擊, 統宗 卷六), and 擊 used loosely for 掩 (統宗 卷四 晋太和五年).
 
-## K9. Pending (not yet normative)
+## K9. Count classes (`zhu_suan_class`, `ke_suan_class`, `zhu_suan_he`, `ke_suan_he`)
+
+**K9.1 NORMATIVE.** Each count `c` (1–40) has exactly one class, checked in this order:
+```
+function suan_class(c):
+    if c mod 10 == 5:              return men_du                  # 八門杜塞
+    if c <= 9:                     return wu_tian                 # 無天
+    if c in {10, 30}:              return dan_yang                # 單陽
+    if c in {20, 40}:              return gu_yin                  # 孤陰
+    if c in {14, 18}:              return shang_he                # 上和
+    if c in {23, 29, 32, 36}:      return ci_he                   # 次和
+    if c in {12, 16, 21, 27, 34, 38}: return xia_he               # 下和
+    if c in {33, 39}:              return chun_yang               # 純陽 (重陽)
+    if c in {22, 26}:              return chun_yin                # 純陰 (重陰)
+    if c in {11, 17}:              return yin_zhong_chong_yang    # 陰中重陽
+    if c in {13, 19, 31, 37}:      return za_chong_yang           # 雜重陽
+    if c in {24, 28}:              return za_chong_yin            # 雜重陰
+zhu_suan_class = suan_class(zhu_suan)
+ke_suan_class  = suan_class(ke_suan)
+```
+- source_id: SRC-TZ-SDG-A · juan_passage: 卷三 明太乙主客陰陽不和之數術 and 明太乙陰陽相資爲用術 (上和 十四 十八; 次和 二十三 二十九 三十二 三十六; 下和 十二 十六 二十一 二十七 三十四 三十八; 重陽 三十三 三十九; 重陰 二十二 二十六; 陰中重陽 十一 十七; 雜重陽 十三 十九 三十一 三十七; 雜重陰 二十四 二十八; 筭中無十者爲無天 … 一二三四五六七八九) · evidence_tier: 2 · confidence: PROVISIONAL
+- corroboration: SRC-JJ-WS 卷二 推隂陽和不和 (王希明 lists; page image Page 880 prints 三十三 in 上和 and omits 21 and 36, read as slips, ADR-0004); SRC-TYMS-WS 主客算 (identical lists, adding 一十 三十 單陽; 二十 四十 孤陰; 五 十五 二十五 三十五 八門杜塞); SRC-JJ-WS 卷三 立成 and SRC-TZ-SDG-A 卷四 (主筭得二十五 八門杜).
+- decision: ADR-0004 (user resolution of DEV-002, SWITCH_LINEAGE).
+- NOTE (INFORMATIVE): the order puts 八門杜 before 無天, so 5 is `men_du`. The classes cover 1–40 with no gaps or overlaps (INV-12).
+
+**K9.2 NORMATIVE.** A count is 和 exactly when its class is `shang_he`, `ci_he` or `xia_he`:
+`zhu_suan_he = zhu_suan_class in {shang_he, ci_he, xia_he}`, and likewise `ke_suan_he`.
+- source_id: SRC-TZ-SDG-A · juan_passage: 卷三 (二目筭得十四十八爲上和之筭 … 爲次和之筭 … 爲下和之筭) · evidence_tier: 2 · confidence: PROVISIONAL
+- decision: ADR-0004.
+- NOTE (INFORMATIVE): the stated positional parity test (張良) is not emitted (APP-010). Printed verdicts that disagree with
+  K9.2 are listed in ADR-0004 and APP-010.
+
+## K10. Pending (not yet normative)
 
 | Topic | Gap |
 |---|---|
 | 定算 / 定大將 / 定參將 | GAP-012 |
 | 提挾, 挾, 四郭固, 四郭杜, 執提, 門具, 將發 | GAP-009 |
-| 陰陽和不和 / 單 / 長 / 短 classes of a count | GAP-017 (DEV-001) |
+| 無地 / 無人 (三才) classes | GAP-017 |
