@@ -60,6 +60,7 @@ Locked in RUN-0001 (see `adr/`):
 | 四郭固 (K8.7), 四郭杜 (K8.8), 執提 (N4.2/N4.3) | `specs/core_kernel.md` K8.7, `specs/adapters/nian_jia.md` N4, APP-013/014 |
 | 門具將發 (K12, jinjing_kaiyuan only) | `specs/core_kernel.md` K12, `tables/men_ju_jinjing.yaml`, APP-012 |
 | What the draft gives up | `DELTA_FROM_TRADITION.md` |
+| Outside check (oracle) | `tests/oracle/README.md`, `tests/oracle/kintaiyi_0.2.3_runs.json`, APP-015/016 |
 | 定算 (K11, ADR-0005, tongzong_dade only) | `specs/core_kernel.md` K11, `specs/adapters/nian_jia.md` N5.2, `sources/transcriptions/tongzong_b_shidianguji_excerpts.md` §卷之二 第九 |
 | Count classes, 和/不和 (K9, ADR-0004) | `specs/core_kernel.md` K9, [ADR-0004](adr/ADR-0004-count-classes-and-he.md), APP-010, 統宗 §卷三, 金鏡 §卷二 推隂陽和不和, 秘書 §主客算 and §七十二局賦 |
 | Scope (GAP-011, 012) | ADR-0001 consequences, 統宗 §卷六 |

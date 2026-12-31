@@ -1,0 +1,57 @@
+# Differential test against kintaiyi 0.2.3 (INFORMATIVE)
+
+RUN-0012, 2026-12-31. Oracle: kintaiyi 0.2.3 (PyPI, MIT; source github.com/kentang2017/kintaiyi), run with the user's
+consent in an isolated environment; file hashes, inputs and raw outputs are in `kintaiyi_0.2.3_runs.json`. Per the
+mission the oracle ranks below every book: it can corroborate, suggest hypotheses for gaps, or reveal our own slips,
+but it never overrides a book-backed value. No oracle-only vector was added (count: 0).
+
+## 1. How far to trust it: agreement on fields the books anchor
+
+Same inputs as the 69 conformance vectors (mid-year date, so no boundary effect). CE years only; see §3.6 for BCE.
+
+| Field | Agree | Field | Agree |
+|---|---|---|---|
+| ju | 53/53 | heshen | 53/53 |
+| taiyi_palace | 53/53 | jishen | 53/53 |
+| tianmu | 53/53 | taisui branch | 53/53 |
+| shiji | 53/53 | ba_men_year | 52/53 |
+| zhu_suan | 51/53 | ke_suan | 52/53 |
+| zhu_da_jiang / zhu_can_jiang | 45/53 | ke_da_jiang / ke_can_jiang | 46/53 |
+| ding_ji_mu (統宗) | 39/39 | ding_suan (統宗) | 39/39 |
+
+786 of 820 field comparisons agree (96%). All 34 disagreements trace to five causes (§3), and in each the books side
+with the spec. Over every board (72 陽局 and 72 陰局, from 160 consecutive 時計 charts) the oracle agrees on Tai-Yi's
+palace 144/144, 文昌 144/144, 始擊 140/144, 主算 138/144, 客算 136/144.
+
+Weight given: the oracle is reliable on the board tables and the 定算 method, unreliable on edge rules (zero units,
+count 1, eyes on Tai-Yi's palace, year numbering before 1 CE). Its answers in gaps are treated as hypotheses only.
+
+## 2. What it corroborates
+
+- **Board tables, both polarities:** all 144 boards match on Tai-Yi and 文昌, including the 12 rows of GAP-003 where the
+  printed 金鏡 cell contradicts the rule: on each the oracle has the rule value the spec uses (陰局 70: 主算 32, 客算 28),
+  not the printed one. This is oracle corroboration only; GAP-003 陰70 stays open on the books.
+- **定算 (K11, 統宗 profile):** 定目 and 定算 agree 39/39 on CE years; the oracle places the 合神 on the 太歲 the same way.
+- **Year gate (N4.1):** agrees on all eight 甲子/甲午 gate-change years in 統宗 卷一's list.
+- **合神, 計神 (annual), 太歲:** 53/53.
+
+## 3. Where it disagrees, which side is likely right, and why
+
+| # | Mismatch | Severity | Likely right | Why |
+|---|---|---|---|---|
+| 3.1 | Count of 10, 20, 30, 40: oracle puts the general on 中五 (5); spec uses the tens digit (1–4) | BOUNDARY_PRECISION | Spec | 金鏡 卷二 第八 若得十置一; 統宗 卷之二 第八 以九去之 (20→2, 30→3, 40→4); 統宗 卷四 晋太元十年 主筭三十 → 主大將三宮. |
+| 3.2 | Count of 1: oracle puts the 大將 on Tai-Yi's palace; spec on palace 1 | BOUNDARY_PRECISION | Spec (unproven) | K7.1's units-digit rule gives 1; no book example has 主算 一 with Tai-Yi off 一宮. Recorded as an oracle hypothesis (APP-015). |
+| 3.3 | Count 0 returned when the eye stands on Tai-Yi's palace (陽 9, 17, 18, 33, 55; 陰 8, 9, 17, 18, 46) | CORE_STRUCTURAL | Spec | 金鏡 卷三 立成 prints these counts (e.g. 陽九 三, 陽十七 七, 陽五十五 客三); 統宗 卷四 prints 單三 and 單七 for 局9 and 局17. Oracle defect. |
+| 3.4 | 始擊 on 陽德 instead of 武德 in 局 30 and 66 of both polarities (and the 客算 that follows) | CORE_STRUCTURAL | Spec | 金鏡 卷三 立成 rows 陽三十, 陽六十六, 陰三十, 陰六十六 all print 武德. Four wrong cells in the oracle's table. |
+| 3.5 | Year gate changes one year early (once in 30 years; V-NJ-0303, 213 CE) | BOUNDARY_PRECISION | Spec | Both books anchor each gate change on a 甲子 or 甲午 year (金鏡 卷一 開元十二年甲子 開門 … 三十一年甲午 休門); the oracle counts from the inclusive 積年. |
+| 3.6 | Years before 1 CE are one year off | BOUNDARY_PRECISION | Spec | The oracle adds a year for negative years though its date library already numbers astronomically (1 BCE = 0); 16 BCE vectors are excluded from §1. |
+| 3.7 | 時計 計神 in 陰遁 starts from 寅 like 陽遁 | CORE_STRUCTURAL (shi_jia) | Spec | 金鏡 卷一 推隂陽二遁時計計神法: 陽遁命起寅 … 隂遁命起申. |
+| 3.8 | Year boundary: oracle turns the 歲 at 正月朔 (lunar new year) | BOUNDARY_PRECISION | Open | The spec's 冬至 default is an inference from 王希明's 積年 (ADR-0006); the oracle shows modern practice. Kept as a variant (APP-016); `year_rollover = lunar_new_year` reproduces it. |
+
+## 4. Hypotheses it offers for open gaps (not adopted)
+
+- **時計 accumulation (GAP-006):** counts 積日 from a fixed day number and 積時 = (積日 − 1) × 12 + 時辰 + 1, switching
+  陽/陰遁 at the solstices by true solar terms. A candidate to test once the hourly rules are written.
+- **門具 under the 統宗 profile (APP-012):** gates placed with the year's gate on Tai-Yi's palace; 三門具 unless that gate
+  is 開, 休 or 生. 統宗 卷之二's own wording reads differently, so this needs the books first.
+- **五將發:** from a per-局 summary list of flags; coarser than the spec's flags (its 囚 covers generals too).

@@ -16,6 +16,7 @@ Append-only audit trail of every run and deviation memo.
 | RUN-0010 | 2026-12-31 | ACTIVE → ACTIVE | 門具將發 table copied from Pages 884–886 (128 cells) and made normative for jinjing_kaiyuan (K12); 26 vectors assert it; INV-15. DELTA_FROM_TRADITION.md written at the user's request. 四郭固/四郭杜/執提 not reached. 69/69 vectors, 15/15 invariants. |
 | RUN-0011 | 2026-12-31 | ACTIVE → ACTIVE | Year boundary: N0.2 defines all three, N0.4 default dong_zhi (ADR-0006), port cases + INV-16; GAP-005 closed. 四郭固 K8.7 (2 examples); 執提 N4.2/N4.3 per profile (APP-014), INV-17. 四郭杜 not written (APP-013). 69/69 vectors, 17/17 invariants. |
 | RUN-0012 | 2026-12-31 | ACTIVE → ACTIVE (part 1) | Solstice default kept by the user. 四郭杜 K8.8 on a wider reading fitting all 3 dated examples (APP-013); INV-18. Oracle search: kintaiyi (MIT, Python) is the only open calculator found; running it waits on the user's yes to download it. 69/69 vectors, 18/18 invariants. |
+| RUN-0012 (part 2) | 2026-12-31 | ACTIVE → ACTIVE | kintaiyi 0.2.3 run on the user's yes: 786/820 (96%) agreement on book-anchored fields of the vector charts; 144 boards checked; 34 disagreements traced to 5 oracle defects, each contradicted by the books; year-boundary variant (lunar new year) and count-1 general logged as hypotheses (APP-015/016). GAP-015 closed. No spec change; 0 oracle-only vectors. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -306,3 +307,16 @@ browser (robots), so a comparison means downloading and running it, which waits 
 in the run notes.
 
 **Checks:** 69/69 vectors, 18/18 invariants, 0 unresolved glossary symbols.
+
+## RUN-0012 part 2 (2026-12-31) — differential test against kintaiyi
+
+**Consent:** Tanish, 2026-12-31 10:28 UTC: "yes, run kintaiyi. but don't assume that the tool is 100% truth. use it to
+just fill in our gaps". Installed kintaiyi 0.2.3 and its four listed libraries in an isolated venv; read its code first
+(no network or file access); ran it from an empty folder.
+
+**Result:** see `tests/oracle/README.md`. Agreement 786/820 on the vector charts (CE), 144/144 boards on Tai-Yi and 文昌.
+Disagreements: zero-units generals, count-1 general, zero counts when an eye is on Tai-Yi's palace, four 始擊 table cells,
+gate change one year early, BCE numbering, 陰遁 計神 — the books contradict the oracle in each except the count-1 rule
+(no example; APP-015). Year boundary: the oracle uses 正月朔 (APP-016); the user's 冬至 default stands.
+
+**Gaps:** GAP-015 closed; GAP-003 and GAP-006 gain oracle notes. No spec change; 69/69 vectors, 18/18 invariants.

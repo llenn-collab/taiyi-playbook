@@ -269,6 +269,7 @@ terms:
   - {id: sourcing_run6, zh: 六輪補源, pinyin: liù lún bǔ yuán, en: "apparatus field: sources read in RUN-0006", kind: apparatus}
   - {id: rule_check_run6, zh: 六輪驗規, pinyin: liù lún yàn guī, en: "apparatus field: rule retest in RUN-0006", kind: apparatus}
   - {id: rule_check_run9, zh: 九輪驗規, pinyin: jiǔ lún yàn guī, en: "apparatus field: rule retest in RUN-0009", kind: apparatus}
+  - {id: oracle_run12, zh: 十二輪對照, pinyin: shí èr lún duì zhào, en: "apparatus field: oracle comparison in RUN-0012", kind: apparatus}
   - {id: suan_class, zh: 筭類, pinyin: suàn lèi, en: "K9.1 function: the class of a count 1-40", kind: function}
   - {id: zhu_suan_class, zh: 主筭類, pinyin: zhǔ suàn lèi, en: "class of the host count (K9.1)", kind: field}
   - {id: ke_suan_class, zh: 客筭類, pinyin: kè suàn lèi, en: "class of the guest count (K9.1)", kind: field}

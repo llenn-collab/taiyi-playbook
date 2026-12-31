@@ -66,4 +66,5 @@ exit_gate_metrics:               # as of RUN-0012
   golden_vectors_total: 69
   invariants_passed: 18
   invariants_total: 18
+  oracle_agreement_book_anchored: "786/820 (96%), kintaiyi 0.2.3, RUN-0012; oracle-only vectors: 0"
   glossary_complete: true          # closed-symbol lint: 0 unresolved identifiers across tables, schemas, specs and vectors

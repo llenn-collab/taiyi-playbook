@@ -75,6 +75,7 @@ entries:
     variant_witness: {source_id: null, passage: "a reading in which every multiple of ten places the general in 1 (taking 若得十 as 'any ten')", reading: "20, 30, 40 → 1"}
     attestation: "SRC-TZ-SDG-A 卷四 晋太元十年乙酉 (局70): 主筭得三十 … 主大將三宫 … 主參將在九宫 → 30 → 3, which rules out the variant for 30. 後梁龍德二年 (局31) 客筭得單十 … 客參將三宫 → 10 → 1. 20 → 2 and 40 → 4 are not yet attested by an example."
     rule_impact: "zhu_da_jiang / ke_da_jiang and their 參將 when 算 ∈ {20, 40}"
+    oracle_run12: "kintaiyi 0.2.3 puts the general on 中五 for every multiple of ten; the books contradict it (統宗 卷之二 第八 以九去之; 統宗 卷四 太元十年 30 → 三宮). Oracle defect, tests/oracle/README.md §3.1."
     severity: BOUNDARY_PRECISION
     gap_id: GAP-010
     resolution: "RUN-0004: tens digit (K7.1). The variant contradicts the 30 → 3 example."
@@ -159,4 +160,24 @@ entries:
     severity: LINEAGE_DISPUTED
     gap_id: GAP-009
     resolution: "RUN-0011: each profile follows its own witness (N4.2 for jinjing_kaiyuan, N4.3 for tongzong_dade), both PROVISIONAL."
+    selected_profile: both
+  - id: APP-015
+    locus: "K7.1 大將 for a count of 1"
+    base_witness: "SRC-JJ-WS 卷二 推太乙運式法 第八 (units digit; 若得十置一): a count of 1 places the 大將 in 一宮"
+    variant_witness:
+      - "ORACLE kintaiyi 0.2.3 (home_general): a count of 1 places the 大將 on the Tai-Yi palace (tests/oracle/README.md §3.2)"
+    rule_impact: "zhu_da_jiang / ke_da_jiang and their 參將 when a count is 1 and Tai-Yi is not in 一宮 (e.g. 陰局 37)"
+    severity: BOUNDARY_PRECISION
+    gap_id: GAP-010
+    resolution: "Spec keeps K7.1. No book example has a count of 1 with Tai-Yi outside 一宮 (秘書 陽局3 has Tai-Yi in 一宮, so it cannot tell). Oracle reading held as a hypothesis."
+    selected_profile: both
+  - id: APP-016
+    locus: "Default year boundary (nian_jia.md N0.4)"
+    base_witness: "SRC-JJ-WS 卷一 推上元積年 and 求冬至法 (solstice-based 積年): default dong_zhi (ADR-0006)"
+    variant_witness:
+      - "ORACLE kintaiyi 0.2.3: the annual 積年 and 太歲 turn at 正月朔 (2026-02-03 still gives 乙巳; 2026-02-20 gives 丙午) — modern practice"
+    rule_impact: "Every field of an annual chart for instants between the winter solstice and 正月朔"
+    severity: BOUNDARY_PRECISION
+    gap_id: GAP-005
+    resolution: "User kept dong_zhi as the default (2026-12-31 10:21 UTC). The variant is reproduced by year_rollover = lunar_new_year."
     selected_profile: both
