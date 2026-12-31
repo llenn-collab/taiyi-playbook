@@ -11,6 +11,7 @@ Append-only audit trail of every run and deviation memo.
 | RUN-0005 | 2026-12-31 | ACTIVE → PAUSED_NEEDS_WAIVER | Clusters: positional flags (GAP-009) and count classes (GAP-017). Kernel K8 written (掩 擊 迫 囚 關 格 對), matching 21 of 22 dated 統宗 examples; 10 new dated vectors, 22 vectors assert flags; 69/69 vectors, 11/11 invariants. New witness 太乙秘書 settles 7 more disputed 陰局 rows. 和/不和: 5 rules falsified (best 15/24) → DEV-001. |
 | RUN-0006 | 2026-12-31 | PAUSED_NEEDS_WAIVER → ACTIVE → PAUSED_NEEDS_WAIVER | DEV-001 resolved AUTHORIZE_SOURCING. Read 統宗 卷三 and the 金鏡 卷二 page image: one shared set of count classes (金鏡 has a 33/36 slip). As the 和 verdict it fits 10 of 13 senior verdicts, 13 of 25 overall. New memo DEV-002 asks whether to adopt it. No spec change. |
 | RUN-0007 | 2026-12-31 | PAUSED_NEEDS_WAIVER → ACTIVE | DEV-002 resolved SWITCH_LINEAGE ("Adopt the count lists"). ADR-0004; core_kernel.md K9.1 (12 count classes) and K9.2 (和 = 上/次/下和); schema fields; 74 new expectations on 37 sides of 24 vectors (7 from printed labels); INV-12. GAP-017 closed by ADR. 69/69 vectors, 12/12 invariants. |
+| RUN-0008 | 2026-12-31 | ACTIVE → ACTIVE | K8.6 提挾/挾閉 from 金鏡 卷三 (李淳风); reproduces all 3 printed 挾 instances; INV-13. 金鏡 三門五將立成鈐 transcribed for 門具將發; OCR order unreliable, page images next. 定算 scope put to the user. 69/69 vectors, 13/13 invariants. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -219,3 +220,20 @@ No vector asserts a verdict the ADR overrides. INV-12 added (classes partition 1
 
 **Next:** 提挾/挾 (秘書's definition is transcribed; 金鏡's is not yet), then 門具/將發 (need the 八門 placement per 局),
 then the 定算 scope question (GAP-012).
+
+## RUN-0008 (2026-12-31) — 提挾, first look at 門具/將發, 定算 scope
+
+**Gate:** `status == ACTIVE`; Tanish said "Start Run 8" (2026-12-31 09:44 UTC).
+
+**提挾 (GAP-009):** read 金鏡 卷三 推提挾法 in full. K8.6 (PROVISIONAL): a side's 大將, 參將 and the Tai-Yi palace are its
+flankers; an eye or general of the other side is flanked when flanker positions stand on both sides of it (one palace
+away on a 正宮, one step on a 間神) and at least one is a general. Tokens `xie_zhu`, `xie_ke`, `xie_bi_zhu`, `xie_bi_ke`.
+All 3 printed 挾 instances in 統宗 卷四 are reproduced (V-NJ-0303, 0304, 0312 now assert them). Variants in APP-011.
+
+**門具/將發:** 金鏡 卷三 太乙三門五將立成勝敗鈐 (16 天目 rows x 8 Tai-Yi palaces) transcribed from the OCR. A reading
+where 門具將發 means "count not ending in 5, and no 囚/迫/格 on 天目 or 主大將" matches the number of 門具將發 cells in 8 of
+16 rows; the flattened OCR scrambles cell order, so Pages 884–886 need reading at full size before a rule is written.
+
+**定算 (GAP-012):** not in 金鏡 (統宗 卷六 says 本經元無). Scope question put to the user.
+
+**Checks:** 69/69 vectors, 13/13 invariants, 0 unresolved glossary symbols, coverage 32 of 35 branches.

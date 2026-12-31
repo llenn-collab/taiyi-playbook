@@ -24,8 +24,8 @@ sources:
       scan_check_done: partial
       scan_check_log: "RUN-0004: 卷三 陽局 rows 39, 41, 50 and 陰局 rows 11, 15, 25, 26, 27, 37, 43, 44, 46, 70 compared with the page images (Page:…djvu/887 page view; 889 and 890 at 3840 px). All 12 disputed cells print as transcribed; 陽41 計神 reads 戌 (OCR 戊). RUN-0006: 卷二 Page 880 (推隂陽和不和) read at 3840 px: the OCR is faithful; the page itself prints 十四十八三十三為上和 and 二八巳丑為雜陽. Everything else is still OCR-grade."
     transcription_file: sources/transcriptions/jinjing_wikisource_excerpts.md
-    transcription_sha256: da1b262ead6a02ee0ad71a23c5a59fba13c3b029d508f279d0ed9e9edf52696f
-    transcription_bytes: 11630
+    transcription_sha256: a321fc60c88dd3ccd9359ba459ffe658398812cbb22626fcf9a80a33e21d7a61
+    transcription_bytes: 14786
     confidence: PROVISIONAL
     status: OPEN_ACCESSED
     notes: "四庫提要 says the received text adds 積年 down to 宋景祐元年 (later interpolation, see 卷七)."

@@ -285,6 +285,13 @@ terms:
   - {id: yin_zhong_chong_yang, zh: 陰中重陽, pinyin: yīn zhōng chóng yáng, en: "count class: 11, 17", kind: count_class}
   - {id: za_chong_yang, zh: 雜重陽, pinyin: zá chóng yáng, en: "count class: 13, 19, 31, 37", kind: count_class}
   - {id: za_chong_yin, zh: 雜重陰, pinyin: zá chóng yīn, en: "count class: 24, 28", kind: count_class}
+  - {id: zhu, zh: 主, pinyin: zhǔ, en: "host side (K8.6 side identifier)", kind: side}
+  - {id: ke, zh: 客, pinyin: kè, en: "guest side (K8.6 side identifier)", kind: side}
+  - {id: x, zh: 位, pinyin: wèi, en: "ring position of the flanked actor in K8.6", kind: variable}
+  - {id: xie_zhu, zh: 主挾, pinyin: zhǔ xié, en: "flag: flanked on a 正宮 by the host side (提挾, K8.6)", kind: flag}
+  - {id: xie_ke, zh: 客挾, pinyin: kè xié, en: "flag: flanked on a 正宮 by the guest side (提挾, K8.6)", kind: flag}
+  - {id: xie_bi_zhu, zh: 主挾閉, pinyin: zhǔ xié bì, en: "flag: eye flanked on a 間神 by the host side (挾閉, K8.6)", kind: flag}
+  - {id: xie_bi_ke, zh: 客挾閉, pinyin: kè xié bì, en: "flag: eye flanked on a 間神 by the guest side (挾閉, K8.6)", kind: flag}
   - {id: weight_of_evidence, zh: 證據權衡, pinyin: zhèng jù quán héng, en: "apparatus field: count of witnesses on each side", kind: apparatus}
   - {id: attestation, zh: 例證, pinyin: lì zhèng, en: "apparatus field: worked examples that bear on the locus", kind: apparatus}
   - {id: items, zh: 條目, pinyin: tiáo mù, en: "apparatus field: list of separate slips grouped under one entry", kind: apparatus}

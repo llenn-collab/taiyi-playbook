@@ -16,7 +16,7 @@ reads a date.
 The kernel output is the `board` object of `ChartState`: `taiyi_palace`, `tianmu`, `jishen`, `shiji`,
 `zhu_suan`, `ke_suan`, `zhu_da_jiang`, `zhu_can_jiang`, `ke_da_jiang`, `ke_can_jiang` (K7, RUN-0004)
 and `flags` (K8, RUN-0005), `zhu_suan_class`, `ke_suan_class`, `zhu_suan_he`, `ke_suan_he` (K9, RUN-0007).
-提挾, 四郭, 執提 and 定算 are NOT yet specified (GAP-009,
+四郭, 執提, 門具/將發 and 定算 are NOT yet specified (GAP-009,
 GAP-012) and MUST NOT be emitted by an implementation claiming conformance to this draft.
 - provenance: structural decision; see ADR-0001/0002.
 
@@ -172,6 +172,19 @@ has no ring position and carries no flag. `R = ring_of_palace(taiyi_palace)` and
 - corroboration: SRC-TZ-SDG-B 卷六 明主大將主參將所主之術 (如與太乙同宫相對名曰格 — 格 for host generals; the base names 格 only for guest generals and is silent on host generals); SRC-TZ-SDG-A 卷四 (唐太和四年 爲之關囚; 梁乾化二年 主大將二宫格; 晋太元十年 客大將四宫内迫 … 客參將二宫外迫); SRC-TYMS-WS 陽局 1, 2, 7, 13–24.
 - NOTE (INFORMATIVE): a general's position is always a palace (even ring index), so `d` is never 1 or 15 for a general.
 
+**K8.6 NORMATIVE.** 提挾 (flanking). For each side `s` (`zhu` or `ke`), its flankers are the ring positions of its
+大將, its 參將 and the Tai-Yi palace; generals on 中五 have no position (K8.0). A side flanks only the other side's
+actors: `zhu` may flank `shiji`, `ke_da_jiang`, `ke_can_jiang`; `ke` may flank `tianmu`, `zhu_da_jiang`, `zhu_can_jiang`.
+An actor at ring position `x` is flanked by side `s` when the positions `(x - step) mod 16` and `(x + step) mod 16` are
+both flanker positions of `s` and at least one of them holds a general of `s`, where `step = 2` on a 正宮 (`x` even)
+and `step = 1` on a 間神 (`x` odd; only eyes can stand there). The flanked actor's list gains `xie_<s>` on a 正宮
+(提挾) or `xie_bi_<s>` on a 間神 (挾閉).
+- source_id: SRC-JJ-WS · juan_passage: 卷三 推提挾法 (李淳風云：客主兩將或一將而共太乙挾客主目或大小將於正宮者為提挾；若客主二目臨間神，客主二將共太乙挾二目於間神謂之挾閉) · evidence_tier: 1 · confidence: PROVISIONAL
+- corroboration: SRC-TYMS-WS 九宮… 大小將在主客目或太乙宮前后為挾; SRC-TZ-SDG-A 卷四 釋提挾 and 釋四郭杜, three dated examples that print 挾 (漢建安十八年 主大將 客挾; 晋寧康十年 客大將 主挾; 梁貞明四年 客大將 主挾), all reproduced (V-NJ-0303, V-NJ-0304, V-NJ-0312).
+- NOTE (INFORMATIVE): the witnesses print 挾 only now and then, so most charts flagged here carry no printed 挾; no
+  printed example contradicts the clause. Readings not adopted (APP-011): 張良's 客目 as a flanker, 秘書's Tai-Yi as a
+  flanked target, and a side flanking its own actors.
+
 **K8.5 INFORMATIVE.** Verification (scratch, ephemeral): these clauses reproduce every flag stated in 21 of the 22 dated
 歲計 examples of 統宗 卷四 that give one; the exception swaps 内/外 (APP-009). Labels the witnesses also use but this
 draft does not emit: 掩 of 天目 (秘書 陰局 67), 關 between an eye and a general (統宗 卷四 quoting 宋琨), 二目關
@@ -214,5 +227,5 @@ ke_suan_class  = suan_class(ke_suan)
 | Topic | Gap |
 |---|---|
 | 定算 / 定大將 / 定參將 | GAP-012 |
-| 提挾, 挾, 四郭固, 四郭杜, 執提, 門具, 將發 | GAP-009 |
+| 四郭固, 四郭杜, 執提, 門具, 將發 | GAP-009 |
 | 無地 / 無人 (三才) classes | GAP-017 |

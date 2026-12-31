@@ -1,6 +1,6 @@
 {
   "description": "Conformance vectors and invariants for the Tai-Yi Tier-1 playbook. Expected values are tagged expected_origin in {primary_text, hand_derivation, oracle}; none comes from agent code. chart_id is a content address (sha256 of RFC 8785 JCS of {boundary_params, inputs, lineage_profile}), not a tradition-expected value.",
-  "spec_draft": "RUN-0007",
+  "spec_draft": "RUN-0008",
   "expected_path_syntax": "JSON Pointer (RFC 6901) into ChartState",
   "match_semantics": "Default: the value at the pointer equals value. match = contains: the array at the pointer contains every element of value (the witness names a subset of the flags).",
   "vectors": [
@@ -2128,10 +2128,11 @@
         },
         "/board/flags/zhu_da_jiang": {
           "value": [
-            "qiu"
+            "qiu",
+            "xie_ke"
           ],
           "expected_origin": "primary_text",
-          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 主太將七宫，客狹囚",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 主太將七宫，客狹囚; K8.6: 客大將二宫 and 客參將六宫 flank it",
           "match": "contains"
         },
         "/board/zhu_suan_class": {
@@ -2248,10 +2249,11 @@
         },
         "/board/flags/ke_da_jiang": {
           "value": [
-            "po_gong_nei"
+            "po_gong_nei",
+            "xie_zhu"
           ],
           "expected_origin": "primary_text",
-          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 主𭆤捋在九宫，囚 … 客大將四宫，内迫 … 客參將二宫，外迫",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 主𭆤捋在九宫，囚 … 客大將四宫，内迫 … 客參將二宫，外迫; 客大將四宫，内迫，主挾",
           "match": "contains"
         },
         "/board/flags/ke_can_jiang": {
@@ -3074,6 +3076,14 @@
           "value": false,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 客筭 28 (class za_chong_yin)"
+        },
+        "/board/flags/ke_da_jiang": {
+          "value": [
+            "xie_zhu"
+          ],
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜 (貞明四年): 客大將在八宫，主挾",
+          "match": "contains"
         }
       }
     },
@@ -3978,6 +3988,14 @@
       "rule_refs": [
         "K9.1",
         "K9.2"
+      ]
+    },
+    {
+      "id": "INV-13",
+      "scope": "core_kernel",
+      "statement": "For every dun and ju: a xie_zhu or xie_bi_zhu token appears only on shiji, ke_da_jiang or ke_can_jiang, a xie_ke or xie_bi_ke token only on tianmu, zhu_da_jiang or zhu_can_jiang; xie_bi_* appears only on an eye at an odd ring position, xie_* only at an even one.",
+      "rule_refs": [
+        "K8.6"
       ]
     }
   ]

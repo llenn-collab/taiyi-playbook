@@ -114,3 +114,15 @@ entries:
     rule_check_run6: "Class lists (統宗 version) as the verdict: 10 of 13 verdicts in 金鏡 and 統宗 (misses: 金鏡 陰37 主一和; 統宗 甘露五年 客二七不和; 統宗 武德二年 單一筭和), 13 of 25 overall (秘書 often calls single counts 和). Class lists for two-digit counts plus the positional test for single counts: 8 of 13. The stated positional test alone: 12 of 24."
     resolution: "RUN-0007: Tanish chose 'Adopt the count lists' (DEV-002, SWITCH_LINEAGE, 2026-12-31 09:32 UTC). ADR-0004: the 統宗 卷三 class lists are normative for both profiles (core_kernel.md K9.1); 和 = 上和, 次和 or 下和 (K9.2). Recorded, not followed: 金鏡 卷三 陰局 37 主一和; 統宗 卷四 甘露五年 客二七不和; 統宗 卷三 武德二年 主單一筭和; 秘書's single-count 和 verdicts; the positional parity test as a rule. 金鏡's 上和 三十三 read as 三十六."
     selected_profile: both
+  - id: APP-011
+    locus: "board.flags 提挾 (K8.6)"
+    base_witness: "SRC-JJ-WS 卷三 推提挾法 (李淳風): a side's two generals, or one general with Tai-Yi, flank an eye or general on a 正宮 (提挾), or the generals with Tai-Yi flank an eye on a 間神 (挾閉)"
+    variant_witness:
+      - "SRC-JJ-WS 卷三 推提挾法 (張良云): 客目大將參將挾主目 … 挾太乙 — the guest eye counts as a flanker, and Tai-Yi can be flanked"
+      - "SRC-TYMS-WS: 大小將在主客目或太乙宮前后為挾 — Tai-Yi's palace can be the flanked place"
+      - "Printed instances (SRC-TZ-SDG-A 卷四): 建安十八年 主大將 客挾; 寧康十年 客大將 主挾; 貞明四年 客大將 主挾 — all three are two generals of one side flanking a general of the other side"
+    rule_impact: "K8.6 follows 李淳風: flankers are a side's generals plus Tai-Yi, targets are the other side's eye and generals. The 張良 and 秘書 extensions would add tokens; none of the three printed instances needs them. Most charts that K8.6 flags print no 挾, since the witnesses label it only now and then; no printed instance contradicts K8.6."
+    severity: INFORMATIVE
+    gap_id: GAP-009
+    resolution: "RUN-0008: base witness reading adopted (K8.6, PROVISIONAL)"
+    selected_profile: both
