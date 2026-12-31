@@ -18,7 +18,7 @@ The kernel output is the `board` object of `ChartState`: `taiyi_palace`, `tianmu
 and `flags` (K8, RUN-0005), `zhu_suan_class`, `ke_suan_class`, `zhu_suan_he`, `ke_suan_he` (K9, RUN-0007), and under `tongzong_dade` only
 `ding_ji_mu`, `ding_suan`, `ding_da_jiang`, `ding_can_jiang` (K11, RUN-0009); under `jinjing_kaiyuan` only
 `zhu_men_ju_jiang_fa` (K12, RUN-0010); `si_guo_gu` (K8.7, RUN-0011); `si_guo_du` (K8.8, RUN-0012).
-門具/將發 under `tongzong_dade` is NOT yet specified (GAP-009) and MUST NOT be emitted by an implementation claiming conformance to this draft.
+Under `scale` = `shi_jia` neither K11 nor K12 is emitted (shi_jia.md S3.1). 門具/將發 under `tongzong_dade` is NOT yet specified (GAP-009) and MUST NOT be emitted by an implementation claiming conformance to this draft.
 - provenance: structural decision; see ADR-0001/0002.
 
 ## K1. Ring and palaces

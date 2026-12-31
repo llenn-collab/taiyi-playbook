@@ -310,3 +310,13 @@ terms:
   - {id: weight_of_evidence, zh: 證據權衡, pinyin: zhèng jù quán héng, en: "apparatus field: count of witnesses on each side", kind: apparatus}
   - {id: attestation, zh: 例證, pinyin: lì zhèng, en: "apparatus field: worked examples that bear on the locus", kind: apparatus}
   - {id: items, zh: 條目, pinyin: tiáo mù, en: "apparatus field: list of separate slips grouped under one entry", kind: apparatus}
+  - {id: ji_shi_360, zh: 積時周紀餘, pinyin: jī shí zhōu jì yú, en: "accumulated double-hours reduced by 360 (shi_jia S1.1)", kind: field}
+  - {id: day_sexagenary_index, zh: 日干支序, pinyin: rì gān zhī xù, en: "Port fact: sexagenary index of the day, 甲子 = 0, day opening at 23:00 (S0.1)", kind: field}
+  - {id: shi_branch_index, zh: 時支序, pinyin: shí zhī xù, en: "Port fact: double-hour index, 子 = 0 (S0.1)", kind: field}
+  - {id: solar_half, zh: 二至半歲, pinyin: èr zhì bàn suì, en: "Port fact: which solstice the instant follows (S0.1, S2.2)", kind: field}
+  - {id: after_dong_zhi, zh: 冬至後, pinyin: dōng zhì hòu, en: "solar_half value: from 冬至 to the yin boundary (陽遁)", kind: field}
+  - {id: after_xia_zhi, zh: 夏至後, pinyin: xià zhì hòu, en: "solar_half value: from the yin boundary to the next 冬至 (陰遁)", kind: field}
+  - {id: xia_zhi_basis, zh: 夏至取法, pinyin: xià zhì qǔ fǎ, en: "boundary parameter: how the hourly yin half begins (S2.2, ADR-0007)", kind: calendrical}
+  - {id: ping_qi, zh: 平氣, pinyin: píng qì, en: "xia_zhi_basis value: 冬至 + half the 冬至-to-冬至 interval (default)", kind: calendrical}
+  - {id: ding_qi, zh: 定氣, pinyin: dìng qì, en: "xia_zhi_basis value: the true 夏至 instant", kind: calendrical}
+  - {id: named, zh: 文中所名, pinyin: wén zhōng suǒ míng, en: "xia_zhi_basis value: the witness names the polarity", kind: calendrical}

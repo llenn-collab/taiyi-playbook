@@ -2,13 +2,18 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "chart_state.schema.json",
   "title": "ChartState",
-  "description": "Pure read-model projection of one Tai-Yi chart. Linked to its DerivationTrace only by chart_id. Contains no derivation prose and no trace or debug keys. RUN-0012 draft: 四郭杜 (K8.8); 四郭固 (K8.7) and annual 執提 (N4.2/N4.3); 定算 fields (K11) under tongzong_dade only; 門具將發 (K12) under jinjing_kaiyuan only; generals (K7), positional flags with 提挾 (K8) and count classes (K9) present; 四郭/執提/門具/將發 and 定算 are not yet specified (GAP-009, GAP-012) and are therefore absent.",
+  "description": "Pure read-model projection of one Tai-Yi chart. Linked to its DerivationTrace only by chart_id. Contains no derivation prose and no trace or debug keys. RUN-0013 draft: 時計 fields and boundary (shi_jia S0-S3, ADR-0007); 四郭杜 (K8.8); 四郭固 (K8.7) and annual 執提 (N4.2/N4.3); 定算 fields (K11) under tongzong_dade only; 門具將發 (K12) under jinjing_kaiyuan only; generals (K7), positional flags with 提挾 (K8) and count classes (K9) present; 四郭/執提/門具/將發 and 定算 are not yet specified (GAP-009, GAP-012) and are therefore absent.",
   "type": "object",
   "additionalProperties": false,
   "required": ["chart_id", "lineage_profile", "boundary_params", "scale", "ju", "dun", "board"],
-  "allOf": [{"if": {"required": ["lineage_profile"], "properties": {"lineage_profile": {"const": "tongzong_dade"}}},
-             "then": {"properties": {"board": {"required": ["ding_ji_mu", "ding_suan", "ding_da_jiang", "ding_can_jiang"], "not": {"required": ["zhu_men_ju_jiang_fa"]}}}},
-             "else": {"properties": {"board": {"required": ["zhu_men_ju_jiang_fa"], "not": {"anyOf": [{"required": ["ding_ji_mu"]}, {"required": ["ding_suan"]}, {"required": ["ding_da_jiang"]}, {"required": ["ding_can_jiang"]}]}}}}}],
+  "allOf": [{"if": {"required": ["scale"], "properties": {"scale": {"const": "nian_jia"}}},
+             "then": {"properties": {"boundary_params": {"required": ["year_rollover"]}},
+                      "allOf": [{"if": {"required": ["lineage_profile"], "properties": {"lineage_profile": {"const": "tongzong_dade"}}},
+                                 "then": {"properties": {"board": {"required": ["ding_ji_mu", "ding_suan", "ding_da_jiang", "ding_can_jiang"], "not": {"required": ["zhu_men_ju_jiang_fa"]}}}},
+                                 "else": {"properties": {"board": {"required": ["zhu_men_ju_jiang_fa"], "not": {"anyOf": [{"required": ["ding_ji_mu"]}, {"required": ["ding_suan"]}, {"required": ["ding_da_jiang"]}, {"required": ["ding_can_jiang"]}]}}}}}]},
+             "else": {"required": ["ji_shi_360"],
+                      "properties": {"boundary_params": {"required": ["xia_zhi_basis"]},
+                                     "board": {"not": {"anyOf": [{"required": ["zhu_men_ju_jiang_fa"]}, {"required": ["ding_ji_mu"]}, {"required": ["ding_suan"]}, {"required": ["ding_da_jiang"]}, {"required": ["ding_can_jiang"]}]}}}}}],
   "properties": {
     "chart_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
     "lineage_profile": {"enum": ["jinjing_kaiyuan", "tongzong_dade"]},
@@ -18,6 +23,7 @@
     "ji_nian_notation": {"enum": ["inclusive", "elapsed"]},
     "taisui": {"$ref": "#/$defs/sexagenary_index"},
     "heshen": {"$ref": "#/$defs/branch"},
+    "ji_shi_360": {"type": "integer", "minimum": 0, "maximum": 359, "description": "S1.1 (shi_jia only)."},
     "ji_sixty": {"type": "integer", "minimum": 1, "maximum": 6},
     "wu_zi_yuan": {"type": "integer", "minimum": 0, "maximum": 4},
     "ba_men_year": {"$ref": "#/$defs/gate"},
@@ -70,9 +76,10 @@
     "boundary_params": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["year_rollover"],
+      "minProperties": 1,
       "properties": {
-        "year_rollover": {"enum": ["li_chun", "dong_zhi", "lunar_new_year", "named_sui"]}
+        "year_rollover": {"enum": ["li_chun", "dong_zhi", "lunar_new_year", "named_sui"], "description": "nian_jia N0.2/N0.4."},
+        "xia_zhi_basis": {"enum": ["ping_qi", "ding_qi", "named"], "description": "shi_jia S2.2; default ping_qi (ADR-0007)."}
       }
     },
     "general_palace": {"type": "integer", "minimum": 1, "maximum": 9, "description": "Palace number of a general; 5 (中五) is legal (K7.1)."},

@@ -17,6 +17,7 @@ Append-only audit trail of every run and deviation memo.
 | RUN-0011 | 2026-12-31 | ACTIVE → ACTIVE | Year boundary: N0.2 defines all three, N0.4 default dong_zhi (ADR-0006), port cases + INV-16; GAP-005 closed. 四郭固 K8.7 (2 examples); 執提 N4.2/N4.3 per profile (APP-014), INV-17. 四郭杜 not written (APP-013). 69/69 vectors, 17/17 invariants. |
 | RUN-0012 | 2026-12-31 | ACTIVE → ACTIVE (part 1) | Solstice default kept by the user. 四郭杜 K8.8 on a wider reading fitting all 3 dated examples (APP-013); INV-18. Oracle search: kintaiyi (MIT, Python) is the only open calculator found; running it waits on the user's yes to download it. 69/69 vectors, 18/18 invariants. |
 | RUN-0012 (part 2) | 2026-12-31 | ACTIVE → ACTIVE | kintaiyi 0.2.3 run on the user's yes: 786/820 (96%) agreement on book-anchored fields of the vector charts; 144 boards checked; 34 disagreements traced to 5 oracle defects, each contradicted by the books; year-boundary variant (lunar new year) and count-1 general logged as hypotheses (APP-015/016). GAP-015 closed. No spec change; 0 oracle-only vectors. |
+| RUN-0013 | 2026-12-31 | ACTIVE → ACTIVE | Hourly (時計) rules written: Port facts, 積時/紀/元/局, polarity with 平氣 夏至 default (shi_jia.md S0–S3, ADR-0007). 金鏡 worked example (庚申日 寅時 陰遁二十七局) reproduced in every printed value; V-SJ-0001–0005 added; coverage 43/43; INV-19/20. kintaiyi cross-check: 統宗-mode 局 382/382; its 金鏡-mode count and early polarity switch contradicted by the books. APP-017. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -320,3 +321,23 @@ gate change one year early, BCE numbering, 陰遁 計神 — the books contradic
 (no example; APP-015). Year boundary: the oracle uses 正月朔 (APP-016); the user's 冬至 default stands.
 
 **Gaps:** GAP-015 closed; GAP-003 and GAP-006 gain oracle notes. No spec change; 69/69 vectors, 18/18 invariants.
+
+## RUN-0013 (2026-12-31) — hourly chart rules
+
+**Trigger:** Tanish, 2026-12-31 10:50 UTC, "Start Run 13" (hourly rules, kintaiyi as a cross-check only).
+
+**Books:** 統宗 卷一 求時計入太乙紀元局法 gives the count (積日 − 1) × 12 + 時; 金鏡 卷一 推冬至太乙加時變行 gives the
+same form for the solstice; 金鏡 卷一 推太公考時法 works one chart (十月五日庚申 時加戊寅, 立冬 陰遁): with day index 56 and
+寅 = 2 the count gives 第六紀, 壬子元, 二十七局, and the kernel's 陰局 27 board gives every printed value (太乙九宫, 天目大武,
+計神午, 主筭二十九 大將九 參將七, 始擊高叢, 客筭四 大將四 參將二). 金鏡 卷一 求太乙冬夏至入紀 sets the yin half at
+182 days and a fraction after 冬至 (平氣 夏至), which became the default (ADR-0007).
+
+**Written:** shi_jia.md S0.1 (Port facts; 23:00 opens the next day, as a running count requires), S1.1, S2.1, S2.2,
+S3.1 (no 定算 or 門具將發 under 時計). Schema: `ji_shi_360`, `boundary_params.xia_zhi_basis`, scale-specific rules.
+tests/port_shi_cases.json (8 cases, published solstice instants). V-SJ-0001 (primary_text) to V-SJ-0005.
+
+**Oracle (check only):** tests/oracle/README.md §5. 統宗 mode agrees on 局 382/382 and on every board where 局 and 遁 agree,
+except its known zero-count and 局30 defects and its 陰遁 計神. Its 金鏡 mode runs a day behind (contradicted by 金鏡's own
+example) and it turns the polarity about 7½ days before each solstice (contradicted by both books). 0 oracle-only vectors.
+
+**Gaps:** GAP-006 narrowed (open: mean 冬至, 時計 合神 and 八門); GAP-001 note. 74/74 vectors, 20/20 invariants.

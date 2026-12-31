@@ -1,6 +1,6 @@
 {
   "description": "Conformance vectors and invariants for the Tai-Yi Tier-1 playbook. Expected values are tagged expected_origin in {primary_text, hand_derivation, oracle}; none comes from agent code. chart_id is a content address (sha256 of RFC 8785 JCS of {boundary_params, inputs, lineage_profile}), not a tradition-expected value.",
-  "spec_draft": "RUN-0012",
+  "spec_draft": "RUN-0013",
   "expected_path_syntax": "JSON Pointer (RFC 6901) into ChartState",
   "match_semantics": "Default: the value at the pointer equals value. match = contains: the array at the pointer contains every element of value (the witness names a subset of the flags).",
   "vectors": [
@@ -4898,6 +4898,531 @@
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜 (太元九年): 文昌在大威 (二宮) … 客大將在二宫"
         }
       }
+    },
+    {
+      "vector_id": "V-SJ-0001",
+      "scale": "shi_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "xia_zhi_basis": "named"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 56,
+          "shi_branch_index": 2,
+          "solar_half": "after_xia_zhi"
+        }
+      },
+      "inputs_note": "金鏡 worked example: 十月五日庚申 時加戊寅, 入立冬氣六 隂遁; the witness names the day, double-hour and polarity but no year, so the Port facts are taken from the text (as named_sui does for years).",
+      "chart_id": "sha256:a368c2cb41b64fd7e19129f10dc2044becfeb9f870c174e164cf8d68dcf3efc6",
+      "expected": {
+        "/ji_shi_360": {
+          "value": 314,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: (12 x 56 + 2) mod 360 = 674 mod 360 = 314"
+        },
+        "/ji_sixty": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推太公考時法 (Page 873-874): 入第六紀"
+        },
+        "/wu_zi_yuan": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推太公考時法 (Page 873-874): 壬子元"
+        },
+        "/ju": {
+          "value": 27,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推太公考時法 (Page 873-874): 二十七局"
+        },
+        "/dun": {
+          "value": "yin_dun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推太公考時法 (Page 873-874): 入立冬氣六隂遁"
+        },
+        "/board/taiyi_palace": {
+          "value": 9,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推太公考時法 (Page 873-874): 太乙在九宫"
+        },
+        "/board/tianmu": {
+          "value": "da_wu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推太公考時法 (Page 873-874): 大武為天目"
+        },
+        "/board/jishen": {
+          "value": "wu_branch",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推太公考時法 (Page 873-874): 午為計神"
+        },
+        "/board/shiji": {
+          "value": "gao_cong",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推太公考時法 (Page 873-874): 以計神加和徳宫天目下臨髙叢卯"
+        },
+        "/board/zhu_suan": {
+          "value": 29,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推太公考時法 (Page 873-874): 主筭得二十九"
+        },
+        "/board/ke_suan": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推太公考時法 (Page 873-874): 客筭得單四"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 9,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推太公考時法 (Page 873-874): 主大將在九宫"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推太公考時法 (Page 873-874): 主參將在七宫"
+        },
+        "/board/ke_da_jiang": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推太公考時法 (Page 873-874): 客大將在四宫"
+        },
+        "/board/ke_can_jiang": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推太公考時法 (Page 873-874): 參將在二宫"
+        },
+        "/board/zhu_suan_class": {
+          "value": "ci_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 29"
+        },
+        "/board/ke_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 4"
+        }
+      }
+    },
+    {
+      "vector_id": "V-SJ-0002",
+      "scale": "shi_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "xia_zhi_basis": "ping_qi"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 20,
+          "shi_branch_index": 0,
+          "solar_half": "after_dong_zhi"
+        }
+      },
+      "inputs_note": "2026-03-10 23:00 (+08:00); Port facts per tests/port_shi_cases.json PS-02 (23:00 opens the next day, 甲申).",
+      "chart_id": "sha256:550de3a555f0c3496f8366cd59e34a8666a85949abfc38722e3bf6a4e4dd0c65",
+      "expected": {
+        "/ji_shi_360": {
+          "value": 240,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: (12 x 20 + 0) mod 360 = 240 mod 360 = 240"
+        },
+        "/ji_sixty": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: floor(240 / 60) + 1 = 5"
+        },
+        "/wu_zi_yuan": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: floor(240 / 72) = 3"
+        },
+        "/ju": {
+          "value": 25,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: 240 mod 72 = 24; ju = 25"
+        },
+        "/dun": {
+          "value": "yang_dun",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S2.1: solar_half = after_dong_zhi"
+        },
+        "/board/taiyi_palace": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 25 (row selected by the hand-derived ju)"
+        },
+        "/board/tianmu": {
+          "value": "di_zhu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 25 (row selected by the hand-derived ju)"
+        },
+        "/board/jishen": {
+          "value": "yin_branch",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 25 (row selected by the hand-derived ju)"
+        },
+        "/board/shiji": {
+          "value": "da_yi",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 25 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_suan": {
+          "value": 39,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 25 (row selected by the hand-derived ju)"
+        },
+        "/board/ke_suan": {
+          "value": 40,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 25 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.1 applied to the printed 主筭 39"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.2: (3 x 9) mod 10 = 7"
+        },
+        "/board/ke_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.1 applied to the printed 客筭 40"
+        },
+        "/board/ke_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.2: (3 x 4) mod 10 = 2"
+        },
+        "/board/zhu_suan_class": {
+          "value": "chun_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 39"
+        },
+        "/board/ke_suan_class": {
+          "value": "gu_yin",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 40"
+        }
+      }
+    },
+    {
+      "vector_id": "V-SJ-0003",
+      "scale": "shi_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "xia_zhi_basis": "ping_qi"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 2,
+          "shi_branch_index": 10,
+          "solar_half": "after_dong_zhi"
+        }
+      },
+      "inputs_note": "2026-06-21 20:00 (+08:00), after the true 夏至 (08:24 UTC) but before the 平氣 夏至 (06-22 05:56 UTC); default basis keeps 陽遁 (PS-05).",
+      "chart_id": "sha256:e935726e6673f9ba10a691aba2c2d356341dee18647d10638a2e6148746e9ac8",
+      "expected": {
+        "/ji_shi_360": {
+          "value": 34,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: (12 x 2 + 10) mod 360 = 34 mod 360 = 34"
+        },
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: floor(34 / 60) + 1 = 1"
+        },
+        "/wu_zi_yuan": {
+          "value": 0,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: floor(34 / 72) = 0"
+        },
+        "/ju": {
+          "value": 35,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: 34 mod 72 = 34; ju = 35"
+        },
+        "/dun": {
+          "value": "yang_dun",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S2.1: solar_half = after_dong_zhi"
+        },
+        "/board/taiyi_palace": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 35 (row selected by the hand-derived ju)"
+        },
+        "/board/tianmu": {
+          "value": "da_wu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 35 (row selected by the hand-derived ju)"
+        },
+        "/board/jishen": {
+          "value": "chen",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 35 (row selected by the hand-derived ju)"
+        },
+        "/board/shiji": {
+          "value": "da_shen",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 35 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_suan": {
+          "value": 25,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 35 (row selected by the hand-derived ju)"
+        },
+        "/board/ke_suan": {
+          "value": 28,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 35 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.1 applied to the printed 主筭 25"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.2: (3 x 5) mod 10 = 5"
+        },
+        "/board/ke_da_jiang": {
+          "value": 8,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.1 applied to the printed 客筭 28"
+        },
+        "/board/ke_can_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.2: (3 x 8) mod 10 = 4"
+        },
+        "/board/zhu_suan_class": {
+          "value": "men_du",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 25"
+        },
+        "/board/ke_suan_class": {
+          "value": "za_chong_yin",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 28"
+        }
+      }
+    },
+    {
+      "vector_id": "V-SJ-0004",
+      "scale": "shi_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "xia_zhi_basis": "ding_qi"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 2,
+          "shi_branch_index": 10,
+          "solar_half": "after_xia_zhi"
+        }
+      },
+      "inputs_note": "Same instant as V-SJ-0003 under xia_zhi_basis = ding_qi: 陰遁 (PS-05).",
+      "chart_id": "sha256:6004ac8186fe238dec440ce57ca7ca722c377195c2af79232793fd3a0ff5563f",
+      "expected": {
+        "/ji_shi_360": {
+          "value": 34,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: (12 x 2 + 10) mod 360 = 34 mod 360 = 34"
+        },
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: floor(34 / 60) + 1 = 1"
+        },
+        "/wu_zi_yuan": {
+          "value": 0,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: floor(34 / 72) = 0"
+        },
+        "/ju": {
+          "value": 35,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: 34 mod 72 = 34; ju = 35"
+        },
+        "/dun": {
+          "value": "yin_dun",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S2.1: solar_half = after_xia_zhi"
+        },
+        "/board/taiyi_palace": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陰局立成 row 35 (row selected by the hand-derived ju)"
+        },
+        "/board/tianmu": {
+          "value": "he_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陰局立成 row 35 (row selected by the hand-derived ju)"
+        },
+        "/board/jishen": {
+          "value": "xu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陰局立成 row 35 (row selected by the hand-derived ju)"
+        },
+        "/board/shiji": {
+          "value": "da_shen",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陰局立成 row 35 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_suan": {
+          "value": 25,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陰局立成 row 35 (row selected by the hand-derived ju)"
+        },
+        "/board/ke_suan": {
+          "value": 10,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陰局立成 row 35 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.1 applied to the printed 主筭 25"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.2: (3 x 5) mod 10 = 5"
+        },
+        "/board/ke_da_jiang": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.1 applied to the printed 客筭 10"
+        },
+        "/board/ke_can_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.2: (3 x 1) mod 10 = 3"
+        },
+        "/board/zhu_suan_class": {
+          "value": "men_du",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 25"
+        },
+        "/board/ke_suan_class": {
+          "value": "dan_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 10"
+        }
+      }
+    },
+    {
+      "vector_id": "V-SJ-0005",
+      "scale": "shi_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "xia_zhi_basis": "ping_qi"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 6,
+          "shi_branch_index": 2,
+          "solar_half": "after_xia_zhi"
+        }
+      },
+      "inputs_note": "2026-12-22 04:00 (+08:00) = 12-21 20:00 UTC, 50 minutes before 冬至: still 陰遁 (PS-07).",
+      "chart_id": "sha256:66ab76c40be9e9445f21e142d655cac51421c51917021fefef4bf4e9f483b05a",
+      "expected": {
+        "/ji_shi_360": {
+          "value": 74,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: (12 x 6 + 2) mod 360 = 74 mod 360 = 74"
+        },
+        "/ji_sixty": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: floor(74 / 60) + 1 = 2"
+        },
+        "/wu_zi_yuan": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: floor(74 / 72) = 1"
+        },
+        "/ju": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: 74 mod 72 = 2; ju = 3"
+        },
+        "/dun": {
+          "value": "yin_dun",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S2.1: solar_half = after_xia_zhi"
+        },
+        "/board/taiyi_palace": {
+          "value": 9,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陰局立成 row 3 (row selected by the hand-derived ju)"
+        },
+        "/board/tianmu": {
+          "value": "tai_yang",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陰局立成 row 3 (row selected by the hand-derived ju)"
+        },
+        "/board/jishen": {
+          "value": "wu_branch",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陰局立成 row 3 (row selected by the hand-derived ju)"
+        },
+        "/board/shiji": {
+          "value": "da_yi",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陰局立成 row 3 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_suan": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陰局立成 row 3 (row selected by the hand-derived ju)"
+        },
+        "/board/ke_suan": {
+          "value": 16,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陰局立成 row 3 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.1 applied to the printed 主筭 1"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.2: (3 x 1) mod 10 = 3"
+        },
+        "/board/ke_da_jiang": {
+          "value": 6,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.1 applied to the printed 客筭 16"
+        },
+        "/board/ke_can_jiang": {
+          "value": 8,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.2: (3 x 6) mod 10 = 8"
+        },
+        "/board/zhu_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 1"
+        },
+        "/board/ke_suan_class": {
+          "value": "xia_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 16"
+        }
+      }
     }
   ],
   "invariants": [
@@ -5060,6 +5585,24 @@
       "statement": "Over the 144 boards (72 per dun), si_guo_du is true on exactly 36 (regression count for K8.8).",
       "rule_refs": [
         "K8.8"
+      ]
+    },
+    {
+      "id": "INV-19",
+      "scope": "shi_jia",
+      "statement": "For every day_sexagenary_index and shi_branch_index, stepping one double-hour (亥 of day d to 子 of day d+1 included) advances ju by 1 modulo 72, ji_shi_360 by 1 modulo 360, and the whole S1.1 output repeats every 30 days.",
+      "rule_refs": [
+        "S0.1",
+        "S1.1"
+      ]
+    },
+    {
+      "id": "INV-20",
+      "scope": "calendrical_port",
+      "statement": "tests/port_shi_cases.json: each case's Port facts (day, double-hour, solar half under ping_qi and ding_qi) match S0.1/S2.2, and the default basis is ping_qi.",
+      "rule_refs": [
+        "S0.1",
+        "S2.2"
       ]
     }
   ]

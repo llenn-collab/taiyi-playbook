@@ -55,3 +55,30 @@ count 1, eyes on Tai-Yi's palace, year numbering before 1 CE). Its answers in ga
 - **門具 under the 統宗 profile (APP-012):** gates placed with the year's gate on Tai-Yi's palace; 三門具 unless that gate
   is 開, 休 or 生. 統宗 卷之二's own wording reads differently, so this needs the books first.
 - **五將發:** from a per-局 summary list of flags; coarser than the spec's flags (its 囚 covers generals too).
+
+## 5. RUN-0013: hourly charts (時計)
+
+Inputs and outputs: `kintaiyi_0.2.3_hourly_run13.json` (670 more hourly charts: 庚申日 寅時 days, every 2 h and every
+6 h across the three solstices from 2025-12 to 2026-12, and the hours either side of 23:00). Scored only between the
+2025-12-21 冬至 and 2027-06-01, where the solstice instants are published (tests/port_shi_cases.json). Raw values from
+RUN-0012's hourly charts in the same window are included.
+
+| Field (統宗 mode, `acumyear` 0) | Agreement with shi_jia.md | Note |
+|---|---|---|
+| 局 (`ju`) | 382/382 | Same count as S1.1, 23:00 rolling into the next day included |
+| 遁 (`dun`) | 254/382 against the true 夏至; 240/382 against the default 平氣 | The oracle turns about 7½ days before each solstice (see 5.2) |
+| Tai-Yi palace, same board | 254/254 | |
+| 主算 / 客算, same board | 249/254, 243/254 | Every miss is §3.3 (zero counts) or §3.4 (局 30) |
+| 計神, same board | 陽遁 134/135; 陰遁 0/119 | §3.7 again; the one 陽遁 miss is the 23:00 hour (5.4) |
+
+In 金鏡 mode (`acumyear` 1) the oracle's 局 agrees on 0/138 hourly charts: it is always 12 double-hours behind.
+
+| # | Mismatch | Severity | Likely right | Why |
+|---|---|---|---|---|
+| 5.1 | 金鏡-mode 時計 count runs 12 double-hours (one day) behind the 統宗 mode | CORE_STRUCTURAL (shi_jia) | Spec | 金鏡's own worked example (卷一 推太公考時法: 庚申日 寅時 → 第六紀 壬子元 二十七局) fits S1.1; the oracle's 金鏡 mode gives 局 15 for a 庚申日 寅時 (2026-08-14 04:00), its 統宗 mode gives 27. |
+| 5.2 | 陽/陰遁 turns about 7½ days before each solstice (2025-12-14, 2026-06-12, 2026-12-14 against 12-21, 06-21, 12-21) | CORE_STRUCTURAL (shi_jia) | Spec | Both books turn the polarity at the solstice (金鏡 卷一 求太乙冬夏至入紀; 統宗 卷一 夏至後用陰局). The oracle looks up the solar term 7 days before the requested instant. |
+| 5.3 | 夏至 taken as the true solstice | BOUNDARY_PRECISION | Open | The spec's default follows 金鏡's half-year rule (ADR-0007); the true 夏至 is kept as `xia_zhi_basis = ding_qi` (APP-017). |
+| 5.4 | At 23:00 the oracle rolls the 局 into the next day but not the 計神 | BOUNDARY_PRECISION | Spec | 金鏡 卷一 推隂陽二遁時計計神法 takes 計神 from the same 時實 as the 局, so both turn together. |
+
+What the oracle confirms on the hourly side: the double-hour count and its 23:00 rollover (統宗 mode), and the boards it
+draws once 局 and 遁 are fixed. Nothing in shi_jia.md was taken from it; 0 oracle-only vectors.

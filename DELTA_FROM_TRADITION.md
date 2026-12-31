@@ -1,7 +1,7 @@
 # Delta from tradition (INFORMATIVE)
 
 What this draft gives up or leaves out compared with a reading done straight from the books, which chart fields each
-item touches, and how much it matters to a reading. Kept current by each run; as of RUN-0012 (2026-12-31). RUN-0012 also checked the spec against the kintaiyi program (tests/oracle/README.md): it agrees on 96% of book-anchored fields, and where it differs the books side with the spec, except the year boundary, where it follows the lunar new year.
+item touches, and how much it matters to a reading. Kept current by each run; as of RUN-0013 (2026-12-31). RUN-0012 also checked the spec against the kintaiyi program (tests/oracle/README.md): it agrees on 96% of book-anchored fields, and where it differs the books side with the spec, except the year boundary, where it follows the lunar new year.
 
 Importance: **High** = can change the chart itself or leave a whole scale unchecked; **Medium** = can change a judgment
 an interpreter would draw (who is favoured, an omen present or absent); **Low** = edge cases or labels.
@@ -10,7 +10,8 @@ an interpreter would draw (who is favoured, an omen present or absent); **Low** 
 
 | Item | Decided | Fields affected | Effect on a reading | Importance |
 |---|---|---|---|---|
-| Hourly vector floor set to 0 | RUN-0003, `min_primary_vectors.shi_jia` | the whole shi_jia (時計) chart | No dated hourly example exists in the open witnesses, so nothing in an hourly chart is checked against the books. The shi_jia adapter has no NORMATIVE clause yet, and the three 陰遁 kernel branches (K2–K4) are exercised by no vector. An hourly chart from this draft is unverified. | High |
+| Hourly vector floor set to 0 | RUN-0003, `min_primary_vectors.shi_jia` | the whole shi_jia (時計) chart | Since RUN-0013 the hourly rules are written (shi_jia.md S0–S3) and one book example checks them: 金鏡's 庚申日 寅時 chart, which names day, hour and polarity but no year. Its 紀, 元, 局 and every board value match. Nothing checks the polarity boundary or the clock against a dated book chart. | Medium |
+| Hourly polarity turns at the 平氣 夏至 | RUN-0013, ADR-0007 | `dun` and the whole board of an hourly chart for up to about a day each June | Follows 金鏡's half-year rule; a program using the true 夏至 (kintaiyi, most modern apps) shows 陰遁 for those hours where the draft shows 陽遁. `xia_zhi_basis = ding_qi` reproduces it (APP-017). | Low–Medium |
 | 和/不和 by the 統宗 count lists | RUN-0007, ADR-0004 | `zhu_suan_class`, `ke_suan_class`, `zhu_suan_he`, `ke_suan_he` | 3 of the 13 verdicts printed in 金鏡 and 統宗 come out the other way (金鏡 陰局37 主一和; 統宗 甘露五年 客二七不和; 統宗 武德二年 主單一和), and 太乙秘書's habit of calling some single-digit counts 和 is not followed. The stated positional (張良) test is not emitted. Where 和/不和 decides which side is favoured, a reader following 秘書 or the positional test will sometimes disagree. | Medium |
 | 定算 for the 統宗 profile only | RUN-0009, ADR-0005 | `ding_ji_mu`, `ding_suan`, `ding_da_jiang`, `ding_can_jiang` | A 金鏡-profile chart has no 定算 at all, so the guest's "second look" (重審為客) is missing there. Under 統宗 it rests on the method text alone: no dated example states a 定算. | Medium |
 | Year boundary defaults to the 天正冬至 | RUN-0011, ADR-0006 | every field of an annual chart for instants between the winter solstice and 立春 / 正月朔 | The default follows 王希明's solstice-based 積年. Someone used to the 立春 (四柱) or civil-year convention gets next year's chart for about six weeks unless they set `year_rollover`. No example can test it. | Medium |
@@ -32,6 +33,8 @@ an interpreter would draw (who is favoured, an omen present or absent); **Low** 
 
 | Item | Where | Fields affected | Effect | Importance |
 |---|---|---|---|---|
+| Hourly chart read on the caller's clock | shi_jia.md S0.1 | `ji_shi_360`, `ju`, board, near each double-hour boundary | The books reckon double-hours on local apparent solar time; the draft takes the clock it is given. Near a boundary (and by up to ~1 h in wide time zones) a caller who does not convert gets the neighbouring double-hour's chart. | Medium |
+| Hourly 冬至 from the Port's true solstice | GAP-006 | `dun` for a few hours each December | The witnesses' own mean-冬至 constants are garbled in the OCR, so the Port's true 冬至 stands in for them. | Low |
 | Zero-units 大將 for counts 20 and 40 | K7.1, APP-007 | `*_da_jiang`, `*_can_jiang` and their flags | Rests on analogy with 10 and 30; no example prints a count of 20 or 40 with its general. | Low |
 | PROVISIONAL clauses and OCR-grade table cells | RUN_STATE metrics | most board fields | 33 clauses are PROVISIONAL and 143 table cells are unproofread OCR not yet checked against the page images. A wrong cell would change a board for one 局. | Medium |
 | Board rows reached by vectors | GAP-016 | `board` | 24 of 72 陽局 rows are reached by dated vectors; the rest are checked only by the kernel sweep against the transcribed tables. | Medium |
@@ -40,7 +43,7 @@ an interpreter would draw (who is favoured, an omen present or absent); **Low** 
 
 | Item | Gap | Effect | Importance |
 |---|---|---|---|
-| Hourly (時計) rules | GAP-001, 006, 007 | No normative hourly chart at all (see above). | High |
+| Hourly 合神, 八門, 定算 and 門具將發 | GAP-006, S3.1/S4 | An hourly chart has its board but not these; one example suggests 合神 follows the day branch. | Medium |
 | 門具/將發 under the 統宗 profile; the guest side's 門具 | GAP-009, APP-012 | A 統宗 reader gets no 門具將發; the guest side is not given at all. | Medium |
 | 長/短 and 無地/無人 (三才) count classes | GAP-017 notes | Labels a reader uses to weigh a count; 統宗's text for 無地/無人 is garbled. | Low–Medium |
 | Annual variant 太乙 (五福, 君基, 大遊, 小遊 …) | GAP-011 | Not part of the mission; a fuller reading would use them. | Out of scope |

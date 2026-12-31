@@ -181,3 +181,13 @@ entries:
     gap_id: GAP-005
     resolution: "User kept dong_zhi as the default (2026-12-31 10:21 UTC). The variant is reproduced by year_rollover = lunar_new_year."
     selected_profile: both
+  - id: APP-017
+    locus: "Hourly yin half begins at 夏至 (shi_jia.md S2.2)"
+    base_witness: "SRC-JJ-WS 卷一 求太乙冬夏至入紀 (凡一百八十二日 … 為太乙變行): half a year after 冬至, i.e. the 平氣 夏至 (default ping_qi, ADR-0007)"
+    variant_witness:
+      - "Modern practice and ORACLE kintaiyi 0.2.3: the true (定氣) 夏至 (tests/oracle/README.md §5.3); kintaiyi also turns about 7½ days early, a defect (§5.2)"
+    rule_impact: "dun and the whole hourly board for up to about a day each June"
+    severity: BOUNDARY_PRECISION
+    gap_id: GAP-006
+    resolution: "Default ping_qi; the true 夏至 is available as xia_zhi_basis = ding_qi. No dated example falls in the window."
+    selected_profile: both
