@@ -25,12 +25,12 @@ Under `scale` = `shi_jia` neither K11 nor K12 is emitted (shi_jia.md S3.1). Unde
 
 **K1.1 NORMATIVE.** The ring has 16 positions with `ring_index` 0–15 in the order of
 `tables/sixteen_spirits.yaml`. "Forward" means increasing `ring_index` modulo 16.
-- source_id: SRC-JJ-WS · juan_passage: 卷二 推十六神所主法 · evidence_tier: 1 · confidence: PROVISIONAL
+- source_id: SRC-JJ-WS · juan_passage: 卷二 推十六神所主法 · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 878–879
 
 **K1.2 NORMATIVE.** Eight ring positions are `zheng_gong` and carry a palace number
 (地主 8, 和德 3, 高叢 4, 大炅 9, 大威 2, 大武 7, 太蔟 6, 陰德 1); the other eight are `jian_shen`.
 Function `palace_at(i)` returns that number, or null for a `jian_shen`. `ring_of_palace(p)` is its inverse.
-- source_id: SRC-JJ-WS · juan_passage: 卷二 推九宫所主法 (一宫在乾 … 九宫在巽) + 推十六神所主法 · evidence_tier: 1 · confidence: PROVISIONAL
+- source_id: SRC-JJ-WS · juan_passage: 卷二 推九宫所主法 (一宫在乾 … 九宫在巽) + 推十六神所主法 · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 877–879
 
 ## K2. Tai-Yi palace
 
@@ -39,7 +39,7 @@ Function `palace_at(i)` returns that number, or null for a `jian_shen`. `ring_of
 k = (ju - 1) mod 24
 taiyi_palace = taiyi_palace_sequence[dun][ floor(k / 3) ]      # tables/kernel_cycles.yaml
 ```
-- source_id: SRC-JJ-WS · juan_passage: 卷一 積太乙所在法 (…以太乙小周法二十四除之又不盡以三約之為宫數…命起一宫順行八宫不遊中五); 卷一 推冬夏二至以後太乙所在法 (隂遁命起九宫𨒫行) · evidence_tier: 1 · confidence: PROVISIONAL
+- source_id: SRC-JJ-WS · juan_passage: 卷一 積太乙所在法 (…以太乙小周法二十四除之又不盡以三約之為宫數…命起一宫順行八宫不遊中五); 卷一 推冬夏二至以後太乙所在法 (隂遁命起九宫𨒫行) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 865, 869
 - NOTE (INFORMATIVE): the witness applies the rule to the remainder of 積年 (or 積時); since 72 is a multiple of 24 the
   remainder and `ju` select the same palace. Table check: 144/144 rows agree.
 
@@ -49,7 +49,7 @@ taiyi_palace = taiyi_palace_sequence[dun][ floor(k / 3) ]      # tables/kernel_c
 ```
 tianmu = tianmu_cycle[dun][ (ju - 1) mod 18 ]                    # tables/kernel_cycles.yaml
 ```
-- yang: source_id: SRC-JJ-WS · juan_passage: 卷一 推天目所在法 · evidence_tier: 1 · confidence: PROVISIONAL
+- yang: source_id: SRC-JJ-WS · juan_passage: 卷一 推天目所在法 · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 865
 - yin: source_id: SRC-TZ-SDG-A · juan_passage: 卷一 求四計天文昌所在 · evidence_tier: 2 · confidence: PROVISIONAL (GAP-007)
 - NOTE (INFORMATIVE): table check 144/144 rows agree.
 
@@ -60,7 +60,7 @@ tianmu = tianmu_cycle[dun][ (ju - 1) mod 18 ]                    # tables/kernel
 start = branch_order.index(jishen_start[dun].start_branch)       # yang: 寅 (2), yin: 申 (8)
 jishen = branch_order[ (start - (ju - 1)) mod 12 ]
 ```
-- source_id: SRC-JJ-WS · juan_passage: 卷一 推計神所在法 (命起寅宫𨒫行十二辰); 卷一 推隂陽二遁時計計神法 (隂遁命起申) · evidence_tier: 1 · confidence: PROVISIONAL
+- source_id: SRC-JJ-WS · juan_passage: 卷一 推計神所在法 (命起寅宫𨒫行十二辰); 卷一 推隂陽二遁時計計神法 (隂遁命起申) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 865, 869
 - NOTE (INFORMATIVE): the witness reduces 積年 by 60 before counting; 72 and 360 are multiples of 12, so this equals the `ju` form.
   Table check 144/144 (陽局 41's "戊" read as 戌, APP-003).
 
@@ -71,7 +71,7 @@ jishen = branch_order[ (start - (ju - 1)) mod 12 ]
 shift = ring_index(he_de) - branch_ring_index[jishen]            # 和德 = 2
 shiji = spirit_at( (ring_index(tianmu) + shift) mod 16 )
 ```
-- source_id: SRC-JJ-WS · juan_passage: 卷二 推太乙運式法 第五 (以計神加和徳宫求文昌所臨宫) · evidence_tier: 1 · confidence: PROVISIONAL
+- source_id: SRC-JJ-WS · juan_passage: 卷二 推太乙運式法 第五 (以計神加和徳宫求文昌所臨宫) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 879
 - corroboration: SRC-TZ-SDG-B 卷六 明始擊加臨二十八舍 (古法常以計神加和德，視始擊所臨之下)
 - NOTE (INFORMATIVE): the reading "rotate the ring so 計神 sits on 和德; 始擊 is the position 文昌 then occupies" is an interpretation of a terse rule; it reproduces 141/144 table rows (陰局 37, 43, 44 differ; GAP-003).
 
@@ -91,14 +91,14 @@ function count(e, t):
 zhu_suan = count(ring_index(tianmu), t)
 ke_suan  = count(ring_index(shiji),  t)
 ```
-- source_id: SRC-JJ-WS · juan_passage: 卷二 推太乙運式法 第六–第八 (各視天目所在宫而行筭若天目在正宫則按本數若天目間神則加一數而行筭至太乙宫止矣) with its worked example (太乙在九宫大義為天目 … 計得十六) · evidence_tier: 1 · confidence: PROVISIONAL
+- source_id: SRC-JJ-WS · juan_passage: 卷二 推太乙運式法 第六–第八 (各視天目所在宫而行筭若天目在正宫則按本數若天目間神則加一數而行筭至太乙宫止矣) with its worked example (太乙在九宫大義為天目 … 計得十六) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 879
 
 **K6.2 NORMATIVE.** When the eye stands on the Tai-Yi palace itself the count is that palace's number.
-- source_id: SRC-JJ-WS · juan_passage: 卷三 陽局立成 rows 11 (主算 4) and 34 (客算 4); 隂局立成 row 63 (客算 4) · evidence_tier: 1 · confidence: PROVISIONAL
+- source_id: SRC-JJ-WS · juan_passage: 卷三 陽局立成 rows 11 (主算 4) and 34 (客算 4); 隂局立成 row 63 (客算 4) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 886–890 (table rows, RUN-0015)
 - NOTE (INFORMATIVE): inferred from table rows; no prose statement found.
 
 **K6.3 NORMATIVE.** The same forward direction applies under `yin_dun`.
-- source_id: SRC-JJ-WS · juan_passage: 卷三 隂局立成 (rows agree with forward counting); 卷一 worked example 隂遁二十七局 主筭得二十九 · evidence_tier: 1 · confidence: PROVISIONAL
+- source_id: SRC-JJ-WS · juan_passage: 卷三 隂局立成 (rows agree with forward counting); 卷一 worked example 隂遁二十七局 主筭得二十九 · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 886–890 (table rows, RUN-0015)
 - NOTE (INFORMATIVE): applied to each row's own printed eyes, `count` reproduces the printed 主算 and 客算 in 134/144 rows; the 10 disputed rows (陽 39, 50; 陰 11, 15, 25, 26, 27, 37, 46, 70) are GAP-003/GAP-004. RUN-0004 checked all of them on the 文淵閣 page images: each prints exactly as transcribed, so the disagreement is in the witness's table, not in the OCR. The rule reading is independently attested for 陽 39 (統宗 卷四 唐大中十二年 主筭得三十五), 陽 50 (統宗 卷四 漢元始五年 主筭得十六) and 陰 27 (金鏡 卷一 worked example 主筭得二十九).
 
 ## K7. Generals (`zhu_da_jiang`, `zhu_can_jiang`, `ke_da_jiang`, `ke_can_jiang`)
@@ -137,7 +137,7 @@ has no ring position and carries no flag. `R = ring_of_palace(taiyi_palace)` and
 **K8.1 NORMATIVE.** Direction: a position ahead of Tai-Yi in ring order is 外 (token suffix _wai), behind it 内
 (suffix _nei). `d = 1` or `2` is ahead; `d = 15` or `14` is behind. `d = 1, 15` is a 辰 step (infix _chen_);
 `d = 2, 14` is a 宫 step (infix _gong_).
-- source_id: SRC-JJ-WS · juan_passage: 卷三 推迫法 (下目在太乙前一辰為外辰迫在後一辰為内辰迫在太乙前一宫為外宫迫後一宫為内宫迫) · evidence_tier: 1 · confidence: PROVISIONAL
+- source_id: SRC-JJ-WS · juan_passage: 卷三 推迫法 (下目在太乙前一辰為外辰迫在後一辰為内辰迫在太乙前一宫為外宫迫後一宫為内宫迫) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 882
 - corroboration: SRC-TZ-SDG-A 卷四 dated 歲計 examples whose stated 内/外 all follow ring order (漢元始五年, 漢元平元年, 秦辛卯, 唐天祐二年, 後唐同光元年, 漢元狩四年, 晋太元十年); SRC-TYMS-WS 陽局 2, 7, 10, 12, 14, 15, 20, 21.
 - NOTE (INFORMATIVE): two printed examples swap 内 and 外 (統宗 卷四 漢建安十八年; 秘書 陽局 4); APP-009.
 
@@ -149,7 +149,7 @@ has no ring position and carries no flag. `R = ring_of_palace(taiyi_palace)` and
 | `d = 2` / `14` | `ji_gong_wai` / `ji_gong_nei` (宫擊) |
 | `d = 8` | `ge` (格) |
 | same position as `zhu_da_jiang` / `zhu_can_jiang`, not on Tai-Yi | `yan_zhu_da_jiang` / `yan_zhu_can_jiang` (掩 a host general) |
-- source_id: SRC-JJ-WS · juan_passage: 卷三 推掩法 (始擊將臨太乙宫謂之掩 … 掩主大將), 推擊法 (太乙所在宫客目在太乙前一辰為前擊 … 前一宫為外宫擊), 推格法 (客目大小將與太乙對宫為格) · evidence_tier: 1 · confidence: PROVISIONAL
+- source_id: SRC-JJ-WS · juan_passage: 卷三 推掩法 (始擊將臨太乙宫謂之掩 … 掩主大將), 推擊法 (太乙所在宫客目在太乙前一辰為前擊 … 前一宫為外宫擊), 推格法 (客目大小將與太乙對宫為格) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 882–883
 - corroboration: SRC-TZ-SDG-A 卷四 (秦二世 甲午 始擊臨和德犯太乙宫爲掩; 後唐同光元年 始擊在地主内宫擊; 漢元狩四年 始擊在大神爲擊; 王希明金鏡云 … 若參將被掩); SRC-TYMS-WS 陽局 1 (始擊將大武掩主大將), 12, 15, 70, 72.
 
 **K8.3 NORMATIVE.** `tianmu` (文昌, the host eye):
@@ -159,7 +159,7 @@ has no ring position and carries no flag. `R = ring_of_palace(taiyi_palace)` and
 | `d = 1` / `15` | `po_chen_wai` / `po_chen_nei` (辰迫) |
 | `d = 2` / `14` | `po_gong_wai` / `po_gong_nei` (宫迫) |
 | `d = 8` | `dui` (對) |
-- source_id: SRC-JJ-WS · juan_passage: 卷三 推迫法, 推囚法 (文昌將并主客大小四將俱與太乙同宫總名曰囚), 推對法 (下目文昌將與太乙衝而相當者為對) · evidence_tier: 1 · confidence: PROVISIONAL
+- source_id: SRC-JJ-WS · juan_passage: 卷三 推迫法, 推囚法 (文昌將并主客大小四將俱與太乙同宫總名曰囚), 推對法 (下目文昌將與太乙衝而相當者為對) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 882–883
 - corroboration: SRC-TZ-SDG-A 卷四 (唐天復二年 文昌在高叢犯太乙宫曰囚; 秦辛卯 文昌在天道外辰迫; 後唐天福五年 文昌在大炅與太乙相衝爲對).
 
 **K8.4 NORMATIVE.** Each general (`zhu_da_jiang`, `zhu_can_jiang`, `ke_da_jiang`, `ke_can_jiang`) with a ring position:
@@ -169,7 +169,7 @@ has no ring position and carries no flag. `R = ring_of_palace(taiyi_palace)` and
 | `d = 2` / `14` | `po_gong_wai` / `po_gong_nei` (宫迫) |
 | `d = 8` | `ge` (格) |
 | same palace as a general of the other side | `guan_<that general>` (關), e.g. `guan_ke_da_jiang` |
-- source_id: SRC-JJ-WS · juan_passage: 卷三 推迫法 (主客大小四將在太乙左右為迫), 推囚法, 推格法 (客目大小將與太乙對宫為格), 推闗法 (主客大小將同宫數齊皆為闗) · evidence_tier: 1 · confidence: PROVISIONAL
+- source_id: SRC-JJ-WS · juan_passage: 卷三 推迫法 (主客大小四將在太乙左右為迫), 推囚法, 推格法 (客目大小將與太乙對宫為格), 推闗法 (主客大小將同宫數齊皆為闗) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 882–883
 - corroboration: SRC-TZ-SDG-B 卷六 明主大將主參將所主之術 (如與太乙同宫相對名曰格 — 格 for host generals; the base names 格 only for guest generals and is silent on host generals); SRC-TZ-SDG-A 卷四 (唐太和四年 爲之關囚; 梁乾化二年 主大將二宫格; 晋太元十年 客大將四宫内迫 … 客參將二宫外迫); SRC-TYMS-WS 陽局 1, 2, 7, 13–24.
 - NOTE (INFORMATIVE): a general's position is always a palace (even ring index), so `d` is never 1 or 15 for a general.
 
@@ -180,7 +180,7 @@ An actor at ring position `x` is flanked by side `s` when the positions `(x - st
 both flanker positions of `s` and at least one of them holds a general of `s`, where `step = 2` on a 正宮 (`x` even)
 and `step = 1` on a 間神 (`x` odd; only eyes can stand there). The flanked actor's list gains `xie_<s>` on a 正宮
 (提挾) or `xie_bi_<s>` on a 間神 (挾閉).
-- source_id: SRC-JJ-WS · juan_passage: 卷三 推提挾法 (李淳風云：客主兩將或一將而共太乙挾客主目或大小將於正宮者為提挾；若客主二目臨間神，客主二將共太乙挾二目於間神謂之挾閉) · evidence_tier: 1 · confidence: PROVISIONAL
+- source_id: SRC-JJ-WS · juan_passage: 卷三 推提挾法 (李淳風云：客主兩將或一將而共太乙挾客主目或大小將於正宮者為提挾；若客主二目臨間神，客主二將共太乙挾二目於間神謂之挾閉) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 883
 - corroboration: SRC-TYMS-WS 九宮… 大小將在主客目或太乙宮前后為挾; SRC-TZ-SDG-A 卷四 釋提挾 and 釋四郭杜, three dated examples that print 挾 (漢建安十八年 主大將 客挾; 晋寧康十年 客大將 主挾; 梁貞明四年 客大將 主挾), all reproduced (V-NJ-0303, V-NJ-0304, V-NJ-0312).
 - NOTE (INFORMATIVE): the witnesses print 挾 only now and then, so most charts flagged here carry no printed 挾; no
   printed example contradicts the clause. Readings not adopted (APP-011): 張良's 客目 as a flanker, 秘書's Tai-Yi as a
@@ -189,7 +189,7 @@ and `step = 1` on a 間神 (`x` odd; only eyes can stand there). The flanked act
 **K8.7 NORMATIVE.** 四郭固 (`board.si_guo_gu`, boolean) is true when `tianmu` is 囚 (stands on the Tai-Yi palace)
 and at least one of the following holds: a host general shares a palace with a guest general (關); `shiji` also stands
 on the Tai-Yi palace (掩); or `ke_da_jiang` and `ke_can_jiang` share a palace. Generals on 中五 never count.
-- source_id: SRC-JJ-WS · juan_passage: 卷三 推四郭固法 (四郭固者，文昌將囚太乙宮，至大將參將又相關，或客目臨之，或客大小將相關，皆四郭固也) · evidence_tier: 1 · confidence: PROVISIONAL
+- source_id: SRC-JJ-WS · juan_passage: 卷三 推四郭固法 (四郭固者，文昌將囚太乙宮，至大將參將又相關，或客目臨之，或客大小將相關，皆四郭固也) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 883
 - corroboration: SRC-TZ-SDG-A 卷四 釋四郭固, 魏嘉平六年 (文昌囚於太乙宮 … 主大將與客大將俱在四宮) and 魏甘露五年 (文昌因(囚)乙宮 … 主大將七宮囚 … 客大將七宮囚), both reproduced (V-NJ-0320, V-NJ-0321).
 - NOTE (INFORMATIVE): the third example under 釋四郭固 (唐乾符四年) has 文昌 off the Tai-Yi palace and prints no 固, so
   it neither supports nor contradicts the clause.
@@ -197,7 +197,7 @@ on the Tai-Yi palace (掩); or `ke_da_jiang` and `ke_can_jiang` share a palace. 
 **K8.8 NORMATIVE.** 四郭杜 (`board.si_guo_du`, boolean) is true when, away from the Tai-Yi palace, `tianmu` shares a
 palace with any general, or `zhu_da_jiang` shares a palace with `ke_da_jiang`. A `tianmu` on a 間神 has no palace and
 cannot meet a general; generals on 中五 never count.
-- source_id: SRC-JJ-WS · juan_passage: 卷三 郭杜法 (四郭杜者，為客參將與文昌將并，主大將與客大將并，兼之掩迫關格提挾，以出兵為閉杜不通) · evidence_tier: 1 · confidence: PROVISIONAL
+- source_id: SRC-JJ-WS · juan_passage: 卷三 郭杜法 (四郭杜者，為客參將與文昌將并，主大將與客大將并，兼之掩迫關格提挾，以出兵為閉杜不通) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 883
 - corroboration: SRC-TZ-SDG-A 卷四 釋四郭杜, three examples, all reproduced: 晋太元九年 (文昌 with 客大將 in 二宮; V-NJ-0322), 梁貞明四年 (文昌 with 主參將 in 三宮; V-NJ-0312, printed 局 二十九 for 二十七), and the 假令 庚子元 四十七局 (文昌 with 主大將 in 四宮).
 - NOTE (INFORMATIVE): the definition names only 客參將 with 文昌; each dated example pairs 文昌 with a different general,
   so the clause takes any general (APP-013). It fires on 36 of the 144 boards.
@@ -261,7 +261,7 @@ follow from `ding_suan` by K7.1 and K7.2.
 **K12.1 NORMATIVE.** Under `jinjing_kaiyuan`, `zhu_men_ju_jiang_fa` is the `men_ju_jiang_fa` value of the row of
 `tables/men_ju_jinjing.yaml` keyed by (`tianmu`, `taiyi_palace`). Under `tongzong_dade` the field MUST be absent (統宗
 defines 門具 by gates instead; GAP-009, APP-012).
-- source_id: SRC-JJ-WS · juan_passage: 卷三 太乙三門五將立成勝敗鈐 (16 天目 rows by Tai-Yi palaces 1–4 and 6–9; cell text 門具將發 or a warning such as 大將囚, 天目外迫, 八門杜) · evidence_tier: 1 · confidence: PROVISIONAL
+- source_id: SRC-JJ-WS · juan_passage: 卷三 太乙三門五將立成勝敗鈐 (16 天目 rows by Tai-Yi palaces 1–4 and 6–9; cell text 門具將發 or a warning such as 大將囚, 天目外迫, 八門杜) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 884–886 (all 128 cells read at full size in RUN-0009/0010)
 - NOTE (INFORMATIVE): the table is printed, not derived; 125 of 128 cells print a status and are copied as printed,
   including 13 that disagree with K12.2 (several look like cells shifted by one in the print). The 3 cells that print no
   status (呂申 九宮, 大威 三宮, 大武 九宮) are filled by K12.2.
@@ -281,6 +281,7 @@ zhu_men_ju    = zhu_da_jiang != 5 and taiyi_palace not in san_men(zhu_da_jiang) 
 ke_men_ju     = ke_da_jiang  != 5 and taiyi_palace not in san_men(ke_da_jiang)  and palace(shiji)  not in san_men(ke_da_jiang)
 ```
 - source_id: SRC-TZ-SDG-B · juan_passage: 卷之二 明太乙八門所主術 (常以開門加太乙宮，視天目不在開休生三門之下，為太乙開門具也。又以開門加主大將之宮，視太乙、文昌不在開休生三門之下，為主之門具也。又以開門加客大將之宮，視太乙、始擊不在開休生三門之下，為客之門具也; 開門直乾 … 休門直坎 … 生門直艮) · evidence_tier: 2 · confidence: PROVISIONAL
+- corroboration (RUN-0016, read on the page images): SRC-JJ-WS 卷一 李淳風 on 推八門占嵗計法 (常以開門加太乙即太乙之八門也又以開門加主大將即主大將之八門也又以開門加客大將即客大將之八門也 … 主客八門與太乙八門開休生合者大利 … 主客三門下者閉塞不通), Page 875; 卷四 推三門具不具 (古法曰三門者謂開休生三門也若太乙天目在開生二門下為兩門不具若在休門下為三門不具), Page 891. The base witness thus has the same gate-laying and the same 開休生 test, but not 統宗's exact wording of which eye is tested for which side, so the clause stays PROVISIONAL.
 - corroboration: SRC-TZ-SDG-A 卷之二 (same wording, 不在 in all three sentences); SRC-JJ-WS 卷一 推八門占嵗計法 (李淳風: 常以開門加太乙 … 加主大將 … 加客大將 … 太乙天目在主客三門下者閉塞不通) and 推太公考時法 (吉道謂開休生三門是也，清虗謂門無凶惡之神也，則三門具), both of which read 門具 as the three gates being clear, so 不在 is not a slip.
 - corroboration: SRC-TZ-SDG-B 卷四: every dated chart whose 大將 sits on 中五 is printed 門杜 (大中十二年 主大小將門杜閉塞; 天福五年 客大小將杜塞無門; 元始五年 and 同光元年 八門杜), which K13.1 reproduces (no palace to place 開門).
 - NOTE (INFORMATIVE): "forward" follows 李淳風's 命起開門以次休生門左行 (金鏡 卷一); no dated example prints a 門具 verdict

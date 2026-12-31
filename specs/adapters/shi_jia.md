@@ -15,8 +15,8 @@ into `ji_shi_360`, `ji_sixty`, `wu_zi_yuan`, `ju`, `dun` and `ba_men_shi`, then 
   caller's clock (so 23:00–23:59 belongs to the next civil date);
 - `shi_branch_index`: 0–11, 子 = 0, the double-hour, with 子 = 23:00–00:59, 丑 = 01:00–02:59, … 亥 = 21:00–22:59;
 - `solar_half`: `after_dong_zhi` or `after_xia_zhi`, decided by `boundary_params.xia_zhi_basis` (S2.2).
-- source_id: SRC-TZ-SDG-A · juan_passage: 卷一 求時計入太乙紀元局法 (置冬至、夏至所求積减一，以十二乘之，爲晨前、夜半、子正之初積時也。所求時爲實) · evidence_tier: 2 · confidence: PROVISIONAL
-- corroboration: SRC-JJ-WS 卷一 推冬至太乙加時變行 (置積日减一以十二乘之幷加時辰數為天正時實)
+- source_id: SRC-JJ-WS · juan_passage: 卷一 推冬至太乙加時變行 (置積日减一以十二乘之幷加時辰數為天正時實) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 868
+- corroboration: SRC-TZ-SDG-A 卷一 求時計入太乙紀元局法 (置冬至、夏至所求積减一，以十二乘之，爲晨前、夜半、子正之初積時也。所求時爲實); SRC-JJ-WS 卷一 求陽遁太乙直使法 / 求隂遁太乙直使之法 (冬至起乾六甲之日夜半在一宫 … 夏至起巽六甲之日夜半在九宫: the hourly count is anchored on a day's 夜半 甲子), read on Page 870
 - NOTE (INFORMATIVE): 積時 is a running count of double-hours, so it cannot fall back at midnight. The double-hour that
   starts at 23:00 is the 子 that opens the next day's twelve (12·(d+1) + 0 = 12·d + 12). Counting 23:00 as 子 of the same
   date would give it the same 積時 as 00:00 of that date and break the count; the 23:00 rule is therefore a consequence
@@ -45,7 +45,7 @@ ju         = (ji_shi_360 mod 72) + 1                                    # 局 1-
 ## S2. Polarity (`dun`)
 
 **S2.1 NORMATIVE.** `dun` = `yang_dun` when `solar_half` = `after_dong_zhi`, else `yin_dun`.
-- source_id: SRC-JJ-WS · juan_passage: 卷一 求太乙冬夏至入紀 (陽遁太乙冬至起乾，隂遁太乙夏至起巽); 卷一 推冬夏二至以後太乙所在法 · evidence_tier: 1 · confidence: PROVISIONAL
+- source_id: SRC-JJ-WS · juan_passage: 卷一 求太乙冬夏至入紀 (陽遁太乙冬至起乾，隂遁太乙夏至起巽); 卷一 推冬夏二至以後太乙所在法 · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 868
 - corroboration: SRC-TZ-SDG-A 卷一 求四計入太乙所在宫次術 (唯時計，夏至後用陰局太乙); the worked example's 十月 立冬 date is 隂遁.
 
 **S2.2 NORMATIVE.** `boundary_params.xia_zhi_basis` sets when `after_xia_zhi` begins. The yang half always begins at the
@@ -55,7 +55,7 @@ ju         = (ji_shi_360 mod 72) + 1                                    # 局 1-
 | `ping_qi` | the preceding 冬至 instant + half the interval to the next 冬至 instant | DEFAULT (ADR-0007) |
 | `ding_qi` | the true 夏至 instant supplied by the Port | variant (APP-017) |
 | `named` | the witness names the polarity; the Port passes it through | for fixtures that print 陰遁/陽遁 |
-- source_id: SRC-JJ-WS · juan_passage: 卷一 求太乙冬夏至入紀 (凡一百八十二日 … 分日之 … 為太乙變行: the yin half starts half a year after 冬至) · evidence_tier: 1 · confidence: PROVISIONAL
+- source_id: SRC-JJ-WS · juan_passage: 卷一 求太乙冬夏至入紀 (凡一百八十二日 … 分日之 … 為太乙變行: the yin half starts half a year after 冬至) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 868
 - NOTE (INFORMATIVE): the two bases differ by under a day around 夏至; they agree at 冬至.
 
 ## S3. Kernel call
@@ -75,7 +75,7 @@ k = floor((ji_shi_360 mod 120) / 30)                 # 30 double-hours per gate,
 ba_men_shi = [kai_men, sheng_men, jing1_men, xiu_men][k]   if dun = yang_dun   # 開 生 驚 休
            = [du_men, si_men, shang_men, jing3_men][k]     if dun = yin_dun    # 杜 死 傷 景
 ```
-- source_id: SRC-JJ-WS · juan_passage: 卷一 推八門用法 (張良云陽遁冬至甲日夜半甲子以後開門直使，丙日日中甲午以後生門直使，己日夜半甲子以後驚門直使，辛日日中甲午以後休門直使，三十時移門；隂遁夏至甲日夜半甲子以後杜門直使 … 死門 … 傷門 … 景門 … 陽遁四門開生驚休，隂遁四門杜死傷景) · evidence_tier: 1 · confidence: PROVISIONAL
+- source_id: SRC-JJ-WS · juan_passage: 卷一 推八門用法 (張良云陽遁冬至甲日夜半甲子以後開門直使，丙日日中甲午以後生門直使，己日夜半甲子以後驚門直使，辛日日中甲午以後休門直使，三十時移門；隂遁夏至甲日夜半甲子以後杜門直使 … 死門 … 傷門 … 景門 … 陽遁四門開生驚休，隂遁四門杜死傷景) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 874
 - corroboration: SRC-JJ-WS 卷一 推冬至加時所直門法 (置天正時實以二百四十去之，不盡以一百二十去之，不盡以三十約之為門數，命起開門以次而行) and 推夏至加時所直門法 (以一百二十去之 … 以三十約之為門數).
 - NOTE (INFORMATIVE): 甲 days are the days with `day_sexagenary_index` ≡ 0 (mod 10), so 張良's day-and-hour table and 王希明's
   時實 mod 120 give the same gate; 王希明's remark 不拘其甲丙己辛日 says the count, not the weekday, decides.

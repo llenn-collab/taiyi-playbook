@@ -5,9 +5,9 @@ scope:
   excluded: ["yue_jia", "ri_jia", "ming_fa", "fen_jia", "fu_zhou_ritual", "prose_interpretation", "ui"]
 
 status: "ACTIVE"   # ACTIVE | PAUSED_NEEDS_SOURCE | PAUSED_NEEDS_WAIVER | COMPLETE
-last_run_id: "RUN-0015"
-next_run_number: 16
-updated_at: "2026-12-31"   # RUN-0015
+last_run_id: "RUN-0016"
+next_run_number: 17
+updated_at: "2026-12-31"   # RUN-0016
 
 locked_baselines:
   nian_jia:
@@ -52,28 +52,27 @@ resolved_deviation_memos:
 
 waived_tolerances: []           # Only user-approved waivers live here
 
-exit_gate_metrics:               # as of RUN-0015
+exit_gate_metrics:               # as of RUN-0016
   tier1_formulas_cited_pct: 100    # 49 of 49 NORMATIVE clauses carry citations (K13.1, K13.2, S5.1 added); hourly 合神 and 門具 not written
-  output_affecting_provisional_or_blocked: 46    # 46 PROVISIONAL clauses (K7.1, K7.2 VERIFIED_PRIMARY; S3.1 structural); 0 table rows left OCR-grade (all 144 局 rows read on the page images in RUN-0015)
-  open_high_severity_gaps: 3       # CORE_STRUCTURAL and OPEN: GAP-001, 006, 014 (GAP-003 closed in RUN-0015) (GAP-005 closed by ADR-0006, GAP-012 by ADR-0005) (GAP-017 closed by ADR-0004)
-  schemas_validated: true          # both schemas pass the 2020-12 meta-schema; 87 ChartStates (18 shi_jia) and a sample trace validate; zero trace keys in ChartState
-  jcs_chart_id_verified: true      # 87 of 87 fixture chart_ids recomputed
-  table_and_branch_coverage_pct: 100  # 51 of 51 rule branches exercised (RUN-0014 adds S5.1, K13 and both outcomes of each K13.1 test)
+  output_affecting_provisional_or_blocked: 12    # 49 NORMATIVE clauses: 27 VERIFIED_PRIMARY (every 金鏡 passage read on the page images, RUN-0016); 9 rest on 統宗 OCR alone (K9.1, K9.2, K11.1, K11.2, K13.1, K13.2, N4.3, N5.2, S1.1); 5 verified in 金鏡 with a 統宗-only part, of which K3.1 (陰遁 天目), N1.1 (統宗 offset) and N3.3 (annual dun) affect output; 8 structural (definitions, no source line). 0 table rows OCR-grade.
+  open_high_severity_gaps: 3       # CORE_STRUCTURAL and OPEN: GAP-001, 006, 014 (014 now only the 統宗 text; GAP-003 closed in RUN-0015) (GAP-005 closed by ADR-0006, GAP-012 by ADR-0005) (GAP-017 closed by ADR-0004)
+  schemas_validated: true          # both schemas pass the 2020-12 meta-schema; 220 ChartStates (151 shi_jia) and a sample trace validate; zero trace keys in ChartState
+  jcs_chart_id_verified: true      # 220 of 220 fixture chart_ids recomputed
+  table_and_branch_coverage_pct: 100  # 51 of 51 rule branches exercised; 144 of 144 局 rows asserted in full by vectors (INV-24, RUN-0016)
   primary_vectors_nian_jia: 65
-  primary_vectors_shi_jia: 14    # V-SJ-0018 (陰局 70) added in RUN-0015; V-SJ-0001 and V-SJ-0006-0017 (金鏡 worked example and 直使法 紀 starts; day, hour, polarity named; no year)
-  expected_origin_valid: true      # 515 primary_text + 385 hand_derivation expectations; 0 from code
-  golden_vectors_passed: 87
-  golden_vectors_total: 87
-  invariants_passed: 23
-  invariants_total: 23
+  primary_vectors_shi_jia: 147   # 13 from the books (V-SJ-0001 worked example, V-SJ-0006-0017 直使法 紀 starts; no year) + 134 table-row vectors (V-SJ-0018, V-SJ-0019-0151: day and hour chosen to land on a row, board values printed)
+  expected_origin_valid: true      # 1313 primary_text + 1183 hand_derivation expectations; 0 from code
+  golden_vectors_passed: 220
+  golden_vectors_total: 220
+  invariants_passed: 24
+  invariants_total: 24
   oracle_agreement_book_anchored: "786/820 (96%), kintaiyi 0.2.3, RUN-0012; hourly 局 382/382 in 統宗 mode (RUN-0013); oracle-only vectors: 0"
   glossary_complete: true          # closed-symbol lint: 0 unresolved identifiers across tables, schemas, specs and vectors
 
-remaining_to_exit:               # RUN-0015 estimate (Run 15 done: tables checked, GAP-003 closed); see RUN_LOG
+remaining_to_exit:               # RUN-0016 estimate (Run 16 done: rule passages checked, all board rows asserted); see RUN_LOG
   runs:
-  - {run: 16, work: "Read the 金鏡 rule passages behind the PROVISIONAL clauses on the page images and upgrade them; add board-row vectors", gaps: [GAP-014, GAP-016]}
-  - {run: 17, work: "Closing run: fold in the user's decisions, close the informative gaps by ADR, re-run the exit gate, set COMPLETE", gaps: [GAP-001, GAP-006, GAP-008, GAP-011, GAP-013, GAP-018]}
+  - {run: 17, work: "Closing run: fold in the user's decisions, close the informative gaps by ADR, re-run the exit gate, set COMPLETE", gaps: [GAP-001, GAP-006, GAP-008, GAP-011, GAP-013, GAP-014, GAP-018]}
   user_decisions_needed:
-    - "統宗-only clauses (K11, K13, N4.3, 統宗 corroborations): no page images exist online, so they can only stay OCR-grade unless a scan is supplied"
-    - "GAP-001: accept day-anchored hourly charts (13 now) in place of a year-dated one, which the open witnesses do not have"
-    - "GAP-006 rest and GAP-011: leave the mean-冬至 option, hourly 合神/門具 and the annual variant 太乙 out of Tier 1"
+    - "統宗-only clauses (9, plus the 統宗 parts of K3.1, N1.1, N3.3): no page images exist online, so they can only stay OCR-grade unless a scan is supplied"
+    - "GAP-001: accept day-anchored hourly charts (13 from the books) in place of a year-dated one, which the open witnesses do not have"
+    - "GAP-006 rest and GAP-011: leave the mean-冬至 option (its 金鏡 constant prints 闕), hourly 合神/門具 and the annual variant 太乙 out of Tier 1"

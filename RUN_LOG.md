@@ -20,6 +20,7 @@ Append-only audit trail of every run and deviation memo.
 | RUN-0013 | 2026-12-31 | ACTIVE → ACTIVE | Hourly (時計) rules written: Port facts, 積時/紀/元/局, polarity with 平氣 夏至 default (shi_jia.md S0–S3, ADR-0007). 金鏡 worked example (庚申日 寅時 陰遁二十七局) reproduced in every printed value; V-SJ-0001–0005 added; coverage 43/43; INV-19/20. kintaiyi cross-check: 統宗-mode 局 382/382; its 金鏡-mode count and early polarity switch contradicted by the books. APP-017. |
 | RUN-0014 | 2026-12-31 | ACTIVE → ACTIVE | 統宗 門具/將發 written (K13; all 4 printed 發 and 4 printed 杜 reproduced; APP-018). Hourly duty gate written (S5.1, 金鏡 推八門用法). 金鏡 直使法 紀 starts give 12 more hourly book charts (V-SJ-0006–0017), all reproduced; GAP-007 and GAP-009 closed. 86/86 vectors, 22/22 invariants. Remaining work estimated at 3 runs (RUN_STATE remaining_to_exit). |
 | RUN-0015 | 2026-12-31 | ACTIVE → ACTIVE | All 144 局-table rows read on the 文淵閣 page images (Pages 886–890): 144/144 match the transcription. Same-eye, same-palace cross-check: each of the 12 disputed cells contradicts another printed cell that gives the rule value; 陰70 settled at 32 by 陽26 (GAP-003 closed). V-SJ-0018, INV-23. 87/87 vectors, 23/23 invariants. |
+| RUN-0016 | 2026-12-31 | ACTIVE → ACTIVE | Every 金鏡 passage behind a clause read on the page images (18 pages) and matched; 27 clauses VERIFIED_PRIMARY (was 2), 9 rest on 統宗 OCR alone. V-SJ-0019–0151 assert all 144 局 rows; GAP-016 closed; INV-24. 220/220 vectors, 24/24 invariants. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -372,3 +373,29 @@ pairs disagree inside the book, and each involves one of the 12 rows already dis
 陰26/陽70, 陰27/陽71–72, 陰37's 客目); in each, the other cell carries the rule value. 陰70 → 32 (APP-004 resolution_run15).
 
 **Gaps:** GAP-003 closed; GAP-014 narrowed to rule prose. Next: RUN-0016, the rule passages behind the PROVISIONAL clauses.
+
+## RUN-0016 (2026-12-31) — rule passages read on the page images; every board row asserted
+
+**Trigger:** Tanish, 2026-12-31, "Start Run 16".
+
+**Method:** each 金鏡 passage quoted by a clause was read on the 文淵閣 page image (Wikisource Page:…0810冊.djvu/N, the scan
+linked from the page) at 2–3× zoom and compared with the quoted text: Pages 865, 868, 869, 870, 874, 875, 877, 878, 879,
+881, 882, 883, 891 (and 884–890 for the tables, read in earlier runs). Every operative clause matched; no slip found.
+
+**Upgraded to VERIFIED_PRIMARY (with `scan_check: RUN-0016 Page N`):** K1.1, K1.2, K2.1, K3.1 (yang), K4.1, K5.1, K6.1–K6.3,
+K8.1–K8.4, K8.6–K8.8, K12.1, N0.4, N1.1 (金鏡 figure 一百九十三萬七千二百八十一), N2.1 (金鏡 推太嵗所在法 added), N2.2, N3.1,
+N3.2 and N3.3 (金鏡 五子元積年立成法 added), N4.1, N4.2, S0.1 (金鏡 推冬至太乙加時變行 is now its base source), S2.1, S2.2,
+S5.1. The 局 table's own confidence is VERIFIED_PRIMARY. Still PROVISIONAL (統宗 text only): K9.1, K9.2, K11.1, K11.2,
+K13.1, K13.2, N4.3, N5.2, S1.1.
+
+**Found on the images:** 闕 is printed in 推時計差法's constant (Page 868) and after 推夏至加時所直門法's 門數 (Page 875), and
+五子元積年立成法 prints 積三萬一筭 (Page 891): these are faults of the 四庫 print, not of the OCR. 金鏡 卷一 (李淳風, Page 875)
+and 卷四 推三門具不具 (Page 891) lay 開門 on Tai-Yi and the generals and test 開休生 as 統宗 does; added to K13.1 as
+corroboration, which stays PROVISIONAL because the exact wording of the test is 統宗's.
+
+**Vectors:** V-SJ-0019–0151, one hourly chart per 局 row that no vector yet asserted in full (102 never reached, 31 reached
+only by vectors without board expectations). Day and hour are chosen so that (12d + b) mod 72 = 局 − 1; the six board values
+are primary_text from the printed row (selected readings where the apparatus selects one), generals hand_derivation. INV-24.
+
+**Gaps:** GAP-016 closed; GAP-014 narrowed to the 統宗 text; GAP-006 note. 220/220 vectors, 24/24 invariants. Next: RUN-0017,
+the closing run, which needs the user's three decisions (RUN_STATE `user_decisions_needed`).

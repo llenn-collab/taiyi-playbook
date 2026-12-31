@@ -35,10 +35,10 @@ an interpreter would draw (who is favoured, an omen present or absent); **Low** 
 | Item | Where | Fields affected | Effect | Importance |
 |---|---|---|---|---|
 | Hourly chart read on the caller's clock | shi_jia.md S0.1 | `ji_shi_360`, `ju`, board, near each double-hour boundary | The books reckon double-hours on local apparent solar time; the draft takes the clock it is given. Near a boundary (and by up to ~1 h in wide time zones) a caller who does not convert gets the neighbouring double-hour's chart. | Medium |
-| Hourly 冬至 from the Port's true solstice | GAP-006 | `dun` for a few hours each December | The witnesses' own mean-冬至 constants are garbled in the OCR, so the Port's true 冬至 stands in for them. | Low |
+| Hourly 冬至 from the Port's true solstice | GAP-006 | `dun` for a few hours each December | The witnesses' own mean-冬至 constants are incomplete: 金鏡 prints 闕 in its 時計 constant on the page itself (RUN-0016), so the Port's true 冬至 stands in for them. | Low |
 | Zero-units 大將 for counts 20 and 40 | K7.1, APP-007 | `*_da_jiang`, `*_can_jiang` and their flags | Rests on analogy with 10 and 30; no example prints a count of 20 or 40 with its general. | Low |
-| PROVISIONAL clauses | RUN_STATE metrics | most board fields | 46 clauses are PROVISIONAL: their rule text is unproofread OCR not yet checked against the page images. The 局 tables were all checked on the images in RUN-0015. | Medium |
-| Board rows reached by vectors | GAP-016 | `board` | 24 of 72 陽局 rows are reached by dated vectors; the rest are checked only by the kernel sweep against the transcribed tables. | Medium |
+| Clauses resting on 統宗 OCR alone | RUN_STATE metrics, GAP-014 | 統宗-profile fields (定算, 門具/將發, 執提), count classes, 陰遁 天目, hourly 紀/元 | 9 clauses rest only on 統宗 text, which has no page images online, and 5 more have a 統宗-only part (12 output-affecting in all). Every 金鏡 passage behind a clause was checked on the page images in RUN-0016 and matched; 27 clauses are now VERIFIED_PRIMARY. | Low |
+| Board rows reached by vectors | GAP-016 (closed) | `board` | Every one of the 144 局 rows now has a vector that asserts its six printed values (RUN-0016); 133 of those vectors are day-and-hour charts chosen to land on a row, not dated examples from the books. | Low |
 
 ## Not in the spec yet (a reading done from the books would have these)
 
