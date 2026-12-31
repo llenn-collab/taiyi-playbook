@@ -230,3 +230,4 @@ terms:
   - {id: gap_id, zh: null, pinyin: null, en: "GAP_REGISTER id", kind: field}
   - {id: selected_profile, zh: null, pinyin: null, en: "lineage profile whose reading is followed, or null", kind: field}
   - {id: entries, zh: null, pinyin: null, en: "apparatus entries", kind: field}
+  - {id: resolution, zh: 定讞, pinyin: dìng yàn, en: "how an apparatus entry or memo was resolved", kind: field}
