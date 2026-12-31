@@ -15,6 +15,8 @@ column_notes:
   omitted: "大將/參將 columns are printed only for 局1 of each table in this witness; computed by kernel rule K7 (RUN-0004)"
   scan_checked: "present where the row was compared with the 文淵閣四庫全書 page image (RUN-0004)"
   selected_zhu_suan: "reading selected by the apparatus where the printed cell is a witness error; raw and zhu_suan keep the printed value"
+  selected_ke_mu: "客目 selected by the apparatus where the printed cell is a witness error"
+  selected_ke_suan: "客算 selected by the apparatus where the printed cell is a witness error"
   selected_ref: "apparatus entry that selects selected_zhu_suan"
 yang_ju:
   - {ju: 1, taiyi_palace: 1, tianmu: wu_de, zhu_suan: 7, ke_mu: da_wu, ke_suan: 13, jishen: yin_branch, raw: "子 一 一乾 武徳 七〈單陽不和〉七坤 一乾囚 大武 十三〈不和〉三艮 九〈格巽〉寅", rule_consistency: consistent}
@@ -100,11 +102,11 @@ yin_ju:
   - {ju: 8, taiyi_palace: 7, tianmu: tian_dao, zhu_suan: 1, ke_mu: da_wu, ke_suan: 7, jishen: chou, raw: "八 七 天道 一 大武 七 丑", rule_consistency: consistent}
   - {ju: 9, taiyi_palace: 7, tianmu: da_wu, zhu_suan: 7, ke_mu: tai_cu, ke_suan: 33, jishen: zi, raw: "九 七 大武 七 太蔟 三十三 子", rule_consistency: consistent}
   - {ju: 10, taiyi_palace: 6, tianmu: wu_de, zhu_suan: 1, ke_mu: yin_de, ke_suan: 34, jishen: hai, raw: "十 六 武徳 一 隂徳 三十四 亥", rule_consistency: consistent}
-  - {ju: 11, taiyi_palace: 6, tianmu: tai_cu, zhu_suan: 6, ke_mu: yang_de, ke_suan: 36, jishen: xu, raw: "十一 六 太蔟 六 陽徳 三十六 戌", rule_consistency: mismatch, mismatch_fields: [ke_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed"}
+  - {ju: 11, taiyi_palace: 6, tianmu: tai_cu, zhu_suan: 6, ke_mu: yang_de, ke_suan: 36, jishen: xu, raw: "十一 六 太蔟 六 陽徳 三十六 戌", rule_consistency: mismatch, mismatch_fields: [ke_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_ke_suan: 26, selected_ref: APP-004}
   - {ju: 12, taiyi_palace: 6, tianmu: yin_zhu, zhu_suan: 35, ke_mu: lu_shen, ke_suan: 23, jishen: you, raw: "十二 六 隂主 三十五 吕申 二十三 酉", rule_consistency: consistent}
   - {ju: 13, taiyi_palace: 4, tianmu: yin_de, zhu_suan: 12, ke_mu: tai_yang, ke_suan: 37, jishen: shen, raw: "子十三四 隂徳 十二 太陽 三十七 申", rule_consistency: consistent}
   - {ju: 14, taiyi_palace: 4, tianmu: da_yi, zhu_suan: 12, ke_mu: da_wei, ke_suan: 27, jishen: wei, raw: "十四 四 大義 十二 大威 二十七 未", rule_consistency: consistent}
-  - {ju: 15, taiyi_palace: 4, tianmu: di_zhu, zhu_suan: 11, ke_mu: da_wu, ke_suan: 29, jishen: wu_branch, raw: "十五 四 地主 十一 大武 二十九 午", rule_consistency: mismatch, mismatch_fields: [ke_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed"}
+  - {ju: 15, taiyi_palace: 4, tianmu: di_zhu, zhu_suan: 11, ke_mu: da_wu, ke_suan: 29, jishen: wu_branch, raw: "十五 四 地主 十一 大武 二十九 午", rule_consistency: mismatch, mismatch_fields: [ke_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_ke_suan: 25, selected_ref: APP-004}
   - {ju: 16, taiyi_palace: 3, tianmu: yang_de, zhu_suan: 1, ke_mu: tai_cu, ke_suan: 15, jishen: si, raw: "十六 三 陽徳 一 太蔟 十五 巳", rule_consistency: consistent}
   - {ju: 17, taiyi_palace: 3, tianmu: he_de, zhu_suan: 3, ke_mu: da_yi, ke_suan: 9, jishen: chen, raw: "十七 三 和徳 三 大義 九 辰", rule_consistency: consistent}
   - {ju: 18, taiyi_palace: 3, tianmu: he_de, zhu_suan: 3, ke_mu: di_zhu, ke_suan: 8, jishen: mao, raw: "十八 三 和徳 三 地主 八 夘", rule_consistency: consistent}
@@ -114,8 +116,8 @@ yin_ju:
   - {ju: 22, taiyi_palace: 1, tianmu: da_jiong, zhu_suan: 24, ke_mu: tian_dao, ke_suan: 14, jishen: hai, raw: "二十二 一 大炅 二十四 天道 十四 亥", rule_consistency: consistent}
   - {ju: 23, taiyi_palace: 1, tianmu: da_jiong, zhu_suan: 24, ke_mu: wu_de, ke_suan: 7, jishen: xu, raw: "二十三 一 大炅 二十四 武徳 七 戌", rule_consistency: consistent}
   - {ju: 24, taiyi_palace: 1, tianmu: da_shen, zhu_suan: 16, ke_mu: yin_zhu, ke_suan: 1, jishen: you, raw: "二十四 一 大神 十六 隂主 一 酉", rule_consistency: consistent}
-  - {ju: 25, taiyi_palace: 9, tianmu: da_wei, zhu_suan: 21, ke_mu: da_yi, ke_suan: 16, jishen: shen, raw: "子二十五九 大威 二十一 大義 十六 申", rule_consistency: mismatch, mismatch_fields: [zhu_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed"}
-  - {ju: 26, taiyi_palace: 9, tianmu: tian_dao, zhu_suan: 31, ke_mu: he_de, ke_suan: 7, jishen: wei, raw: "二十六九 天道 三十一 和徳 七 未", rule_consistency: mismatch, mismatch_fields: [zhu_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed"}
+  - {ju: 25, taiyi_palace: 9, tianmu: da_wei, zhu_suan: 21, ke_mu: da_yi, ke_suan: 16, jishen: shen, raw: "子二十五九 大威 二十一 大義 十六 申", rule_consistency: mismatch, mismatch_fields: [zhu_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_zhu_suan: 31, selected_ref: APP-004}
+  - {ju: 26, taiyi_palace: 9, tianmu: tian_dao, zhu_suan: 31, ke_mu: he_de, ke_suan: 7, jishen: wei, raw: "二十六九 天道 三十一 和徳 七 未", rule_consistency: mismatch, mismatch_fields: [zhu_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_zhu_suan: 30, selected_ref: APP-004}
   - {ju: 27, taiyi_palace: 9, tianmu: da_wu, zhu_suan: 39, ke_mu: gao_cong, ke_suan: 4, jishen: wu_branch, raw: "二十七九 大武 三十九 髙叢 四 午", rule_consistency: mismatch, mismatch_fields: [zhu_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_zhu_suan: 29, selected_ref: APP-001}
   - {ju: 28, taiyi_palace: 8, tianmu: wu_de, zhu_suan: 8, ke_mu: da_jiong, ke_suan: 25, jishen: si, raw: "二十八八 武徳 八 大炅 二十五 巳", rule_consistency: consistent}
   - {ju: 29, taiyi_palace: 8, tianmu: tai_cu, zhu_suan: 7, ke_mu: tian_dao, ke_suan: 15, jishen: chen, raw: "二十九八 太蔟 七 天道 十五 辰", rule_consistency: consistent}
@@ -126,16 +128,16 @@ yin_ju:
   - {ju: 34, taiyi_palace: 6, tianmu: yang_de, zhu_suan: 26, ke_mu: gao_cong, ke_suan: 22, jishen: hai, raw: "三十四六 陽徳 二十六 髙叢 二十二 亥", rule_consistency: consistent}
   - {ju: 35, taiyi_palace: 6, tianmu: he_de, zhu_suan: 25, ke_mu: da_shen, ke_suan: 10, jishen: xu, raw: "三十五六 和徳 二十五 大神 十 戌", rule_consistency: consistent}
   - {ju: 36, taiyi_palace: 6, tianmu: he_de, zhu_suan: 25, ke_mu: da_wei, ke_suan: 9, jishen: you, raw: "三十六六 和徳 二十五 大威 九 酉", rule_consistency: consistent}
-  - {ju: 37, taiyi_palace: 4, tianmu: lu_shen, zhu_suan: 1, ke_mu: da_wei, ke_suan: 25, jishen: shen, raw: "子三十七四吕申 一和 大威 二十五不和申", rule_consistency: mismatch, mismatch_fields: [ke_mu], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed"}
+  - {ju: 37, taiyi_palace: 4, tianmu: lu_shen, zhu_suan: 1, ke_mu: da_wei, ke_suan: 25, jishen: shen, raw: "子三十七四吕申 一和 大威 二十五不和申", rule_consistency: mismatch, mismatch_fields: [ke_mu], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_ke_mu: da_wu, selected_ref: APP-004}
   - {ju: 38, taiyi_palace: 4, tianmu: gao_cong, zhu_suan: 4, ke_mu: yin_zhu, ke_suan: 13, jishen: wei, raw: "三十八四 髙叢 四 隂主 十三 未", rule_consistency: consistent}
   - {ju: 39, taiyi_palace: 4, tianmu: tai_yang, zhu_suan: 37, ke_mu: da_yi, ke_suan: 12, jishen: wu_branch, raw: "三十九四 太陽 三十七 大義 十二 午", rule_consistency: consistent}
   - {ju: 40, taiyi_palace: 3, tianmu: da_jiong, zhu_suan: 33, ke_mu: yang_de, ke_suan: 1, jishen: si, raw: "四十 三 大炅 三十三 陽徳 一 巳", rule_consistency: consistent}
   - {ju: 41, taiyi_palace: 3, tianmu: da_jiong, zhu_suan: 33, ke_mu: lu_shen, ke_suan: 38, jishen: chen, raw: "四十一三 大炅 三十三 吕申 三十八 辰", rule_consistency: consistent}
   - {ju: 42, taiyi_palace: 3, tianmu: da_shen, zhu_suan: 25, ke_mu: tai_yang, ke_suan: 34, jishen: mao, raw: "四十二 三 大神 二十五 太陽 三十四 夘", rule_consistency: consistent}
-  - {ju: 43, taiyi_palace: 2, tianmu: da_wei, zhu_suan: 2, ke_mu: da_wu, ke_suan: 38, jishen: yin_branch, raw: "四十三 二 大威 二 大武 三十八 寅", rule_consistency: mismatch, mismatch_fields: [ke_mu, ke_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed"}
-  - {ju: 44, taiyi_palace: 2, tianmu: tian_dao, zhu_suan: 39, ke_mu: tai_cu, ke_suan: 31, jishen: chou, raw: "四十四 二 天道 三十九 太蔟 三十一 丑", rule_consistency: mismatch, mismatch_fields: [ke_mu, ke_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed"}
+  - {ju: 43, taiyi_palace: 2, tianmu: da_wei, zhu_suan: 2, ke_mu: da_wu, ke_suan: 38, jishen: yin_branch, raw: "四十三 二 大威 二 大武 三十八 寅", rule_consistency: mismatch, mismatch_fields: [ke_mu, ke_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_ke_mu: da_shen, selected_ke_suan: 1, selected_ref: APP-004}
+  - {ju: 44, taiyi_palace: 2, tianmu: tian_dao, zhu_suan: 39, ke_mu: tai_cu, ke_suan: 31, jishen: chou, raw: "四十四 二 天道 三十九 太蔟 三十一 丑", rule_consistency: mismatch, mismatch_fields: [ke_mu, ke_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_ke_mu: da_wu, selected_ke_suan: 38, selected_ref: APP-004}
   - {ju: 45, taiyi_palace: 2, tianmu: da_wu, zhu_suan: 38, ke_mu: tai_cu, ke_suan: 31, jishen: zi, raw: "四十五 二 大武 三十八 太蔟 三十一 子", rule_consistency: consistent}
-  - {ju: 46, taiyi_palace: 1, tianmu: wu_de, zhu_suan: 7, ke_mu: yin_de, ke_suan: 2, jishen: hai, raw: "四十六 一 武徳 七 隂徳 二 亥", rule_consistency: mismatch, mismatch_fields: [ke_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed"}
+  - {ju: 46, taiyi_palace: 1, tianmu: wu_de, zhu_suan: 7, ke_mu: yin_de, ke_suan: 2, jishen: hai, raw: "四十六 一 武徳 七 隂徳 二 亥", rule_consistency: mismatch, mismatch_fields: [ke_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_ke_suan: 1, selected_ref: APP-004}
   - {ju: 47, taiyi_palace: 1, tianmu: tai_cu, zhu_suan: 6, ke_mu: yang_de, ke_suan: 32, jishen: xu, raw: "四十七 一 太蔟 六 陽徳 三十二 戌", rule_consistency: consistent}
   - {ju: 48, taiyi_palace: 1, tianmu: yin_zhu, zhu_suan: 1, ke_mu: lu_shen, ke_suan: 29, jishen: you, raw: "四十八 一 隂主 一 呂申 二十九 酉", rule_consistency: consistent}
   - {ju: 49, taiyi_palace: 9, tianmu: yin_de, zhu_suan: 16, ke_mu: tai_yang, ke_suan: 1, jishen: shen, raw: "子四十九九絶隂隂徳 十六和太陽撃一不和 申", rule_consistency: consistent}

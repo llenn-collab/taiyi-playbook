@@ -24,8 +24,8 @@ sources:
       scan_check_done: partial
       scan_check_log: "RUN-0004: 卷三 陽局 rows 39, 41, 50 and 陰局 rows 11, 15, 25, 26, 27, 37, 43, 44, 46, 70 compared with the page images (Page:…djvu/887 page view; 889 and 890 at 3840 px). All 12 disputed cells print as transcribed; 陽41 計神 reads 戌 (OCR 戊). Everything else is still OCR-grade."
     transcription_file: sources/transcriptions/jinjing_wikisource_excerpts.md
-    transcription_sha256: 3a845ed99c645ce7d97b23045022765264e6b7aedeaf72128a1dd64842ac8092
-    transcription_bytes: 10288
+    transcription_sha256: da1b262ead6a02ee0ad71a23c5a59fba13c3b029d508f279d0ed9e9edf52696f
+    transcription_bytes: 11630
     confidence: PROVISIONAL
     status: OPEN_ACCESSED
     notes: "四庫提要 says the received text adds 積年 down to 宋景祐元年 (later interpolation, see 卷七)."
@@ -95,6 +95,21 @@ sources:
     passage: "其求積年術置演上元甲子距元大德七年癸卯歲積一千零一十五萬五千二百一十九年 (search-snippet capture only)"
     confidence: PROVISIONAL
     status: OPEN_ACCESSED
+  - id: SRC-TYMS-WS
+    title: "太乙秘書 (明; 萬曆戊子 1588 layer), Wikisource typed text"
+    role: practitioner_compilation
+    scales: [nian_jia, shi_jia]
+    evidence_tier: 3
+    urls:
+      page: "https://zh.wikisource.org/zh-hant/%E5%A4%AA%E4%B9%99%E7%A7%98%E6%9B%B8"
+    contents_used: "定主客勝負陽局/陰局七十二局 (144 局 with 主客算, generals, flags, 和/不和), 主客算 count-class lists, 太乙金鏡七十二局賦 (和 rule and flag definitions), 主客大小將"
+    ocr_collation: {proofread_status: "typed Wikisource text, no page images; editor punctuation", scan_check_done: false}
+    transcription_file: sources/transcriptions/taiyi_mishu_wikisource_excerpts.md
+    transcription_sha256: d41e325783f8f5c8c0fbf125ef831a108dcc17f0c41e3c354242464865f86022
+    transcription_bytes: 6807
+    confidence: PROVISIONAL
+    status: OPEN_ACCESSED
+    precedence_note: "Rank 3 (practitioner): corroborates or breaks ties inside the base witness; never overrides 金鏡 or 統宗."
   - id: ORC-KINTAIYI
     title: "kintaiyi (堅太乙), open-source Python Tai-Yi engine"
     role: reference_oracle

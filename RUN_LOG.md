@@ -8,6 +8,7 @@ Append-only audit trail of every run and deviation memo.
 | RUN-0002 | 2026-12-31 | PAUSED_NEEDS_SOURCE → ACTIVE → PAUSED_NEEDS_SOURCE | Resume predicate passed for BLK-001 (25.9 MB PDF + CLEARED); ingested and surveyed the 136-page manuscript; it holds 十精 and 太乙命法 material, no dated 時計 example and no palace-number 陰局 table; shi_jia floor still 0/3; paused on BLK-002. |
 | RUN-0003 | 2026-12-31 | PAUSED_NEEDS_SOURCE → ACTIVE | BLK-002 cleared by user override `min_primary_vectors.shi_jia = 0`. Clusters: kernel 局→board (K0–K6) and annual epoch (N0–N5). 21 cited NORMATIVE clauses, 2 strict schemas, 47 nian_jia vectors (43 primary-text) and 7 invariants, all passing; 47/47 chart_ids verified; glossary lint clean. GAP-002 closed. Exit gate not met. |
 | RUN-0004 | 2026-12-31 | ACTIVE → ACTIVE | Clusters: scan check of the disputed 局 rows (GAP-003/004/014) and generals (GAP-010). All 12 disputed rows print as transcribed on the 文淵閣 page images (witness errors, not OCR); 陰27 → 29, 陽39 → 35, 陽50 → 16 selected; 陽41 reads 戌. Kernel K7.1/K7.2 written; 12 dated vectors from 統宗 卷四. 59/59 vectors, 9/9 invariants pass; lint clean. GAP-004, GAP-010 closed; GAP-017, 018 opened. Exit gate not met. |
+| RUN-0005 | 2026-12-31 | ACTIVE → PAUSED_NEEDS_WAIVER | Clusters: positional flags (GAP-009) and count classes (GAP-017). Kernel K8 written (掩 擊 迫 囚 關 格 對), matching 21 of 22 dated 統宗 examples; 10 new dated vectors, 22 vectors assert flags; 69/69 vectors, 11/11 invariants. New witness 太乙秘書 settles 7 more disputed 陰局 rows. 和/不和: 5 rules falsified (best 15/24) → DEV-001. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -139,3 +140,44 @@ flags, count classes, 定算 and the whole shi_jia adapter unwritten.
 
 **Next target clusters:** (1) count classes 單/長/短/和/不和 (GAP-017), then flags 掩 擊 迫 囚 關 格 對 提挾 (GAP-009),
 using the 統宗 卷四 examples, which state flags per year, as primary vectors; (2) 定算 scope decision (GAP-012).
+
+## RUN-0005 (2026-12-31) — positional flags; count classes paused on DEV-001
+
+**Gate:** `status == ACTIVE` → Section 6 loop. User asked to start Run 5 (2026-12-31 09:09 UTC), naming count classes,
+then flags.
+
+**Clusters selected:** (1) positional flags (GAP-009, CORE_STRUCTURAL core_kernel); (2) count classes (GAP-017). Flags
+were done first because they do not depend on the count classes and the classes turned out to need a waiver decision,
+which ends the run.
+
+**New sources:** 金鏡 卷二 推隂陽和不和 (Page 880, OCR) transcribed; 太乙秘書 (SRC-TYMS-WS, Wikisource typed text, rank 3)
+registered: 144 局 annotated with counts, generals, flags and 和/不和, the count-class lists and the 七十二局賦.
+
+**Flags (K8):** per-actor token lists for 掩, 擊 (辰/宫, 内/外), 迫 (辰/宫, 内/外), 囚, 關 (host general with guest
+general), 格 (始擊 or a general opposite Tai-Yi) and 對 (文昌 opposite Tai-Yi). 内/外 follows ring order (base 卷三
+推迫法). Scratch check: every flag stated in 21 of 22 dated 統宗 卷四 examples reproduced; the 22nd (建安十八年) swaps
+内/外 and contradicts the other seven and 秘書 陽局 42 (APP-009). 秘書 陽局 1–24 spot-checked: one more swap (陽局 4).
+Schema: `board.flags` (six required actor keys, enum tokens, sorted). Vectors gain `match: contains` for flag lists.
+
+**Vectors:** 69 (was 59). Flag expectations added to V-NJ-0301…0312; new V-NJ-0313…0322 (−206, 902, −73, 214, 922, 923,
+940, 254, 260, 384). Year slips handled from the 干支 (APP-008).
+
+**GAP-003:** 秘書 prints the rule reading for 陰11, 15, 25, 26, 43, 44, 46 and 陰37's 客目, so they are settled
+(APP-004). Only 陰70 remains.
+
+**Count classes (GAP-017):** five rules tested on 24 printed verdicts (6 金鏡 table, 6 統宗, 12 秘書): best 15/24; none
+fits the 6 base verdicts; witnesses contradict each other on the same cell (APP-010). Retry budget (3) spent →
+`PAUSED_NEEDS_WAIVER`, deviation memo DEV-001 (options: SWITCH_LINEAGE to the 統宗/秘書 stated rule, or
+AUTHORIZE_SOURCING to read 統宗 卷三 and the 金鏡 卷二 page image; APPROVE_WAIVER is not available for LINEAGE_DISPUTED).
+
+**Scratch verification (ephemeral):** 69/69 vectors, 0 field failures; 69/69 chart_ids; schemas meta-valid, all
+ChartStates and a sample trace validate; INV-01…11 pass (INV-10 flag-list hygiene, INV-11 囚/對/掩 equivalences added);
+rule-branch coverage 27/30 (yin_dun branches need shi_jia vectors); glossary lint 0 unresolved.
+
+**Retry counts:** GAP-017: 3.
+
+**Exit gate:** not met — paused on DEV-001; 169 output-affecting items PROVISIONAL; 8 open CORE_STRUCTURAL gaps;
+提挾/四郭/執提/門具/將發, 定算 and the shi_jia adapter unwritten.
+
+**Next target clusters (after DEV-001 is resolved):** (1) the DEV-001 path the user picks; (2) 提挾 and 門具/將發
+(GAP-009 remainder); (3) 定算 scope decision (GAP-012).

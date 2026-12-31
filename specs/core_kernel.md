@@ -14,9 +14,9 @@ reads a date.
 
 **K0.1 NORMATIVE.** The kernel input is `ju` (integer 1–72) and `dun` (`yang_dun` | `yin_dun`).
 The kernel output is the `board` object of `ChartState`: `taiyi_palace`, `tianmu`, `jishen`, `shiji`,
-`zhu_suan`, `ke_suan`, `zhu_da_jiang`, `zhu_can_jiang`, `ke_da_jiang`, `ke_can_jiang` (K7, RUN-0004).
-Configuration flags, count classes and 定算 are NOT yet specified (GAP-009, GAP-017, GAP-012) and MUST NOT be
-emitted by an implementation claiming conformance to this draft.
+`zhu_suan`, `ke_suan`, `zhu_da_jiang`, `zhu_can_jiang`, `ke_da_jiang`, `ke_can_jiang` (K7, RUN-0004)
+and `flags` (K8, RUN-0005). 提挾, 四郭, 執提, count classes and 定算 are NOT yet specified (GAP-009, GAP-017,
+GAP-012) and MUST NOT be emitted by an implementation claiming conformance to this draft.
 - provenance: structural decision; see ADR-0001/0002.
 
 ## K1. Ring and palaces
@@ -122,10 +122,64 @@ ke_can_jiang  = (3 * ke_da_jiang)  mod 10
 - corroboration: SRC-JJ-WS 卷一 推太公考時法 (主大將九 → 主參將七; 客大將四 → 參將二); 卷三 陽局 row 1 (七 → 一乾; 三 → 九巽), 隂局 row 1 (五 → 五); SRC-TZ-SDG-A 卷四 (15 dated examples with both generals stated, all consistent).
 - NOTE (INFORMATIVE): because `da_jiang` is 1..9, `3 * da_jiang` is never a multiple of 10, so `can_jiang` is always 1..9; 5 maps to 5.
 
-## K8. Pending (not yet normative)
+## K8. Positional flags (`flags`)
+
+**K8.0 NORMATIVE (structure).** `board.flags` is an object with exactly six keys, `tianmu`, `shiji`, `zhu_da_jiang`,
+`zhu_can_jiang`, `ke_da_jiang`, `ke_can_jiang`. Each value is the array of flag tokens that actor carries, without
+duplicates, sorted by code point. An actor with no flag carries `[]`. Positions are ring indices (K1): `tianmu` and
+`shiji` stand at their spirit's index; a general stands at `ring_of_palace` of its palace; a general in 中五 (palace 5)
+has no ring position and carries no flag. `R = ring_of_palace(taiyi_palace)` and, for an actor at position `p`,
+`d = (p - R) mod 16`.
+- provenance: structural decision (CQRS read model; one token list per actor keeps vectors able to assert a stated subset).
+
+**K8.1 NORMATIVE.** Direction: a position ahead of Tai-Yi in ring order is 外 (token suffix _wai), behind it 内
+(suffix _nei). `d = 1` or `2` is ahead; `d = 15` or `14` is behind. `d = 1, 15` is a 辰 step (infix _chen_);
+`d = 2, 14` is a 宫 step (infix _gong_).
+- source_id: SRC-JJ-WS · juan_passage: 卷三 推迫法 (下目在太乙前一辰為外辰迫在後一辰為内辰迫在太乙前一宫為外宫迫後一宫為内宫迫) · evidence_tier: 1 · confidence: PROVISIONAL
+- corroboration: SRC-TZ-SDG-A 卷四 dated 歲計 examples whose stated 内/外 all follow ring order (漢元始五年, 漢元平元年, 秦辛卯, 唐天祐二年, 後唐同光元年, 漢元狩四年, 晋太元十年); SRC-TYMS-WS 陽局 2, 7, 10, 12, 14, 15, 20, 21.
+- NOTE (INFORMATIVE): two printed examples swap 内 and 外 (統宗 卷四 漢建安十八年; 秘書 陽局 4); APP-009.
+
+**K8.2 NORMATIVE.** `shiji` (始擊, the guest eye):
+| condition | token |
+|---|---|
+| `d = 0` | `yan` (掩 Tai-Yi) |
+| `d = 1` / `15` | `ji_chen_wai` / `ji_chen_nei` (辰擊) |
+| `d = 2` / `14` | `ji_gong_wai` / `ji_gong_nei` (宫擊) |
+| `d = 8` | `ge` (格) |
+| same position as `zhu_da_jiang` / `zhu_can_jiang`, not on Tai-Yi | `yan_zhu_da_jiang` / `yan_zhu_can_jiang` (掩 a host general) |
+- source_id: SRC-JJ-WS · juan_passage: 卷三 推掩法 (始擊將臨太乙宫謂之掩 … 掩主大將), 推擊法 (太乙所在宫客目在太乙前一辰為前擊 … 前一宫為外宫擊), 推格法 (客目大小將與太乙對宫為格) · evidence_tier: 1 · confidence: PROVISIONAL
+- corroboration: SRC-TZ-SDG-A 卷四 (秦二世 甲午 始擊臨和德犯太乙宫爲掩; 後唐同光元年 始擊在地主内宫擊; 漢元狩四年 始擊在大神爲擊; 王希明金鏡云 … 若參將被掩); SRC-TYMS-WS 陽局 1 (始擊將大武掩主大將), 12, 15, 70, 72.
+
+**K8.3 NORMATIVE.** `tianmu` (文昌, the host eye):
+| condition | token |
+|---|---|
+| `d = 0` | `qiu` (囚) |
+| `d = 1` / `15` | `po_chen_wai` / `po_chen_nei` (辰迫) |
+| `d = 2` / `14` | `po_gong_wai` / `po_gong_nei` (宫迫) |
+| `d = 8` | `dui` (對) |
+- source_id: SRC-JJ-WS · juan_passage: 卷三 推迫法, 推囚法 (文昌將并主客大小四將俱與太乙同宫總名曰囚), 推對法 (下目文昌將與太乙衝而相當者為對) · evidence_tier: 1 · confidence: PROVISIONAL
+- corroboration: SRC-TZ-SDG-A 卷四 (唐天復二年 文昌在高叢犯太乙宫曰囚; 秦辛卯 文昌在天道外辰迫; 後唐天福五年 文昌在大炅與太乙相衝爲對).
+
+**K8.4 NORMATIVE.** Each general (`zhu_da_jiang`, `zhu_can_jiang`, `ke_da_jiang`, `ke_can_jiang`) with a ring position:
+| condition | token |
+|---|---|
+| `d = 0` | `qiu` (囚) |
+| `d = 2` / `14` | `po_gong_wai` / `po_gong_nei` (宫迫) |
+| `d = 8` | `ge` (格) |
+| same palace as a general of the other side | `guan_<that general>` (關), e.g. `guan_ke_da_jiang` |
+- source_id: SRC-JJ-WS · juan_passage: 卷三 推迫法 (主客大小四將在太乙左右為迫), 推囚法, 推格法 (客目大小將與太乙對宫為格), 推闗法 (主客大小將同宫數齊皆為闗) · evidence_tier: 1 · confidence: PROVISIONAL
+- corroboration: SRC-TZ-SDG-B 卷六 明主大將主參將所主之術 (如與太乙同宫相對名曰格 — 格 for host generals; the base names 格 only for guest generals and is silent on host generals); SRC-TZ-SDG-A 卷四 (唐太和四年 爲之關囚; 梁乾化二年 主大將二宫格; 晋太元十年 客大將四宫内迫 … 客參將二宫外迫); SRC-TYMS-WS 陽局 1, 2, 7, 13–24.
+- NOTE (INFORMATIVE): a general's position is always a palace (even ring index), so `d` is never 1 or 15 for a general.
+
+**K8.5 INFORMATIVE.** Verification (scratch, ephemeral): these clauses reproduce every flag stated in 21 of the 22 dated
+歲計 examples of 統宗 卷四 that give one; the exception swaps 内/外 (APP-009). Labels the witnesses also use but this
+draft does not emit: 掩 of 天目 (秘書 陰局 67), 關 between an eye and a general (統宗 卷四 quoting 宋琨), 二目關
+(文昌 with 始擊, 統宗 卷六), and 擊 used loosely for 掩 (統宗 卷四 晋太和五年).
+
+## K9. Pending (not yet normative)
 
 | Topic | Gap |
 |---|---|
 | 定算 / 定大將 / 定參將 | GAP-012 |
-| Flags 掩 擊 迫 囚 關 格 對 四郭固 四郭杜 執提 提挾 | GAP-009 |
-| 陰陽和不和 / 單 / 長 / 短 classes of a count | GAP-017 |
+| 提挾, 挾, 四郭固, 四郭杜, 執提, 門具, 將發 | GAP-009 |
+| 陰陽和不和 / 單 / 長 / 短 classes of a count | GAP-017 (DEV-001) |

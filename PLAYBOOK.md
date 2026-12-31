@@ -55,5 +55,6 @@ Locked in RUN-0001 (see `adr/`):
 | 局 table / kernel geometry (GAP-003, 007; GAP-004, 010 closed) | `specs/core_kernel.md`, `tables/kernel_cycles.yaml`, `tables/ju_lookup_jinjing.yaml`, `tables/sixteen_spirits.yaml`, `tables/palaces.yaml`, `sources/transcriptions/jinjing_wikisource_excerpts.md` §卷二–三 |
 | 積年 / epoch / boundary (GAP-005, 013; GAP-002 closed) | `specs/adapters/nian_jia.md`, `tables/apparatus_criticus.yaml` APP-002/005, transcriptions §卷一/卷五/卷七, 統宗 §卷一 |
 | 時計 adapter (GAP-001, 006) | transcriptions §卷一 時計, 統宗 §卷一 求時計…, `RUN_STATE.yaml` active_blocker |
-| Flags and count classes (GAP-009, 017) | transcriptions §卷三 flag definitions, 統宗 §卷四 (dated examples stating flags), `tables/apparatus_criticus.yaml` APP-008 |
+| Flags (GAP-009) | `specs/core_kernel.md` K8, transcriptions §卷三 flag definitions, 統宗 §卷四, `sources/transcriptions/taiyi_mishu_wikisource_excerpts.md`, APP-008/009 |
+| Count classes (GAP-017, DEV-001) | `RUN_STATE.yaml` active_deviation_memo, APP-010, 金鏡 §卷二 推隂陽和不和, 秘書 §主客算 and §七十二局賦 |
 | Scope (GAP-011, 012) | ADR-0001 consequences, 統宗 §卷六 |

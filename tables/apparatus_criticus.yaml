@@ -49,6 +49,8 @@ entries:
     scan_check: "RUN-0004: all 11 rows read on the 文淵閣 page images (Page:…djvu/887, 889, 890). Every cell prints exactly as transcribed (陽39 二十五, 陽50 六, 陰11 三十六, 陰15 二十九, 陰25 二十一, 陰26 三十一, 陰37 大威, 陰43 大武 三十八, 陰44 太蔟 三十一, 陰46 二, 陰70 二十二), so these are errors of the witness's table, not of the OCR. 陰43–45: the page shows 44 and 45 both as 太蔟 三十一 and 43 as 大武 三十八 (the rule value of 44), i.e. a one-row upward shift in the 客目/客算 columns."
     corroboration: "RUN-0004: SRC-TZ-SDG-A 卷四 gives the rule value for two rows from dated 歲計 examples: 唐大中十二年戊寅 (局39) 主筭得三十五; 漢平帝元始五年乙丑 (局50) 主筭得十六. No same-lineage witness yet for the nine 陰局 rows."
     resolution: "RUN-0004: 陽39 → 35 and 陽50 → 16 (base-text rule + same-lineage dated corroboration, vectors V-NJ-0307/0308). The nine 陰局 rows follow the K6 rule but stay PROVISIONAL until a second 陰局 witness is read (GAP-003)."
+    corroboration_run5: "RUN-0005: SRC-TYMS-WS (太乙秘書, rank 3) prints the rule reading for 陰11 (客算二十六), 陰15 (客算二十五), 陰25 (主算三十一), 陰26 (主算三十), 陰43 (始擊大神 客算一), 陰44 (始擊大武 客算三十八), 陰46 (客算一) and for 陰37's 客目 (始擊將大武). It does not settle 陰70 (主算十, with 主大將二宮, which fits both 22 and 32) and gives a third value for 陽50 (三十六; 主大將六宮 under all three readings)."
+    resolution_run5: "RUN-0005: select the rule reading for 陰11, 15, 25, 26, 37 (客目 da_wu), 43, 44, 46: the base witness's own rule against a single table cell, broken in favour of the rule by an independent later witness. 陰70 stays open (GAP-003). Outputs are unchanged, because K6 computes from the rule."
     selected_profile: null
   - id: APP-005
     locus: "帝王年紀 / 八門略例 era names"
@@ -90,4 +92,23 @@ entries:
       - "魏甘露五年庚辰: printed 第五紀; 260 gives 第一紀 (甲子元 and 局17 agree). Not used as a vector."
     severity: null
     gap_id: GAP-013
+    selected_profile: null
+  - id: APP-009
+    locus: "K8.1 内/外 orientation of 迫 and 擊"
+    base_witness: {source_id: SRC-JJ-WS, passage: "卷三 推迫法: 在太乙前一宫為外宫迫後一宫為内宫迫", reading: "前 (ahead in ring order) = 外"}
+    variant_witness: {source_id: SRC-TZ-SDG-A, passage: "卷四 釋提挾 漢建安十八年 (局42, 太乙七宫): 客大將二宫，外迫 … 客參將六宫，内迫", reading: "palace 2 (behind 坤 in ring order) called 外; palace 6 (ahead) called 内"}
+    also_attested: [{source_id: SRC-TYMS-WS, passage: "陽局 第四局 (太乙二宮): 客大將七宮，內迫", reading: "palace 7 (ahead of 離) called 内"}]
+    weight_of_evidence: "Seven other dated 統宗 卷四 examples (元始五年, 元平元年, 秦辛卯, 天祐二年, 同光元年, 元狩四年, 太元十年) and 秘書 陽局 2, 7, 10, 12, 14, 15, 20, 21, 42 follow ring order; 秘書 陽局 42 is the same board as 建安十八年 and reads 客大將二宮內迫，客參將六宮外迫."
+    severity: BOUNDARY_PRECISION
+    gap_id: GAP-009
+    resolution: "RUN-0005: ring order (K8.1). The two variants are slips; V-NJ-0303 does not assert the swapped flags."
+    selected_profile: null
+  - id: APP-010
+    locus: "和/不和 (陰陽和) of a count"
+    base_witness: {source_id: SRC-JJ-WS, passage: "卷二 推隂陽和不和 (張良 parity of eye position and of Tai-Yi palace; 王希明 lists of 上/次/下和, 重陽, 重陰, 雜陽, 雜陰)", reading: "two schemes in one passage; OCR garbled in places (33 listed both as 重陽 and 上和)"}
+    also_attested: [{source_id: SRC-JJ-WS, passage: "卷三 立成 printed verdicts: 陽1 主七〈單陽不和〉 客十三〈不和〉; 陰37 主一和 客二十五不和; 陰49 主十六和 客一不和", reading: "6 verdicts"}, {source_id: SRC-TZ-SDG-A, passage: "卷四 dated examples (筭和 / 單四不和 / 單七不和 / 二七不和 …)", reading: "6 verdicts"}, {source_id: SRC-TYMS-WS, passage: "七十二局賦 (天目在陽算得偶為和 …), 主客算 lists, 144 局 verdicts", reading: "12 verdicts sampled"}]
+    rule_check: "RUN-0005 scratch test of 5 candidate rules on 24 verdicts (6 base, 6 統宗, 12 秘書): eye parity 14/24; Tai-Yi palace parity 10/24; both 12/24; 王希明 和 list 13/24; single count 不和 else eye parity 15/24. No rule fits even the 6 base-table verdicts (best 5/6). The witnesses also contradict one another on the same cell (陽1 客十三: 金鏡 不和, 秘書 和)."
+    severity: LINEAGE_DISPUTED
+    gap_id: GAP-017
+    resolution: null
     selected_profile: null

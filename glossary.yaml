@@ -104,6 +104,28 @@ terms:
   - {id: ti_xie, zh: 提挾, pinyin: tí xié, en: "lift-clasp", kind: flag}
   - {id: men_ju, zh: 門具, pinyin: mén jù, en: "gates complete", kind: flag}
   - {id: jiang_fa, zh: 將發, pinyin: jiàng fā, en: "generals released", kind: flag}
+  - {id: flags, zh: 式格, pinyin: shì gé, en: "board field: per-actor lists of positional flag tokens (K8)", kind: field}
+  - {id: flag_list, zh: 格目, pinyin: gé mù, en: "schema def: sorted, duplicate-free array of flag_token", kind: field}
+  - {id: flag_token, zh: 格名, pinyin: gé míng, en: "schema def: closed set of flag tokens (K8.2-K8.4)", kind: field}
+  - {id: ji_chen_wai, zh: 外辰擊, pinyin: wài chén jī, en: "始擊 one ring step ahead of Tai-Yi", kind: flag}
+  - {id: ji_chen_nei, zh: 内辰擊, pinyin: nèi chén jī, en: "始擊 one ring step behind Tai-Yi", kind: flag}
+  - {id: ji_gong_wai, zh: 外宫擊, pinyin: wài gōng jī, en: "始擊 on the palace ahead of Tai-Yi", kind: flag}
+  - {id: ji_gong_nei, zh: 内宫擊, pinyin: nèi gōng jī, en: "始擊 on the palace behind Tai-Yi", kind: flag}
+  - {id: po_chen_wai, zh: 外辰迫, pinyin: wài chén pò, en: "文昌 one ring step ahead of Tai-Yi", kind: flag}
+  - {id: po_chen_nei, zh: 内辰迫, pinyin: nèi chén pò, en: "文昌 one ring step behind Tai-Yi", kind: flag}
+  - {id: po_gong_wai, zh: 外宫迫, pinyin: wài gōng pò, en: "文昌 or a general on the palace ahead of Tai-Yi", kind: flag}
+  - {id: po_gong_nei, zh: 内宫迫, pinyin: nèi gōng pò, en: "文昌 or a general on the palace behind Tai-Yi", kind: flag}
+  - {id: yan_zhu_da_jiang, zh: 掩主大將, pinyin: yǎn zhǔ dà jiàng, en: "始擊 on the host great general's palace", kind: flag}
+  - {id: yan_zhu_can_jiang, zh: 掩主參將, pinyin: yǎn zhǔ cān jiàng, en: "始擊 on the host deputy general's palace", kind: flag}
+  - {id: guan_zhu_da_jiang, zh: 關主大將, pinyin: guān zhǔ dà jiàng, en: "a guest general shares a palace with the host great general", kind: flag}
+  - {id: guan_zhu_can_jiang, zh: 關主參將, pinyin: guān zhǔ cān jiàng, en: "a guest general shares a palace with the host deputy general", kind: flag}
+  - {id: guan_ke_da_jiang, zh: 關客大將, pinyin: guān kè dà jiàng, en: "a host general shares a palace with the guest great general", kind: flag}
+  - {id: guan_ke_can_jiang, zh: 關客參將, pinyin: guān kè cān jiàng, en: "a host general shares a palace with the guest deputy general", kind: flag}
+  - {id: d, zh: 距, pinyin: jù, en: "ring distance (p - R) mod 16 from Tai-Yi to an actor (K8.0)", kind: geometry}
+  - {id: p, zh: 位, pinyin: wèi, en: "ring position of an actor (K8.0)", kind: geometry}
+  - {id: match, zh: 比對, pinyin: bǐ duì, en: "vector expectation field: how value is compared (absent = equal)", kind: vector}
+  - {id: contains, zh: 含, pinyin: hán, en: "match value: the array at the pointer contains every listed element", kind: vector}
+  - {id: match_semantics, zh: 比對法, pinyin: bǐ duì fǎ, en: "vectors file field documenting match", kind: vector}
   # --- calendrical port vocabulary ---
   - {id: jieqi, zh: 節氣, pinyin: jié qì, en: "solar term", kind: calendrical}
   - {id: dong_zhi, zh: 冬至, pinyin: dōng zhì, en: "winter solstice", kind: calendrical}
@@ -240,5 +262,10 @@ terms:
   - {id: selected_reading, zh: 擇定異文, pinyin: zé dìng yì wén, en: "apparatus field: the reading the spec adopts", kind: apparatus}
   - {id: selected_zhu_suan, zh: 擇定主算, pinyin: zé dìng zhǔ suàn, en: "table field: adopted 主算 where the printed cell is a witness error", kind: table}
   - {id: selected_ref, zh: 擇定所據, pinyin: zé dìng suǒ jù, en: "table field: apparatus entry behind selected_zhu_suan", kind: table}
+  - {id: selected_ke_suan, zh: 擇定客算, pinyin: zé dìng kè suàn, en: "table field: adopted 客算 where the printed cell is a witness error", kind: table}
+  - {id: selected_ke_mu, zh: 擇定客目, pinyin: zé dìng kè mù, en: "table field: adopted 客目 where the printed cell is a witness error", kind: table}
+  - {id: corroboration_run5, zh: 五輪旁證, pinyin: wǔ lún páng zhèng, en: "apparatus field: corroboration added in RUN-0005", kind: apparatus}
+  - {id: resolution_run5, zh: 五輪定讞, pinyin: wǔ lún dìng yàn, en: "apparatus field: resolution added in RUN-0005", kind: apparatus}
+  - {id: weight_of_evidence, zh: 證據權衡, pinyin: zhèng jù quán héng, en: "apparatus field: count of witnesses on each side", kind: apparatus}
   - {id: attestation, zh: 例證, pinyin: lì zhèng, en: "apparatus field: worked examples that bear on the locus", kind: apparatus}
   - {id: items, zh: 條目, pinyin: tiáo mù, en: "apparatus field: list of separate slips grouped under one entry", kind: apparatus}

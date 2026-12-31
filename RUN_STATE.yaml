@@ -4,10 +4,10 @@ scope:
   included_scales: ["nian_jia", "shi_jia"]
   excluded: ["yue_jia", "ri_jia", "ming_fa", "fen_jia", "fu_zhou_ritual", "prose_interpretation", "ui"]
 
-status: "ACTIVE"   # ACTIVE | PAUSED_NEEDS_SOURCE | PAUSED_NEEDS_WAIVER | COMPLETE
-last_run_id: "RUN-0004"
-next_run_number: 5
-updated_at: "2026-12-31"   # RUN-0004
+status: "PAUSED_NEEDS_WAIVER"   # ACTIVE | PAUSED_NEEDS_SOURCE | PAUSED_NEEDS_WAIVER | COMPLETE
+last_run_id: "RUN-0005"
+next_run_number: 6
+updated_at: "2026-12-31"   # RUN-0005
 
 locked_baselines:
   nian_jia:
@@ -25,12 +25,13 @@ serialization:
   chart_id_format: "sha256:<64-lowercase-hex>"
 
 min_primary_vectors:
-  nian_jia: 8      # Proposed RUN-0001; RUN-0004 has 55 passing date-anchored primary_text vectors
+  nian_jia: 8      # Proposed RUN-0001; RUN-0005 has 65 passing date-anchored primary_text vectors
   shi_jia: 0       # USER OVERRIDE (RUN-0003, Tanish, 2026-12-31: "0, CLEARED"). Proposed value was 3; GAP-001 stays open.
 # A user may override either value with an explicit integer (see active_blocker.resume_predicate).
 
 retry_budget_max: 3
-retry_counts: {}                # no falsified hypotheses yet
+retry_counts:
+  GAP-017: 3                    # RUN-0005: 5 和/不和 rules falsified (eye parity, Tai-Yi parity, both, 王希明 list, single-count + eye parity); budget max 3 reached
 
 active_blocker: null            # BLK-002 cleared in RUN-0003 by user override of min_primary_vectors.shi_jia
 # Expected shape when paused:
@@ -44,31 +45,41 @@ active_blocker: null            # BLK-002 cleared in RUN-0003 by user override o
 #   origin_memo_id: null                 # Set when transitioning from AUTHORIZE_SOURCING
 #   cleared: false
 
-active_deviation_memo: null     # Populated when status == PAUSED_NEEDS_WAIVER
-# Expected shape when paused:
-#   id: "DEV-001"
-#   gap_id: "GAP-XXX"
-#   severity: "CORE_STRUCTURAL | LINEAGE_DISPUTED | BOUNDARY_PRECISION"
-#   attempts_summary: []
-#   blast_radius: { scales: [], date_ranges: [], fields: [] }
-#   quantified_delta: "..."
-#   options: ["APPROVE_WAIVER", "SWITCH_LINEAGE", "AUTHORIZE_SOURCING"]
-#   resolution: null            # Set by user to resume
+active_deviation_memo:
+  id: "DEV-001"
+  gap_id: "GAP-017"
+  severity: "LINEAGE_DISPUTED"
+  title: "和/不和 (陰陽和) of a count: no rule fits the witnesses"
+  attempts_summary:
+    - "H1 eye parity (eye on 正宮 wants an even count, on 間神 an odd count; 金鏡 卷二 張良): 14/24 verdicts; misses base 陽1 主, 陰49 客"
+    - "H2 Tai-Yi palace parity (8 3 4 9 want even, 2 7 6 1 odd): 10/24; misses base 陽1 主, 陽1 客, 陰37 主"
+    - "H3 both H1 and H2 (統宗 卷三 / 秘書 子房曰 as stated): 12/24; misses base 陽1 主, 陰37 主"
+    - "H4 王希明 上/次/下和 lists (金鏡 卷二): 13/24; misses base 陰37 主"
+    - "H5 single-digit count 不和, otherwise H1: 15/24; misses base 陰37 主"
+  evidence: "24 printed verdicts: 6 in 金鏡 卷三 立成 (局1, 陰37, 陰49), 6 in dated 統宗 卷四 examples, 12 sampled from 太乙秘書 144 局. The witnesses contradict each other on the same cell (陽1 客十三: 金鏡 不和, 秘書 和). APP-010."
+  blast_radius: { scales: ["nian_jia", "shi_jia"], date_ranges: ["all"], fields: ["a future board count-class field (主算/客算 和, 單, 長/短); not emitted today, so no current output changes"] }
+  quantified_delta: "Best candidate agrees with 15 of 24 verdicts (62%); the stated 統宗/秘書 rule (H3) agrees with 12 of 24 (50%); every candidate misses at least one of the 6 base-table verdicts."
+  options: ["APPROVE_WAIVER", "SWITCH_LINEAGE", "AUTHORIZE_SOURCING"]
+  option_notes:
+    APPROVE_WAIVER: "Not available: the mission allows it only for BOUNDARY_PRECISION, and this is LINEAGE_DISPUTED."
+    SWITCH_LINEAGE: "Adopt the rule the 統宗/秘書 lineage states in words (H3: 和 only when the count's parity suits both the Tai-Yi palace and the eye's position) as normative for both profiles, and record the 金鏡 table verdicts as variants. Agreement today: 12 of 24."
+    AUTHORIZE_SOURCING: "Let the next run open 統宗 卷三 (明太乙主客分陰陽和不和之術) from the book's own contents page on 識典古籍 and the 文淵閣 page image of 金鏡 卷二 (Page 880) to repair the OCR of the 和 passage, then retest. A rule that still fails comes back here."
+  resolution: null            # Set by user to resume
 
 waived_tolerances: []           # Only user-approved waivers live here
 
-exit_gate_metrics:               # as of RUN-0004
-  tier1_formulas_cited_pct: 100    # 23 of 23 NORMATIVE clauses written so far carry citations; flags, count classes, 定算 and all shi_jia rules are not yet written
-  output_affecting_provisional_or_blocked: 164   # 21 PROVISIONAL clauses (K7.1, K7.2 are VERIFIED_PRIMARY) + 143 table items still OCR-grade (147 minus 陽39, 陽50, 陽41, 陰27 settled at scan level)
-  open_high_severity_gaps: 9       # CORE_STRUCTURAL and OPEN: GAP-001, 003, 005, 006, 007, 009, 012, 014, 017
-  schemas_validated: true          # both schemas pass the 2020-12 meta-schema; 59 ChartStates and a sample trace validate; zero trace keys in ChartState
-  jcs_chart_id_verified: true      # 59 of 59 fixture chart_ids recomputed
-  table_and_branch_coverage_pct: 86   # 19 of 22 rule branches exercised (K7.1 units, units = 5, zero units added); the 3 yin_dun branches (K2-K4) need shi_jia vectors
-  primary_vectors_nian_jia: 55
+exit_gate_metrics:               # as of RUN-0005
+  tier1_formulas_cited_pct: 100    # 28 of 28 NORMATIVE clauses written so far carry citations; 提挾/四郭/執提, count classes, 定算 and all shi_jia rules are not yet written
+  output_affecting_provisional_or_blocked: 169   # 26 PROVISIONAL clauses (K7.1, K7.2 VERIFIED_PRIMARY) + 143 table items still OCR-grade
+  open_high_severity_gaps: 8       # CORE_STRUCTURAL and OPEN: GAP-001, 003, 005, 006, 007, 009, 012, 014 (GAP-017 is LINEAGE_DISPUTED and BLOCKED on DEV-001)
+  schemas_validated: true          # both schemas pass the 2020-12 meta-schema; 69 ChartStates and a sample trace validate; zero trace keys in ChartState
+  jcs_chart_id_verified: true      # 69 of 69 fixture chart_ids recomputed
+  table_and_branch_coverage_pct: 90   # 27 of 30 rule branches exercised (K8 flags and the 中五 no-flag case added); the 3 yin_dun branches (K2-K4) need shi_jia vectors
+  primary_vectors_nian_jia: 65
   primary_vectors_shi_jia: 0
-  expected_origin_valid: true      # 249 primary_text + 49 hand_derivation expectations; 0 from code
-  golden_vectors_passed: 59
-  golden_vectors_total: 59
-  invariants_passed: 9
-  invariants_total: 9
+  expected_origin_valid: true      # 365 primary_text + 49 hand_derivation expectations; 0 from code
+  golden_vectors_passed: 69
+  golden_vectors_total: 69
+  invariants_passed: 11
+  invariants_total: 11
   glossary_complete: true          # closed-symbol lint: 0 unresolved identifiers across tables, schemas, specs and vectors
