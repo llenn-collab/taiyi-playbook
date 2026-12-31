@@ -20,17 +20,19 @@ for an implementation turning a dated instant into a `Request`. This ADR records
 4. **Python**, because the tables are YAML and the only known outside calculator (kintaiyi) is Python.
 
 ## Why
-- The 1900–2100 window covers every historical and edge-case vector without claiming ephemeris accuracy
-  outside the checked range; `sui_year_astronomical` for named years is unbounded above the epoch.
+- The 1900–2100 window applies only to dated instants and claims no ephemeris accuracy outside the checked
+  range. Named years such as 724 bypass it; their `sui_year_astronomical` is unbounded above the epoch.
 - 1916 in `tests/test_port.py` pins the pre-1929 meridian; 2034 pins the leap-month rule (its first month
-  is not the one holding 雨水). Using the caller's own calendar date keeps `lunar_new_year` consistent with
-  the 23:00 day rule in S0.1 and the caller-clock rule in S0.1's note.
+  is not the one holding 雨水). `lunar_new_year` compares the caller's plain calendar date, so it turns over at
+  local midnight, not at 23:00 as the day in S0.1 does; it follows the caller-clock rule in S0.1's note.
 - `astronomy-engine` keeps the Port self-contained and offline, with no runtime ephemeris fetch.
 - Python matches the repository's YAML tables and keeps the pure functional core, the Port and the CLI in
   one package with only PyYAML and astronomy-engine as runtime dependencies.
 
 ## Consequences
-- The Port is the only module that imports `datetime` or `astronomy`; `chart.py`, `kernel.py`,
-  `nian_jia.py` and `shi_jia.py` stay pure and can be used directly with named facts from any source.
+- Only the Port (`port.py`) knows astronomy; `cli.py` also imports `datetime`, to parse the argument.
+  `chart.py`, `kernel.py`, `nian_jia.py` and `shi_jia.py` import neither; they stay pure and can be used
+  directly with named facts from any source.
 - A naive `datetime` is refused (`ValueError`) rather than guessed; a UTC offset is mandatory.
-- Tests in `tests/test_port.py` assert the boundary cases and extend the checked lunar-new-year range.
+- Tests in `tests/test_port.py` assert the boundary cases and pin eight lunar new years. The algorithm was
+  checked against `lunar_python` for 1900–2101 during planning, outside the test suite.

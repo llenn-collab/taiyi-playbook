@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from taiyi.cli import main
 
 
@@ -61,3 +63,59 @@ def test_errors(capsys):
         assert captured.out == "", argv
         lines = captured.err.splitlines()
         assert len(lines) == 1 and lines[0].startswith("taiyi: "), (argv, captured.err)
+
+
+@pytest.mark.parametrize("argv", [["--help"], ["annual", "--help"], ["hourly", "--help"]])
+def test_help(argv, capsys):
+    with pytest.raises(SystemExit) as exit_info:
+        main(argv)
+    assert exit_info.value.code == 0
+    captured = capsys.readouterr()
+    assert captured.out.startswith("usage: taiyi")
+    assert captured.err == ""
+
+
+def test_equals_option(capsys):
+    assert main(["annual", "724", "--profile=tongzong_dade"]) == 0
+    assert parse(capsys.readouterr().out)["lineage_profile"] == "tongzong_dade"
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["annual", "--trace", "-208"],
+        ["annual", "-208", "--trace"],
+        ["annual", "--profile", "jinjing_kaiyuan", "-208"],
+        ["annual", "-208", "--profile", "jinjing_kaiyuan"],
+    ],
+)
+def test_bce_year_with_options(argv, capsys):
+    assert main(argv) == 0
+    out = parse(capsys.readouterr().out)
+    assert out.get("chart_state", out)["taisui"] == 28
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        [],
+        ["monthly", "724"],
+        ["annual"],
+        ["hourly"],
+        ["annual", "724", "725"],
+        ["annual", "724", "--bogus"],
+        ["annual", "724", "--bo\ngus"],
+        ["annual", "724", "--prof", "tongzong_dade"],
+        ["annual", "724", "--profile"],
+        ["annual", "724", "--profile", "nope"],
+        ["annual", "724", "--basis", "ding_qi"],
+        ["hourly", "2026-08-14T04:00+08:00", "--rollover", "li_chun"],
+        ["hourly", "2026-08-14T04:00+08:00", "--basis=nope"],
+    ],
+)
+def test_usage_errors(argv, capsys):
+    assert main(argv) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    lines = captured.err.splitlines()
+    assert len(lines) == 1 and lines[0].startswith("taiyi: "), captured.err

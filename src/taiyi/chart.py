@@ -29,7 +29,7 @@ def _keys(obj: Any, expected: set[str], label: str) -> None:
         raise ValueError(f"{label}: missing key {sorted(missing)[0]}")
     extra = set(obj) - expected
     if extra:
-        raise ValueError(f"{label}: unexpected key {sorted(extra)[0]}")
+        raise ValueError(f"{label}: unexpected key {sorted(extra, key=repr)[0]}")
 
 
 def _integer(value: Any, field: str, low: int, high: int | None = None) -> int:

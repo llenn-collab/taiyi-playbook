@@ -1,3 +1,5 @@
+import json
+
 import yaml
 
 from conftest import assert_trace_accounts_for_state, hourly, hourly_request
@@ -85,10 +87,9 @@ def test_flag_lists():
             assert tokens == sorted(set(tokens)), (half, ju, actor)
             if actor.endswith("_jiang") and board[actor] == 5:
                 assert tokens == [], (half, ju, actor)
-        for host, guest in (("zhu_da_jiang", "ke_da_jiang"), ("zhu_can_jiang", "ke_can_jiang")):
-            for a, b in ((host, guest), (guest, host)):
-                mirror = "guan_" + a
-                assert (mirror in flags[b]) == (("guan_" + b) in flags[a]), (half, ju, a, b)
+        for host in ("zhu_da_jiang", "zhu_can_jiang"):
+            for guest in ("ke_da_jiang", "ke_can_jiang"):
+                assert ("guan_" + host in flags[guest]) == ("guan_" + guest in flags[host]), (half, ju, host, guest)
         R = RING_OF_PALACE[board["taiyi_palace"]]
         d_tianmu = (RING[board["tianmu"]] - R) % 16
         d_shiji = (RING[board["shiji"]] - R) % 16
@@ -144,4 +145,31 @@ def test_hour_gates():
 
 
 def test_trace_accounts_for_state():
-    assert_trace_accounts_for_state(cast(hourly(48, "yang")))
+    for ju in range(1, 73):
+        for half in ("yang", "yin"):
+            assert_trace_accounts_for_state(cast(hourly(ju - 1, half)))
+
+
+GENERAL_KEYS = set(ACTORS[2:])
+K8_INPUTS = {
+    "K8.2": {"taiyi_palace", "shiji", "zhu_da_jiang", "zhu_can_jiang"},
+    "K8.3": {"taiyi_palace", "tianmu"},
+    "K8.4": {"taiyi_palace"} | GENERAL_KEYS,
+    "K8.6": {"taiyi_palace", "tianmu", "shiji"} | GENERAL_KEYS,
+    "K8.7": {"taiyi_palace", "tianmu", "shiji"} | GENERAL_KEYS,
+    "K8.8": {"taiyi_palace", "tianmu"} | GENERAL_KEYS,
+}
+
+
+def test_k8_inputs_determine_output():
+    """Each K8 step records everything its result depends on: equal inputs, equal output."""
+    seen = {}
+    for ju in range(1, 73):
+        for half in ("yang", "yin"):
+            for step in cast(hourly(ju - 1, half)).trace["steps"]:
+                if step["rule_ref"].startswith("K8."):
+                    # some generals follow from the other inputs, so also pin the keys
+                    assert set(step["inputs"]) == K8_INPUTS[step["rule_ref"]], step["rule_ref"]
+                    key = (step["rule_ref"], json.dumps(step["inputs"], sort_keys=True))
+                    assert step["output"] == seen.setdefault(key, step["output"]), (half, ju, key)
+    assert {rule for rule, _ in seen} == set(K8_INPUTS)

@@ -170,7 +170,7 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
     trace.step(
         "K8.2",
         "d = (ring_index(shiji) - R) mod 16; positional tokens and host-general 掩",
-        {"shiji": shiji, "taiyi_palace": taiyi_palace},
+        {"shiji": shiji, "taiyi_palace": taiyi_palace, **{a: result[a] for a in ("zhu_da_jiang", "zhu_can_jiang")}},
         shiji_flags,
         {"d": d},
     )
@@ -263,7 +263,7 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
         "K8.6",
         "actor at x is flanked by side s when (x - step) and (x + step) are both flankers of s "
         "and at least one holds a general of s; step = 2 on 正宮, 1 on 間神",
-        {"taiyi_palace": taiyi_palace},
+        {"taiyi_palace": taiyi_palace, "tianmu": tianmu, "shiji": shiji, **{a: result[a] for a in GENERALS}},
         xie_flags,
         {"R": R},
     )
@@ -286,7 +286,7 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
     trace.step(
         "K8.7",
         "tianmu 囚 and (host/guest 關 or shiji 掩 or ke_da_jiang = ke_can_jiang), excluding 中五",
-        {"taiyi_palace": taiyi_palace},
+        {"taiyi_palace": taiyi_palace, "tianmu": tianmu, "shiji": shiji, **{a: result[a] for a in GENERALS}},
         {"si_guo_gu": si_guo_gu},
         {"tianmu_qiu": tianmu_qiu, "guan": guan, "shiji_yan": shiji_yan, "ke_pair": ke_pair},
     )
@@ -309,7 +309,7 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
         "K8.8",
         "tianmu off Tai-Yi and (tianmu shares a palace with a general or "
         "zhu_da_jiang = ke_da_jiang), excluding 中五",
-        {"taiyi_palace": taiyi_palace},
+        {"taiyi_palace": taiyi_palace, "tianmu": tianmu, **{a: result[a] for a in GENERALS}},
         {"si_guo_du": si_guo_du},
         {"tianmu_with_general": tianmu_with_general, "da_pair": da_pair},
     )

@@ -99,3 +99,10 @@ def test_cast_leaves_request_alone():
     assert req == before
     chart.state["boundary_params"]["xia_zhi_basis"] = "changed"
     assert req == before
+
+
+def test_rejects_extra_keys_of_mixed_types():
+    req = valid()
+    req["a"] = req[1] = "x"
+    with pytest.raises(ValueError, match="unexpected key a"):
+        cast(req)
