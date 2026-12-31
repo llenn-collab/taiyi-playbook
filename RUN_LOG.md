@@ -5,6 +5,7 @@ Append-only audit trail of every run and deviation memo.
 | Run | Date | Status | Summary |
 |-----|------|--------|---------|
 | RUN-0001 | 2026-12-31 | ACTIVE → PAUSED_NEEDS_SOURCE | Bootstrap. Surveyed 太乙金鏡式經 (卷1–5, 7) and 太乙統宗寶鑑 (卷1, 6); locked ADR-0001/0002/0003; transcribed 72+72 局 tables, 16-spirit ring, palace geometry; seeded glossary (138 terms), registry, apparatus (5 entries), gap register (15 gaps); proposed min_primary_vectors nian_jia 8 / shi_jia 3; paused on BLK-001 (shi_jia floor). |
+| RUN-0002 | 2026-12-31 | PAUSED_NEEDS_SOURCE → ACTIVE → PAUSED_NEEDS_SOURCE | Resume predicate passed for BLK-001 (25.9 MB PDF + CLEARED); ingested and surveyed the 136-page manuscript; it holds 十精 and 太乙命法 material, no dated 時計 example and no palace-number 陰局 table; shi_jia floor still 0/3; paused on BLK-002. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -36,3 +37,26 @@ Append-only audit trail of every run and deviation memo.
   5. Reply `CLEARED` (or set `active_blocker.cleared: true`).
 - **Alternative:** set `min_primary_vectors.shi_jia` to a lower integer you accept, together with clearance.
 - **Resume predicate:** the file must exist and hold > 0 non-whitespace bytes, and clearance must be given; `CLEARED` alone is never enough (except the explicit integer override above).
+
+## RUN-0002 (2026-12-31) — BLK-001 resume and ingestion
+
+**Gate:** `status == PAUSED_NEEDS_SOURCE`, `active_blocker.kind == primary_vector_floor`.
+- First check (07:33 UTC, commit 8b1b204): **failed**. The file at `drop_in_path` held 2 bytes (`\r\n`), i.e. whitespace-only; the PDF had been blanked by a rename in GitHub's web editor. Zero edits were made.
+- Second check (after re-upload, commit ce99b66): **passed**. File exists, 25,877,564 bytes, SHA-256 `7fb1f7726df3fb6d858e264ca8899194d2db7a8f19e0f20c3a5cb175f6a0acf4`, plus user `CLEARED`. Logged in `sources/registry.yaml` (`drop_in_files`, `SRC-TZ-MS-CNTS`) with the compression and legibility notes. BLK-001 cleared; status set to ACTIVE.
+
+**Ingestion survey.** 136 JPEG page images (~200 ppi), handwritten, user-compressed from ~60 MB. Main text legible; small interlinear notes partly illegible. Content: 卷之十八 十精太乙 (pp. 1-24), 太乙命法 (pp. 25-47, 61-134), calendrical 立成 incl. a 60-year 冬至 table (pp. 47-49), 日計/命法 tables, 五福星盤, and 新增 局 tables 1-72 in branch positions for 命法 (pp. 65-70). 卷之十九下 ends at p. 97. This copy's juan numbering differs from the 二十卷 目錄 of `SRC-TZ-SDG-A`.
+
+**Result for the active gap.** No fully dated 時計 worked example and no 陰局 立成 in palace-number form, so GAP-001 is unchanged (0 of 3) and GAP-003/004 gain no collation witness. 命法, 日計 and 月計 material is outside Tier 1 scope and was not transcribed.
+
+**Transition:** PAUSED_NEEDS_SOURCE → ACTIVE (BLK-001 cleared) → PAUSED_NEEDS_SOURCE (BLK-002, same floor).
+
+### Unblocking Card — BLK-002 (GAP-001, shi_jia primary-vector floor)
+- **Need:** 太乙統宗寶鑑 二十卷 in the arrangement of `SRC-TZ-SDG-A`'s 目錄, where 卷十八 = 明太乙七十二局陽/陰立成術 and 卷十九 includes 明時計以占諸事術; or any witness with fully dated 時計 worked examples.
+- **Steps:**
+  1. Find a copy whose 卷十八 opens with the 七十二局 立成 and whose 卷十九 contains 明時計以占諸事術.
+  2. Export only the pages with dated 時計 examples and 陰局 rows 11, 15, 25, 26, 27, 37, 43, 44, 46, 70, keeping the PDF under 25 MB.
+  3. Name it `BLK-002_shi_jia_worked_examples.pdf` before uploading (do not rename on GitHub).
+  4. Upload to `sources/drop_in/` on branch `reconciler/run-0001`.
+  5. Reply `CLEARED`.
+- **Alternative:** set `min_primary_vectors.shi_jia` to a lower integer, with clearance.
+- **Resume predicate:** file exists with > 0 non-whitespace bytes and clearance; `CLEARED` alone is never enough (except the integer override).

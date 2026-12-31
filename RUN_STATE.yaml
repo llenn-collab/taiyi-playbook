@@ -5,9 +5,9 @@ scope:
   excluded: ["yue_jia", "ri_jia", "ming_fa", "fen_jia", "fu_zhou_ritual", "prose_interpretation", "ui"]
 
 status: "PAUSED_NEEDS_SOURCE"   # ACTIVE | PAUSED_NEEDS_SOURCE | PAUSED_NEEDS_WAIVER | COMPLETE
-last_run_id: "RUN-0001"
-next_run_number: 2
-updated_at: "2026-12-31"   # RUN-0001
+last_run_id: "RUN-0002"
+next_run_number: 3
+updated_at: "2026-12-31"   # RUN-0002
 
 locked_baselines:
   nian_jia:
@@ -26,39 +26,30 @@ serialization:
 
 min_primary_vectors:
   nian_jia: 8      # Proposed RUN-0001: 48 dated primary assertions found (sources/primary_examples_inventory.yaml); floor reachable
-  shi_jia: 3       # Proposed RUN-0001: 0 fully dated + 1 partial example found in open witnesses; floor NOT reachable -> BLK-001
+  shi_jia: 3       # Proposed RUN-0001: 0 fully dated + 1 partial example in open witnesses; RUN-0002 drop-in added 0 -> floor still NOT reachable -> BLK-002
 # A user may override either value with an explicit integer (see active_blocker.resume_predicate).
 
 retry_budget_max: 3
 retry_counts: {}                # no falsified hypotheses yet
 
 active_blocker:                 # Populated when status == PAUSED_NEEDS_SOURCE
-  id: "BLK-001"
+  id: "BLK-002"
   gap_id: "GAP-001"
   kind: "primary_vector_floor"
-  title: "太乙統宗寶鑑 (元 曉山老人), 卷十八 七十二局陽/陰立成 and 卷十九 明時計以占諸事術 — or any edition/witness with fully dated 時計 worked examples"
-  url: "https://www.shidianguji.com/zh/book/CADAL02055529/chapter/1l5eribka3gh6 (catalogue of the open edition; it stops at 卷十三, so 卷十八-十九 must come from another copy, e.g. the ctext.org scanned volumes or a library scan)"
-  passage: "Every dated 時計 example (year, month, day, hour → 陰/陽遁, 局, 太乙宮, 天目, 計神, 主算/客算, 大將/參將), plus the 陰局 立成 rows to collate GAP-003/GAP-004"
+  supersedes: "BLK-001 (resolved RUN-0002: file ingested, but it holds 十精/命法 material and no dated 時計 example)"
+  title: "太乙統宗寶鑑 二十卷, printed edition whose 目錄 matches SRC-TZ-SDG-A: 卷十八 明太乙七十二局陽/陰立成術 and 卷十九 … 明時計以占諸事術 — or any witness with fully dated 時計 worked examples"
+  url: "https://www.shidianguji.com/zh/book/CADAL02055529/chapter/1l5eribka3gh6 (this edition's 目錄 lists the needed juan, but the site shows only 卷首-卷十三; the remaining volumes of the same CADAL scan, or the ctext.org scanned volumes, are the likely route)"
+  passage: "卷十九 dated 時計 examples (年號 + year, month, day, hour → 陰/陽遁, 局, 太乙宮, 天目, 計神, 主算/客算, 大將/參將); 卷十八 陰局 立成 rows 11, 15, 25, 26, 27, 37, 43, 44, 46, 70"
   capture_instructions:
-    - "Open a copy of 太乙統宗寶鑑 二十卷 that includes 卷十八 and 卷十九 (the open 識典古籍 editions stop at 卷十三/卷十六)."
-    - "In 卷十九, find each worked example of 時計 that names a full date (年號 + year, month, day, hour). Photograph or export those pages."
-    - "In 卷十八, export the 陰局 立成 pages (at least the rows for 局 11, 15, 25, 26, 27, 37, 43, 44, 46, 70)."
-    - "Combine the pages into one PDF (images inside a PDF are fine) and save it as sources/drop_in/BLK-001_shi_jia_worked_examples.pdf."
+    - "Find a copy whose 卷十八 is the 七十二局 立成 table and whose 卷十九 contains 明時計以占諸事術 (check the first page of each juan against those titles)."
+    - "Export only the pages with dated 時計 examples and the 陰局 rows listed above, so the PDF stays under GitHub's 25 MB web-upload limit."
+    - "Name the file BLK-002_shi_jia_worked_examples.pdf on your computer before uploading (renaming on GitHub's website can blank the file)."
+    - "On GitHub, open branch reconciler/run-0001, go to sources/drop_in, choose Add file > Upload files, and commit to that branch."
     - "Reply CLEARED (or set active_blocker.cleared: true). Alternatively, set min_primary_vectors.shi_jia to a lower integer you accept, together with clearance."
-  drop_in_path: "sources/drop_in/BLK-001_shi_jia_worked_examples.pdf"  # Must exist AND be non-empty to resume
+  drop_in_path: "sources/drop_in/BLK-002_shi_jia_worked_examples.pdf"  # Must exist AND be non-empty to resume
   resume_predicate: "(file at drop_in_path exists with >0 non-whitespace bytes AND (cleared == true OR user says CLEARED)) OR (user commits an explicit integer override in min_primary_vectors.shi_jia AND clearance)"
   origin_memo_id: null
   cleared: false
-# Expected shape when paused:
-#   id: "BLK-001"
-#   gap_id: "GAP-XXX"
-#   kind: "source_missing" | "primary_vector_floor"
-#   title: "..."
-#   url: "..."
-#   capture_instructions: ["step 1...", "step 2..."]
-#   drop_in_path: "sources/drop_in/..."  # Must exist AND be non-empty to resume
-#   origin_memo_id: null                 # Set when transitioning from AUTHORIZE_SOURCING
-#   cleared: false
 
 active_deviation_memo: null     # Populated when status == PAUSED_NEEDS_WAIVER
 # Expected shape when paused:
@@ -73,7 +64,7 @@ active_deviation_memo: null     # Populated when status == PAUSED_NEEDS_WAIVER
 
 waived_tolerances: []           # Only user-approved waivers live here
 
-exit_gate_metrics:               # as of RUN-0001
+exit_gate_metrics:               # as of RUN-0002 (unchanged from RUN-0001: no spec or vector work this run)
   tier1_formulas_cited_pct: 0      # no NORMATIVE clauses written yet (bootstrap run)
   output_affecting_provisional_or_blocked: 147   # 144 局 rows + 16-spirit table + palace table + 1 blocked source, all PROVISIONAL/BLOCKED
   open_high_severity_gaps: 10      # CORE_STRUCTURAL gaps with status OPEN/BLOCKED (GAP-001,003,004,005,006,007,009,010,012,014)
