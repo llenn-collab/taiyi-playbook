@@ -18,7 +18,7 @@ The kernel output is the `board` object of `ChartState`: `taiyi_palace`, `tianmu
 and `flags` (K8, RUN-0005), `zhu_suan_class`, `ke_suan_class`, `zhu_suan_he`, `ke_suan_he` (K9, RUN-0007), and under `tongzong_dade` only
 `ding_ji_mu`, `ding_suan`, `ding_da_jiang`, `ding_can_jiang` (K11, RUN-0009); under `jinjing_kaiyuan` only
 `zhu_men_ju_jiang_fa` (K12, RUN-0010); `si_guo_gu` (K8.7, RUN-0011); `si_guo_du` (K8.8, RUN-0012).
-Under `scale` = `shi_jia` neither K11 nor K12 is emitted (shi_jia.md S3.1). 門具/將發 under `tongzong_dade` is NOT yet specified (GAP-009) and MUST NOT be emitted by an implementation claiming conformance to this draft.
+Under `scale` = `shi_jia` neither K11 nor K12 is emitted (shi_jia.md S3.1). Under `tongzong_dade` K13 supplies `tai_yi_men_ju`, `zhu_men_ju`, `ke_men_ju` and `jiang_fa` (RUN-0014).
 - provenance: structural decision; see ADR-0001/0002.
 
 ## K1. Ring and palaces
@@ -270,9 +270,32 @@ defines 門具 by gates instead; GAP-009, APP-012).
 `tianmu` carries no 囚, 迫 or 對, `zhu_da_jiang` no 囚, 迫 or 格, and `zhu_can_jiang` no 囚 (將發). It agrees with 112
 of the 125 printed cells.
 
+## K13. Gates complete and generals ready under `tongzong_dade` (`tai_yi_men_ju`, `zhu_men_ju`, `ke_men_ju`, `jiang_fa`)
+
+**K13.1 NORMATIVE.** Under `tongzong_dade` (scale `nian_jia`), place 開門 on a palace P; 休門 and 生門 then fall on the
+next two palaces forward (increasing `ring_index`), following 開乾 休坎 生艮 … ("三門" of P = P and the next two palaces
+in ring order 8, 3, 4, 9, 2, 7, 6, 1). A spirit is under a gate only when it stands on a `zheng_gong`.
+```
+tai_yi_men_ju = palace(tianmu) not in san_men(taiyi_palace)
+zhu_men_ju    = zhu_da_jiang != 5 and taiyi_palace not in san_men(zhu_da_jiang) and palace(tianmu) not in san_men(zhu_da_jiang)
+ke_men_ju     = ke_da_jiang  != 5 and taiyi_palace not in san_men(ke_da_jiang)  and palace(shiji)  not in san_men(ke_da_jiang)
+```
+- source_id: SRC-TZ-SDG-B · juan_passage: 卷之二 明太乙八門所主術 (常以開門加太乙宮，視天目不在開休生三門之下，為太乙開門具也。又以開門加主大將之宮，視太乙、文昌不在開休生三門之下，為主之門具也。又以開門加客大將之宮，視太乙、始擊不在開休生三門之下，為客之門具也; 開門直乾 … 休門直坎 … 生門直艮) · evidence_tier: 2 · confidence: PROVISIONAL
+- corroboration: SRC-TZ-SDG-A 卷之二 (same wording, 不在 in all three sentences); SRC-JJ-WS 卷一 推八門占嵗計法 (李淳風: 常以開門加太乙 … 加主大將 … 加客大將 … 太乙天目在主客三門下者閉塞不通) and 推太公考時法 (吉道謂開休生三門是也，清虗謂門無凶惡之神也，則三門具), both of which read 門具 as the three gates being clear, so 不在 is not a slip.
+- corroboration: SRC-TZ-SDG-B 卷四: every dated chart whose 大將 sits on 中五 is printed 門杜 (大中十二年 主大小將門杜閉塞; 天福五年 客大小將杜塞無門; 元始五年 and 同光元年 八門杜), which K13.1 reproduces (no palace to place 開門).
+- NOTE (INFORMATIVE): "forward" follows 李淳風's 命起開門以次休生門左行 (金鏡 卷一); no dated example prints a 門具 verdict
+  that tests the gate geometry itself (APP-018).
+
+**K13.2 NORMATIVE.** Under `tongzong_dade`, `jiang_fa` lists, sorted by code point, every general (`zhu_da_jiang`, `zhu_can_jiang`, `ke_da_jiang`,
+`ke_can_jiang`) that is not on 中五 and whose `flags` carry no token other than `guan_*`.
+- source_id: SRC-TZ-SDG-B · juan_passage: 卷四 dated charts printing 發 beside a general (寧康十年 主大將三宮發; 乾符四年 主大將在二宮發 … 客參將在八宮發; 建安二十年甲申 主大將在六宮發, its 主大將 sharing a palace with 客參將, i.e. 關) and 杜 beside generals on 中五 · evidence_tier: 2 · confidence: PROVISIONAL
+- corroboration: SRC-JJ-WS 卷一 推太公考時法 (上下無掩擊迫囚 … 格對 … 則三門具五將發); SRC-TZ-SDG-B 卷四 quoting 王希明 on 關 (關之為義，但將相自相忌之事，不忌於人君也).
+- NOTE (INFORMATIVE): the books print 發 only now and then; the four printed cases all satisfy K13.2, but no example shows
+  a general without flags that the books call not 發.
+
 ## K10. Pending (not yet normative)
 
 | Topic | Gap |
 |---|---|
-| 門具/將發 under `tongzong_dade` | GAP-009 |
+| 門具 under `shi_jia` (直使門 placed on Tai-Yi and the generals, 金鏡 卷一 推八門用法) | GAP-009 |
 | 無地 / 無人 (三才) classes | GAP-017 |

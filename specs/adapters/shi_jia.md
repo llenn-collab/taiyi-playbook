@@ -1,9 +1,9 @@
 # Shi Jia Adapter (時家, 時計)
 
 Hourly epoch, 局 numbering and 陰/陽遁 polarity. Turns three Calendrical Port facts (day, double-hour, solar half)
-into `ji_shi_360`, `ji_sixty`, `wu_zi_yuan`, `ju` and `dun`, then calls the kernel.
+into `ji_shi_360`, `ji_sixty`, `wu_zi_yuan`, `ju`, `dun` and `ba_men_shi`, then calls the kernel.
 
-- Spec status: RUN-0013. Clauses below are NORMATIVE unless tagged INFORMATIVE; all are `PROVISIONAL` (GAP-014).
+- Spec status: RUN-0014 (S5 added). Clauses below are NORMATIVE unless tagged INFORMATIVE; all are `PROVISIONAL` (GAP-014).
 - Base witness SRC-JJ-WS (ADR-0002); boundary default ADR-0007.
 - Both lineage profiles use the same 時計 rules: 統宗 卷一 求時計入太乙紀元局法 restates 金鏡 卷一 推冬至太乙加時變行,
   and the 金鏡's own worked example fits it. `lineage_profile` changes no `shi_jia` output in this draft.
@@ -36,6 +36,9 @@ ju         = (ji_shi_360 mod 72) + 1                                    # 局 1-
 - source_id: SRC-TZ-SDG-A · juan_passage: 卷一 求時計入太乙紀元局法 (以周紀法三百六十去之 … 以紀法六十約而一，所得爲紀數 … 以元法七十二約之，爲元數 … 命起第一局，即得時計入局所在) · evidence_tier: 2 · confidence: PROVISIONAL
 - corroboration: SRC-JJ-WS 卷一 推太公考時法, worked example: 庚申日 寅時 → 入第六紀壬子元二十七局. With d = 56, b = 2:
   674 mod 360 = 314; 紀 = 5 + 1 = 6; 元 = 4 → 壬子; 局 = 26 + 1 = 27. All three printed values agree.
+- corroboration: SRC-JJ-WS 卷一 推求陽遁/隂遁太乙直使法: at 夜半甲子 of the paired days (甲子甲午 → 一紀, 己巳己亥 → 二紀,
+  甲辰甲戌 → 三紀, 己卯己酉 → 四紀, 甲申甲寅 → 五紀, 己丑己未 → 六紀) the text prints Tai-Yi, 天目 and 計神 for both polarities;
+  S1.1 puts each pair in the stated 紀 and the kernel board gives all 36 printed values (V-SJ-0006–0017).
 - NOTE (INFORMATIVE): the witnesses count 積日 from the 上元甲子 day, so (積日 − 1) mod 60 is the day's sexagenary
   index; 12 × 60 = 720 is a multiple of 360, so the reduced form above equals the witnesses' full count mod 360.
 
@@ -64,10 +67,23 @@ and no witness found so far ties the K12 鈐 table to 時計.
 - NOTE (INFORMATIVE): K4's 計神 equals the witnesses' 時實 mod 12 counted from 寅 (陽遁) or 申 (陰遁), because 72 is a
   multiple of 12 (金鏡 卷一 推隂陽二遁時計計神法). The worked example's 午 is reproduced: 8 − 26 mod 12 = 6.
 
+## S5. Hourly duty gate (`ba_men_shi`, 時計 直使門)
+
+**S5.1 NORMATIVE.**
+```
+k = floor((ji_shi_360 mod 120) / 30)                 # 30 double-hours per gate, four gates per polarity
+ba_men_shi = [kai_men, sheng_men, jing1_men, xiu_men][k]   if dun = yang_dun   # 開 生 驚 休
+           = [du_men, si_men, shang_men, jing3_men][k]     if dun = yin_dun    # 杜 死 傷 景
+```
+- source_id: SRC-JJ-WS · juan_passage: 卷一 推八門用法 (張良云陽遁冬至甲日夜半甲子以後開門直使，丙日日中甲午以後生門直使，己日夜半甲子以後驚門直使，辛日日中甲午以後休門直使，三十時移門；隂遁夏至甲日夜半甲子以後杜門直使 … 死門 … 傷門 … 景門 … 陽遁四門開生驚休，隂遁四門杜死傷景) · evidence_tier: 1 · confidence: PROVISIONAL
+- corroboration: SRC-JJ-WS 卷一 推冬至加時所直門法 (置天正時實以二百四十去之，不盡以一百二十去之，不盡以三十約之為門數，命起開門以次而行) and 推夏至加時所直門法 (以一百二十去之 … 以三十約之為門數).
+- NOTE (INFORMATIVE): 甲 days are the days with `day_sexagenary_index` ≡ 0 (mod 10), so 張良's day-and-hour table and 王希明's
+  時實 mod 120 give the same gate; 王希明's remark 不拘其甲丙己辛日 says the count, not the weekday, decides.
+
 ## S4. Candidate rules (not yet normative)
 
 | Candidate | Witness | Gap |
 |---|---|---|
 | 時計 合神 = the 六合 partner of the day branch (example: 庚申日 → 巳) | SRC-JJ-WS 卷一 推太公考時法 (one example only) | GAP-006 |
 | Mean-冬至 instants from the witnesses' own constants in place of the Port's true 冬至 | SRC-JJ-WS 卷一 推時計差法 (OCR garbled); SRC-TZ-SDG-A 卷一 歲實 3,835,046.25 / 10,500 | GAP-006 |
-| 時計 八門 (推冬至/夏至加時所直門法) | SRC-JJ-WS 卷一 | GAP-006 |
+| 時計 門具: 直使門 placed on Tai-Yi and the generals (常以直門加太乙及主客大將) | SRC-JJ-WS 卷一 推八門用法 | GAP-009 |

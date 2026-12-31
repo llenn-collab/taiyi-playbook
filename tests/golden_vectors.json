@@ -1,6 +1,6 @@
 {
   "description": "Conformance vectors and invariants for the Tai-Yi Tier-1 playbook. Expected values are tagged expected_origin in {primary_text, hand_derivation, oracle}; none comes from agent code. chart_id is a content address (sha256 of RFC 8785 JCS of {boundary_params, inputs, lineage_profile}), not a tradition-expected value.",
-  "spec_draft": "RUN-0013",
+  "spec_draft": "RUN-0014",
   "expected_path_syntax": "JSON Pointer (RFC 6901) into ChartState",
   "match_semantics": "Default: the value at the pointer equals value. match = contains: the array at the pointer contains every element of value (the witness names a subset of the flags).",
   "vectors": [
@@ -2913,6 +2913,14 @@
           "value": 5,
           "expected_origin": "hand_derivation",
           "origin_ref": "K11.2 with K7.2: 3 x 5 mod 10"
+        },
+        "/board/jiang_fa": {
+          "value": [
+            "zhu_da_jiang"
+          ],
+          "match": "contains",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-B 卷四 釋提挾: 晋孝武帝寧康十年乙酉 … 主大將三宫，發"
         }
       }
     },
@@ -3190,6 +3198,15 @@
           "value": 1,
           "expected_origin": "hand_derivation",
           "origin_ref": "K11.2 with K7.2: 3 x 7 mod 10"
+        },
+        "/board/jiang_fa": {
+          "value": [
+            "ke_can_jiang",
+            "zhu_da_jiang"
+          ],
+          "match": "contains",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-B 卷四 釋四郭固: 唐僖宗乾符四年丁酉 … 主大將在二宫，發 … 參將在八宫，發"
         }
       }
     },
@@ -3315,6 +3332,11 @@
           "value": 5,
           "expected_origin": "hand_derivation",
           "origin_ref": "K11.2 with K7.2: 3 x 5 mod 10"
+        },
+        "/board/ke_men_ju": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-B 卷四 釋迫: 漢平帝元始五年乙丑 … 客筭得一十五，八門杜"
         }
       }
     },
@@ -3432,6 +3454,11 @@
           "value": 8,
           "expected_origin": "hand_derivation",
           "origin_ref": "K11.2 with K7.2: 3 x 6 mod 10"
+        },
+        "/board/zhu_men_ju": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-B 卷四 釋格: 唐宣宗大中十二年戊寅 … 主筭得三十五，主大小將門杜閉塞"
         }
       }
     },
@@ -4433,6 +4460,11 @@
           "value": 2,
           "expected_origin": "hand_derivation",
           "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
+        },
+        "/board/zhu_men_ju": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-B 卷四 釋擊: 後唐莊宗同光元年癸未 … 主筭得二十五，八門杜"
         }
       }
     },
@@ -4530,6 +4562,11 @@
           "value": 5,
           "expected_origin": "hand_derivation",
           "origin_ref": "K11.2 with K7.2: 3 x 5 mod 10"
+        },
+        "/board/ke_men_ju": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-B 卷四 釋對: 天福五年庚子 … 客筭得二十五，客大小將杜塞無門"
         }
       }
     },
@@ -4896,6 +4933,14 @@
           "value": true,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜 (太元九年): 文昌在大威 (二宮) … 客大將在二宫"
+        },
+        "/board/jiang_fa": {
+          "value": [
+            "zhu_da_jiang"
+          ],
+          "match": "contains",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-B 卷四 釋四郭杜: 建安二十年甲申 … 主大將在六宫，發"
         }
       }
     },
@@ -5001,6 +5046,11 @@
           "value": "wu_tian",
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.1 applied to the printed 客筭 4"
+        },
+        "/ba_men_shi": {
+          "value": "shang_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S5.1: (314 mod 120) / 30 = 2 -> 傷門"
         }
       }
     },
@@ -5106,6 +5156,11 @@
           "value": "gu_yin",
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.1 applied to the printed 客筭 40"
+        },
+        "/ba_men_shi": {
+          "value": "kai_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S5.1: (240 mod 120) / 30 = 0 -> 開門"
         }
       }
     },
@@ -5211,6 +5266,11 @@
           "value": "za_chong_yin",
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.1 applied to the printed 客筭 28"
+        },
+        "/ba_men_shi": {
+          "value": "sheng_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S5.1: (34 mod 120) / 30 = 1 -> 生門"
         }
       }
     },
@@ -5316,6 +5376,11 @@
           "value": "dan_yang",
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.1 applied to the printed 客筭 10"
+        },
+        "/ba_men_shi": {
+          "value": "si_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S5.1: (34 mod 120) / 30 = 1 -> 死門"
         }
       }
     },
@@ -5421,6 +5486,731 @@
           "value": "xia_he",
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.1 applied to the printed 客筭 16"
+        },
+        "/ba_men_shi": {
+          "value": "shang_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S5.1: (74 mod 120) / 30 = 2 -> 傷門"
+        }
+      }
+    },
+    {
+      "vector_id": "V-SJ-0006",
+      "scale": "shi_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "xia_zhi_basis": "named"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 0,
+          "shi_branch_index": 0,
+          "solar_half": "after_dong_zhi"
+        }
+      },
+      "inputs_note": "金鏡 推求陽遁太乙直使法: 乾一紀 at 夜半甲子 of the 二甲仲辰 (甲子、甲午) days; the witness names the polarity (冬至起乾), day and hour but no year. Day 甲子 is used; its pair gives the same output (S1.1, period 30 days).",
+      "chart_id": "sha256:e467a3d4551bbb533bea70965c2245e0b705bf692c08caeb493f1d7fd56e32da",
+      "expected": {
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾一紀二甲仲辰夜半甲子太乙在一宫武徳為天目計神寅"
+        },
+        "/dun": {
+          "value": "yang_dun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾一紀二甲仲辰夜半甲子太乙在一宫武徳為天目計神寅"
+        },
+        "/ji_shi_360": {
+          "value": 0,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: (12 x 0 + 0) mod 360 = 0"
+        },
+        "/ju": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: 0 mod 72 = 0; ju = 1"
+        },
+        "/board/taiyi_palace": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾一紀二甲仲辰夜半甲子太乙在一宫武徳為天目計神寅"
+        },
+        "/board/tianmu": {
+          "value": "wu_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾一紀二甲仲辰夜半甲子太乙在一宫武徳為天目計神寅"
+        },
+        "/board/jishen": {
+          "value": "yin_branch",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾一紀二甲仲辰夜半甲子太乙在一宫武徳為天目計神寅"
+        },
+        "/ba_men_shi": {
+          "value": "kai_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S5.1: (0 mod 120) / 30 = 0 -> 開門"
+        }
+      }
+    },
+    {
+      "vector_id": "V-SJ-0007",
+      "scale": "shi_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "xia_zhi_basis": "named"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 5,
+          "shi_branch_index": 0,
+          "solar_half": "after_dong_zhi"
+        }
+      },
+      "inputs_note": "金鏡 推求陽遁太乙直使法: 乾二紀 at 夜半甲子 of the 二巳孟辰 (己巳、己亥) days; the witness names the polarity (冬至起乾), day and hour but no year. Day 己巳 is used; its pair gives the same output (S1.1, period 30 days).",
+      "chart_id": "sha256:8b325241a11dbad73946c5913cdb2e759f3f82c763587a30db2a35e30b9cd5d9",
+      "expected": {
+        "/ji_sixty": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾二紀二巳孟辰夜半甲子太乙在六宫地主為天目計神寅"
+        },
+        "/dun": {
+          "value": "yang_dun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾二紀二巳孟辰夜半甲子太乙在六宫地主為天目計神寅"
+        },
+        "/ji_shi_360": {
+          "value": 60,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: (12 x 5 + 0) mod 360 = 60"
+        },
+        "/ju": {
+          "value": 61,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: 60 mod 72 = 60; ju = 61"
+        },
+        "/board/taiyi_palace": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾二紀二巳孟辰夜半甲子太乙在六宫地主為天目計神寅"
+        },
+        "/board/tianmu": {
+          "value": "di_zhu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾二紀二巳孟辰夜半甲子太乙在六宫地主為天目計神寅"
+        },
+        "/board/jishen": {
+          "value": "yin_branch",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾二紀二巳孟辰夜半甲子太乙在六宫地主為天目計神寅"
+        },
+        "/ba_men_shi": {
+          "value": "jing1_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S5.1: (60 mod 120) / 30 = 2 -> 驚門"
+        }
+      }
+    },
+    {
+      "vector_id": "V-SJ-0008",
+      "scale": "shi_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "xia_zhi_basis": "named"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 40,
+          "shi_branch_index": 0,
+          "solar_half": "after_dong_zhi"
+        }
+      },
+      "inputs_note": "金鏡 推求陽遁太乙直使法: 乾三紀 at 夜半甲子 of the 二甲季辰 (甲辰、甲戌) days; the witness names the polarity (冬至起乾), day and hour but no year. Day 甲辰 is used; its pair gives the same output (S1.1, period 30 days).",
+      "chart_id": "sha256:2c43c97e452298c5c66fa5061d34eb80db9eba2a38dd57043381324a70147326",
+      "expected": {
+        "/ji_sixty": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾三紀二甲季辰夜半甲子太乙在一宫大炅為天目計神寅"
+        },
+        "/dun": {
+          "value": "yang_dun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾三紀二甲季辰夜半甲子太乙在一宫大炅為天目計神寅"
+        },
+        "/ji_shi_360": {
+          "value": 120,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: (12 x 40 + 0) mod 360 = 120"
+        },
+        "/ju": {
+          "value": 49,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: 120 mod 72 = 48; ju = 49"
+        },
+        "/board/taiyi_palace": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾三紀二甲季辰夜半甲子太乙在一宫大炅為天目計神寅"
+        },
+        "/board/tianmu": {
+          "value": "da_jiong",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾三紀二甲季辰夜半甲子太乙在一宫大炅為天目計神寅"
+        },
+        "/board/jishen": {
+          "value": "yin_branch",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾三紀二甲季辰夜半甲子太乙在一宫大炅為天目計神寅"
+        },
+        "/ba_men_shi": {
+          "value": "kai_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S5.1: (120 mod 120) / 30 = 0 -> 開門"
+        }
+      }
+    },
+    {
+      "vector_id": "V-SJ-0009",
+      "scale": "shi_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "xia_zhi_basis": "named"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 15,
+          "shi_branch_index": 0,
+          "solar_half": "after_dong_zhi"
+        }
+      },
+      "inputs_note": "金鏡 推求陽遁太乙直使法: 乾四紀 at 夜半甲子 of the 二己仲辰 (己卯、己酉) days; the witness names the polarity (冬至起乾), day and hour but no year. Day 己卯 is used; its pair gives the same output (S1.1, period 30 days).",
+      "chart_id": "sha256:7f8fca08ba4812e694ec1c802af920ef1076733af2d1f68b8059b3dfc34e652b",
+      "expected": {
+        "/ji_sixty": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾四紀二己仲辰夜半甲子太乙在六宫武徳為天目計神寅"
+        },
+        "/dun": {
+          "value": "yang_dun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾四紀二己仲辰夜半甲子太乙在六宫武徳為天目計神寅"
+        },
+        "/ji_shi_360": {
+          "value": 180,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: (12 x 15 + 0) mod 360 = 180"
+        },
+        "/ju": {
+          "value": 37,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: 180 mod 72 = 36; ju = 37"
+        },
+        "/board/taiyi_palace": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾四紀二己仲辰夜半甲子太乙在六宫武徳為天目計神寅"
+        },
+        "/board/tianmu": {
+          "value": "wu_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾四紀二己仲辰夜半甲子太乙在六宫武徳為天目計神寅"
+        },
+        "/board/jishen": {
+          "value": "yin_branch",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾四紀二己仲辰夜半甲子太乙在六宫武徳為天目計神寅"
+        },
+        "/ba_men_shi": {
+          "value": "jing1_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S5.1: (180 mod 120) / 30 = 2 -> 驚門"
+        }
+      }
+    },
+    {
+      "vector_id": "V-SJ-0010",
+      "scale": "shi_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "xia_zhi_basis": "named"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 20,
+          "shi_branch_index": 0,
+          "solar_half": "after_dong_zhi"
+        }
+      },
+      "inputs_note": "金鏡 推求陽遁太乙直使法: 乾五紀 at 夜半甲子 of the 二甲孟辰 (甲申、甲寅) days; the witness names the polarity (冬至起乾), day and hour but no year. Day 甲申 is used; its pair gives the same output (S1.1, period 30 days).",
+      "chart_id": "sha256:c6c32991b9963252d22dd0c2ebae5b6906529c38e7abbccb6ec46e5e8ec3733a",
+      "expected": {
+        "/ji_sixty": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾五紀二甲孟辰夜半甲子太乙在一宫地主為天目計神寅"
+        },
+        "/dun": {
+          "value": "yang_dun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾五紀二甲孟辰夜半甲子太乙在一宫地主為天目計神寅"
+        },
+        "/ji_shi_360": {
+          "value": 240,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: (12 x 20 + 0) mod 360 = 240"
+        },
+        "/ju": {
+          "value": 25,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: 240 mod 72 = 24; ju = 25"
+        },
+        "/board/taiyi_palace": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾五紀二甲孟辰夜半甲子太乙在一宫地主為天目計神寅"
+        },
+        "/board/tianmu": {
+          "value": "di_zhu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾五紀二甲孟辰夜半甲子太乙在一宫地主為天目計神寅"
+        },
+        "/board/jishen": {
+          "value": "yin_branch",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾五紀二甲孟辰夜半甲子太乙在一宫地主為天目計神寅"
+        },
+        "/ba_men_shi": {
+          "value": "kai_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S5.1: (240 mod 120) / 30 = 0 -> 開門"
+        }
+      }
+    },
+    {
+      "vector_id": "V-SJ-0011",
+      "scale": "shi_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "xia_zhi_basis": "named"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 25,
+          "shi_branch_index": 0,
+          "solar_half": "after_dong_zhi"
+        }
+      },
+      "inputs_note": "金鏡 推求陽遁太乙直使法: 乾六紀 at 夜半甲子 of the 二巳季辰 (己丑、己未) days; the witness names the polarity (冬至起乾), day and hour but no year. Day 己丑 is used; its pair gives the same output (S1.1, period 30 days).",
+      "chart_id": "sha256:767d326c530a7885c95db042b0ac99e5f2ebf4ffec732ce3da428ea9deb02d63",
+      "expected": {
+        "/ji_sixty": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾六紀二巳季辰夜半甲子太乙在六宫大炅為天目計神寅"
+        },
+        "/dun": {
+          "value": "yang_dun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾六紀二巳季辰夜半甲子太乙在六宫大炅為天目計神寅"
+        },
+        "/ji_shi_360": {
+          "value": 300,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: (12 x 25 + 0) mod 360 = 300"
+        },
+        "/ju": {
+          "value": 13,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: 300 mod 72 = 12; ju = 13"
+        },
+        "/board/taiyi_palace": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾六紀二巳季辰夜半甲子太乙在六宫大炅為天目計神寅"
+        },
+        "/board/tianmu": {
+          "value": "da_jiong",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾六紀二巳季辰夜半甲子太乙在六宫大炅為天目計神寅"
+        },
+        "/board/jishen": {
+          "value": "yin_branch",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推求陽遁太乙直使法 (Page 870–871): 乾六紀二巳季辰夜半甲子太乙在六宫大炅為天目計神寅"
+        },
+        "/ba_men_shi": {
+          "value": "jing1_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S5.1: (300 mod 120) / 30 = 2 -> 驚門"
+        }
+      }
+    },
+    {
+      "vector_id": "V-SJ-0012",
+      "scale": "shi_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "xia_zhi_basis": "named"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 0,
+          "shi_branch_index": 0,
+          "solar_half": "after_xia_zhi"
+        }
+      },
+      "inputs_note": "金鏡 求隂遁太乙直使之法: 巽一紀 at 夜半甲子 of the 二甲仲辰 (甲子、甲午) days; the witness names the polarity (夏至起巽), day and hour but no year. Day 甲子 is used; its pair gives the same output (S1.1, period 30 days).",
+      "chart_id": "sha256:716247f342c94f5a478f6af07abc39ebcc836dfedf656b0cab782a8415cd17c7",
+      "expected": {
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽一紀二甲仲辰夜半甲子太乙在九宫吕申為天目計神申"
+        },
+        "/dun": {
+          "value": "yin_dun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽一紀二甲仲辰夜半甲子太乙在九宫吕申為天目計神申"
+        },
+        "/ji_shi_360": {
+          "value": 0,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: (12 x 0 + 0) mod 360 = 0"
+        },
+        "/ju": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: 0 mod 72 = 0; ju = 1"
+        },
+        "/board/taiyi_palace": {
+          "value": 9,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽一紀二甲仲辰夜半甲子太乙在九宫吕申為天目計神申"
+        },
+        "/board/tianmu": {
+          "value": "lu_shen",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽一紀二甲仲辰夜半甲子太乙在九宫吕申為天目計神申"
+        },
+        "/board/jishen": {
+          "value": "shen",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽一紀二甲仲辰夜半甲子太乙在九宫吕申為天目計神申"
+        },
+        "/ba_men_shi": {
+          "value": "du_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S5.1: (0 mod 120) / 30 = 0 -> 杜門"
+        }
+      }
+    },
+    {
+      "vector_id": "V-SJ-0013",
+      "scale": "shi_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "xia_zhi_basis": "named"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 5,
+          "shi_branch_index": 0,
+          "solar_half": "after_xia_zhi"
+        }
+      },
+      "inputs_note": "金鏡 求隂遁太乙直使之法: 巽二紀 at 夜半甲子 of the 二巳孟辰 (己巳、己亥) days; the witness names the polarity (夏至起巽), day and hour but no year. Day 己巳 is used; its pair gives the same output (S1.1, period 30 days).",
+      "chart_id": "sha256:dd0f8af1818121c18b8a1265f410feb3c11b098820c617cdecad6716345d44f3",
+      "expected": {
+        "/ji_sixty": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽二紀二巳孟辰夜半甲子太乙在四宫大威為天目計神申"
+        },
+        "/dun": {
+          "value": "yin_dun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽二紀二巳孟辰夜半甲子太乙在四宫大威為天目計神申"
+        },
+        "/ji_shi_360": {
+          "value": 60,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: (12 x 5 + 0) mod 360 = 60"
+        },
+        "/ju": {
+          "value": 61,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: 60 mod 72 = 60; ju = 61"
+        },
+        "/board/taiyi_palace": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽二紀二巳孟辰夜半甲子太乙在四宫大威為天目計神申"
+        },
+        "/board/tianmu": {
+          "value": "da_wei",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽二紀二巳孟辰夜半甲子太乙在四宫大威為天目計神申"
+        },
+        "/board/jishen": {
+          "value": "shen",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽二紀二巳孟辰夜半甲子太乙在四宫大威為天目計神申"
+        },
+        "/ba_men_shi": {
+          "value": "shang_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S5.1: (60 mod 120) / 30 = 2 -> 傷門"
+        }
+      }
+    },
+    {
+      "vector_id": "V-SJ-0014",
+      "scale": "shi_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "xia_zhi_basis": "named"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 40,
+          "shi_branch_index": 0,
+          "solar_half": "after_xia_zhi"
+        }
+      },
+      "inputs_note": "金鏡 求隂遁太乙直使之法: 巽三紀 at 夜半甲子 of the 二甲季辰 (甲辰、甲戌) days; the witness names the polarity (夏至起巽), day and hour but no year. Day 甲辰 is used; its pair gives the same output (S1.1, period 30 days).",
+      "chart_id": "sha256:eaa96cb7f7682279993ea36aeb919375a3d2cc40a77945ae1a87101dab58deb2",
+      "expected": {
+        "/ji_sixty": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽三紀二甲季辰夜半甲子太乙在九宫隂徳為天目計神申"
+        },
+        "/dun": {
+          "value": "yin_dun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽三紀二甲季辰夜半甲子太乙在九宫隂徳為天目計神申"
+        },
+        "/ji_shi_360": {
+          "value": 120,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: (12 x 40 + 0) mod 360 = 120"
+        },
+        "/ju": {
+          "value": 49,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: 120 mod 72 = 48; ju = 49"
+        },
+        "/board/taiyi_palace": {
+          "value": 9,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽三紀二甲季辰夜半甲子太乙在九宫隂徳為天目計神申"
+        },
+        "/board/tianmu": {
+          "value": "yin_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽三紀二甲季辰夜半甲子太乙在九宫隂徳為天目計神申"
+        },
+        "/board/jishen": {
+          "value": "shen",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽三紀二甲季辰夜半甲子太乙在九宫隂徳為天目計神申"
+        },
+        "/ba_men_shi": {
+          "value": "du_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S5.1: (120 mod 120) / 30 = 0 -> 杜門"
+        }
+      }
+    },
+    {
+      "vector_id": "V-SJ-0015",
+      "scale": "shi_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "xia_zhi_basis": "named"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 15,
+          "shi_branch_index": 0,
+          "solar_half": "after_xia_zhi"
+        }
+      },
+      "inputs_note": "金鏡 求隂遁太乙直使之法: 巽四紀 at 夜半甲子 of the 二己仲辰 (己卯、己酉) days; the witness names the polarity (夏至起巽), day and hour but no year. Day 己卯 is used; its pair gives the same output (S1.1, period 30 days).",
+      "chart_id": "sha256:11df02d31d049ee0d8da2ae64d19e672edba777bb712e3c34b4ce654072dad39",
+      "expected": {
+        "/ji_sixty": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽四紀二己仲辰夜半甲子太乙在四宫吕申為天目計神申"
+        },
+        "/dun": {
+          "value": "yin_dun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽四紀二己仲辰夜半甲子太乙在四宫吕申為天目計神申"
+        },
+        "/ji_shi_360": {
+          "value": 180,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: (12 x 15 + 0) mod 360 = 180"
+        },
+        "/ju": {
+          "value": 37,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: 180 mod 72 = 36; ju = 37"
+        },
+        "/board/taiyi_palace": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽四紀二己仲辰夜半甲子太乙在四宫吕申為天目計神申"
+        },
+        "/board/tianmu": {
+          "value": "lu_shen",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽四紀二己仲辰夜半甲子太乙在四宫吕申為天目計神申"
+        },
+        "/board/jishen": {
+          "value": "shen",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽四紀二己仲辰夜半甲子太乙在四宫吕申為天目計神申"
+        },
+        "/ba_men_shi": {
+          "value": "shang_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S5.1: (180 mod 120) / 30 = 2 -> 傷門"
+        }
+      }
+    },
+    {
+      "vector_id": "V-SJ-0016",
+      "scale": "shi_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "xia_zhi_basis": "named"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 20,
+          "shi_branch_index": 0,
+          "solar_half": "after_xia_zhi"
+        }
+      },
+      "inputs_note": "金鏡 求隂遁太乙直使之法: 巽五紀 at 夜半甲子 of the 二甲孟辰 (甲申、甲寅) days; the witness names the polarity (夏至起巽), day and hour but no year. Day 甲申 is used; its pair gives the same output (S1.1, period 30 days).",
+      "chart_id": "sha256:165ec84222686fb9eaf15bfd2d84ba29e7abac714ec60f6b1bce109a21431226",
+      "expected": {
+        "/ji_sixty": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽五紀二甲孟辰夜半甲子太乙在九宫大威為天目計神申"
+        },
+        "/dun": {
+          "value": "yin_dun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽五紀二甲孟辰夜半甲子太乙在九宫大威為天目計神申"
+        },
+        "/ji_shi_360": {
+          "value": 240,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: (12 x 20 + 0) mod 360 = 240"
+        },
+        "/ju": {
+          "value": 25,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: 240 mod 72 = 24; ju = 25"
+        },
+        "/board/taiyi_palace": {
+          "value": 9,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽五紀二甲孟辰夜半甲子太乙在九宫大威為天目計神申"
+        },
+        "/board/tianmu": {
+          "value": "da_wei",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽五紀二甲孟辰夜半甲子太乙在九宫大威為天目計神申"
+        },
+        "/board/jishen": {
+          "value": "shen",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽五紀二甲孟辰夜半甲子太乙在九宫大威為天目計神申"
+        },
+        "/ba_men_shi": {
+          "value": "du_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S5.1: (240 mod 120) / 30 = 0 -> 杜門"
+        }
+      }
+    },
+    {
+      "vector_id": "V-SJ-0017",
+      "scale": "shi_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "xia_zhi_basis": "named"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 25,
+          "shi_branch_index": 0,
+          "solar_half": "after_xia_zhi"
+        }
+      },
+      "inputs_note": "金鏡 求隂遁太乙直使之法: 巽六紀 at 夜半甲子 of the 二巳季辰 (己丑、己未) days; the witness names the polarity (夏至起巽), day and hour but no year. Day 己丑 is used; its pair gives the same output (S1.1, period 30 days).",
+      "chart_id": "sha256:5d9a4238eb7c8a8965d0e2e5d9dbaf0a19117ccd383d429594e90a993be5cdc9",
+      "expected": {
+        "/ji_sixty": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽六紀二巳季辰夜半甲子太乙在四宫隂徳為天目計神申"
+        },
+        "/dun": {
+          "value": "yin_dun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽六紀二巳季辰夜半甲子太乙在四宫隂徳為天目計神申"
+        },
+        "/ji_shi_360": {
+          "value": 300,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: (12 x 25 + 0) mod 360 = 300"
+        },
+        "/ju": {
+          "value": 13,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: 300 mod 72 = 12; ju = 13"
+        },
+        "/board/taiyi_palace": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽六紀二巳季辰夜半甲子太乙在四宫隂徳為天目計神申"
+        },
+        "/board/tianmu": {
+          "value": "yin_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽六紀二巳季辰夜半甲子太乙在四宫隂徳為天目計神申"
+        },
+        "/board/jishen": {
+          "value": "shen",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 求隂遁太乙直使之法 (Page 870–871): 巽六紀二巳季辰夜半甲子太乙在四宫隂徳為天目計神申"
+        },
+        "/ba_men_shi": {
+          "value": "shang_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S5.1: (300 mod 120) / 30 = 2 -> 傷門"
         }
       }
     }
@@ -5603,6 +6393,23 @@
       "rule_refs": [
         "S0.1",
         "S2.2"
+      ]
+    },
+    {
+      "id": "INV-21",
+      "scope": "core_kernel",
+      "statement": "Under K13 over the 144 boards: a side whose 大將 is on 中五 is never 門具, jiang_fa never lists a general on 中五 and is sorted, and tai_yi_men_ju is true on exactly 110 boards (regression count).",
+      "rule_refs": [
+        "K13.1",
+        "K13.2"
+      ]
+    },
+    {
+      "id": "INV-22",
+      "scope": "shi_jia",
+      "statement": "ba_men_shi repeats every 120 double-hours, holds each gate for 30, and runs 開 生 驚 休 in 陽遁 and 杜 死 傷 景 in 陰遁 from ji_shi_360 ≡ 0 (mod 120).",
+      "rule_refs": [
+        "S5.1"
       ]
     }
   ]

@@ -320,3 +320,8 @@ terms:
   - {id: ping_qi, zh: 平氣, pinyin: píng qì, en: "xia_zhi_basis value: 冬至 + half the 冬至-to-冬至 interval (default)", kind: calendrical}
   - {id: ding_qi, zh: 定氣, pinyin: dìng qì, en: "xia_zhi_basis value: the true 夏至 instant", kind: calendrical}
   - {id: named, zh: 文中所名, pinyin: wén zhōng suǒ míng, en: "xia_zhi_basis value: the witness names the polarity", kind: calendrical}
+  - {id: ba_men_shi, zh: 時計直使門, pinyin: shí jì zhí shǐ mén, en: "hourly duty gate (shi_jia S5.1)", kind: field}
+  - {id: tai_yi_men_ju, zh: 太乙門具, pinyin: tài yǐ mén jù, en: "Tai-Yi's three gates clear of 天目 (K13.1, tongzong_dade only)", kind: field}
+  - {id: zhu_men_ju, zh: 主門具, pinyin: zhǔ mén jù, en: "host's three gates clear of Tai-Yi and 文昌 (K13.1, tongzong_dade only)", kind: field}
+  - {id: ke_men_ju, zh: 客門具, pinyin: kè mén jù, en: "guest's three gates clear of Tai-Yi and 始擊 (K13.1, tongzong_dade only)", kind: field}
+  - {id: resolution_run14, zh: 十四輪結論, pinyin: shí sì lún jié lùn, en: "apparatus field: how RUN-0014 settled the entry", kind: apparatus}

@@ -18,6 +18,7 @@ Append-only audit trail of every run and deviation memo.
 | RUN-0012 | 2026-12-31 | ACTIVE → ACTIVE (part 1) | Solstice default kept by the user. 四郭杜 K8.8 on a wider reading fitting all 3 dated examples (APP-013); INV-18. Oracle search: kintaiyi (MIT, Python) is the only open calculator found; running it waits on the user's yes to download it. 69/69 vectors, 18/18 invariants. |
 | RUN-0012 (part 2) | 2026-12-31 | ACTIVE → ACTIVE | kintaiyi 0.2.3 run on the user's yes: 786/820 (96%) agreement on book-anchored fields of the vector charts; 144 boards checked; 34 disagreements traced to 5 oracle defects, each contradicted by the books; year-boundary variant (lunar new year) and count-1 general logged as hypotheses (APP-015/016). GAP-015 closed. No spec change; 0 oracle-only vectors. |
 | RUN-0013 | 2026-12-31 | ACTIVE → ACTIVE | Hourly (時計) rules written: Port facts, 積時/紀/元/局, polarity with 平氣 夏至 default (shi_jia.md S0–S3, ADR-0007). 金鏡 worked example (庚申日 寅時 陰遁二十七局) reproduced in every printed value; V-SJ-0001–0005 added; coverage 43/43; INV-19/20. kintaiyi cross-check: 統宗-mode 局 382/382; its 金鏡-mode count and early polarity switch contradicted by the books. APP-017. |
+| RUN-0014 | 2026-12-31 | ACTIVE → ACTIVE | 統宗 門具/將發 written (K13; all 4 printed 發 and 4 printed 杜 reproduced; APP-018). Hourly duty gate written (S5.1, 金鏡 推八門用法). 金鏡 直使法 紀 starts give 12 more hourly book charts (V-SJ-0006–0017), all reproduced; GAP-007 and GAP-009 closed. 86/86 vectors, 22/22 invariants. Remaining work estimated at 3 runs (RUN_STATE remaining_to_exit). |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -341,3 +342,18 @@ except its known zero-count and 局30 defects and its 陰遁 計神. Its 金鏡 
 example) and it turns the polarity about 7½ days before each solstice (contradicted by both books). 0 oracle-only vectors.
 
 **Gaps:** GAP-006 narrowed (open: mean 冬至, 時計 合神 and 八門); GAP-001 note. 74/74 vectors, 20/20 invariants.
+
+## RUN-0014 (2026-12-31) — 統宗 門具/將發, hourly duty gate
+
+**Trigger:** Tanish, 2026-12-31 12:07 UTC, "Start Run 14. how many more runs are left for project completion?"
+
+**Books:** 統宗 卷之二 明太乙八門所主術 (both online editions read 不在): 開門 on Tai-Yi's or a 大將's palace, 門具 when the
+eye (and Tai-Yi) are not under 開, 休, 生. 金鏡 卷一 confirms the reading twice (李淳風: 天目在主客三門下者閉塞不通; 太公考時法:
+三門具 = 開休生 clear). 統宗 卷四 prints 發 beside four generals and 杜 beside four charts whose 大將 is on 中五; K13 fits all.
+金鏡 卷一 推八門用法 gives the hourly duty gate (four gates per polarity, 30 double-hours each) → S5.1. 金鏡 卷一 求陽遁/隂遁太乙直使法
+prints Tai-Yi, 天目 and 計神 at the start of each 紀 for both polarities; S1.1 and the kernel reproduce all 36 values, which also
+gives the base witness's own evidence for the 陰局 天目 start (GAP-007). No hourly 合神 rule exists; it stays a candidate.
+
+**Oracle (check only):** kintaiyi's hourly 八門值事 uses the annual eight-gate count (62/310 agree); books side with the spec.
+
+**Remaining to exit:** RUN_STATE `remaining_to_exit` (3 runs) and `user_decisions_needed` (3 decisions).

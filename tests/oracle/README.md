@@ -82,3 +82,11 @@ In 金鏡 mode (`acumyear` 1) the oracle's 局 agrees on 0/138 hourly charts: it
 
 What the oracle confirms on the hourly side: the double-hour count and its 23:00 rollover (統宗 mode), and the boards it
 draws once 局 and 遁 are fixed. Nothing in shi_jia.md was taken from it; 0 oracle-only vectors.
+
+## 6. RUN-0014: hourly duty gate and 統宗 門具
+
+- **Hourly 八門值事:** 62 of 310 hourly charts agree with shi_jia.md S5.1. The oracle runs the annual eight-gate count
+  (積時 mod 240, eight gates of 30) on the hourly count, in both polarities. 金鏡 卷一 推八門用法 gives four gates per
+  polarity (陽 開生驚休, 陰 杜死傷景), each for 30 double-hours, so the books side with the spec (CORE_STRUCTURAL, shi_jia).
+- **統宗 門具:** the oracle's 推三門具不具 (year gate on Tai-Yi's palace) is not 統宗 卷之二's rule, which places 開門 on
+  Tai-Yi's and each 大將's palace (K13.1). Not compared field by field; recorded in APP-012.

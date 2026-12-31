@@ -58,7 +58,7 @@ Locked in RUN-0001 (see `adr/`):
 | Flags (GAP-009) | `specs/core_kernel.md` K8 (K8.6 提挾), transcriptions §卷三 flag definitions, §三門五將立成勝敗鈐, 統宗 §卷四, `sources/transcriptions/taiyi_mishu_wikisource_excerpts.md`, APP-008/009/011 |
 | Year boundary (N0.2, N0.4, ADR-0006) | `specs/adapters/nian_jia.md` N0, `tests/port_rollover_cases.json` |
 | 四郭固 (K8.7), 四郭杜 (K8.8), 執提 (N4.2/N4.3) | `specs/core_kernel.md` K8.7, `specs/adapters/nian_jia.md` N4, APP-013/014 |
-| 門具將發 (K12, jinjing_kaiyuan only) | `specs/core_kernel.md` K12, `tables/men_ju_jinjing.yaml`, APP-012 |
+| 門具將發 (K12 jinjing_kaiyuan; K13 tongzong_dade) | `specs/core_kernel.md` K12/K13, `tables/men_ju_jinjing.yaml`, APP-012/018, 統宗 §卷之二 八門所主術 and §卷四 |
 | What the draft gives up | `DELTA_FROM_TRADITION.md` |
 | Outside check (oracle) | `tests/oracle/README.md`, `tests/oracle/kintaiyi_0.2.3_runs.json`, `tests/oracle/kintaiyi_0.2.3_hourly_run13.json`, APP-015/016/017 |
 | 定算 (K11, ADR-0005, tongzong_dade only) | `specs/core_kernel.md` K11, `specs/adapters/nian_jia.md` N5.2, `sources/transcriptions/tongzong_b_shidianguji_excerpts.md` §卷之二 第九 |

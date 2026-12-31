@@ -136,6 +136,7 @@ entries:
     rule_impact: "Base text is a lookup table; the candidate rule reproduces most of it. Next run: read every cell from the page images, make the printed table normative for jinjing_kaiyuan, keep the rule INFORMATIVE, and list the cells it misses."
     severity: INFORMATIVE
     gap_id: GAP-009
+    resolution_run14: "Under tongzong_dade, 門具 now follows the 統宗 gate reading (K13.1) and 將發 the per-general labels of 統宗 卷四 (K13.2); the 不在 wording is confirmed by 統宗 A and by 金鏡 卷一 (李淳風 and 太公考時法). kintaiyi's hypothesis (year gate on the Tai-Yi palace) is not used."
     resolution: "RUN-0010: the printed table is normative for jinjing_kaiyuan (K12.1, tables/men_ju_jinjing.yaml). 125 cells copied as printed, including 13 that disagree with the K12.2 reading (太蔟 7, 地主 3, 4, 6, 7, 和德 7, 呂申 4, 6, 大神 7, 大威 4, 7, 大武 7, 8; 地主 and 大武 look shifted by one cell in the print). 3 cells print no status and are filled by K12.2 (呂申 9, 大威 3, 大武 9). Under tongzong_dade the field is absent pending the 統宗 gate rule."
     selected_profile: jinjing_kaiyuan
   - id: APP-013
@@ -191,3 +192,16 @@ entries:
     gap_id: GAP-006
     resolution: "Default ping_qi; the true 夏至 is available as xia_zhi_basis = ding_qi. No dated example falls in the window."
     selected_profile: both
+  - id: APP-018
+    locus: "統宗 門具 geometry and 將發 (core_kernel.md K13)"
+    base_witness: "SRC-TZ-SDG-B 卷之二 明太乙八門所主術: 開門 on Tai-Yi's or a 大將's palace; 門具 when the named spirits are not under 開, 休, 生"
+    variant_witness:
+      - "Reading of 不在 as a slip for 在 (APP-012 note, RUN-0009): rejected, since 統宗 A has 不在 too and 金鏡 卷一 explains 三門具 as the three gates being clear (清虗謂門無凶惡之神)"
+      - "Direction of 休 and 生 from 開: K13.1 goes forward (李淳風 左行, 開乾 休坎 生艮); no example tests it"
+      - "Eye on a 間神: K13.1 treats it as under no gate; a reader could assign it to a neighbouring palace's gate"
+      - "將發: K13.2 lets 關 stand (建安二十年甲申 主大將 發 while sharing 客參將's palace); 金鏡 推太公考時法 lists 闗 among things that spoil 五將發 for the chart as a whole"
+    rule_impact: "tai_yi_men_ju, zhu_men_ju, ke_men_ju, jiang_fa under tongzong_dade"
+    severity: BOUNDARY_PRECISION
+    gap_id: GAP-009
+    resolution: "RUN-0014: K13 as written; every printed 發 and 杜 in 統宗 卷四 is reproduced (V-NJ-0304, 0306, 0307, 0308, 0318, 0319, 0322). No printed 門具 verdict exists to test the geometry."
+    selected_profile: tongzong_dade
