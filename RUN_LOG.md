@@ -22,6 +22,7 @@ Append-only audit trail of every run and deviation memo.
 | RUN-0015 | 2026-12-31 | ACTIVE → ACTIVE | All 144 局-table rows read on the 文淵閣 page images (Pages 886–890): 144/144 match the transcription. Same-eye, same-palace cross-check: each of the 12 disputed cells contradicts another printed cell that gives the rule value; 陰70 settled at 32 by 陽26 (GAP-003 closed). V-SJ-0018, INV-23. 87/87 vectors, 23/23 invariants. |
 | RUN-0016 | 2026-12-31 | ACTIVE → ACTIVE | Every 金鏡 passage behind a clause read on the page images (18 pages) and matched; 27 clauses VERIFIED_PRIMARY (was 2), 9 rest on 統宗 OCR alone. V-SJ-0019–0151 assert all 144 局 rows; GAP-016 closed; INV-24. 220/220 vectors, 24/24 invariants. |
 | RUN-0017 | 2026-12-31 | ACTIVE → PAUSED_NEEDS_SOURCE | Your three scope decisions recorded (ADR-0008); GAP-001, 006, 011 closed. 6 more clauses and 3 tables verified on the 金鏡 page images (Page 908 added): 33 of 49 clauses and all 5 tables VERIFIED_PRIMARY. Exit gate fails only on the 8 統宗-only clauses kept at transcription grade (items 2, 3), so BLK-003. 220/220 vectors, 24/24 invariants. |
+| RUN-0018 | 2026-12-31 | PAUSED_NEEDS_SOURCE → COMPLETE | BLK-003 cleared by your decision ("Move them to an annex", ADR-0009): the 8 統宗-only clauses moved to specs/annex_tongzong.md (INFORMATIVE) and their fields left ChartState. 40 normative clauses, 33 VERIFIED_PRIMARY + 7 structural; all 5 tables VERIFIED_PRIMARY. Exit gate 9/9. 220/220 vectors, 21/21 invariants. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -421,3 +422,22 @@ hand_derivation, 0 from code); 8 pass (220/220 vectors, 24/24 invariants); 9 pas
 
 **State:** Section 4 puts an output-affecting rule left unverified after the sourcing ladder into PAUSED_NEEDS_SOURCE, so
 BLK-003 asks for a 統宗 scan. The other way out is a decision to move the 8 clauses to an informative annex.
+
+## RUN-0018 (2026-12-31) — 統宗-only rules to an annex; exit gate met
+
+**Trigger:** Tanish, 2026-12-31 13:18 UTC, "Move them to an annex" (the choice offered with BLK-003). Recorded as ADR-0009.
+The pause was cleared by that decision rather than by a drop-in file, which the Section 0 resume rule does not list; the
+ADR records it.
+
+**Moved to `specs/annex_tongzong.md` (INFORMATIVE, text unchanged):** K9.1, K9.2 (count classes, 和), K11.0–K11.2 (定算),
+K13.1, K13.2 (統宗 門具/將發), N4.3 (統宗 執提), N5.2 (定算 input). ChartState drops `zhu_suan_class`, `ke_suan_class`,
+`zhu_suan_he`, `ke_suan_he`, `ding_ji_mu`, `ding_suan`, `ding_da_jiang`, `ding_can_jiang`, `tai_yi_men_ju`, `zhu_men_ju`,
+`ke_men_ju`, `jiang_fa`, and `zhi_ti` under `tongzong_dade`. 265 expectations on 50 vectors removed; INV-12, INV-14 and
+INV-21 became annex checks; INV-06 and INV-17 restated. The scratch verifier still passes the annex rules and all 265 removed
+expectations. N1.2 and N5.1 gained explicit provenance lines.
+
+**Exit gate (Section 7):** 1 pass (40/40 cited); 2 pass (0 PROVISIONAL or BLOCKED_EXTERNAL output-affecting rules or table
+rows); 3 pass (0 open CORE_STRUCTURAL gaps; GAP-014 closed by ADR-0009); 4 pass (schemas strict, 220/220 chart_ids);
+5 pass (26/26 normative branches, all 5 tables, 144/144 局 rows); 6 pass (nian_jia 69 ≥ 8, shi_jia 151 ≥ 0); 7 pass
+(1298 primary_text + 933 hand_derivation, 0 from code); 8 pass (220/220 vectors, 21/21 invariants); 9 pass (lint 0).
+Status COMPLETE.

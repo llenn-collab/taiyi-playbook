@@ -127,7 +127,7 @@ entries:
     rule_impact: "K8.6 follows 李淳風: flankers are a side's generals plus Tai-Yi, targets are the other side's eye and generals. The 張良 and 秘書 extensions would add tokens; none of the three printed instances needs them. Most charts that K8.6 flags print no 挾, since the witnesses label it only now and then; no printed instance contradicts K8.6."
     severity: INFORMATIVE
     gap_id: GAP-009
-    resolution: "RUN-0008: base witness reading adopted (K8.6, PROVISIONAL)"
+    resolution: "RUN-0008: base witness reading adopted (K8.6; PROVISIONAL then, VERIFIED_PRIMARY on the page image since RUN-0016)"
     selected_profile: both
   - id: APP-012
     locus: "門具將發 (GAP-009; not yet emitted)"
@@ -151,7 +151,7 @@ entries:
     rule_impact: "No exact pairing fits the definition and the three examples. RUN-0011 noted a wider reading fitting two of three; rechecked in RUN-0012 on the boards the kernel gives for each dated year (貞明四年 is 局27; the print says 二十九), 文昌 sharing a palace with any general fits all three."
     severity: LINEAGE_DISPUTED
     gap_id: GAP-009
-    resolution: "RUN-0012: K8.8 adopts the wider reading: away from the Tai-Yi palace, 文昌 with any general, or 主大將 with 客大將 (the definition's second clause). Fits 3 of 3 printed examples; fires on 36 of 144 boards. PROVISIONAL."
+    resolution: "RUN-0012: K8.8 adopts the wider reading: away from the Tai-Yi palace, 文昌 with any general, or 主大將 with 客大將 (the definition's second clause). Fits 3 of 3 printed examples; fires on 36 of 144 boards. PROVISIONAL then; RUN-0016: the definition text read on the page image (Page 883) and K8.8 VERIFIED_PRIMARY, the wider reading remaining this entry's recorded choice."
     selected_profile: both
   - id: APP-014
     locus: "執提 (nian_jia.md N4.2, N4.3)"
@@ -162,7 +162,7 @@ entries:
     rule_impact: "The profiles disagree on which years are 執提. The one dated example (統宗 卷四 梁乾化二年, 死門 year, Tai-Yi 八宮) fits the 統宗 placement and not the 金鏡 home-palace reading."
     severity: LINEAGE_DISPUTED
     gap_id: GAP-009
-    resolution: "RUN-0011: each profile follows its own witness (N4.2 for jinjing_kaiyuan, N4.3 for tongzong_dade), both PROVISIONAL."
+    resolution: "RUN-0011: each profile follows its own witness (N4.2 for jinjing_kaiyuan, N4.3 for tongzong_dade), both PROVISIONAL. RUN-0016: N4.2 VERIFIED_PRIMARY. RUN-0018: N4.3 moved to the informative annex (ADR-0009); zhi_ti is emitted under jinjing_kaiyuan only."
     selected_profile: both
   - id: APP-015
     locus: "K7.1 大將 for a count of 1"

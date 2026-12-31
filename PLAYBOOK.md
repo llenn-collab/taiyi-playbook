@@ -19,6 +19,7 @@ Baseline justification, lineage map, and pointers to every project artifact.
 - [specs/core_kernel.md](specs/core_kernel.md) — shared Tai-Yi mechanics (ring, Suan, generals, flags)
 - [specs/adapters/nian_jia.md](specs/adapters/nian_jia.md) — annual epoch, Ju, polarity & defaults
 - [specs/adapters/shi_jia.md](specs/adapters/shi_jia.md) — hourly epoch, Ju, polarity & defaults
+- [specs/annex_tongzong.md](specs/annex_tongzong.md) — INFORMATIVE annex: 統宗-only rules (count classes, 定算, 統宗 門具/將發 and 執提), not part of the contract (ADR-0009)
 
 ## Contracts
 
@@ -58,9 +59,9 @@ Locked in RUN-0001 (see `adr/`):
 | Flags (GAP-009) | `specs/core_kernel.md` K8 (K8.6 提挾), transcriptions §卷三 flag definitions, §三門五將立成勝敗鈐, 統宗 §卷四, `sources/transcriptions/taiyi_mishu_wikisource_excerpts.md`, APP-008/009/011 |
 | Year boundary (N0.2, N0.4, ADR-0006) | `specs/adapters/nian_jia.md` N0, `tests/port_rollover_cases.json` |
 | 四郭固 (K8.7), 四郭杜 (K8.8), 執提 (N4.2/N4.3) | `specs/core_kernel.md` K8.7, `specs/adapters/nian_jia.md` N4, APP-013/014 |
-| 門具將發 (K12 jinjing_kaiyuan; K13 tongzong_dade) | `specs/core_kernel.md` K12/K13, `tables/men_ju_jinjing.yaml`, APP-012/018, 統宗 §卷之二 八門所主術 and §卷四 |
+| 門具將發 (K12 jinjing_kaiyuan; 統宗 rule in annex A3) | `specs/core_kernel.md` K12, `specs/annex_tongzong.md` A3, `tables/men_ju_jinjing.yaml`, APP-012/018, 統宗 §卷之二 八門所主術 and §卷四 |
 | What the draft gives up | `DELTA_FROM_TRADITION.md` |
 | Outside check (oracle) | `tests/oracle/README.md`, `tests/oracle/kintaiyi_0.2.3_runs.json`, `tests/oracle/kintaiyi_0.2.3_hourly_run13.json`, APP-015/016/017 |
-| 定算 (K11, ADR-0005, tongzong_dade only) | `specs/core_kernel.md` K11, `specs/adapters/nian_jia.md` N5.2, `sources/transcriptions/tongzong_b_shidianguji_excerpts.md` §卷之二 第九 |
-| Count classes, 和/不和 (K9, ADR-0004) | `specs/core_kernel.md` K9, [ADR-0004](adr/ADR-0004-count-classes-and-he.md), APP-010, 統宗 §卷三, 金鏡 §卷二 推隂陽和不和, 秘書 §主客算 and §七十二局賦 |
+| 定算 (annex A2, ADR-0005/0009, not an output) | `specs/annex_tongzong.md` A2 and A5, `sources/transcriptions/tongzong_b_shidianguji_excerpts.md` §卷之二 第九 |
+| Count classes, 和/不和 (annex A1, ADR-0004/0009, not an output) | `specs/annex_tongzong.md` A1, [ADR-0004](adr/ADR-0004-count-classes-and-he.md), APP-010, 統宗 §卷三, 金鏡 §卷二 推隂陽和不和, 秘書 §主客算 and §七十二局賦 |
 | Scope (GAP-011, 012) | ADR-0001 consequences, 統宗 §卷六 |

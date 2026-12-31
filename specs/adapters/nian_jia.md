@@ -51,6 +51,7 @@ offset[tongzong_dade]   = 10153916
 
 **N1.2 NORMATIVE.** `ji_nian_native` (ChartState) is the witness's own notation: `E + 1` with
 `ji_nian_notation = inclusive` under `jinjing_kaiyuan`; `E` with `ji_nian_notation = elapsed` under `tongzong_dade`.
+- source_id: SRC-JJ-WS · juan_passage: 卷一 推上元積年 (開元十二年 → 一百九十三萬七千二百八十一筭 = E + 1, Page 865) and 卷七 推太乙積年法 (景祐元年 → 一千一十五萬四十九百五十 = E, Page 908) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016/RUN-0017
 
 **N1.3 INFORMATIVE.** The two offsets differ by 8,217,360 = 720 × 11,413, so every quantity below (all reduced modulo a
 divisor of 720) is identical under both profiles. This closes APP-002 as a difference of notation, not of rule.
@@ -93,20 +94,14 @@ divisor of 720) is identical under both profiles. This closes APP-002 as a diffe
 - NOTE (INFORMATIVE): read with the gates in their own palaces (開 乾一, 生 艮三), as 金鏡's wording requires; no dated
   金鏡 example states a 執提.
 
-**N4.3 NORMATIVE.** 執提 under `tongzong_dade`: place `ba_men_year` on the Tai-Yi palace and the other gates around it
-in gate order; 執提 is true when 開門 or 生門 then stands opposite the Tai-Yi palace, that is when `ba_men_year` is
-`du_men` or `si_men`.
-- source_id: SRC-TZ-SDG-B · juan_passage: 卷之二 明太乙八門所主術 (推之法，置所求八門直事，視太乙在何宮分，即命直事加之) with SRC-JJ-WS 卷三 推執提法 (開生二門合衝) · evidence_tier: 2 · confidence: PROVISIONAL
-- corroboration: SRC-TZ-SDG-A 卷四 釋執提, 梁乾化二年 (局21, Tai-Yi in 八宮; the year's gate is 死門, so 生門 falls on 離二, opposite the Tai-Yi palace), reproduced (V-NJ-0305).
-- NOTE (INFORMATIVE): the two profiles read the same sentence with different gate placements (APP-014).
+**N4.4 INFORMATIVE.** The 統宗 reading of 執提 (former N4.3) moved to `specs/annex_tongzong.md` A4 in RUN-0018 (ADR-0009). `zhi_ti` is emitted under `jinjing_kaiyuan` only (N4.2) and MUST be absent under `tongzong_dade`.
 
 ## N5. Board
 
 **N5.1 NORMATIVE.** `board` = kernel(`ju`, `dun`) per `specs/core_kernel.md`.
+- provenance: structural decision (microkernel, ADR-0001); the kernel clauses carry the citations.
 
-**N5.2 NORMATIVE.** Under `tongzong_dade` the adapter passes K11 `ji_branch` = `branch_order[taisui mod 12]` and
-`ji_heshen` = `heshen` (N2.2).
-- source_id: SRC-TZ-SDG-B · juan_passage: 卷之二 第九 (法歲月日時，所用之計合神，命加歲月日時之辰) · evidence_tier: 2 · confidence: PROVISIONAL
+**N5.3 INFORMATIVE.** The adapter input for 定算 (former N5.2) moved to `specs/annex_tongzong.md` A5 in RUN-0018 (ADR-0009).
 
 ## N6. Pending
 

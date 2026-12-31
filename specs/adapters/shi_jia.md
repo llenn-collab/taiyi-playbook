@@ -61,9 +61,9 @@ ju         = (ji_shi_360 mod 72) + 1                                    # 局 1-
 
 ## S3. Kernel call
 
-**S3.1 NORMATIVE.** The adapter calls the kernel with (`ju`, `dun`) and copies its `board`, except that `ding_*` (K11)
-and `zhu_men_ju_jiang_fa` (K12) MUST NOT be emitted under `shi_jia`: K11 needs a year branch that 時計 does not define,
-and no witness found so far ties the K12 鈐 table to 時計.
+**S3.1 NORMATIVE.** The adapter calls the kernel with (`ju`, `dun`) and copies its `board`, except that `zhu_men_ju_jiang_fa`
+(K12) MUST NOT be emitted under `shi_jia`: no witness found so far ties the K12 鈐 table to 時計. (定算, which needed a
+year branch, is in the informative annex since RUN-0018.)
 - provenance: structural decision; kernel K0.1.
 - NOTE (INFORMATIVE): K4's 計神 equals the witnesses' 時實 mod 12 counted from 寅 (陽遁) or 申 (陰遁), because 72 is a
   multiple of 12 (金鏡 卷一 推隂陽二遁時計計神法). The worked example's 午 is reproduced: 8 − 26 mod 12 = 6.
