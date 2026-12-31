@@ -1,0 +1,121 @@
+import json
+
+import pytest
+
+from taiyi.cli import main
+
+
+def parse(stdout):
+    return json.loads(stdout)
+
+
+def test_named_year(capsys):
+    assert main(["annual", "724"]) == 0
+    out = parse(capsys.readouterr().out)
+    assert out["ju"] == 49
+    assert out["chart_id"] == "sha256:7ac8011125cda850999e3070308222e3ff632f3ebe75bfc52be6ecc27e764200"
+
+
+def test_bce_year(capsys):
+    assert main(["annual", "-208"]) == 0
+    assert parse(capsys.readouterr().out)["taisui"] == 28
+
+
+def test_dated_annual(capsys):
+    assert main(["annual", "2027-01-15T12:00+08:00"]) == 0
+    assert parse(capsys.readouterr().out)["taisui"] == 43
+    assert main(["annual", "2027-01-15T12:00+08:00", "--rollover", "li_chun"]) == 0
+    assert parse(capsys.readouterr().out)["taisui"] == 42
+
+
+def test_hourly(capsys):
+    assert main(["hourly", "2026-08-14T04:00+08:00"]) == 0
+    out = parse(capsys.readouterr().out)
+    assert out["ju"] == 27
+    assert out["dun"] == "yin_dun"
+
+
+def test_basis(capsys):
+    assert main(["hourly", "2026-06-21T20:00+08:00"]) == 0
+    assert parse(capsys.readouterr().out)["dun"] == "yang_dun"
+    assert main(["hourly", "2026-06-21T20:00+08:00", "--basis", "ding_qi"]) == 0
+    assert parse(capsys.readouterr().out)["dun"] == "yin_dun"
+
+
+def test_trace(capsys):
+    assert main(["annual", "724", "--trace"]) == 0
+    out = parse(capsys.readouterr().out)
+    assert set(out) == {"chart_state", "derivation_trace"}
+    assert out["derivation_trace"]["chart_id"] == out["chart_state"]["chart_id"]
+
+
+def test_errors(capsys):
+    for argv in (
+        ["annual", "20270115"],
+        ["annual", "2027-01-15"],
+        ["annual", "724", "--rollover", "li_chun"],
+        ["annual", "soon"],
+        ["hourly", "2026-08-14T04:00"],
+    ):
+        capsys.readouterr()
+        assert main(argv) == 2, argv
+        captured = capsys.readouterr()
+        assert captured.out == "", argv
+        lines = captured.err.splitlines()
+        assert len(lines) == 1 and lines[0].startswith("taiyi: "), (argv, captured.err)
+
+
+@pytest.mark.parametrize("argv", [["--help"], ["annual", "--help"], ["hourly", "--help"]])
+def test_help(argv, capsys):
+    with pytest.raises(SystemExit) as exit_info:
+        main(argv)
+    assert exit_info.value.code == 0
+    captured = capsys.readouterr()
+    assert captured.out.startswith("usage: taiyi")
+    assert captured.err == ""
+
+
+def test_equals_option(capsys):
+    assert main(["annual", "724", "--profile=tongzong_dade"]) == 0
+    assert parse(capsys.readouterr().out)["lineage_profile"] == "tongzong_dade"
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["annual", "--trace", "-208"],
+        ["annual", "-208", "--trace"],
+        ["annual", "--profile", "jinjing_kaiyuan", "-208"],
+        ["annual", "-208", "--profile", "jinjing_kaiyuan"],
+    ],
+)
+def test_bce_year_with_options(argv, capsys):
+    assert main(argv) == 0
+    out = parse(capsys.readouterr().out)
+    assert out.get("chart_state", out)["taisui"] == 28
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        [],
+        ["monthly", "724"],
+        ["annual"],
+        ["hourly"],
+        ["annual", "724", "725"],
+        ["annual", "724", "--bogus"],
+        ["annual", "724", "--bo\ngus"],
+        ["annual", "724", "--prof", "tongzong_dade"],
+        ["annual", "724", "--profile"],
+        ["annual", "724", "--profile", "nope"],
+        ["annual", "724", "--basis", "ding_qi"],
+        ["hourly", "2026-08-14T04:00+08:00", "--rollover", "li_chun"],
+        ["hourly", "2026-08-14T04:00+08:00", "--basis=nope"],
+    ],
+)
+def test_usage_errors(argv, capsys):
+    assert main(argv) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    lines = captured.err.splitlines()
+    assert len(lines) == 1 and lines[0].startswith("taiyi: "), captured.err

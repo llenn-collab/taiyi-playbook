@@ -14,6 +14,11 @@ Baseline justification, lineage map, and pointers to every project artifact.
 - [sources/transcriptions/](sources/transcriptions/) — verbatim witness excerpts captured per run (OCR-grade, hashed in the registry)
 - [adr/](adr/) — immutable Architecture Decision Records (base witnesses, lineage profiles, waivers)
 
+## Calculator
+
+- [src/taiyi/](src/taiyi/) — Python library (`cast`, Calendrical Port, `taiyi` CLI)
+- [adr/ADR-0010-calculator-port.md](adr/ADR-0010-calculator-port.md) — open Port decisions
+
 ## Specs
 
 - [specs/core_kernel.md](specs/core_kernel.md) — shared Tai-Yi mechanics (ring, Suan, generals, flags)
