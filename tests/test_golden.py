@@ -14,11 +14,7 @@ STATE_SCHEMA = Draft202012Validator(
 TRACE_SCHEMA = Draft202012Validator(
     json.loads((ROOT / "specs/schemas/derivation_trace.schema.json").read_text())
 )
-VECTORS = [
-    v
-    for v in json.loads((ROOT / "tests/golden_vectors.json").read_text())["vectors"]
-    if v["scale"] == "shi_jia"
-]
+VECTORS = json.loads((ROOT / "tests/golden_vectors.json").read_text())["vectors"]
 
 
 @pytest.mark.parametrize("v", VECTORS, ids=lambda v: v["vector_id"])

@@ -1,6 +1,6 @@
 import yaml
 
-from conftest import hourly, hourly_request
+from conftest import assert_trace_accounts_for_state, hourly, hourly_request
 from taiyi.chart import cast
 from taiyi.kernel import _da_jiang
 from taiyi.tables import CYCLES, SPIRITS
@@ -144,22 +144,4 @@ def test_hour_gates():
 
 
 def test_trace_accounts_for_state():
-    chart = cast(hourly(48, "yang"))
-    state, steps = chart.state, chart.trace["steps"]
-    merged = {}
-    flags = {actor: [] for actor in ACTORS}
-    for step in steps:
-        if step["rule_ref"] in FLAG_RULES:
-            for actor, tokens in step["output"].items():
-                flags[actor].extend(tokens)
-        else:
-            merged.update(step["output"])
-    expected = {
-        k: v
-        for k, v in state.items()
-        if k not in ("chart_id", "lineage_profile", "boundary_params", "scale", "board")
-    }
-    expected.update({k: v for k, v in state["board"].items() if k != "flags"})
-    assert merged == expected
-    for actor in ACTORS:
-        assert sorted(set(flags[actor])) == state["board"]["flags"][actor], actor
+    assert_trace_accounts_for_state(cast(hourly(48, "yang")))

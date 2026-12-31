@@ -2,7 +2,7 @@ import copy
 
 import pytest
 
-from conftest import hourly
+from conftest import annual, hourly
 from taiyi.chart import cast
 
 
@@ -64,6 +64,32 @@ def test_rejects_missing_key(path):
     del node[path[-1]]
     with pytest.raises(ValueError):
         cast(req)
+
+
+@pytest.mark.parametrize(
+    "level,key,value",
+    [
+        ("facts", "sui_sexagenary_index", 1),
+        ("facts", "sui_year_astronomical", 724.0),
+        ("facts", "sui_year_astronomical", True),
+        ("boundary_params", "year_rollover", "new_year"),
+        ("boundary_params", "xia_zhi_basis", "named"),
+    ],
+)
+def test_rejects_bad_annual_request(level, key, value):
+    req = annual(724)
+    if level == "facts":
+        req["inputs"]["calendrical_port"][key] = value
+    else:
+        req[level][key] = value
+    with pytest.raises(ValueError, match=key):
+        cast(req)
+
+
+def test_rejects_year_before_epoch():
+    with pytest.raises(ValueError, match="sui_year_astronomical"):
+        cast(annual(-1936557))
+    assert cast(annual(-1936556)).state["ji_nian_native"] == 1
 
 
 def test_cast_leaves_request_alone():

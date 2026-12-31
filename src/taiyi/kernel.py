@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from .tables import CYCLES, SPIRITS
+from .tables import CYCLES, HOST_GATES, SPIRITS
 from .trace import Trace
 
 RING_INDEX = {row["spirit"]: row["ring_index"] for row in SPIRITS}
@@ -316,3 +316,16 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
     result["si_guo_du"] = si_guo_du
 
     return result
+
+
+def host_gates(tianmu: str, taiyi_palace: int, trace: Trace) -> bool:
+    """K12.1: 門具將發 from tables/men_ju_jinjing.yaml (jinjing_kaiyuan only)."""
+    value = HOST_GATES[(tianmu, taiyi_palace)]
+    trace.step(
+        "K12.1",
+        "zhu_men_ju_jiang_fa = men_ju_jiang_fa of tables/men_ju_jinjing.yaml "
+        "keyed by (tianmu, taiyi_palace)",
+        {"tianmu": tianmu, "taiyi_palace": taiyi_palace},
+        {"zhu_men_ju_jiang_fa": value},
+    )
+    return value

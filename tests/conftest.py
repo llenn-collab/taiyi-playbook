@@ -54,6 +54,32 @@ def hourly_request(day: int, branch: int, solar_half: str = "after_dong_zhi") ->
     }
 
 
+FLAG_RULES = {"K8.2", "K8.3", "K8.4", "K8.6"}
+ACTORS = ("tianmu", "shiji", "zhu_da_jiang", "zhu_can_jiang", "ke_da_jiang", "ke_can_jiang")
+
+
+def assert_trace_accounts_for_state(chart) -> None:
+    state, steps = chart.state, chart.trace["steps"]
+    merged = {}
+    flags = {actor: [] for actor in ACTORS}
+    for step in steps:
+        if step["rule_ref"] in FLAG_RULES:
+            for actor, tokens in step["output"].items():
+                flags[actor].extend(tokens)
+        else:
+            merged.update(step["output"])
+    merged.pop("E", None)  # N1.1 intermediate, not a ChartState field
+    expected = {
+        k: v
+        for k, v in state.items()
+        if k not in ("chart_id", "lineage_profile", "boundary_params", "scale", "board")
+    }
+    expected.update({k: v for k, v in state["board"].items() if k != "flags"})
+    assert merged == expected
+    for actor in ACTORS:
+        assert sorted(set(flags[actor])) == state["board"]["flags"][actor], actor
+
+
 @pytest.fixture
 def make_hourly():
     return hourly

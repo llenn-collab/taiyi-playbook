@@ -5,7 +5,7 @@ import hashlib
 import json
 from typing import Any, NamedTuple
 
-from . import shi_jia
+from . import nian_jia, shi_jia
 from .trace import Trace
 
 PROFILES = ("jinjing_kaiyuan", "tongzong_dade")
@@ -99,7 +99,9 @@ def cast(request: dict[str, Any]) -> Chart:
     if scale == "shi_jia":
         derived = shi_jia.derive(request["inputs"]["calendrical_port"], trace)
     else:
-        raise ValueError("scale: nian_jia derivation is not yet implemented")
+        derived = nian_jia.derive(
+            request["inputs"]["calendrical_port"], request["lineage_profile"], trace
+        )
 
     state = {
         "chart_id": chart_id,
