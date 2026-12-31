@@ -22,7 +22,7 @@ sources:
       proofread_status: "Wikisource reports 0 proofread pages for every juan read (未校對)"
       high_risk_glyphs_observed: ["戊/戌 (卷三 陽局41 計神)", "己/已/巳 (卷一 六紀月建: '己已巳亥', '已夘已酉')", "二/三 numerals (卷三 主算/客算, see APP-001, APP-004)", "武/威 (卷三 陰局37 客目)", "千/十 ('四十九百五十' in 卷七)"]
       scan_check_done: partial
-      scan_check_log: "RUN-0004: 卷三 陽局 rows 39, 41, 50 and 陰局 rows 11, 15, 25, 26, 27, 37, 43, 44, 46, 70 compared with the page images (Page:…djvu/887 page view; 889 and 890 at 3840 px). All 12 disputed cells print as transcribed; 陽41 計神 reads 戌 (OCR 戊). RUN-0006: 卷二 Page 880 (推隂陽和不和) read at 3840 px: the OCR is faithful; the page itself prints 十四十八三十三為上和 and 二八巳丑為雜陽. Everything else is still OCR-grade."
+      scan_check_log: "RUN-0004: 卷三 陽局 rows 39, 41, 50 and 陰局 rows 11, 15, 25, 26, 27, 37, 43, 44, 46, 70 compared with the page images (Page:…djvu/887 page view; 889 and 890 at 3840 px). All 12 disputed cells print as transcribed; 陽41 計神 reads 戌 (OCR 戊). RUN-0006: 卷二 Page 880 (推隂陽和不和) read at 3840 px: the OCR is faithful; the page itself prints 十四十八三十三為上和 and 二八巳丑為雜陽. RUN-0009: 卷三 三門五將立成鈐 Page 884 page image read for 武德, 太蔟, 陰主, 大義, 地主 and 陽德: cell order matches the OCR; 地主 3, 4, 6 and 7 print as the OCR has them. Everything else is still OCR-grade."
     transcription_file: sources/transcriptions/jinjing_wikisource_excerpts.md
     transcription_sha256: a321fc60c88dd3ccd9359ba459ffe658398812cbb22626fcf9a80a33e21d7a61
     transcription_bytes: 14786
@@ -55,9 +55,13 @@ sources:
     scales: [nian_jia, shi_jia]
     evidence_tier: 2
     urls:
+      juan_02: "https://www.shidianguji.com/book/CADAL02094393/chapter/1lcppwp45lquq"
       juan_06: "https://www.shidianguji.com/book/CADAL02094393/chapter/1lcppwupo1s0a"
     juan_available_online: "卷之一 … 卷十六"
-    juan_read: [6]
+    juan_read: [2, 6]
+    transcription_file: sources/transcriptions/tongzong_b_shidianguji_excerpts.md
+    transcription_sha256: b77cb8878a9bc3ce0d537cf82dabaf6d6025570d4328de3288671327261e18d8
+    transcription_bytes: 2186
     confidence: PROVISIONAL
     status: OPEN_ACCESSED
   - id: SRC-TZ-J18-19

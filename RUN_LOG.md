@@ -12,6 +12,7 @@ Append-only audit trail of every run and deviation memo.
 | RUN-0006 | 2026-12-31 | PAUSED_NEEDS_WAIVER → ACTIVE → PAUSED_NEEDS_WAIVER | DEV-001 resolved AUTHORIZE_SOURCING. Read 統宗 卷三 and the 金鏡 卷二 page image: one shared set of count classes (金鏡 has a 33/36 slip). As the 和 verdict it fits 10 of 13 senior verdicts, 13 of 25 overall. New memo DEV-002 asks whether to adopt it. No spec change. |
 | RUN-0007 | 2026-12-31 | PAUSED_NEEDS_WAIVER → ACTIVE | DEV-002 resolved SWITCH_LINEAGE ("Adopt the count lists"). ADR-0004; core_kernel.md K9.1 (12 count classes) and K9.2 (和 = 上/次/下和); schema fields; 74 new expectations on 37 sides of 24 vectors (7 from printed labels); INV-12. GAP-017 closed by ADR. 69/69 vectors, 12/12 invariants. |
 | RUN-0008 | 2026-12-31 | ACTIVE → ACTIVE | K8.6 提挾/挾閉 from 金鏡 卷三 (李淳风); reproduces all 3 printed 挾 instances; INV-13. 金鏡 三門五將立成鈐 transcribed for 門具將發; OCR order unreliable, page images next. 定算 scope put to the user. 69/69 vectors, 13/13 invariants. |
+| RUN-0009 | 2026-12-31 | ACTIVE → ACTIVE | 定算 scoped to tongzong_dade by the user (ADR-0005); K11 from 統宗 卷之二 第九, N5.2, schema allOf, 172 hand-derived expectations on 43 vectors, INV-14. 門具將發: Page 884 image read; candidate rule fits 109/120 cells; 統宗 gate definition recorded (APP-012). GAP-012 closed. 69/69 vectors, 14/14 invariants. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -237,3 +238,20 @@ where 門具將發 means "count not ending in 5, and no 囚/迫/格 on 天目 or
 **定算 (GAP-012):** not in 金鏡 (統宗 卷六 says 本經元無). Scope question put to the user.
 
 **Checks:** 69/69 vectors, 13/13 invariants, 0 unresolved glossary symbols, coverage 32 of 35 branches.
+
+## RUN-0009 (2026-12-31) — 定算 for the 統宗 profile; 門具將發 page check
+
+**Gate:** `status == ACTIVE`; Tanish chose "統宗 profile only" for 定算 (2026-12-31 09:52 UTC), recorded as ADR-0005.
+
+**定算 (GAP-012):** 統宗 卷六 gives no method, only that it is not in 金鏡 and is "附於客計之後". The method is in 統宗
+卷之二 明太乙運式之法 第九: place the reckoning's 合神 on its own branch and read the spirit under 文昌 (the K5 mechanism),
+then count and place generals as for the two eyes. Written as K11 (tongzong_dade only) with adapter clause N5.2; schema
+requires the four fields under tongzong_dade and forbids them under jinjing_kaiyuan. No dated example states a 定算, so
+the 43 tongzong_dade vectors carry it as hand derivations. INV-06 now excludes the 定算 fields; INV-14 added.
+
+**門具將發 (GAP-009):** Page 884 page image read at full size: the table runs 天目 by Tai-Yi palace with palaces 1–4 over
+6–9, in the order the OCR gives; the cells that disagree with the candidate rule (e.g. 地主 3, 4, 6, 7) print that way.
+Candidate rule fits 109 of 120 cells. 統宗 卷之二 also defines 門具 by gates, which fits worse (APP-012). Next run reads
+every cell and makes the printed table normative.
+
+**Checks:** 69/69 vectors, 14/14 invariants, 0 unresolved glossary symbols, coverage 33 of 36 branches.

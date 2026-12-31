@@ -15,9 +15,9 @@ reads a date.
 **K0.1 NORMATIVE.** The kernel input is `ju` (integer 1–72) and `dun` (`yang_dun` | `yin_dun`).
 The kernel output is the `board` object of `ChartState`: `taiyi_palace`, `tianmu`, `jishen`, `shiji`,
 `zhu_suan`, `ke_suan`, `zhu_da_jiang`, `zhu_can_jiang`, `ke_da_jiang`, `ke_can_jiang` (K7, RUN-0004)
-and `flags` (K8, RUN-0005), `zhu_suan_class`, `ke_suan_class`, `zhu_suan_he`, `ke_suan_he` (K9, RUN-0007).
-四郭, 執提, 門具/將發 and 定算 are NOT yet specified (GAP-009,
-GAP-012) and MUST NOT be emitted by an implementation claiming conformance to this draft.
+and `flags` (K8, RUN-0005), `zhu_suan_class`, `ke_suan_class`, `zhu_suan_he`, `ke_suan_he` (K9, RUN-0007), and under `tongzong_dade` only
+`ding_ji_mu`, `ding_suan`, `ding_da_jiang`, `ding_can_jiang` (K11, RUN-0009).
+四郭, 執提 and 門具/將發 are NOT yet specified (GAP-009) and MUST NOT be emitted by an implementation claiming conformance to this draft.
 - provenance: structural decision; see ADR-0001/0002.
 
 ## K1. Ring and palaces
@@ -222,10 +222,26 @@ ke_suan_class  = suan_class(ke_suan)
 - NOTE (INFORMATIVE): the stated positional parity test (張良) is not emitted (APP-010). Printed verdicts that disagree with
   K9.2 are listed in ADR-0004 and APP-010.
 
+## K11. Fixed-reckoning eye and generals (定計目, 定算), `tongzong_dade` only
+
+**K11.0 NORMATIVE (scope).** K11 applies only when `lineage_profile = tongzong_dade` (ADR-0005). Under
+`jinjing_kaiyuan` the four fields below MUST be absent. K11 takes two inputs from the scale adapter besides the board:
+`ji_branch`, the branch of the reckoning (the year branch for nian_jia, N5.2), and `ji_heshen`, its combining branch.
+- provenance: scope decision by the user, ADR-0005 (統宗 卷六: 客定計目大將，本經元無).
+
+**K11.1 NORMATIVE.** Place `ji_heshen` on `ji_branch` and read the spirit under 文昌, as K5 does for 始擊 with 計神 on
+和德: `ding_ji_mu = ring[(index(tianmu) + branch_ring_index[ji_branch] - branch_ring_index[ji_heshen]) mod 16]`.
+- source_id: SRC-TZ-SDG-B · juan_passage: 卷之二 明太乙運式之法 第九 詳定計目大小將所在 (所用之計合神，命加歲月日時之辰，視天上文昌所臨何宮，其下即為定計目也) · evidence_tier: 2 · confidence: PROVISIONAL
+- corroboration: SRC-TZ-SDG-B 卷之二 第一 (合神者，太歲在子，合神在丑之類 … 在寅則與亥合); 卷之二 第五 (計神命加和德宮 … 視天上文昌所臨之下而為始擊), the same placement that K5 encodes; 卷六 明客大將客參將所主之術 (客定計目大將，本經元無，起自太乙 … 附於客計之後).
+- NOTE (INFORMATIVE): no dated example states a 定計目 or 定算, so K11 is checked only for internal consistency.
+
+**K11.2 NORMATIVE.** `ding_suan` = count(`ding_ji_mu` → Tai-Yi) by K6.1/K6.2; `ding_da_jiang` and `ding_can_jiang`
+follow from `ding_suan` by K7.1 and K7.2.
+- source_id: SRC-TZ-SDG-B · juan_passage: 卷之二 第九 (與二目取算相同，依宮間之神算至太乙前，視得幾何，仍去十用零，命為定計大將之宮，三因取參將) · evidence_tier: 2 · confidence: PROVISIONAL
+
 ## K10. Pending (not yet normative)
 
 | Topic | Gap |
 |---|---|
-| 定算 / 定大將 / 定參將 | GAP-012 |
 | 四郭固, 四郭杜, 執提, 門具, 將發 | GAP-009 |
 | 無地 / 無人 (三才) classes | GAP-017 |

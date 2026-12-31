@@ -126,3 +126,14 @@ entries:
     gap_id: GAP-009
     resolution: "RUN-0008: base witness reading adopted (K8.6, PROVISIONAL)"
     selected_profile: both
+  - id: APP-012
+    locus: "門具將發 (GAP-009; not yet emitted)"
+    base_witness: "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐 (Page 884–886): a printed label for each 天目 (16) and Tai-Yi palace (8); 門具將發 is the label where nothing is wrong"
+    variant_witness:
+      - "SRC-TZ-SDG-B 卷之二 明太乙八門所主術: 門具 by gates — 開門 placed on the Tai-Yi (or a 大將's) palace, with the eye(s) and Tai-Yi read against 開, 休, 生 (the received text says 不在, which may be a slip)"
+    rule_check_run9: "Scratch test (ephemeral) against the transcribed table: 門具將發 = host count not ending in 5, and no 囚, 迫 or 格/對 on 天目 or 主大將, and no 囚 on 主參將 — agrees with 109 of 120 cells read (15 of 16 rows; 大威 has a cell missing in the OCR); 9 rows agree in every cell. The Page 884 image shows the 地主 disagreements are printed that way, not OCR slips. The 統宗 gate reading fits the per-row counts in 6 of 16 rows."
+    rule_impact: "Base text is a lookup table; the candidate rule reproduces most of it. Next run: read every cell from the page images, make the printed table normative for jinjing_kaiyuan, keep the rule INFORMATIVE, and list the cells it misses."
+    severity: INFORMATIVE
+    gap_id: GAP-009
+    resolution: null
+    selected_profile: null

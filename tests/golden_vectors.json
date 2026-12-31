@@ -1,6 +1,6 @@
 {
   "description": "Conformance vectors and invariants for the Tai-Yi Tier-1 playbook. Expected values are tagged expected_origin in {primary_text, hand_derivation, oracle}; none comes from agent code. chart_id is a content address (sha256 of RFC 8785 JCS of {boundary_params, inputs, lineage_profile}), not a tradition-expected value.",
-  "spec_draft": "RUN-0008",
+  "spec_draft": "RUN-0009",
   "expected_path_syntax": "JSON Pointer (RFC 6901) into ChartState",
   "match_semantics": "Default: the value at the pointer equals value. match = contains: the array at the pointer contains every element of value (the witness names a subset of the flags).",
   "vectors": [
@@ -869,6 +869,26 @@
           "value": 10,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷七 推太乙積年法: 景祐元年甲戌嵗"
+        },
+        "/board/ding_ji_mu": {
+          "value": "lu_shen",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 mao placed on year branch xu, spirit under 文昌 (da_wu) is lu_shen"
+        },
+        "/board/ding_suan": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from lu_shen to Tai-Yi palace 9 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 5"
+        },
+        "/board/ding_can_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 5 mod 10"
         }
       }
     },
@@ -898,6 +918,26 @@
           "value": 39,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求太乙積年術: 大德七年癸卯"
+        },
+        "/board/ding_ji_mu": {
+          "value": "di_zhu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 xu placed on year branch mao, spirit under 文昌 (tian_dao) is di_zhu"
+        },
+        "/board/ding_suan": {
+          "value": 24,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from di_zhu to Tai-Yi palace 2 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 24"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -927,6 +967,26 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 宋乾德二年甲子"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chou placed on year branch zi, spirit under 文昌 (wu_de) is da_wu"
+        },
+        "/board/ding_suan": {
+          "value": 13,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_wu to Tai-Yi palace 1 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 13"
+        },
+        "/board/ding_can_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 3 mod 10"
         }
       }
     },
@@ -956,6 +1016,26 @@
           "value": 30,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 淳化五年甲午"
+        },
+        "/board/ding_ji_mu": {
+          "value": "tai_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wei placed on year branch wu_branch, spirit under 文昌 (da_jiong) is tai_yang"
+        },
+        "/board/ding_suan": {
+          "value": 34,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from tai_yang to Tai-Yi palace 3 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 34"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -985,6 +1065,26 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 天聖二年甲子"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_yi",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chou placed on year branch zi, spirit under 文昌 (di_zhu) is da_yi"
+        },
+        "/board/ding_suan": {
+          "value": 34,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_yi to Tai-Yi palace 6 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 34"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -1014,6 +1114,26 @@
           "value": 30,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 至元和年甲午"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wei placed on year branch wu_branch, spirit under 文昌 (wu_de) is da_wu"
+        },
+        "/board/ding_suan": {
+          "value": 14,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_wu to Tai-Yi palace 8 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 14"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -1043,6 +1163,26 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 元豊七年甲子"
+        },
+        "/board/ding_ji_mu": {
+          "value": "tai_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chou placed on year branch zi, spirit under 文昌 (da_jiong) is tai_yang"
+        },
+        "/board/ding_suan": {
+          "value": 25,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from tai_yang to Tai-Yi palace 1 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 25"
+        },
+        "/board/ding_can_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 5 mod 10"
         }
       }
     },
@@ -1072,6 +1212,26 @@
           "value": 30,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 豎正和四年，甲午"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_yi",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wei placed on year branch wu_branch, spirit under 文昌 (di_zhu) is da_yi"
+        },
+        "/board/ding_suan": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_yi to Tai-Yi palace 3 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 9"
+        },
+        "/board/ding_can_jiang": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 9 mod 10"
         }
       }
     },
@@ -1101,6 +1261,26 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 紹興十四年甲子"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chou placed on year branch zi, spirit under 文昌 (wu_de) is da_wu"
+        },
+        "/board/ding_suan": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_wu to Tai-Yi palace 6 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 7"
+        },
+        "/board/ding_can_jiang": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 7 mod 10"
         }
       }
     },
@@ -1130,6 +1310,26 @@
           "value": 30,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 淳熙元年甲午"
+        },
+        "/board/ding_ji_mu": {
+          "value": "tai_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wei placed on year branch wu_branch, spirit under 文昌 (da_jiong) is tai_yang"
+        },
+        "/board/ding_suan": {
+          "value": 26,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from tai_yang to Tai-Yi palace 8 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 6,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 26"
+        },
+        "/board/ding_can_jiang": {
+          "value": 8,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 6 mod 10"
         }
       }
     },
@@ -1159,6 +1359,26 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 嘉泰四年甲子"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_yi",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chou placed on year branch zi, spirit under 文昌 (di_zhu) is da_yi"
+        },
+        "/board/ding_suan": {
+          "value": 40,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_yi to Tai-Yi palace 1 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 40"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -1188,6 +1408,26 @@
           "value": 30,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 端平元年甲午"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wei placed on year branch wu_branch, spirit under 文昌 (wu_de) is da_wu"
+        },
+        "/board/ding_suan": {
+          "value": 22,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_wu to Tai-Yi palace 3 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 22"
+        },
+        "/board/ding_can_jiang": {
+          "value": 6,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 2 mod 10"
         }
       }
     },
@@ -1217,6 +1457,26 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 中統元年甲子"
+        },
+        "/board/ding_ji_mu": {
+          "value": "tai_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chou placed on year branch zi, spirit under 文昌 (da_jiong) is tai_yang"
+        },
+        "/board/ding_suan": {
+          "value": 19,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from tai_yang to Tai-Yi palace 6 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 19"
+        },
+        "/board/ding_can_jiang": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 9 mod 10"
         }
       }
     },
@@ -1246,6 +1506,26 @@
           "value": 30,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 至元三十一年甲午"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_yi",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wei placed on year branch wu_branch, spirit under 文昌 (di_zhu) is da_yi"
+        },
+        "/board/ding_suan": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_yi to Tai-Yi palace 8 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 1"
+        },
+        "/board/ding_can_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 1 mod 10"
         }
       }
     },
@@ -1275,6 +1555,26 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 泰定元年甲子"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chou placed on year branch zi, spirit under 文昌 (wu_de) is da_wu"
+        },
+        "/board/ding_suan": {
+          "value": 13,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_wu to Tai-Yi palace 1 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 13"
+        },
+        "/board/ding_can_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 3 mod 10"
         }
       }
     },
@@ -1304,6 +1604,26 @@
           "value": 30,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 至正十四年甲午"
+        },
+        "/board/ding_ji_mu": {
+          "value": "tai_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wei placed on year branch wu_branch, spirit under 文昌 (da_jiong) is tai_yang"
+        },
+        "/board/ding_suan": {
+          "value": 34,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from tai_yang to Tai-Yi palace 3 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 34"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -1333,6 +1653,26 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 洪武十七年甲子"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_yi",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chou placed on year branch zi, spirit under 文昌 (di_zhu) is da_yi"
+        },
+        "/board/ding_suan": {
+          "value": 34,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_yi to Tai-Yi palace 6 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 34"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -1457,6 +1797,26 @@
           "value": false,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 客筭 13 (class za_chong_yang)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chou placed on year branch zi, spirit under 文昌 (wu_de) is da_wu"
+        },
+        "/board/ding_suan": {
+          "value": 13,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_wu to Tai-Yi palace 1 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 13"
+        },
+        "/board/ding_can_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 3 mod 10"
         }
       }
     },
@@ -1581,6 +1941,26 @@
           "value": false,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 客筭 39 (class chun_yang)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "yin_zhu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 you placed on year branch chen, spirit under 文昌 (gao_cong) is yin_zhu"
+        },
+        "/board/ding_suan": {
+          "value": 26,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from yin_zhu to Tai-Yi palace 2 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 6,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 26"
+        },
+        "/board/ding_can_jiang": {
+          "value": 8,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 6 mod 10"
         }
       }
     },
@@ -1705,6 +2085,26 @@
           "value": false,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 客筭 25 (class men_du)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "yang_de",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 si placed on year branch shen, spirit under 文昌 (yin_zhu) is yang_de"
+        },
+        "/board/ding_suan": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from yang_de to Tai-Yi palace 3 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 1"
+        },
+        "/board/ding_can_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 1 mod 10"
         }
       }
     },
@@ -1829,6 +2229,26 @@
           "value": true,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 客筭 14 (class shang_he)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_shen",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 you placed on year branch chen, spirit under 文昌 (yin_de) is da_shen"
+        },
+        "/board/ding_suan": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_shen to Tai-Yi palace 2 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 1"
+        },
+        "/board/ding_can_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 1 mod 10"
         }
       }
     },
@@ -1951,6 +2371,26 @@
           "value": false,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 客筭 4 (class wu_tian)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "yin_zhu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 mao placed on year branch xu, spirit under 文昌 (gao_cong) is yin_zhu"
+        },
+        "/board/ding_suan": {
+          "value": 13,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from yin_zhu to Tai-Yi palace 4 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 13"
+        },
+        "/board/ding_can_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 3 mod 10"
         }
       }
     },
@@ -2041,6 +2481,26 @@
           "value": true,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 主筭 29 (class ci_he)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "lu_shen",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 mao placed on year branch xu, spirit under 文昌 (da_wu) is lu_shen"
+        },
+        "/board/ding_suan": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from lu_shen to Tai-Yi palace 9 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 5"
+        },
+        "/board/ding_can_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 5 mod 10"
         }
       }
     },
@@ -2154,6 +2614,26 @@
           "value": true,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 客筭 12 (class xia_he)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "wu_de",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 shen placed on year branch si, spirit under 文昌 (da_yi) is wu_de"
+        },
+        "/board/ding_suan": {
+          "value": 34,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from wu_de to Tai-Yi palace 7 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 34"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -2283,6 +2763,26 @@
           "value": false,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾 (寧康十年): 客算得單四，算得短，不和"
+        },
+        "/board/ding_ji_mu": {
+          "value": "di_zhu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chen placed on year branch you, spirit under 文昌 (tian_dao) is di_zhu"
+        },
+        "/board/ding_suan": {
+          "value": 15,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from di_zhu to Tai-Yi palace 9 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 15"
+        },
+        "/board/ding_can_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 5 mod 10"
         }
       }
     },
@@ -2395,6 +2895,26 @@
           "value": false,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 客筭 17 (class yin_zhong_chong_yang)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "yang_de",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 si placed on year branch shen, spirit under 文昌 (yin_zhu) is yang_de"
+        },
+        "/board/ding_suan": {
+          "value": 33,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from yang_de to Tai-Yi palace 8 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 33"
+        },
+        "/board/ding_can_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 3 mod 10"
         }
       }
     },
@@ -2515,6 +3035,26 @@
           "value": false,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 客筭 26 (class chun_yin)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "tai_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chen placed on year branch you, spirit under 文昌 (yin_de) is tai_yang"
+        },
+        "/board/ding_suan": {
+          "value": 37,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from tai_yang to Tai-Yi palace 4 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 37"
+        },
+        "/board/ding_can_jiang": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 7 mod 10"
         }
       }
     },
@@ -2620,6 +3160,26 @@
           "value": false,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 客筭 15 (class men_du)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wei",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 zi placed on year branch chou, spirit under 文昌 (da_shen) is da_wei"
+        },
+        "/board/ding_suan": {
+          "value": 15,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_wei to Tai-Yi palace 1 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 15"
+        },
+        "/board/ding_can_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 5 mod 10"
         }
       }
     },
@@ -2717,6 +3277,26 @@
           "value": true,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 客筭 34 (class xia_he)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "yang_de",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 hai placed on year branch yin_branch, spirit under 文昌 (yin_zhu) is yang_de"
+        },
+        "/board/ding_suan": {
+          "value": 26,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from yang_de to Tai-Yi palace 6 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 6,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 26"
+        },
+        "/board/ding_can_jiang": {
+          "value": 8,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 6 mod 10"
         }
       }
     },
@@ -2802,6 +3382,26 @@
           "value": false,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 主筭 3 (class wu_tian)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_jiong",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 si placed on year branch shen, spirit under 文昌 (he_de) is da_jiong"
+        },
+        "/board/ding_suan": {
+          "value": 33,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_jiong to Tai-Yi palace 3 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 33"
+        },
+        "/board/ding_can_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 3 mod 10"
         }
       }
     },
@@ -2892,6 +3492,26 @@
           "value": false,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 主筭 39 (class chun_yang)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "di_zhu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 xu placed on year branch mao, spirit under 文昌 (tian_dao) is di_zhu"
+        },
+        "/board/ding_suan": {
+          "value": 24,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from di_zhu to Tai-Yi palace 2 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 24"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -2969,6 +3589,26 @@
           "value": false,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 客筭 9 (class wu_tian)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wei",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 zi placed on year branch chou, spirit under 文昌 (da_shen) is da_wei"
+        },
+        "/board/ding_suan": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_wei to Tai-Yi palace 6 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 9"
+        },
+        "/board/ding_can_jiang": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 9 mod 10"
         }
       }
     },
@@ -3084,6 +3724,26 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜 (貞明四年): 客大將在八宫，主挾",
           "match": "contains"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_jiong",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 hai placed on year branch yin_branch, spirit under 文昌 (he_de) is da_jiong"
+        },
+        "/board/ding_suan": {
+          "value": 24,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_jiong to Tai-Yi palace 1 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 24"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -3131,6 +3791,26 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋掩: 秦二世二年甲午歲，太乙入第五絶(紀)，庚子元。第五十五局，太乙在三宫，始擊臨和德，犯太乙宫，爲掩",
           "match": "contains"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wei placed on year branch wu_branch, spirit under 文昌 (wu_de) is da_wu"
+        },
+        "/board/ding_suan": {
+          "value": 22,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_wu to Tai-Yi palace 3 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 22"
+        },
+        "/board/ding_can_jiang": {
+          "value": 6,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 2 mod 10"
         }
       }
     },
@@ -3206,6 +3886,26 @@
           "value": false,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 客筭 4 (class wu_tian)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "yin_zhu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 mao placed on year branch xu, spirit under 文昌 (gao_cong) is yin_zhu"
+        },
+        "/board/ding_suan": {
+          "value": 13,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from yin_zhu to Tai-Yi palace 4 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 13"
+        },
+        "/board/ding_can_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 3 mod 10"
         }
       }
     },
@@ -3276,6 +3976,26 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 漢昭帝元平元年丁未歲，太乙入第一紀，甲子元第四十四局，太乙在八宫，文昌在陽德，外辰迫，主大將三宫，外宫迫",
           "match": "contains"
+        },
+        "/board/ding_ji_mu": {
+          "value": "he_de",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wu_branch placed on year branch wei, spirit under 文昌 (yang_de) is he_de"
+        },
+        "/board/ding_suan": {
+          "value": 32,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from he_de to Tai-Yi palace 8 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 32"
+        },
+        "/board/ding_can_jiang": {
+          "value": 6,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 2 mod 10"
         }
       }
     },
@@ -3346,6 +4066,26 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋囚: 漢建安十九年甲子歲，太乙入第六紀壬子元第四十三局，太乙在八宫，文昌在帝主(地主) … 爲關囚，主大將八宫亦囚",
           "match": "contains"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_yi",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wei placed on year branch wu_branch, spirit under 文昌 (di_zhu) is da_yi"
+        },
+        "/board/ding_suan": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_yi to Tai-Yi palace 8 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 1"
+        },
+        "/board/ding_can_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 1 mod 10"
         }
       }
     },
@@ -3436,6 +4176,26 @@
           "value": false,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 客筭 10 (class dan_yang)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "tai_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wei placed on year branch wu_branch, spirit under 文昌 (da_jiong) is tai_yang"
+        },
+        "/board/ding_suan": {
+          "value": 34,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from tai_yang to Tai-Yi palace 3 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 34"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -3513,6 +4273,26 @@
           "value": false,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 主筭 25 (class men_du)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wei",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wu_branch placed on year branch wei, spirit under 文昌 (da_shen) is da_wei"
+        },
+        "/board/ding_suan": {
+          "value": 24,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_wei to Tai-Yi palace 3 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 24"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -3590,6 +4370,26 @@
           "value": false,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 客筭 25 (class men_du)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "tai_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chou placed on year branch zi, spirit under 文昌 (da_jiong) is tai_yang"
+        },
+        "/board/ding_suan": {
+          "value": 25,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from tai_yang to Tai-Yi palace 1 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 25"
+        },
+        "/board/ding_can_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 5 mod 10"
         }
       }
     },
@@ -3680,6 +4480,26 @@
           "value": false,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固 (嘉平六年): 主算得單四不和"
+        },
+        "/board/ding_ji_mu": {
+          "value": "yin_zhu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 mao placed on year branch xu, spirit under 文昌 (gao_cong) is yin_zhu"
+        },
+        "/board/ding_suan": {
+          "value": 13,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from yin_zhu to Tai-Yi palace 4 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 13"
+        },
+        "/board/ding_can_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 3 mod 10"
         }
       }
     },
@@ -3765,6 +4585,26 @@
           "value": false,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固 (甘露五年): 主美(筭)單七不和"
+        },
+        "/board/ding_ji_mu": {
+          "value": "lu_shen",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 you placed on year branch chen, spirit under 文昌 (da_wu) is lu_shen"
+        },
+        "/board/ding_suan": {
+          "value": 16,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from lu_shen to Tai-Yi palace 7 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 6,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 16"
+        },
+        "/board/ding_can_jiang": {
+          "value": 8,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 6 mod 10"
         }
       }
     },
@@ -3881,6 +4721,26 @@
           "value": true,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 客筭 32 (class ci_he)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "tai_cu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 si placed on year branch shen, spirit under 文昌 (da_wei) is tai_cu"
+        },
+        "/board/ding_suan": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from tai_cu to Tai-Yi palace 8 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 7"
+        },
+        "/board/ding_can_jiang": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 7 mod 10"
         }
       }
     }
@@ -3932,10 +4792,11 @@
     {
       "id": "INV-06",
       "scope": "nian_jia",
-      "statement": "For every astronomical year Y in 1900..2100: all ChartState fields under jinjing_kaiyuan equal those under tongzong_dade except ji_nian_native and ji_nian_notation.",
+      "statement": "For every astronomical year Y in 1900..2100: all ChartState fields under jinjing_kaiyuan equal those under tongzong_dade except ji_nian_native, ji_nian_notation and the tongzong_dade-only board fields ding_ji_mu, ding_suan, ding_da_jiang and ding_can_jiang (K11).",
       "rule_refs": [
         "N1.1",
-        "N1.3"
+        "N1.3",
+        "K11.0"
       ]
     },
     {
@@ -3996,6 +4857,16 @@
       "statement": "For every dun and ju: a xie_zhu or xie_bi_zhu token appears only on shiji, ke_da_jiang or ke_can_jiang, a xie_ke or xie_bi_ke token only on tianmu, zhu_da_jiang or zhu_can_jiang; xie_bi_* appears only on an eye at an odd ring position, xie_* only at an even one.",
       "rule_refs": [
         "K8.6"
+      ]
+    },
+    {
+      "id": "INV-14",
+      "scope": "nian_jia",
+      "statement": "For every astronomical year Y in -1000..2199: under tongzong_dade the board carries ding_ji_mu, ding_suan (1..40), ding_da_jiang and ding_can_jiang, and ding_ji_mu sits (branch_ring_index[year branch] - branch_ring_index[heshen]) mod 16 ring steps from tianmu; under jinjing_kaiyuan none of the four is present.",
+      "rule_refs": [
+        "K11.0",
+        "K11.1",
+        "N5.2"
       ]
     }
   ]

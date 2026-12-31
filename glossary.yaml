@@ -268,6 +268,7 @@ terms:
   - {id: resolution_run5, zh: 五輪定讞, pinyin: wǔ lún dìng yàn, en: "apparatus field: resolution added in RUN-0005", kind: apparatus}
   - {id: sourcing_run6, zh: 六輪補源, pinyin: liù lún bǔ yuán, en: "apparatus field: sources read in RUN-0006", kind: apparatus}
   - {id: rule_check_run6, zh: 六輪驗規, pinyin: liù lún yàn guī, en: "apparatus field: rule retest in RUN-0006", kind: apparatus}
+  - {id: rule_check_run9, zh: 九輪驗規, pinyin: jiǔ lún yàn guī, en: "apparatus field: rule retest in RUN-0009", kind: apparatus}
   - {id: suan_class, zh: 筭類, pinyin: suàn lèi, en: "K9.1 function: the class of a count 1-40", kind: function}
   - {id: zhu_suan_class, zh: 主筭類, pinyin: zhǔ suàn lèi, en: "class of the host count (K9.1)", kind: field}
   - {id: ke_suan_class, zh: 客筭類, pinyin: kè suàn lèi, en: "class of the guest count (K9.1)", kind: field}
@@ -292,6 +293,12 @@ terms:
   - {id: xie_ke, zh: 客挾, pinyin: kè xié, en: "flag: flanked on a 正宮 by the guest side (提挾, K8.6)", kind: flag}
   - {id: xie_bi_zhu, zh: 主挾閉, pinyin: zhǔ xié bì, en: "flag: eye flanked on a 間神 by the host side (挾閉, K8.6)", kind: flag}
   - {id: xie_bi_ke, zh: 客挾閉, pinyin: kè xié bì, en: "flag: eye flanked on a 間神 by the guest side (挾閉, K8.6)", kind: flag}
+  - {id: ding_ji_mu, zh: 定計目, pinyin: dìng jì mù, en: "fixed-reckoning eye (K11.1, tongzong_dade only)", kind: body}
+  - {id: ding_suan, zh: 定算, pinyin: dìng suàn, en: "count from the fixed-reckoning eye to Tai-Yi (K11.2)", kind: count}
+  - {id: ding_da_jiang, zh: 定大將, pinyin: dìng dà jiàng, en: "fixed-reckoning great general (K11.2)", kind: general}
+  - {id: ding_can_jiang, zh: 定參將, pinyin: dìng cān jiàng, en: "fixed-reckoning adjutant general (K11.2)", kind: general}
+  - {id: ji_branch, zh: 計辰, pinyin: jì chén, en: "branch of the reckoning passed to K11 (year branch for nian_jia)", kind: input}
+  - {id: ji_heshen, zh: 計合神, pinyin: jì hé shén, en: "combining branch of ji_branch, passed to K11", kind: input}
   - {id: weight_of_evidence, zh: 證據權衡, pinyin: zhèng jù quán héng, en: "apparatus field: count of witnesses on each side", kind: apparatus}
   - {id: attestation, zh: 例證, pinyin: lì zhèng, en: "apparatus field: worked examples that bear on the locus", kind: apparatus}
   - {id: items, zh: 條目, pinyin: tiáo mù, en: "apparatus field: list of separate slips grouped under one entry", kind: apparatus}

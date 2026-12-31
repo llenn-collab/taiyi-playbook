@@ -71,6 +71,10 @@ divisor of 720) is identical under both profiles. This closes APP-002 as a diffe
 
 **N5.1 NORMATIVE.** `board` = kernel(`ju`, `dun`) per `specs/core_kernel.md`.
 
+**N5.2 NORMATIVE.** Under `tongzong_dade` the adapter passes K11 `ji_branch` = `branch_order[taisui mod 12]` and
+`ji_heshen` = `heshen` (N2.2).
+- source_id: SRC-TZ-SDG-B · juan_passage: 卷之二 第九 (法歲月日時，所用之計合神，命加歲月日時之辰) · evidence_tier: 2 · confidence: PROVISIONAL
+
 ## N6. Pending
 
 | Topic | Gap |
