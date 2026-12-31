@@ -11,6 +11,9 @@ entries:
     rule_impact: "zhu_suan, and every flag that reads 主算 parity (陰陽和不和); 主大將/主參將 palaces unchanged (9, 7) either way"
     severity: CORE_STRUCTURAL
     gap_id: GAP-004
+    scan_check: "RUN-0004: 文淵閣四庫全書 冊0810 page image (Wikisource Page:…djvu/889, 葉3536–3537) prints 三十九 unambiguously, so the table reading is the witness's own, not an OCR slip."
+    resolution: "RUN-0004: select 29. The witness's own 算 rule (卷二 第八) and its own worked example (卷一 推太公考時法, same 局) both give 29 against the single table cell; K6.3 computes 29. Table reading 39 kept here as the variant."
+    selected_reading: 29
     selected_profile: null
   - id: APP-002
     locus: "上元積年 counting convention"
@@ -31,6 +34,9 @@ entries:
     rule_impact: "jishen; transcribed as 戌 in TBL-JU-JINJING with raw text preserved"
     severity: CORE_STRUCTURAL
     gap_id: GAP-014
+    scan_check: "RUN-0004: Wikisource Page:…djvu/887 image (low-resolution page view, about 4x zoom) reads 戌; the 戊 is the OCR's error, not the witness's. A full-resolution look would make this firm."
+    resolution: "RUN-0004: 戌 (agrees with the K4.1 retrograde sequence)."
+    selected_reading: "xu"
     selected_profile: null
   - id: APP-004
     locus: "陽局 39, 50 / 陰局 11, 15, 25, 26, 37, 43, 44, 46, 70 (11 further rows)"
@@ -40,6 +46,9 @@ entries:
     rule_impact: "zhu_suan / ke_suan / ke_mu for those 局"
     severity: CORE_STRUCTURAL
     gap_id: GAP-003
+    scan_check: "RUN-0004: all 11 rows read on the 文淵閣 page images (Page:…djvu/887, 889, 890). Every cell prints exactly as transcribed (陽39 二十五, 陽50 六, 陰11 三十六, 陰15 二十九, 陰25 二十一, 陰26 三十一, 陰37 大威, 陰43 大武 三十八, 陰44 太蔟 三十一, 陰46 二, 陰70 二十二), so these are errors of the witness's table, not of the OCR. 陰43–45: the page shows 44 and 45 both as 太蔟 三十一 and 43 as 大武 三十八 (the rule value of 44), i.e. a one-row upward shift in the 客目/客算 columns."
+    corroboration: "RUN-0004: SRC-TZ-SDG-A 卷四 gives the rule value for two rows from dated 歲計 examples: 唐大中十二年戊寅 (局39) 主筭得三十五; 漢平帝元始五年乙丑 (局50) 主筭得十六. No same-lineage witness yet for the nine 陰局 rows."
+    resolution: "RUN-0004: 陽39 → 35 and 陽50 → 16 (base-text rule + same-lineage dated corroboration, vectors V-NJ-0307/0308). The nine 陰局 rows follow the K6 rule but stay PROVISIONAL until a second 陰局 witness is read (GAP-003)."
     selected_profile: null
   - id: APP-005
     locus: "帝王年紀 / 八門略例 era names"
@@ -56,5 +65,29 @@ entries:
     variant_witness: {source_id: null, passage: "standard chronology and the list's own 60-year spacing", reading: "桓王三年 (717 BCE) precedes 惠王 (657 BCE); the two names appear transposed"}
     rule_impact: "ji_sixty vectors for those two lines; both lines excluded from tests/golden_vectors.json"
     severity: null   # input-side textual error
+    gap_id: GAP-013
+    selected_profile: null
+  - id: APP-007
+    locus: "K7.1 大將 for a count whose units digit is 0"
+    base_witness: {source_id: SRC-JJ-WS, passage: "卷二 推太乙運式法 第八: 若得十置一若得二十四棄二十置四餘皆以例而推之", reading: "10 → 1 stated; 20, 30, 40 left to analogy"}
+    variant_witness: {source_id: null, passage: "a reading in which every multiple of ten places the general in 1 (taking 若得十 as 'any ten')", reading: "20, 30, 40 → 1"}
+    attestation: "SRC-TZ-SDG-A 卷四 晋太元十年乙酉 (局70): 主筭得三十 … 主大將三宫 … 主參將在九宫 → 30 → 3, which rules out the variant for 30. 後梁龍德二年 (局31) 客筭得單十 … 客參將三宫 → 10 → 1. 20 → 2 and 40 → 4 are not yet attested by an example."
+    rule_impact: "zhu_da_jiang / ke_da_jiang and their 參將 when 算 ∈ {20, 40}"
+    severity: BOUNDARY_PRECISION
+    gap_id: GAP-010
+    resolution: "RUN-0004: tens digit (K7.1). The variant contradicts the 30 → 3 example."
+    selected_profile: null
+  - id: APP-008
+    locus: "SRC-TZ-SDG-A 卷四 dated examples: internal slips"
+    base_witness: {source_id: SRC-TZ-SDG-A, passage: "卷四 釋迫 / 釋擊 / 釋囚 / 釋提挾 / 釋四郭固 / 釋四郭杜", reading: "see items"}
+    items:
+      - "秦始皇三十年辛卯: 始皇三十年 is 甲申 (217 BCE); the 辛卯 year is 始皇三十七年 (210 BCE). The 干支, 局52 and all stated board values fit 210 BCE. Vector V-NJ-0310 uses 210 BCE."
+      - "晋孝武帝寧康十年乙酉: 寧康 ended in 375; 乙酉 = 太元十年 (385). Vector V-NJ-0304 uses 385."
+      - "梁貞明四年戊寅: printed 第二十九局, but 918 gives 局27 and every stated board value is the 局27 row. /ju not asserted in V-NJ-0312."
+      - "漢元始五年乙丑: printed 第二紀; 金鏡 卷二 puts 元始四年甲子 at the start of 第三紀. /ji_sixty not asserted in V-NJ-0307."
+      - "後梁龍德二年 局31: printed 主筭得三十, table and rule give 三十三 (主大將三宫 either way). Not used as a vector."
+      - "秦始皇六年庚申: printed 局69, but 241 BCE gives 局21; its board numbers repeat the 太元九年甲申 (局69) example word for word. Not used as a vector."
+      - "魏甘露五年庚辰: printed 第五紀; 260 gives 第一紀 (甲子元 and 局17 agree). Not used as a vector."
+    severity: null
     gap_id: GAP-013
     selected_profile: null

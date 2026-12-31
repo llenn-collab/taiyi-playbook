@@ -7,6 +7,7 @@ Append-only audit trail of every run and deviation memo.
 | RUN-0001 | 2026-12-31 | ACTIVE → PAUSED_NEEDS_SOURCE | Bootstrap. Surveyed 太乙金鏡式經 (卷1–5, 7) and 太乙統宗寶鑑 (卷1, 6); locked ADR-0001/0002/0003; transcribed 72+72 局 tables, 16-spirit ring, palace geometry; seeded glossary (138 terms), registry, apparatus (5 entries), gap register (15 gaps); proposed min_primary_vectors nian_jia 8 / shi_jia 3; paused on BLK-001 (shi_jia floor). |
 | RUN-0002 | 2026-12-31 | PAUSED_NEEDS_SOURCE → ACTIVE → PAUSED_NEEDS_SOURCE | Resume predicate passed for BLK-001 (25.9 MB PDF + CLEARED); ingested and surveyed the 136-page manuscript; it holds 十精 and 太乙命法 material, no dated 時計 example and no palace-number 陰局 table; shi_jia floor still 0/3; paused on BLK-002. |
 | RUN-0003 | 2026-12-31 | PAUSED_NEEDS_SOURCE → ACTIVE | BLK-002 cleared by user override `min_primary_vectors.shi_jia = 0`. Clusters: kernel 局→board (K0–K6) and annual epoch (N0–N5). 21 cited NORMATIVE clauses, 2 strict schemas, 47 nian_jia vectors (43 primary-text) and 7 invariants, all passing; 47/47 chart_ids verified; glossary lint clean. GAP-002 closed. Exit gate not met. |
+| RUN-0004 | 2026-12-31 | ACTIVE → ACTIVE | Clusters: scan check of the disputed 局 rows (GAP-003/004/014) and generals (GAP-010). All 12 disputed rows print as transcribed on the 文淵閣 page images (witness errors, not OCR); 陰27 → 29, 陽39 → 35, 陽50 → 16 selected; 陽41 reads 戌. Kernel K7.1/K7.2 written; 12 dated vectors from 統宗 卷四. 59/59 vectors, 9/9 invariants pass; lint clean. GAP-004, GAP-010 closed; GAP-017, 018 opened. Exit gate not met. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -96,3 +97,45 @@ generals/flags/定算 and the whole shi_jia adapter unwritten.
 
 **Next target clusters:** (1) scan-check the 12 disputed 局 rows and 陰局 27 主算 (GAP-003/004/014) against the
 文淵閣 page images; (2) generals 大將/參將 placement (GAP-010).
+
+## RUN-0004 (2026-12-31) — scan check of disputed rows; generals
+
+**Gate:** `status == ACTIVE` → Section 6 loop. User asked to start Run 4 (2026-12-31).
+
+**Clusters selected (core_kernel CORE_STRUCTURAL first):**
+1. Scan check of the 12 disputed 局 rows and 陰局 27 主算 (GAP-003, GAP-004, GAP-014), on the 文淵閣四庫全書 冊0810
+   page images served by Wikisource (Page:…djvu/887, 889, 890; 3840 px renders for 889–890, the page view for 887).
+2. Generals 大將/參將 (GAP-010).
+
+**Scan results:** every disputed cell prints exactly as transcribed (陽39 二十五, 陽50 六, 陰11 三十六, 陰15 二十九,
+陰25 二十一, 陰26 三十一, 陰27 三十九, 陰37 大威, 陰43 大武 三十八, 陰44 太蔟 三十一, 陰46 二, 陰70 二十二), so the
+disagreements are in the witness's table, not the OCR. 陰43–45 show a one-row upward shift in the 客目/客算 columns.
+陽41's 計神 reads 戌 at page-view resolution (OCR gave 戊). A Wikisource rate limit (HTTP 429) stopped the 3840 px render
+of page 887; the page view was used instead.
+
+**New source passages:** 太乙統宗寶鑑 卷四 (SRC-TZ-SDG-A) has 21 dated 歲計 examples that state 局, 太乙宫, 文昌,
+主筭/客筭 and generals. 14 fit the year exactly; 7 carry slips (APP-008). Two of them give the rule value for disputed rows:
+唐大中十二年 (局39) 主筭得三十五 and 漢元始五年 (局50) 主筭得十六. 卷六 (SRC-TZ-SDG-B) re-read for 參將 = 三因.
+
+**Resolutions:** APP-001 → 29 (rule + worked example in the same witness). APP-004 → 陽39 = 35, 陽50 = 16; nine 陰局 rows
+stay PROVISIONAL. APP-003 → 戌. New APP-007 (zero-units 大將: tens digit; 30 → 3 attested, 20/40 by analogy) and
+APP-008 (slips in the 統宗 卷四 examples).
+
+**Spec:** core_kernel.md K7.1 (大將 = units digit, else tens digit; 中五 legal) and K7.2 (參將 = 3 × 大將 mod 10), both
+VERIFIED_PRIMARY. `ChartState.board` now requires the four generals. Pending table moved to K8.
+
+**Vectors:** 59 (was 47). Added V-NJ-0301…0312 from 統宗 卷四 (tongzong_dade; years 830, −118, 213, 385, 912, 877, 5, 858,
+324, −209, 905, 918), each asserting only the fields the text states. Hand-derived generals added to V-NJ-0001 and
+V-NJ-0201…0204 (these exercise 10 → 1 and the 中五 case).
+
+**Scratch verification (ephemeral):** 59/59 vectors, 0 field failures; 59/59 chart_ids; both schemas meta-valid, all
+ChartStates and a sample trace validate; invariants INV-01…09 pass (INV-08 參將 relation, INV-09 大將 periodicity added);
+rule-branch coverage 19/22 (yin_dun branches still need shi_jia vectors); glossary lint 0 unresolved.
+
+**Retry counts:** none (no falsified hypotheses).
+
+**Exit gate:** not met — 164 output-affecting items still PROVISIONAL, 9 open CORE_STRUCTURAL gaps, coverage 86%,
+flags, count classes, 定算 and the whole shi_jia adapter unwritten.
+
+**Next target clusters:** (1) count classes 單/長/短/和/不和 (GAP-017), then flags 掩 擊 迫 囚 關 格 對 提挾 (GAP-009),
+using the 統宗 卷四 examples, which state flags per year, as primary vectors; (2) 定算 scope decision (GAP-012).

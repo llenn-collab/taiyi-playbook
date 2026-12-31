@@ -14,8 +14,9 @@ reads a date.
 
 **K0.1 NORMATIVE.** The kernel input is `ju` (integer 1–72) and `dun` (`yang_dun` | `yin_dun`).
 The kernel output is the `board` object of `ChartState`: `taiyi_palace`, `tianmu`, `jishen`, `shiji`,
-`zhu_suan`, `ke_suan`. The generals (`zhu_da_jiang` …) and configuration flags are NOT yet specified
-(GAP-010, GAP-009) and MUST NOT be emitted by an implementation claiming conformance to this draft.
+`zhu_suan`, `ke_suan`, `zhu_da_jiang`, `zhu_can_jiang`, `ke_da_jiang`, `ke_can_jiang` (K7, RUN-0004).
+Configuration flags, count classes and 定算 are NOT yet specified (GAP-009, GAP-017, GAP-012) and MUST NOT be
+emitted by an implementation claiming conformance to this draft.
 - provenance: structural decision; see ADR-0001/0002.
 
 ## K1. Ring and palaces
@@ -96,13 +97,35 @@ ke_suan  = count(ring_index(shiji),  t)
 
 **K6.3 NORMATIVE.** The same forward direction applies under `yin_dun`.
 - source_id: SRC-JJ-WS · juan_passage: 卷三 隂局立成 (rows agree with forward counting); 卷一 worked example 隂遁二十七局 主筭得二十九 · evidence_tier: 1 · confidence: PROVISIONAL
-- NOTE (INFORMATIVE): applied to each row's own printed eyes, `count` reproduces the printed 主算 and 客算 in 134/144 rows; the 10 disputed rows (陽 39, 50; 陰 11, 15, 25, 26, 27, 37, 46, 70) are GAP-003/GAP-004.
+- NOTE (INFORMATIVE): applied to each row's own printed eyes, `count` reproduces the printed 主算 and 客算 in 134/144 rows; the 10 disputed rows (陽 39, 50; 陰 11, 15, 25, 26, 27, 37, 46, 70) are GAP-003/GAP-004. RUN-0004 checked all of them on the 文淵閣 page images: each prints exactly as transcribed, so the disagreement is in the witness's table, not in the OCR. The rule reading is independently attested for 陽 39 (統宗 卷四 唐大中十二年 主筭得三十五), 陽 50 (統宗 卷四 漢元始五年 主筭得十六) and 陰 27 (金鏡 卷一 worked example 主筭得二十九).
 
-## K7. Pending (not yet normative)
+## K7. Generals (`zhu_da_jiang`, `zhu_can_jiang`, `ke_da_jiang`, `ke_can_jiang`)
+
+**K7.1 NORMATIVE.** A count `c` (1 ≤ `c` ≤ 40) places its great general (大將) by its units digit; when the units digit is 0 the tens digit is used instead:
+```
+function da_jiang(c):
+    u = c mod 10
+    return u if u != 0 else floor(c / 10)                         # 若得十置一; 二十四棄二十置四
+zhu_da_jiang = da_jiang(zhu_suan)
+ke_da_jiang  = da_jiang(ke_suan)
+```
+- source_id: SRC-JJ-WS · juan_passage: 卷二 推太乙運式法 第七–第八 (第七詳置筭之數以定主客大將之宫 第八論主客置筭若得十置一若得二十四棄二十置四餘皆以例而推之) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY
+- corroboration: SRC-JJ-WS 卷一 推太公考時法 (主筭得二十九主大將在九宫 … 客筭得單四客大將在四宫); 卷三 陽局立成 row 1 (主筭七 → 七坤; 客筭十三 → 三艮) and 隂局立成 row 1 (主筭五 → 五); SRC-TZ-SDG-A 卷四, 21 dated 歲計 examples (e.g. 晋太元十年乙酉 主筭得三十 主大將三宫; 後梁龍德二年 客筭得單十 客參將三宫, i.e. 客大將一宫).
+- NOTE (INFORMATIVE): attested values of the zero-units branch are 10 → 1 (卷二 rule text; 統宗 龍德二年) and 30 → 3 (統宗 太元十年). 20 → 2 and 40 → 4 follow from 餘皆以例而推之 only (APP-007). A units digit of 5 places the general in 中五 (隂局 row 1 prints 五五五); the board then has no gate for that general (統宗 卷四 records 主筭得二十五 together with 八門杜).
+
+**K7.2 NORMATIVE.** The deputy general (參將) is three times the great general's palace number, reduced to its units digit:
+```
+zhu_can_jiang = (3 * zhu_da_jiang) mod 10
+ke_can_jiang  = (3 * ke_da_jiang)  mod 10
+```
+- source_id: SRC-TZ-SDG-B · juan_passage: 卷六 明主大將主參將所主之術 (主參將者大將宫數故三因取之入宫) and 明客大將客參將所主之術 (客參將者在大將之前故三因取之) · evidence_tier: 2 · confidence: VERIFIED_PRIMARY
+- corroboration: SRC-JJ-WS 卷一 推太公考時法 (主大將九 → 主參將七; 客大將四 → 參將二); 卷三 陽局 row 1 (七 → 一乾; 三 → 九巽), 隂局 row 1 (五 → 五); SRC-TZ-SDG-A 卷四 (15 dated examples with both generals stated, all consistent).
+- NOTE (INFORMATIVE): because `da_jiang` is 1..9, `3 * da_jiang` is never a multiple of 10, so `can_jiang` is always 1..9; 5 maps to 5.
+
+## K8. Pending (not yet normative)
 
 | Topic | Gap |
 |---|---|
-| 主/客 大將 and 參將 placement (若得十置一 …), 中五 case | GAP-010 |
 | 定算 / 定大將 / 定參將 | GAP-012 |
 | Flags 掩 擊 迫 囚 關 格 對 四郭固 四郭杜 執提 提挾 | GAP-009 |
-| 陰陽和不和 classes | GAP-010 |
+| 陰陽和不和 / 單 / 長 / 短 classes of a count | GAP-017 |

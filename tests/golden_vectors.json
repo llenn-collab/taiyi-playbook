@@ -1,6 +1,6 @@
 {
   "description": "Conformance vectors and invariants for the Tai-Yi Tier-1 playbook. Expected values are tagged expected_origin in {primary_text, hand_derivation, oracle}; none comes from agent code. chart_id is a content address (sha256 of RFC 8785 JCS of {boundary_params, inputs, lineage_profile}), not a tradition-expected value.",
-  "spec_draft": "RUN-0003",
+  "spec_draft": "RUN-0004",
   "expected_path_syntax": "JSON Pointer (RFC 6901) into ChartState",
   "vectors": [
     {
@@ -74,6 +74,26 @@
           "value": 25,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 49 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.1: 24 mod 10 = 4 -> 4"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.2: (3 x 4) mod 10 = 2"
+        },
+        "/board/ke_da_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.1: 25 mod 10 = 5 -> 5"
+        },
+        "/board/ke_can_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.2: (3 x 5) mod 10 = 5"
         }
       }
     },
@@ -1376,6 +1396,26 @@
           "value": 13,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 1 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.1: 7 mod 10 = 7 -> 7"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.2: (3 x 7) mod 10 = 1"
+        },
+        "/board/ke_da_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.1: 13 mod 10 = 3 -> 3"
+        },
+        "/board/ke_can_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.2: (3 x 3) mod 10 = 9"
         }
       }
     },
@@ -1460,6 +1500,26 @@
           "value": 39,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 29 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.1: 13 mod 10 = 3 -> 3"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.2: (3 x 3) mod 10 = 9"
+        },
+        "/board/ke_da_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.1: 39 mod 10 = 9 -> 9"
+        },
+        "/board/ke_can_jiang": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.2: (3 x 9) mod 10 = 7"
         }
       }
     },
@@ -1544,6 +1604,26 @@
           "value": 25,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 57 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.1: 10 mod 10 = 0, so floor(10 / 10) = 1"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.2: (3 x 1) mod 10 = 3"
+        },
+        "/board/ke_da_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.1: 25 mod 10 = 5 -> 5"
+        },
+        "/board/ke_can_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.2: (3 x 5) mod 10 = 5"
         }
       }
     },
@@ -1628,6 +1708,909 @@
           "value": 14,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 5 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.1: 25 mod 10 = 5 -> 5"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.2: (3 x 5) mod 10 = 5"
+        },
+        "/board/ke_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.1: 14 mod 10 = 4 -> 4"
+        },
+        "/board/ke_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.2: (3 x 4) mod 10 = 2"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0301",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 830,
+          "sui_sexagenary_index": 46
+        }
+      },
+      "inputs_note": "唐文宗太和四年庚戌 = 830 CE.",
+      "chart_id": "sha256:6eda0d008b8893f56a9a6bcc13c8a5ef304fde1a8007134711217b021d760b3c",
+      "expected": {
+        "/taisui": {
+          "value": 46,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋關: 唐文宗太和四年庚戍，太乙入第四紀，庚子元第十一局，太乙在四宫，文昌在高叢，主筭得四，主大將四宫，主參將二宫，始擊在陽德，客筭得四，客大將在四宫，客參將在二宫"
+        },
+        "/ji_sixty": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋關: 唐文宗太和四年庚戍，太乙入第四紀，庚子元第十一局，太乙在四宫，文昌在高叢，主筭得四，主大將四宫，主參將二宫，始擊在陽德，客筭得四，客大將在四宫，客參將在二宫"
+        },
+        "/wu_zi_yuan": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋關: 唐文宗太和四年庚戍，太乙入第四紀，庚子元第十一局，太乙在四宫，文昌在高叢，主筭得四，主大將四宫，主參將二宫，始擊在陽德，客筭得四，客大將在四宫，客參將在二宫"
+        },
+        "/ju": {
+          "value": 11,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋關: 唐文宗太和四年庚戍，太乙入第四紀，庚子元第十一局，太乙在四宫，文昌在高叢，主筭得四，主大將四宫，主參將二宫，始擊在陽德，客筭得四，客大將在四宫，客參將在二宫"
+        },
+        "/board/taiyi_palace": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋關: 唐文宗太和四年庚戍，太乙入第四紀，庚子元第十一局，太乙在四宫，文昌在高叢，主筭得四，主大將四宫，主參將二宫，始擊在陽德，客筭得四，客大將在四宫，客參將在二宫"
+        },
+        "/board/tianmu": {
+          "value": "gao_cong",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋關: 唐文宗太和四年庚戍，太乙入第四紀，庚子元第十一局，太乙在四宫，文昌在高叢，主筭得四，主大將四宫，主參將二宫，始擊在陽德，客筭得四，客大將在四宫，客參將在二宫"
+        },
+        "/board/shiji": {
+          "value": "yang_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋關: 唐文宗太和四年庚戍，太乙入第四紀，庚子元第十一局，太乙在四宫，文昌在高叢，主筭得四，主大將四宫，主參將二宫，始擊在陽德，客筭得四，客大將在四宫，客參將在二宫"
+        },
+        "/board/zhu_suan": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋關: 唐文宗太和四年庚戍，太乙入第四紀，庚子元第十一局，太乙在四宫，文昌在高叢，主筭得四，主大將四宫，主參將二宫，始擊在陽德，客筭得四，客大將在四宫，客參將在二宫"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋關: 唐文宗太和四年庚戍，太乙入第四紀，庚子元第十一局，太乙在四宫，文昌在高叢，主筭得四，主大將四宫，主參將二宫，始擊在陽德，客筭得四，客大將在四宫，客參將在二宫"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋關: 唐文宗太和四年庚戍，太乙入第四紀，庚子元第十一局，太乙在四宫，文昌在高叢，主筭得四，主大將四宫，主參將二宫，始擊在陽德，客筭得四，客大將在四宫，客參將在二宫"
+        },
+        "/board/ke_suan": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋關: 唐文宗太和四年庚戍，太乙入第四紀，庚子元第十一局，太乙在四宫，文昌在高叢，主筭得四，主大將四宫，主參將二宫，始擊在陽德，客筭得四，客大將在四宫，客參將在二宫"
+        },
+        "/board/ke_da_jiang": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋關: 唐文宗太和四年庚戍，太乙入第四紀，庚子元第十一局，太乙在四宫，文昌在高叢，主筭得四，主大將四宫，主參將二宫，始擊在陽德，客筭得四，客大將在四宫，客參將在二宫"
+        },
+        "/board/ke_can_jiang": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋關: 唐文宗太和四年庚戍，太乙入第四紀，庚子元第十一局，太乙在四宫，文昌在高叢，主筭得四，主大將四宫，主參將二宫，始擊在陽德，客筭得四，客大將在四宫，客參將在二宫"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0302",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": -118,
+          "sui_sexagenary_index": 58
+        }
+      },
+      "inputs_note": "漢武帝元狩四年壬戌 = 119 BCE = astronomical -118.",
+      "chart_id": "sha256:e6fedf3f66712e9fddfc86417311daee85aa77486ee50995e3afc2f59921d1c7",
+      "expected": {
+        "/taisui": {
+          "value": 58,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋擊: 漢武帝元狩四年壬戍歲，太乙入第六紀，壬子元第七十一局，太乙在九宫，文昌在大武，主筭得二十九，主大將九宫囚 … 其年客參將在六宫"
+        },
+        "/ji_sixty": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋擊: 漢武帝元狩四年壬戍歲，太乙入第六紀，壬子元第七十一局，太乙在九宫，文昌在大武，主筭得二十九，主大將九宫囚 … 其年客參將在六宫"
+        },
+        "/wu_zi_yuan": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋擊: 漢武帝元狩四年壬戍歲，太乙入第六紀，壬子元第七十一局，太乙在九宫，文昌在大武，主筭得二十九，主大將九宫囚 … 其年客參將在六宫"
+        },
+        "/ju": {
+          "value": 71,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋擊: 漢武帝元狩四年壬戍歲，太乙入第六紀，壬子元第七十一局，太乙在九宫，文昌在大武，主筭得二十九，主大將九宫囚 … 其年客參將在六宫"
+        },
+        "/board/taiyi_palace": {
+          "value": 9,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋擊: 漢武帝元狩四年壬戍歲，太乙入第六紀，壬子元第七十一局，太乙在九宫，文昌在大武，主筭得二十九，主大將九宫囚 … 其年客參將在六宫"
+        },
+        "/board/tianmu": {
+          "value": "da_wu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋擊: 漢武帝元狩四年壬戍歲，太乙入第六紀，壬子元第七十一局，太乙在九宫，文昌在大武，主筭得二十九，主大將九宫囚 … 其年客參將在六宫"
+        },
+        "/board/zhu_suan": {
+          "value": 29,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋擊: 漢武帝元狩四年壬戍歲，太乙入第六紀，壬子元第七十一局，太乙在九宫，文昌在大武，主筭得二十九，主大將九宫囚 … 其年客參將在六宫"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 9,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋擊: 漢武帝元狩四年壬戍歲，太乙入第六紀，壬子元第七十一局，太乙在九宫，文昌在大武，主筭得二十九，主大將九宫囚 … 其年客參將在六宫"
+        },
+        "/board/ke_can_jiang": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋擊: 漢武帝元狩四年壬戍歲，太乙入第六紀，壬子元第七十一局，太乙在九宫，文昌在大武，主筭得二十九，主大將九宫囚 … 其年客參將在六宫"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0303",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 213,
+          "sui_sexagenary_index": 29
+        }
+      },
+      "inputs_note": "漢建安十八年癸巳 = 213 CE.",
+      "chart_id": "sha256:4e579d51ed6c852577b5d80acc146f13f69cf64447501d244cf8bc4e539e6f9c",
+      "expected": {
+        "/taisui": {
+          "value": 29,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 漢建安十八年癸巳歲，太乙入第六紀，壬子元第四十二局。太乙在七宫，文昌枉太義(大義)，主算得二十七，主太將七宫 … 主參將一宫，始擊在太陽，客算得十二，客大將二宫 … 客參將六宫"
+        },
+        "/ji_sixty": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 漢建安十八年癸巳歲，太乙入第六紀，壬子元第四十二局。太乙在七宫，文昌枉太義(大義)，主算得二十七，主太將七宫 … 主參將一宫，始擊在太陽，客算得十二，客大將二宫 … 客參將六宫"
+        },
+        "/wu_zi_yuan": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 漢建安十八年癸巳歲，太乙入第六紀，壬子元第四十二局。太乙在七宫，文昌枉太義(大義)，主算得二十七，主太將七宫 … 主參將一宫，始擊在太陽，客算得十二，客大將二宫 … 客參將六宫"
+        },
+        "/ju": {
+          "value": 42,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 漢建安十八年癸巳歲，太乙入第六紀，壬子元第四十二局。太乙在七宫，文昌枉太義(大義)，主算得二十七，主太將七宫 … 主參將一宫，始擊在太陽，客算得十二，客大將二宫 … 客參將六宫"
+        },
+        "/board/taiyi_palace": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 漢建安十八年癸巳歲，太乙入第六紀，壬子元第四十二局。太乙在七宫，文昌枉太義(大義)，主算得二十七，主太將七宫 … 主參將一宫，始擊在太陽，客算得十二，客大將二宫 … 客參將六宫"
+        },
+        "/board/tianmu": {
+          "value": "da_yi",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 漢建安十八年癸巳歲，太乙入第六紀，壬子元第四十二局。太乙在七宫，文昌枉太義(大義)，主算得二十七，主太將七宫 … 主參將一宫，始擊在太陽，客算得十二，客大將二宫 … 客參將六宫"
+        },
+        "/board/shiji": {
+          "value": "tai_yang",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 漢建安十八年癸巳歲，太乙入第六紀，壬子元第四十二局。太乙在七宫，文昌枉太義(大義)，主算得二十七，主太將七宫 … 主參將一宫，始擊在太陽，客算得十二，客大將二宫 … 客參將六宫"
+        },
+        "/board/zhu_suan": {
+          "value": 27,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 漢建安十八年癸巳歲，太乙入第六紀，壬子元第四十二局。太乙在七宫，文昌枉太義(大義)，主算得二十七，主太將七宫 … 主參將一宫，始擊在太陽，客算得十二，客大將二宫 … 客參將六宫"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 漢建安十八年癸巳歲，太乙入第六紀，壬子元第四十二局。太乙在七宫，文昌枉太義(大義)，主算得二十七，主太將七宫 … 主參將一宫，始擊在太陽，客算得十二，客大將二宫 … 客參將六宫"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 漢建安十八年癸巳歲，太乙入第六紀，壬子元第四十二局。太乙在七宫，文昌枉太義(大義)，主算得二十七，主太將七宫 … 主參將一宫，始擊在太陽，客算得十二，客大將二宫 … 客參將六宫"
+        },
+        "/board/ke_suan": {
+          "value": 12,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 漢建安十八年癸巳歲，太乙入第六紀，壬子元第四十二局。太乙在七宫，文昌枉太義(大義)，主算得二十七，主太將七宫 … 主參將一宫，始擊在太陽，客算得十二，客大將二宫 … 客參將六宫"
+        },
+        "/board/ke_da_jiang": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 漢建安十八年癸巳歲，太乙入第六紀，壬子元第四十二局。太乙在七宫，文昌枉太義(大義)，主算得二十七，主太將七宫 … 主參將一宫，始擊在太陽，客算得十二，客大將二宫 … 客參將六宫"
+        },
+        "/board/ke_can_jiang": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 漢建安十八年癸巳歲，太乙入第六紀，壬子元第四十二局。太乙在七宫，文昌枉太義(大義)，主算得二十七，主太將七宫 … 主參將一宫，始擊在太陽，客算得十二，客大將二宫 … 客參將六宫"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0304",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 385,
+          "sui_sexagenary_index": 21
+        }
+      },
+      "inputs_note": "\"晋孝武帝寧康十年乙酉\": 寧康 ran only to 375; the 乙酉 year of 孝武帝 is 385 (太元十年). Year taken from the 干支 (APP-008).",
+      "chart_id": "sha256:028a2a427ba48a814e71feafc105882e19503ac63a5d296fc1c594ffe74eb00d",
+      "expected": {
+        "/taisui": {
+          "value": 21,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 晋孝武帝寧康十年乙酉歲，太乙入第三紀丙子元第七十局。太乙任(在)九宫，文昌在天道，主筭得三十 … 主大將三宫 … 主參捋在九宫 … 始擊在高叢，客算得單四 … 客大將四宫 … 客參將二宫"
+        },
+        "/ji_sixty": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 晋孝武帝寧康十年乙酉歲，太乙入第三紀丙子元第七十局。太乙任(在)九宫，文昌在天道，主筭得三十 … 主大將三宫 … 主參捋在九宫 … 始擊在高叢，客算得單四 … 客大將四宫 … 客參將二宫"
+        },
+        "/wu_zi_yuan": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 晋孝武帝寧康十年乙酉歲，太乙入第三紀丙子元第七十局。太乙任(在)九宫，文昌在天道，主筭得三十 … 主大將三宫 … 主參捋在九宫 … 始擊在高叢，客算得單四 … 客大將四宫 … 客參將二宫"
+        },
+        "/ju": {
+          "value": 70,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 晋孝武帝寧康十年乙酉歲，太乙入第三紀丙子元第七十局。太乙任(在)九宫，文昌在天道，主筭得三十 … 主大將三宫 … 主參捋在九宫 … 始擊在高叢，客算得單四 … 客大將四宫 … 客參將二宫"
+        },
+        "/board/taiyi_palace": {
+          "value": 9,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 晋孝武帝寧康十年乙酉歲，太乙入第三紀丙子元第七十局。太乙任(在)九宫，文昌在天道，主筭得三十 … 主大將三宫 … 主參捋在九宫 … 始擊在高叢，客算得單四 … 客大將四宫 … 客參將二宫"
+        },
+        "/board/tianmu": {
+          "value": "tian_dao",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 晋孝武帝寧康十年乙酉歲，太乙入第三紀丙子元第七十局。太乙任(在)九宫，文昌在天道，主筭得三十 … 主大將三宫 … 主參捋在九宫 … 始擊在高叢，客算得單四 … 客大將四宫 … 客參將二宫"
+        },
+        "/board/shiji": {
+          "value": "gao_cong",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 晋孝武帝寧康十年乙酉歲，太乙入第三紀丙子元第七十局。太乙任(在)九宫，文昌在天道，主筭得三十 … 主大將三宫 … 主參捋在九宫 … 始擊在高叢，客算得單四 … 客大將四宫 … 客參將二宫"
+        },
+        "/board/zhu_suan": {
+          "value": 30,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 晋孝武帝寧康十年乙酉歲，太乙入第三紀丙子元第七十局。太乙任(在)九宫，文昌在天道，主筭得三十 … 主大將三宫 … 主參捋在九宫 … 始擊在高叢，客算得單四 … 客大將四宫 … 客參將二宫"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 晋孝武帝寧康十年乙酉歲，太乙入第三紀丙子元第七十局。太乙任(在)九宫，文昌在天道，主筭得三十 … 主大將三宫 … 主參捋在九宫 … 始擊在高叢，客算得單四 … 客大將四宫 … 客參將二宫"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 9,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 晋孝武帝寧康十年乙酉歲，太乙入第三紀丙子元第七十局。太乙任(在)九宫，文昌在天道，主筭得三十 … 主大將三宫 … 主參捋在九宫 … 始擊在高叢，客算得單四 … 客大將四宫 … 客參將二宫"
+        },
+        "/board/ke_suan": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 晋孝武帝寧康十年乙酉歲，太乙入第三紀丙子元第七十局。太乙任(在)九宫，文昌在天道，主筭得三十 … 主大將三宫 … 主參捋在九宫 … 始擊在高叢，客算得單四 … 客大將四宫 … 客參將二宫"
+        },
+        "/board/ke_da_jiang": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 晋孝武帝寧康十年乙酉歲，太乙入第三紀丙子元第七十局。太乙任(在)九宫，文昌在天道，主筭得三十 … 主大將三宫 … 主參捋在九宫 … 始擊在高叢，客算得單四 … 客大將四宫 … 客參將二宫"
+        },
+        "/board/ke_can_jiang": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 晋孝武帝寧康十年乙酉歲，太乙入第三紀丙子元第七十局。太乙任(在)九宫，文昌在天道，主筭得三十 … 主大將三宫 … 主參捋在九宫 … 始擊在高叢，客算得單四 … 客大將四宫 … 客參將二宫"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0305",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 912,
+          "sui_sexagenary_index": 8
+        }
+      },
+      "inputs_note": "梁太祖乾化二年壬申 = 912 CE.",
+      "chart_id": "sha256:d193400fb20eaed6d39172b90450d7141acef235555623371b6d187feffc9d82",
+      "expected": {
+        "/taisui": {
+          "value": 8,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋執提: 梁太祖乾化二年壬申，太乙入第六紀壬子元第二十一局 … 太乙枉(在)八宫，文昌在陰(陰主)，主算得單二 … 大將住二宫 … 參將在六宫，始擊在大神，客算得十七，客大將在七宫，客參將枉一宫"
+        },
+        "/ji_sixty": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋執提: 梁太祖乾化二年壬申，太乙入第六紀壬子元第二十一局 … 太乙枉(在)八宫，文昌在陰(陰主)，主算得單二 … 大將住二宫 … 參將在六宫，始擊在大神，客算得十七，客大將在七宫，客參將枉一宫"
+        },
+        "/wu_zi_yuan": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋執提: 梁太祖乾化二年壬申，太乙入第六紀壬子元第二十一局 … 太乙枉(在)八宫，文昌在陰(陰主)，主算得單二 … 大將住二宫 … 參將在六宫，始擊在大神，客算得十七，客大將在七宫，客參將枉一宫"
+        },
+        "/ju": {
+          "value": 21,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋執提: 梁太祖乾化二年壬申，太乙入第六紀壬子元第二十一局 … 太乙枉(在)八宫，文昌在陰(陰主)，主算得單二 … 大將住二宫 … 參將在六宫，始擊在大神，客算得十七，客大將在七宫，客參將枉一宫"
+        },
+        "/board/taiyi_palace": {
+          "value": 8,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋執提: 梁太祖乾化二年壬申，太乙入第六紀壬子元第二十一局 … 太乙枉(在)八宫，文昌在陰(陰主)，主算得單二 … 大將住二宫 … 參將在六宫，始擊在大神，客算得十七，客大將在七宫，客參將枉一宫"
+        },
+        "/board/tianmu": {
+          "value": "yin_zhu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋執提: 梁太祖乾化二年壬申，太乙入第六紀壬子元第二十一局 … 太乙枉(在)八宫，文昌在陰(陰主)，主算得單二 … 大將住二宫 … 參將在六宫，始擊在大神，客算得十七，客大將在七宫，客參將枉一宫"
+        },
+        "/board/shiji": {
+          "value": "da_shen",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋執提: 梁太祖乾化二年壬申，太乙入第六紀壬子元第二十一局 … 太乙枉(在)八宫，文昌在陰(陰主)，主算得單二 … 大將住二宫 … 參將在六宫，始擊在大神，客算得十七，客大將在七宫，客參將枉一宫"
+        },
+        "/board/zhu_suan": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋執提: 梁太祖乾化二年壬申，太乙入第六紀壬子元第二十一局 … 太乙枉(在)八宫，文昌在陰(陰主)，主算得單二 … 大將住二宫 … 參將在六宫，始擊在大神，客算得十七，客大將在七宫，客參將枉一宫"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋執提: 梁太祖乾化二年壬申，太乙入第六紀壬子元第二十一局 … 太乙枉(在)八宫，文昌在陰(陰主)，主算得單二 … 大將住二宫 … 參將在六宫，始擊在大神，客算得十七，客大將在七宫，客參將枉一宫"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋執提: 梁太祖乾化二年壬申，太乙入第六紀壬子元第二十一局 … 太乙枉(在)八宫，文昌在陰(陰主)，主算得單二 … 大將住二宫 … 參將在六宫，始擊在大神，客算得十七，客大將在七宫，客參將枉一宫"
+        },
+        "/board/ke_suan": {
+          "value": 17,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋執提: 梁太祖乾化二年壬申，太乙入第六紀壬子元第二十一局 … 太乙枉(在)八宫，文昌在陰(陰主)，主算得單二 … 大將住二宫 … 參將在六宫，始擊在大神，客算得十七，客大將在七宫，客參將枉一宫"
+        },
+        "/board/ke_da_jiang": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋執提: 梁太祖乾化二年壬申，太乙入第六紀壬子元第二十一局 … 太乙枉(在)八宫，文昌在陰(陰主)，主算得單二 … 大將住二宫 … 參將在六宫，始擊在大神，客算得十七，客大將在七宫，客參將枉一宫"
+        },
+        "/board/ke_can_jiang": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋執提: 梁太祖乾化二年壬申，太乙入第六紀壬子元第二十一局 … 太乙枉(在)八宫，文昌在陰(陰主)，主算得單二 … 大將住二宫 … 參將在六宫，始擊在大神，客算得十七，客大將在七宫，客參將枉一宫"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0306",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 877,
+          "sui_sexagenary_index": 33
+        }
+      },
+      "inputs_note": "唐僖宗乾符四年丁酉 = 877 CE.",
+      "chart_id": "sha256:d96b6aeed62d3ab2a8cbfc17d03b0d7fd7ac4efc379e33111db71d3ba6c77516",
+      "expected": {
+        "/taisui": {
+          "value": 33,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固: 唐僖宗乾符四年丁酉，太乙入第五紀庚子元第五十八局，太乙在四宫，文昌在陰德，主筭得十二 … 主大將在二宫 … 主(參)將在六 … 始擊在天道，客筭得二十六，大將在六宫 … 參將在八宫"
+        },
+        "/ji_sixty": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固: 唐僖宗乾符四年丁酉，太乙入第五紀庚子元第五十八局，太乙在四宫，文昌在陰德，主筭得十二 … 主大將在二宫 … 主(參)將在六 … 始擊在天道，客筭得二十六，大將在六宫 … 參將在八宫"
+        },
+        "/wu_zi_yuan": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固: 唐僖宗乾符四年丁酉，太乙入第五紀庚子元第五十八局，太乙在四宫，文昌在陰德，主筭得十二 … 主大將在二宫 … 主(參)將在六 … 始擊在天道，客筭得二十六，大將在六宫 … 參將在八宫"
+        },
+        "/ju": {
+          "value": 58,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固: 唐僖宗乾符四年丁酉，太乙入第五紀庚子元第五十八局，太乙在四宫，文昌在陰德，主筭得十二 … 主大將在二宫 … 主(參)將在六 … 始擊在天道，客筭得二十六，大將在六宫 … 參將在八宫"
+        },
+        "/board/taiyi_palace": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固: 唐僖宗乾符四年丁酉，太乙入第五紀庚子元第五十八局，太乙在四宫，文昌在陰德，主筭得十二 … 主大將在二宫 … 主(參)將在六 … 始擊在天道，客筭得二十六，大將在六宫 … 參將在八宫"
+        },
+        "/board/tianmu": {
+          "value": "yin_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固: 唐僖宗乾符四年丁酉，太乙入第五紀庚子元第五十八局，太乙在四宫，文昌在陰德，主筭得十二 … 主大將在二宫 … 主(參)將在六 … 始擊在天道，客筭得二十六，大將在六宫 … 參將在八宫"
+        },
+        "/board/shiji": {
+          "value": "tian_dao",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固: 唐僖宗乾符四年丁酉，太乙入第五紀庚子元第五十八局，太乙在四宫，文昌在陰德，主筭得十二 … 主大將在二宫 … 主(參)將在六 … 始擊在天道，客筭得二十六，大將在六宫 … 參將在八宫"
+        },
+        "/board/zhu_suan": {
+          "value": 12,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固: 唐僖宗乾符四年丁酉，太乙入第五紀庚子元第五十八局，太乙在四宫，文昌在陰德，主筭得十二 … 主大將在二宫 … 主(參)將在六 … 始擊在天道，客筭得二十六，大將在六宫 … 參將在八宫"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固: 唐僖宗乾符四年丁酉，太乙入第五紀庚子元第五十八局，太乙在四宫，文昌在陰德，主筭得十二 … 主大將在二宫 … 主(參)將在六 … 始擊在天道，客筭得二十六，大將在六宫 … 參將在八宫"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固: 唐僖宗乾符四年丁酉，太乙入第五紀庚子元第五十八局，太乙在四宫，文昌在陰德，主筭得十二 … 主大將在二宫 … 主(參)將在六 … 始擊在天道，客筭得二十六，大將在六宫 … 參將在八宫"
+        },
+        "/board/ke_suan": {
+          "value": 26,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固: 唐僖宗乾符四年丁酉，太乙入第五紀庚子元第五十八局，太乙在四宫，文昌在陰德，主筭得十二 … 主大將在二宫 … 主(參)將在六 … 始擊在天道，客筭得二十六，大將在六宫 … 參將在八宫"
+        },
+        "/board/ke_da_jiang": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固: 唐僖宗乾符四年丁酉，太乙入第五紀庚子元第五十八局，太乙在四宫，文昌在陰德，主筭得十二 … 主大將在二宫 … 主(參)將在六 … 始擊在天道，客筭得二十六，大將在六宫 … 參將在八宫"
+        },
+        "/board/ke_can_jiang": {
+          "value": 8,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固: 唐僖宗乾符四年丁酉，太乙入第五紀庚子元第五十八局，太乙在四宫，文昌在陰德，主筭得十二 … 主大將在二宫 … 主(參)將在六 … 始擊在天道，客筭得二十六，大將在六宫 … 參將在八宫"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0307",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 5,
+          "sui_sexagenary_index": 1
+        }
+      },
+      "inputs_note": "漢平帝元始五年乙丑 = 5 CE. Its 主筭 (16) disagrees with 金鏡 陽局立成 row 50 (6) and agrees with the K6 rule (APP-004). Its 紀 (第二紀) is not asserted: 金鏡 卷二 puts 元始四年甲子 at the start of 第三紀 (APP-008).",
+      "chart_id": "sha256:1d422cccdca81bee318cdc5e5676f877a0ee48cf70120ee0e779ea65ba5010c8",
+      "expected": {
+        "/taisui": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 漢平帝元始五年乙丑歲，太乙入第二紀，丙子元第五十局，太乙在一宫，文昌在大神，主筭得十六，主大將在六宫 … 主參將八宫 … 始擊在大威，客筭得一十五"
+        },
+        "/wu_zi_yuan": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 漢平帝元始五年乙丑歲，太乙入第二紀，丙子元第五十局，太乙在一宫，文昌在大神，主筭得十六，主大將在六宫 … 主參將八宫 … 始擊在大威，客筭得一十五"
+        },
+        "/ju": {
+          "value": 50,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 漢平帝元始五年乙丑歲，太乙入第二紀，丙子元第五十局，太乙在一宫，文昌在大神，主筭得十六，主大將在六宫 … 主參將八宫 … 始擊在大威，客筭得一十五"
+        },
+        "/board/taiyi_palace": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 漢平帝元始五年乙丑歲，太乙入第二紀，丙子元第五十局，太乙在一宫，文昌在大神，主筭得十六，主大將在六宫 … 主參將八宫 … 始擊在大威，客筭得一十五"
+        },
+        "/board/tianmu": {
+          "value": "da_shen",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 漢平帝元始五年乙丑歲，太乙入第二紀，丙子元第五十局，太乙在一宫，文昌在大神，主筭得十六，主大將在六宫 … 主參將八宫 … 始擊在大威，客筭得一十五"
+        },
+        "/board/shiji": {
+          "value": "da_wei",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 漢平帝元始五年乙丑歲，太乙入第二紀，丙子元第五十局，太乙在一宫，文昌在大神，主筭得十六，主大將在六宫 … 主參將八宫 … 始擊在大威，客筭得一十五"
+        },
+        "/board/zhu_suan": {
+          "value": 16,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 漢平帝元始五年乙丑歲，太乙入第二紀，丙子元第五十局，太乙在一宫，文昌在大神，主筭得十六，主大將在六宫 … 主參將八宫 … 始擊在大威，客筭得一十五"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 漢平帝元始五年乙丑歲，太乙入第二紀，丙子元第五十局，太乙在一宫，文昌在大神，主筭得十六，主大將在六宫 … 主參將八宫 … 始擊在大威，客筭得一十五"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 8,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 漢平帝元始五年乙丑歲，太乙入第二紀，丙子元第五十局，太乙在一宫，文昌在大神，主筭得十六，主大將在六宫 … 主參將八宫 … 始擊在大威，客筭得一十五"
+        },
+        "/board/ke_suan": {
+          "value": 15,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 漢平帝元始五年乙丑歲，太乙入第二紀，丙子元第五十局，太乙在一宫，文昌在大神，主筭得十六，主大將在六宫 … 主參將八宫 … 始擊在大威，客筭得一十五"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0308",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 858,
+          "sui_sexagenary_index": 14
+        }
+      },
+      "inputs_note": "唐宣宗大中十二年戊寅 = 858 CE. Its 主筭 (35) disagrees with 金鏡 陽局立成 row 39 (25) and agrees with the K6 rule (APP-004).",
+      "chart_id": "sha256:6f1f8a2ddd2cd1bc6408adee8d2e3e6050facf7a4a93a23177b896d045b1b12a",
+      "expected": {
+        "/taisui": {
+          "value": 14,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋格: 唐宣宗大中十二年戊寅，太乙入第五紀，庚子元三十九局，太乙在六宫，文昌在陰(陰主)，主筭得三十五 … 始擊在大義，客算得三十四，客大將四宫"
+        },
+        "/ji_sixty": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋格: 唐宣宗大中十二年戊寅，太乙入第五紀，庚子元三十九局，太乙在六宫，文昌在陰(陰主)，主筭得三十五 … 始擊在大義，客算得三十四，客大將四宫"
+        },
+        "/wu_zi_yuan": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋格: 唐宣宗大中十二年戊寅，太乙入第五紀，庚子元三十九局，太乙在六宫，文昌在陰(陰主)，主筭得三十五 … 始擊在大義，客算得三十四，客大將四宫"
+        },
+        "/ju": {
+          "value": 39,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋格: 唐宣宗大中十二年戊寅，太乙入第五紀，庚子元三十九局，太乙在六宫，文昌在陰(陰主)，主筭得三十五 … 始擊在大義，客算得三十四，客大將四宫"
+        },
+        "/board/taiyi_palace": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋格: 唐宣宗大中十二年戊寅，太乙入第五紀，庚子元三十九局，太乙在六宫，文昌在陰(陰主)，主筭得三十五 … 始擊在大義，客算得三十四，客大將四宫"
+        },
+        "/board/tianmu": {
+          "value": "yin_zhu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋格: 唐宣宗大中十二年戊寅，太乙入第五紀，庚子元三十九局，太乙在六宫，文昌在陰(陰主)，主筭得三十五 … 始擊在大義，客算得三十四，客大將四宫"
+        },
+        "/board/shiji": {
+          "value": "da_yi",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋格: 唐宣宗大中十二年戊寅，太乙入第五紀，庚子元三十九局，太乙在六宫，文昌在陰(陰主)，主筭得三十五 … 始擊在大義，客算得三十四，客大將四宫"
+        },
+        "/board/zhu_suan": {
+          "value": 35,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋格: 唐宣宗大中十二年戊寅，太乙入第五紀，庚子元三十九局，太乙在六宫，文昌在陰(陰主)，主筭得三十五 … 始擊在大義，客算得三十四，客大將四宫"
+        },
+        "/board/ke_suan": {
+          "value": 34,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋格: 唐宣宗大中十二年戊寅，太乙入第五紀，庚子元三十九局，太乙在六宫，文昌在陰(陰主)，主筭得三十五 … 始擊在大義，客算得三十四，客大將四宫"
+        },
+        "/board/ke_da_jiang": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋格: 唐宣宗大中十二年戊寅，太乙入第五紀，庚子元三十九局，太乙在六宫，文昌在陰(陰主)，主筭得三十五 … 始擊在大義，客算得三十四，客大將四宫"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0309",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 324,
+          "sui_sexagenary_index": 20
+        }
+      },
+      "inputs_note": "晋明帝太寧二年甲申 = 324 CE (OCR 大寧).",
+      "chart_id": "sha256:008050302ccaa979da0df14b9758555be12828fecee3d40a1a0ced00edb83304",
+      "expected": {
+        "/taisui": {
+          "value": 20,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋囚: 晋大寧二年甲申歲，太乙入第二紀丙子元第九局，太乙在三宫，文昌在和德，主筭得單三 … 主大將三宫"
+        },
+        "/ji_sixty": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋囚: 晋大寧二年甲申歲，太乙入第二紀丙子元第九局，太乙在三宫，文昌在和德，主筭得單三 … 主大將三宫"
+        },
+        "/wu_zi_yuan": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋囚: 晋大寧二年甲申歲，太乙入第二紀丙子元第九局，太乙在三宫，文昌在和德，主筭得單三 … 主大將三宫"
+        },
+        "/ju": {
+          "value": 9,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋囚: 晋大寧二年甲申歲，太乙入第二紀丙子元第九局，太乙在三宫，文昌在和德，主筭得單三 … 主大將三宫"
+        },
+        "/board/taiyi_palace": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋囚: 晋大寧二年甲申歲，太乙入第二紀丙子元第九局，太乙在三宫，文昌在和德，主筭得單三 … 主大將三宫"
+        },
+        "/board/tianmu": {
+          "value": "he_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋囚: 晋大寧二年甲申歲，太乙入第二紀丙子元第九局，太乙在三宫，文昌在和德，主筭得單三 … 主大將三宫"
+        },
+        "/board/zhu_suan": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋囚: 晋大寧二年甲申歲，太乙入第二紀丙子元第九局，太乙在三宫，文昌在和德，主筭得單三 … 主大將三宫"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋囚: 晋大寧二年甲申歲，太乙入第二紀丙子元第九局，太乙在三宫，文昌在和德，主筭得單三 … 主大將三宫"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0310",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": -209,
+          "sui_sexagenary_index": 27
+        }
+      },
+      "inputs_note": "\"秦始皇三十年辛卯\": 始皇三十年 is 217 BCE (甲申); the 辛卯 year, in which 始皇 died, is 210 BCE = 始皇三十七年 = astronomical -209. Year taken from the 干支 (APP-008).",
+      "chart_id": "sha256:690ed4e486ffbc9e305d66e441d564fd09b9fb5ea807dd60a1a496881f93dc14",
+      "expected": {
+        "/taisui": {
+          "value": 27,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 秦始皇三十年辛卯歲，太乙入第五紀，庚子元第五十二局，太乙在二宫，文昌在天道 … 主筭三十九，主大將在九宫 … 主參主(將)七宫"
+        },
+        "/ji_sixty": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 秦始皇三十年辛卯歲，太乙入第五紀，庚子元第五十二局，太乙在二宫，文昌在天道 … 主筭三十九，主大將在九宫 … 主參主(將)七宫"
+        },
+        "/wu_zi_yuan": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 秦始皇三十年辛卯歲，太乙入第五紀，庚子元第五十二局，太乙在二宫，文昌在天道 … 主筭三十九，主大將在九宫 … 主參主(將)七宫"
+        },
+        "/ju": {
+          "value": 52,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 秦始皇三十年辛卯歲，太乙入第五紀，庚子元第五十二局，太乙在二宫，文昌在天道 … 主筭三十九，主大將在九宫 … 主參主(將)七宫"
+        },
+        "/board/taiyi_palace": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 秦始皇三十年辛卯歲，太乙入第五紀，庚子元第五十二局，太乙在二宫，文昌在天道 … 主筭三十九，主大將在九宫 … 主參主(將)七宫"
+        },
+        "/board/tianmu": {
+          "value": "tian_dao",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 秦始皇三十年辛卯歲，太乙入第五紀，庚子元第五十二局，太乙在二宫，文昌在天道 … 主筭三十九，主大將在九宫 … 主參主(將)七宫"
+        },
+        "/board/zhu_suan": {
+          "value": 39,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 秦始皇三十年辛卯歲，太乙入第五紀，庚子元第五十二局，太乙在二宫，文昌在天道 … 主筭三十九，主大將在九宫 … 主參主(將)七宫"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 9,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 秦始皇三十年辛卯歲，太乙入第五紀，庚子元第五十二局，太乙在二宫，文昌在天道 … 主筭三十九，主大將在九宫 … 主參主(將)七宫"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 秦始皇三十年辛卯歲，太乙入第五紀，庚子元第五十二局，太乙在二宫，文昌在天道 … 主筭三十九，主大將在九宫 … 主參主(將)七宫"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0311",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 905,
+          "sui_sexagenary_index": 1
+        }
+      },
+      "inputs_note": "唐昭宣帝天祐二年乙丑 = 905 CE.",
+      "chart_id": "sha256:55babb80da039d28de9a2c4f14ddb63e8f91e2392c78f789c83c3a1180253a46",
+      "expected": {
+        "/taisui": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 唐輝王天祐二年乙丑歲，太乙入第六紀，壬子之(元)第一十四局，太乙在六宫，文昌在大神，客笄得單九、客參將七宫"
+        },
+        "/ji_sixty": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 唐輝王天祐二年乙丑歲，太乙入第六紀，壬子之(元)第一十四局，太乙在六宫，文昌在大神，客笄得單九、客參將七宫"
+        },
+        "/wu_zi_yuan": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 唐輝王天祐二年乙丑歲，太乙入第六紀，壬子之(元)第一十四局，太乙在六宫，文昌在大神，客笄得單九、客參將七宫"
+        },
+        "/ju": {
+          "value": 14,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 唐輝王天祐二年乙丑歲，太乙入第六紀，壬子之(元)第一十四局，太乙在六宫，文昌在大神，客笄得單九、客參將七宫"
+        },
+        "/board/taiyi_palace": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 唐輝王天祐二年乙丑歲，太乙入第六紀，壬子之(元)第一十四局，太乙在六宫，文昌在大神，客笄得單九、客參將七宫"
+        },
+        "/board/tianmu": {
+          "value": "da_shen",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 唐輝王天祐二年乙丑歲，太乙入第六紀，壬子之(元)第一十四局，太乙在六宫，文昌在大神，客笄得單九、客參將七宫"
+        },
+        "/board/ke_suan": {
+          "value": 9,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 唐輝王天祐二年乙丑歲，太乙入第六紀，壬子之(元)第一十四局，太乙在六宫，文昌在大神，客笄得單九、客參將七宫"
+        },
+        "/board/ke_can_jiang": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 唐輝王天祐二年乙丑歲，太乙入第六紀，壬子之(元)第一十四局，太乙在六宫，文昌在大神，客笄得單九、客參將七宫"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0312",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 918,
+          "sui_sexagenary_index": 14
+        }
+      },
+      "inputs_note": "梁末帝貞明四年戊寅 = 918 CE. The text calls it 第二十九局, but the year gives 局 27 and every board value stated matches 局 27, so /ju is not asserted (APP-008).",
+      "chart_id": "sha256:55754d7b1aefe5cfe9efb5de74cb5d0dd8c10a5b4772c77315f8c4f0285e3e6d",
+      "expected": {
+        "/taisui": {
+          "value": 14,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜: 梁末帝貞正明四年戊寅歲，太乙入第六紀壬子元第二十九局，太乙在一宫，天目在和德，主算得三十一，主大將在一宫 … 主參將在三宫，始擊在商叢(高叢)，客筭得二十八，客大將在八宫 … 客參將四宫"
+        },
+        "/ji_sixty": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜: 梁末帝貞正明四年戊寅歲，太乙入第六紀壬子元第二十九局，太乙在一宫，天目在和德，主算得三十一，主大將在一宫 … 主參將在三宫，始擊在商叢(高叢)，客筭得二十八，客大將在八宫 … 客參將四宫"
+        },
+        "/wu_zi_yuan": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜: 梁末帝貞正明四年戊寅歲，太乙入第六紀壬子元第二十九局，太乙在一宫，天目在和德，主算得三十一，主大將在一宫 … 主參將在三宫，始擊在商叢(高叢)，客筭得二十八，客大將在八宫 … 客參將四宫"
+        },
+        "/board/taiyi_palace": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜: 梁末帝貞正明四年戊寅歲，太乙入第六紀壬子元第二十九局，太乙在一宫，天目在和德，主算得三十一，主大將在一宫 … 主參將在三宫，始擊在商叢(高叢)，客筭得二十八，客大將在八宫 … 客參將四宫"
+        },
+        "/board/tianmu": {
+          "value": "he_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜: 梁末帝貞正明四年戊寅歲，太乙入第六紀壬子元第二十九局，太乙在一宫，天目在和德，主算得三十一，主大將在一宫 … 主參將在三宫，始擊在商叢(高叢)，客筭得二十八，客大將在八宫 … 客參將四宫"
+        },
+        "/board/shiji": {
+          "value": "gao_cong",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜: 梁末帝貞正明四年戊寅歲，太乙入第六紀壬子元第二十九局，太乙在一宫，天目在和德，主算得三十一，主大將在一宫 … 主參將在三宫，始擊在商叢(高叢)，客筭得二十八，客大將在八宫 … 客參將四宫"
+        },
+        "/board/zhu_suan": {
+          "value": 31,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜: 梁末帝貞正明四年戊寅歲，太乙入第六紀壬子元第二十九局，太乙在一宫，天目在和德，主算得三十一，主大將在一宫 … 主參將在三宫，始擊在商叢(高叢)，客筭得二十八，客大將在八宫 … 客參將四宫"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜: 梁末帝貞正明四年戊寅歲，太乙入第六紀壬子元第二十九局，太乙在一宫，天目在和德，主算得三十一，主大將在一宫 … 主參將在三宫，始擊在商叢(高叢)，客筭得二十八，客大將在八宫 … 客參將四宫"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜: 梁末帝貞正明四年戊寅歲，太乙入第六紀壬子元第二十九局，太乙在一宫，天目在和德，主算得三十一，主大將在一宫 … 主參將在三宫，始擊在商叢(高叢)，客筭得二十八，客大將在八宫 … 客參將四宫"
+        },
+        "/board/ke_suan": {
+          "value": 28,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜: 梁末帝貞正明四年戊寅歲，太乙入第六紀壬子元第二十九局，太乙在一宫，天目在和德，主算得三十一，主大將在一宫 … 主參將在三宫，始擊在商叢(高叢)，客筭得二十八，客大將在八宫 … 客參將四宫"
+        },
+        "/board/ke_da_jiang": {
+          "value": 8,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜: 梁末帝貞正明四年戊寅歲，太乙入第六紀壬子元第二十九局，太乙在一宫，天目在和德，主算得三十一，主大將在一宫 … 主參將在三宫，始擊在商叢(高叢)，客筭得二十八，客大將在八宫 … 客參將四宫"
+        },
+        "/board/ke_can_jiang": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜: 梁末帝貞正明四年戊寅歲，太乙入第六紀壬子元第二十九局，太乙在一宫，天目在和德，主算得三十一，主大將在一宫 … 主參將在三宫，始擊在商叢(高叢)，客筭得二十八，客大將在八宫 … 客參將四宫"
         }
       }
     }
@@ -1683,6 +2666,23 @@
       "rule_refs": [
         "N1.1",
         "N1.3"
+      ]
+    },
+    {
+      "id": "INV-08",
+      "scope": "core_kernel",
+      "statement": "For every dun and ju: each general is in 1..9, and can_jiang = (3 x da_jiang) mod 10 for both host and guest.",
+      "rule_refs": [
+        "K7.1",
+        "K7.2"
+      ]
+    },
+    {
+      "id": "INV-09",
+      "scope": "core_kernel",
+      "statement": "For every count c in 1..40 with c mod 10 != 0: da_jiang(c) = da_jiang(c + 10); and da_jiang(10 k) = k for k in 1..4.",
+      "rule_refs": [
+        "K7.1"
       ]
     },
     {

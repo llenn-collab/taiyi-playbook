@@ -21,7 +21,8 @@ sources:
     ocr_collation:
       proofread_status: "Wikisource reports 0 proofread pages for every juan read (未校對)"
       high_risk_glyphs_observed: ["戊/戌 (卷三 陽局41 計神)", "己/已/巳 (卷一 六紀月建: '己已巳亥', '已夘已酉')", "二/三 numerals (卷三 主算/客算, see APP-001, APP-004)", "武/威 (卷三 陰局37 客目)", "千/十 ('四十九百五十' in 卷七)"]
-      scan_check_done: false
+      scan_check_done: partial
+      scan_check_log: "RUN-0004: 卷三 陽局 rows 39, 41, 50 and 陰局 rows 11, 15, 25, 26, 27, 37, 43, 44, 46, 70 compared with the page images (Page:…djvu/887 page view; 889 and 890 at 3840 px). All 12 disputed cells print as transcribed; 陽41 計神 reads 戌 (OCR 戊). Everything else is still OCR-grade."
     transcription_file: sources/transcriptions/jinjing_wikisource_excerpts.md
     transcription_sha256: 3a845ed99c645ce7d97b23045022765264e6b7aedeaf72128a1dd64842ac8092
     transcription_bytes: 10288
@@ -37,12 +38,13 @@ sources:
     urls:
       catalogue: "https://www.shidianguji.com/zh/book/CADAL02055529/chapter/1l5eribka3gh6"
       juan_01: "https://www.shidianguji.com/zh/book/CADAL02055529/chapter/1l5eridgq6skp"
+      juan_04: "https://www.shidianguji.com/zh/book/CADAL02055529/chapter/1l5erk1jpvbc9"
     juan_available_online: "卷首, 目錄, 卷之一 … 卷之十三"
-    juan_read: [目錄, 1]
+    juan_read: [目錄, 1, 4]
     ocr_collation: {proofread_status: "AI OCR, site-supplied punctuation", scan_check_done: false}
     transcription_file: sources/transcriptions/tongzong_shidianguji_excerpts.md
-    transcription_sha256: f71f8afc74297efb8672a98b28ae03bb1c2798388cbd97d6afdcb2195eb7dc6f
-    transcription_bytes: 4533
+    transcription_sha256: a01bfd7761ec58ce7f1a5e7815b179506ad9f628de72c16f6169678e6c406c4a
+    transcription_bytes: 10720
     confidence: PROVISIONAL
     status: OPEN_ACCESSED
     lineage_note: "四庫總目 卷111: 大約本王希明金鏡式經而推擴之 (same lineage as base witness)"

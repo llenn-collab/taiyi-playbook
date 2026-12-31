@@ -26,6 +26,10 @@ terms:
   - {id: zhu_suan, zh: 主算, pinyin: zhǔ suàn, en: "host count", kind: count}
   - {id: ke_suan, zh: 客算, pinyin: kè suàn, en: "guest count", kind: count}
   - {id: ding_suan, zh: 定算, pinyin: dìng suàn, en: "fixed count (GAP-012)", kind: count}
+  - {id: c, zh: 筭, pinyin: suàn, en: "a count (zhu_suan or ke_suan) used as the argument of da_jiang in K7.1", kind: count}
+  - {id: da_jiang, zh: 大將, pinyin: dà jiàng, en: "great-general placement function of a count (K7.1)", kind: count}
+  - {id: can_jiang, zh: 參將, pinyin: cān jiàng, en: "deputy-general placement, (3 x da_jiang) mod 10 (K7.2)", kind: count}
+  - {id: general_palace, zh: 將宮, pinyin: jiàng gōng, en: "palace number 1-9 of a general; 5 (zhong_wu) allowed", kind: geometry}
   # --- geometry ---
   - {id: palace, zh: 宮, pinyin: gōng, en: "palace (1-9, Tai-Yi numbering)", kind: geometry}
   - {id: zhong_wu, zh: 中五, pinyin: zhōng wǔ, en: "central palace 5 (Tai-Yi does not stop here)", kind: geometry}
@@ -231,3 +235,10 @@ terms:
   - {id: selected_profile, zh: null, pinyin: null, en: "lineage profile whose reading is followed, or null", kind: field}
   - {id: entries, zh: null, pinyin: null, en: "apparatus entries", kind: field}
   - {id: resolution, zh: 定讞, pinyin: dìng yàn, en: "how an apparatus entry or memo was resolved", kind: field}
+  - {id: scan_check, zh: 書影校, pinyin: shū yǐng jiào, en: "apparatus field: result of comparing a reading with the page image", kind: apparatus}
+  - {id: scan_checked, zh: 已校書影, pinyin: yǐ jiào shū yǐng, en: "table field: row compared with the page image, with the outcome", kind: table}
+  - {id: selected_reading, zh: 擇定異文, pinyin: zé dìng yì wén, en: "apparatus field: the reading the spec adopts", kind: apparatus}
+  - {id: selected_zhu_suan, zh: 擇定主算, pinyin: zé dìng zhǔ suàn, en: "table field: adopted 主算 where the printed cell is a witness error", kind: table}
+  - {id: selected_ref, zh: 擇定所據, pinyin: zé dìng suǒ jù, en: "table field: apparatus entry behind selected_zhu_suan", kind: table}
+  - {id: attestation, zh: 例證, pinyin: lì zhèng, en: "apparatus field: worked examples that bear on the locus", kind: apparatus}
+  - {id: items, zh: 條目, pinyin: tiáo mù, en: "apparatus field: list of separate slips grouped under one entry", kind: apparatus}

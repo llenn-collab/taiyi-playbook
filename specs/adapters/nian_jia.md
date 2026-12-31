@@ -76,5 +76,5 @@ divisor of 720) is identical under both profiles. This closes APP-002 as a diffe
 | Topic | Gap |
 |---|---|
 | Default `year_rollover` | GAP-005 |
-| Years-in-palace (入宫以來年數) notation | GAP-010 |
+| Years-in-palace (入宫以來年數) notation | GAP-018 |
 | Annual variant 太乙 (五福, 君基 …) | GAP-011 |

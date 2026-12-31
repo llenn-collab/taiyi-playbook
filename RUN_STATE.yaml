@@ -5,9 +5,9 @@ scope:
   excluded: ["yue_jia", "ri_jia", "ming_fa", "fen_jia", "fu_zhou_ritual", "prose_interpretation", "ui"]
 
 status: "ACTIVE"   # ACTIVE | PAUSED_NEEDS_SOURCE | PAUSED_NEEDS_WAIVER | COMPLETE
-last_run_id: "RUN-0003"
-next_run_number: 4
-updated_at: "2026-12-31"   # RUN-0003
+last_run_id: "RUN-0004"
+next_run_number: 5
+updated_at: "2026-12-31"   # RUN-0004
 
 locked_baselines:
   nian_jia:
@@ -25,7 +25,7 @@ serialization:
   chart_id_format: "sha256:<64-lowercase-hex>"
 
 min_primary_vectors:
-  nian_jia: 8      # Proposed RUN-0001; RUN-0003 has 43 passing date-anchored primary_text vectors
+  nian_jia: 8      # Proposed RUN-0001; RUN-0004 has 55 passing date-anchored primary_text vectors
   shi_jia: 0       # USER OVERRIDE (RUN-0003, Tanish, 2026-12-31: "0, CLEARED"). Proposed value was 3; GAP-001 stays open.
 # A user may override either value with an explicit integer (see active_blocker.resume_predicate).
 
@@ -57,18 +57,18 @@ active_deviation_memo: null     # Populated when status == PAUSED_NEEDS_WAIVER
 
 waived_tolerances: []           # Only user-approved waivers live here
 
-exit_gate_metrics:               # as of RUN-0003
-  tier1_formulas_cited_pct: 100    # 21 of 21 NORMATIVE clauses written so far carry citations; kernel generals/flags and all shi_jia rules are not yet written
-  output_affecting_provisional_or_blocked: 168   # 21 clauses + 147 table items, all PROVISIONAL (unproofread OCR, GAP-014)
-  open_high_severity_gaps: 10      # CORE_STRUCTURAL and OPEN: GAP-001, 003, 004, 005, 006, 007, 009, 010, 012, 014
-  schemas_validated: true          # both schemas pass the 2020-12 meta-schema; 47 ChartStates and a sample trace validate; zero trace keys in ChartState
-  jcs_chart_id_verified: true      # 47 of 47 fixture chart_ids recomputed
-  table_and_branch_coverage_pct: 84   # 16 of 19 rule branches exercised; the 3 yin_dun branches (K2-K4) need shi_jia vectors
-  primary_vectors_nian_jia: 43
+exit_gate_metrics:               # as of RUN-0004
+  tier1_formulas_cited_pct: 100    # 23 of 23 NORMATIVE clauses written so far carry citations; flags, count classes, 定算 and all shi_jia rules are not yet written
+  output_affecting_provisional_or_blocked: 164   # 21 PROVISIONAL clauses (K7.1, K7.2 are VERIFIED_PRIMARY) + 143 table items still OCR-grade (147 minus 陽39, 陽50, 陽41, 陰27 settled at scan level)
+  open_high_severity_gaps: 9       # CORE_STRUCTURAL and OPEN: GAP-001, 003, 005, 006, 007, 009, 012, 014, 017
+  schemas_validated: true          # both schemas pass the 2020-12 meta-schema; 59 ChartStates and a sample trace validate; zero trace keys in ChartState
+  jcs_chart_id_verified: true      # 59 of 59 fixture chart_ids recomputed
+  table_and_branch_coverage_pct: 86   # 19 of 22 rule branches exercised (K7.1 units, units = 5, zero units added); the 3 yin_dun branches (K2-K4) need shi_jia vectors
+  primary_vectors_nian_jia: 55
   primary_vectors_shi_jia: 0
-  expected_origin_valid: true      # 118 primary_text + 29 hand_derivation expectations; 0 from code
-  golden_vectors_passed: 47
-  golden_vectors_total: 47
-  invariants_passed: 7
-  invariants_total: 7
+  expected_origin_valid: true      # 249 primary_text + 49 hand_derivation expectations; 0 from code
+  golden_vectors_passed: 59
+  golden_vectors_total: 59
+  invariants_passed: 9
+  invariants_total: 9
   glossary_complete: true          # closed-symbol lint: 0 unresolved identifiers across tables, schemas, specs and vectors
