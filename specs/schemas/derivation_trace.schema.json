@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "derivation_trace.schema.json",
+  "title": "DerivationTrace",
+  "description": "Separate DerivationTrace audit contract.",
+  "type": "object"
+}

@@ -1,0 +1,54 @@
+schema_version: "1.0"
+project: "taiyi-tier1-playbook"
+scope:
+  included_scales: ["nian_jia", "shi_jia"]
+  excluded: ["yue_jia", "ri_jia", "ming_fa", "fen_jia", "fu_zhou_ritual", "prose_interpretation", "ui"]
+
+status: "ACTIVE"   # ACTIVE | PAUSED_NEEDS_SOURCE | PAUSED_NEEDS_WAIVER | COMPLETE
+last_run_id: null
+next_run_number: 1
+updated_at: "2026-12-31"
+
+locked_baselines:
+  nian_jia:
+    primary_text: null          # Locked in Run 1
+    justification: null
+    lineage_profiles: []        # Max 2 active alternatives
+  shi_jia:
+    primary_text: null          # Locked in Run 1
+    justification: null
+    lineage_profiles: []        # Max 2 active alternatives
+
+retry_budget_max: 3
+retry_counts: {}                # e.g., { "GAP-014": 1 }
+
+active_blocker: null            # Populated when status == PAUSED_NEEDS_SOURCE
+# Expected shape when paused:
+#   id: "BLK-001"
+#   gap_id: "GAP-XXX"
+#   title: "..."
+#   url: "..."
+#   capture_instructions: ["step 1...", "step 2..."]
+#   drop_in_path: "sources/drop_in/..."
+#   cleared: false
+
+active_deviation_memo: null     # Populated when status == PAUSED_NEEDS_WAIVER
+# Expected shape when paused:
+#   id: "DEV-001"
+#   gap_id: "GAP-XXX"
+#   severity: "CORE_STRUCTURAL | LINEAGE_DISPUTED | BOUNDARY_PRECISION"
+#   attempts_summary: []
+#   blast_radius: { scales: [], date_ranges: [], fields: [] }
+#   quantified_delta: "..."
+#   options: ["APPROVE_WAIVER", "SWITCH_LINEAGE", "AUTHORIZE_SOURCING"]
+#   resolution: null            # Set by user to resume
+
+waived_tolerances: []           # Only user-approved waivers live here
+
+exit_gate_metrics:
+  tier1_formulas_cited_pct: 0
+  open_high_severity_gaps: null
+  schemas_validated: false
+  golden_vectors_passed: 0
+  golden_vectors_total: 0
+  glossary_complete: false
