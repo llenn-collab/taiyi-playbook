@@ -18,6 +18,9 @@ dev = [
     "jsonschema",
 ]
 
+[project.scripts]
+taiyi = "taiyi.cli:main"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/taiyi"]
 
