@@ -1,0 +1,26 @@
+# Tai-Yi nine-palace geometry ("九宮皆差一位"): palace number -> trigram/direction, and travel orders.
+table_id: TBL-PALACES
+source_id: SRC-JJ-WS
+juan_passage: "卷二 推九宫所主法 (Page 877); 卷一 推太乙所在法 / 推冬夏二至以後太乙所在法 (Page 865, 869)"
+evidence_tier: 1
+confidence: PROVISIONAL
+rows:
+  - {palace: 1, trigram: 乾, direction: northwest, region: 冀州并州}
+  - {palace: 2, trigram: 離, direction: south,     region: 荆州}
+  - {palace: 3, trigram: 艮, direction: northeast, region: 青州}
+  - {palace: 4, trigram: 震, direction: east,      region: 徐州}
+  - {palace: 5, trigram: null, direction: center,  region: null, note: "中五: Tai-Yi never stays here (不遊中五)"}
+  - {palace: 6, trigram: 兌, direction: west,      region: 雍州}
+  - {palace: 7, trigram: 坤, direction: southwest, region: 梁益州}
+  - {palace: 8, trigram: 坎, direction: north,     region: 兖州}
+  - {palace: 9, trigram: 巽, direction: southeast, region: 揚州}
+travel_orders:
+  yang_dun: {sequence: [1, 2, 3, 4, 6, 7, 8, 9], rule_text: "命起一宫順行八宫不遊中五", years_or_hours_per_palace: 3}
+  yin_dun:  {sequence: [9, 8, 7, 6, 4, 3, 2, 1], rule_text: "隂遁命起九宫𨒫行八宫三時一移不遊中五", years_or_hours_per_palace: 3, scale: shi_jia_only}
+palace_classes:
+  yang_palaces: {members: [8, 3, 4, 9], text: "八三四九為陽"}
+  yin_palaces:  {members: [2, 7, 6, 1], text: "二七六一為隂"}
+  inner_palaces: {members: [1, 2, 3, 4], text: "自一至四為内宫 (卷三 推提挾法)"}
+  outer_palaces: {members: [6, 7, 8, 9], text: "自九至六為外宫 (卷三 推提挾法)"}
+  di_nei: {members: [8, 3, 4], text: "太乙在八三四宫者為地内宫 (卷四)"}
+  tian_wai: {members: [9, 2, 7, 6], text: "太乙在九二七六宫者為天外宫 (卷四)"}

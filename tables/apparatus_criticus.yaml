@@ -1,0 +1,51 @@
+# Apparatus criticus: every cross-witness or intra-witness disagreement, recorded as data.
+# selected_profile: the lineage_profile whose reading the playbook follows, or null while unresolved.
+# No silent blending: an entry stays open (selected_profile: null) until a GAP resolution or ADR selects a reading.
+entries:
+  - id: APP-001
+    locus: "陰局 27 主算 (shi_jia kernel table)"
+    base_witness: {source_id: SRC-JJ-WS, passage: "卷三 隂局立成 row 27", reading: 39}
+    variant_witness: {source_id: SRC-JJ-WS, passage: "卷一 推太公考時法 worked example (假十月五日庚申…二十七局…主筭得二十九)", reading: 29}
+    rule_check: "卷二 運式 第八 算 rule, applied in scratch audit, gives 29 (大武7+太蔟6+陰德1+地主8+和德3+高叢4)"
+    likely_cause: "numeral glyph 二/三 (OCR or copyist)"
+    rule_impact: "zhu_suan, and every flag that reads 主算 parity (陰陽和不和); 主大將/主參將 palaces unchanged (9, 7) either way"
+    severity: CORE_STRUCTURAL
+    gap_id: GAP-004
+    selected_profile: null
+  - id: APP-002
+    locus: "上元積年 counting convention"
+    base_witness: {source_id: SRC-JJ-WS, passage: "卷一 推上元積年: 至今大唐開元十二年甲子嵗積得一百九十三萬七千二百八十一筭", reading: "1937281 at 724 CE (甲子 year gives remainder 1 mod 60 → inclusive count)"}
+    variant_witness: {source_id: SRC-TZ-SDG-A, passage: "卷一 求太乙積年術: 距大元大德七年癸卯歲積一千零一十五萬五千二百一十九年", reading: "10155219 at 1303 CE (癸卯 gives remainder 39 mod 60 → elapsed / 0-based count)"}
+    also_attested: [{source_id: SRC-JJ-WS, passage: "卷七 推太乙積年法 (景祐 interpolation): 至今大宋景祐元年甲戌嵗得一千一十五萬四十九百五十", reading: "10154950 at 1034 CE (same epoch as 統宗; OCR '四十九百五十' read as 四千九百五十)"}, {source_id: SRC-SKZM-111, passage: "太乙統宗寶鑒 提要 quoting 王肯堂", reading: "10155219 at 大德七年"}]
+    rule_impact: "局 number, 太乙 palace, 天目, 計神, 太歲 for every nian_jia chart if the two counts are fed to one rule set"
+    audit_note: "Scratch audit RUN-0001 (verification only): reading the 金鏡 count as 1-based and the 統宗/景祐 count as 0-based (elapsed), both give the same 太歲, the same 局 (724→49, 1034→71, 1303→52), the same 紀 for all 8 checked 帝王年紀 entries, and all 17 dated 八門 examples. Working hypothesis: one epoch, two notations. Not yet normative."
+    severity: LINEAGE_DISPUTED
+    gap_id: GAP-002
+    selected_profile: null
+  - id: APP-003
+    locus: "陽局 41 計神"
+    base_witness: {source_id: SRC-JJ-WS, passage: "卷三 陽局立成 row 41", reading: "戊"}
+    variant_witness: {source_id: null, passage: "branch sequence of the same column (寅 retrograde) and 計神 rule (卷一)", reading: "戌"}
+    likely_cause: "high-risk glyph pair 戊/戌"
+    rule_impact: "jishen; transcribed as 戌 in TBL-JU-JINJING with raw text preserved"
+    severity: CORE_STRUCTURAL
+    gap_id: GAP-014
+    selected_profile: null
+  - id: APP-004
+    locus: "陽局 39, 50 / 陰局 11, 15, 25, 26, 37, 43, 44, 46, 70 (11 further rows)"
+    base_witness: {source_id: SRC-JJ-WS, passage: "卷三 陽局/陰局 立成", reading: "see tables/ju_lookup_jinjing.yaml rows with rule_consistency: mismatch"}
+    variant_witness: {source_id: null, passage: "re-derivation from the witness's own stated rules (scratch audit RUN-0001)", reading: "differs in zhu_suan, ke_suan or ke_mu"}
+    likely_cause: "mostly numeral 二/三 and 一/二 slips; 陰局 43-45 客目 column looks shifted by one row; 陰37 大威/大武"
+    rule_impact: "zhu_suan / ke_suan / ke_mu for those 局"
+    severity: CORE_STRUCTURAL
+    gap_id: GAP-003
+    selected_profile: null
+  - id: APP-005
+    locus: "帝王年紀 / 八門略例 era names"
+    base_witness: {source_id: SRC-JJ-WS, passage: "卷二 推帝王年紀法: 大唐髙祖龍𦍤四年甲子入第二紀", reading: "高祖 龍朔四年"}
+    variant_witness: {source_id: null, passage: "standard chronology", reading: "龍朔 is an era of 高宗; 龍朔四年 = 664 CE (甲子)"}
+    other_loci: ["SRC-TZ-SDG-A 卷一 八門略例 '中統元年甲子' (中統元年 is 1260 庚申; the 甲子 year is 1264)", "SRC-TZ-SDG-A 卷一 '至元和年甲午' (read as 至和元年 1054 甲午)", "SRC-TZ-SDG-A 卷一 '豎正和四年' (read as 政和四年 1114)"]
+    rule_impact: "historical calendar bridge inputs for primary vectors (not kernel rules)"
+    severity: null   # input-side textual error in era names, not a rule disagreement
+    gap_id: GAP-013
+    selected_profile: null

@@ -10,6 +10,9 @@ Baseline justification, lineage map, and pointers to every project artifact.
 - [glossary.yaml](glossary.yaml) — bilingual glossary (Trad. Chinese + Pinyin + EN ID)
 - [sources/registry.yaml](sources/registry.yaml) — source metadata, tier, URL, confidence & status
 - [sources/drop_in/](sources/drop_in/) — landing folder for human-unblocked files
+- [sources/primary_examples_inventory.yaml](sources/primary_examples_inventory.yaml) — candidate primary-text worked examples (basis of `min_primary_vectors`)
+- [sources/transcriptions/](sources/transcriptions/) — verbatim witness excerpts captured per run (OCR-grade, hashed in the registry)
+- [adr/](adr/) — immutable Architecture Decision Records (base witnesses, lineage profiles, waivers)
 
 ## Specs
 
@@ -26,7 +29,30 @@ Baseline justification, lineage map, and pointers to every project artifact.
 ## Tables
 
 - [tables/](tables/) — language-agnostic JSON/YAML lookup tables
+  - [tables/ju_lookup_jinjing.yaml](tables/ju_lookup_jinjing.yaml) — 72 陽局 + 72 陰局 rows (太乙宮, 天目, 主算, 客目, 客算, 計神) — `core_kernel`, both scales
+  - [tables/sixteen_spirits.yaml](tables/sixteen_spirits.yaml) — 十六神 ring order, positions, palace numbers — `core_kernel`
+  - [tables/palaces.yaml](tables/palaces.yaml) — 九宮 geometry, travel orders, palace classes — `core_kernel`
+  - [tables/apparatus_criticus.yaml](tables/apparatus_criticus.yaml) — every witness disagreement, never blended
 
 ## Baseline Justification & Lineage Map
 
-_Pending Run 1._
+Locked in RUN-0001 (see `adr/`):
+
+- **Base witness, both scales:** 太乙金鏡式經 (唐 王希明), 文淵閣四庫全書本, 開元 layer — `SRC-JJ-WS` ([ADR-0001](adr/ADR-0001-base-witness-nian-jia.md), [ADR-0002](adr/ADR-0002-base-witness-shi-jia.md)).
+- **Lineage profiles** ([ADR-0003](adr/ADR-0003-lineage-profiles-and-apparatus.md)): `jinjing_kaiyuan` (default) and `tongzong_dade` (太乙統宗寶鑑, 元 曉山老人, epoch anchored at 大德七年癸卯 = 10,155,219; the 金鏡 卷七 景祐 interpolation belongs here).
+
+```
+王希明 太乙金鏡式經 (開元, 724)  ──►  景祐 interpolation in 金鏡 卷七 (1034)
+            │                                   │ same epoch offset
+            └──── "推擴之" (四庫總目) ────►  曉山老人 太乙統宗寶鑑 (大德七年, 1303)
+```
+
+### Routing manifest (read only the slices for the active gap cluster)
+
+| Gap cluster | Read |
+|---|---|
+| 局 table / kernel geometry (GAP-003, 004, 007, 010) | `tables/ju_lookup_jinjing.yaml`, `tables/sixteen_spirits.yaml`, `tables/palaces.yaml`, `sources/transcriptions/jinjing_wikisource_excerpts.md` §卷二–三 |
+| 積年 / epoch / boundary (GAP-002, 005, 013) | `tables/apparatus_criticus.yaml` APP-002/005, transcriptions §卷一/卷五/卷七, 統宗 §卷一 |
+| 時計 adapter (GAP-001, 006) | transcriptions §卷一 時計, 統宗 §卷一 求時計…, `RUN_STATE.yaml` active_blocker |
+| Flags (GAP-009) | transcriptions §卷三 flag definitions |
+| Scope (GAP-011, 012) | ADR-0001 consequences, 統宗 §卷六 |

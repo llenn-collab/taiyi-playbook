@@ -4,20 +4,20 @@ scope:
   included_scales: ["nian_jia", "shi_jia"]
   excluded: ["yue_jia", "ri_jia", "ming_fa", "fen_jia", "fu_zhou_ritual", "prose_interpretation", "ui"]
 
-status: "ACTIVE"   # ACTIVE | PAUSED_NEEDS_SOURCE | PAUSED_NEEDS_WAIVER | COMPLETE
-last_run_id: null
-next_run_number: 1
-updated_at: "2026-12-31"
+status: "PAUSED_NEEDS_SOURCE"   # ACTIVE | PAUSED_NEEDS_SOURCE | PAUSED_NEEDS_WAIVER | COMPLETE
+last_run_id: "RUN-0001"
+next_run_number: 2
+updated_at: "2026-12-31"   # RUN-0001
 
 locked_baselines:
   nian_jia:
-    primary_text: null          # Locked in Run 1
-    justification: null
-    lineage_profiles: []        # Max 2 active alternatives
+    primary_text: "SRC-JJ-WS"   # 太乙金鏡式經 (唐 王希明), 文淵閣四庫全書本, 開元 layer
+    justification: "adr/ADR-0001-base-witness-nian-jia.md"
+    lineage_profiles: ["jinjing_kaiyuan", "tongzong_dade"]   # default first; see adr/ADR-0003
   shi_jia:
-    primary_text: null          # Locked in Run 1
-    justification: null
-    lineage_profiles: []        # Max 2 active alternatives
+    primary_text: "SRC-JJ-WS"   # 太乙金鏡式經 卷一 時計 rules + 卷三 陽/陰局 tables
+    justification: "adr/ADR-0002-base-witness-shi-jia.md"
+    lineage_profiles: ["jinjing_kaiyuan", "tongzong_dade"]
 
 serialization:
   canonical_scheme: "RFC8785-JCS"
@@ -25,13 +25,30 @@ serialization:
   chart_id_format: "sha256:<64-lowercase-hex>"
 
 min_primary_vectors:
-  nian_jia: null   # Proposed & locked in Run 1 after primary-text survey
-  shi_jia: null    # Proposed & locked in Run 1 after primary-text survey
+  nian_jia: 8      # Proposed RUN-0001: 48 dated primary assertions found (sources/primary_examples_inventory.yaml); floor reachable
+  shi_jia: 3       # Proposed RUN-0001: 0 fully dated + 1 partial example found in open witnesses; floor NOT reachable -> BLK-001
+# A user may override either value with an explicit integer (see active_blocker.resume_predicate).
 
 retry_budget_max: 3
-retry_counts: {}                # e.g., { "GAP-014": 1 }
+retry_counts: {}                # no falsified hypotheses yet
 
-active_blocker: null            # Populated when status == PAUSED_NEEDS_SOURCE
+active_blocker:                 # Populated when status == PAUSED_NEEDS_SOURCE
+  id: "BLK-001"
+  gap_id: "GAP-001"
+  kind: "primary_vector_floor"
+  title: "太乙統宗寶鑑 (元 曉山老人), 卷十八 七十二局陽/陰立成 and 卷十九 明時計以占諸事術 — or any edition/witness with fully dated 時計 worked examples"
+  url: "https://www.shidianguji.com/zh/book/CADAL02055529/chapter/1l5eribka3gh6 (catalogue of the open edition; it stops at 卷十三, so 卷十八-十九 must come from another copy, e.g. the ctext.org scanned volumes or a library scan)"
+  passage: "Every dated 時計 example (year, month, day, hour → 陰/陽遁, 局, 太乙宮, 天目, 計神, 主算/客算, 大將/參將), plus the 陰局 立成 rows to collate GAP-003/GAP-004"
+  capture_instructions:
+    - "Open a copy of 太乙統宗寶鑑 二十卷 that includes 卷十八 and 卷十九 (the open 識典古籍 editions stop at 卷十三/卷十六)."
+    - "In 卷十九, find each worked example of 時計 that names a full date (年號 + year, month, day, hour). Photograph or export those pages."
+    - "In 卷十八, export the 陰局 立成 pages (at least the rows for 局 11, 15, 25, 26, 27, 37, 43, 44, 46, 70)."
+    - "Combine the pages into one PDF (images inside a PDF are fine) and save it as sources/drop_in/BLK-001_shi_jia_worked_examples.pdf."
+    - "Reply CLEARED (or set active_blocker.cleared: true). Alternatively, set min_primary_vectors.shi_jia to a lower integer you accept, together with clearance."
+  drop_in_path: "sources/drop_in/BLK-001_shi_jia_worked_examples.pdf"  # Must exist AND be non-empty to resume
+  resume_predicate: "(file at drop_in_path exists with >0 non-whitespace bytes AND (cleared == true OR user says CLEARED)) OR (user commits an explicit integer override in min_primary_vectors.shi_jia AND clearance)"
+  origin_memo_id: null
+  cleared: false
 # Expected shape when paused:
 #   id: "BLK-001"
 #   gap_id: "GAP-XXX"
@@ -56,16 +73,16 @@ active_deviation_memo: null     # Populated when status == PAUSED_NEEDS_WAIVER
 
 waived_tolerances: []           # Only user-approved waivers live here
 
-exit_gate_metrics:
-  tier1_formulas_cited_pct: 0
-  output_affecting_provisional_or_blocked: null
-  open_high_severity_gaps: null
+exit_gate_metrics:               # as of RUN-0001
+  tier1_formulas_cited_pct: 0      # no NORMATIVE clauses written yet (bootstrap run)
+  output_affecting_provisional_or_blocked: 147   # 144 局 rows + 16-spirit table + palace table + 1 blocked source, all PROVISIONAL/BLOCKED
+  open_high_severity_gaps: 10      # CORE_STRUCTURAL gaps with status OPEN/BLOCKED (GAP-001,003,004,005,006,007,009,010,012,014)
   schemas_validated: false
   jcs_chart_id_verified: false
   table_and_branch_coverage_pct: 0
   primary_vectors_nian_jia: 0
   primary_vectors_shi_jia: 0
-  expected_origin_valid: false
+  expected_origin_valid: true      # vacuously: tests/golden_vectors.json holds 0 vectors
   golden_vectors_passed: 0
   golden_vectors_total: 0
-  glossary_complete: false
+  glossary_complete: false         # seeded (138 terms; closed over tables/); schemas and specs not yet written
