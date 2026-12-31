@@ -1,0 +1,54 @@
+# Delta from tradition (INFORMATIVE)
+
+What this draft gives up or leaves out compared with a reading done straight from the books, which chart fields each
+item touches, and how much it matters to a reading. Kept current by each run; as of RUN-0018 (2026-12-31). RUN-0012 also checked the spec against the kintaiyi program (tests/oracle/README.md): it agrees on 96% of book-anchored fields, and where it differs the books side with the spec, except the year boundary, where it follows the lunar new year.
+
+Importance: **High** = can change the chart itself or leave a whole scale unchecked; **Medium** = can change a judgment
+an interpreter would draw (who is favoured, an omen present or absent); **Low** = edge cases or labels.
+
+## Decisions taken on the user's word
+
+| Item | Decided | Fields affected | Effect on a reading | Importance |
+|---|---|---|---|---|
+| Hourly vector floor set to 0 | RUN-0003, `min_primary_vectors.shi_jia` | the whole shi_jia (時計) chart | Since RUN-0013 the hourly rules are written (shi_jia.md S0–S3) and 13 book charts check them: 金鏡's 庚申日 寅時 chart and the twelve 紀-start charts of its 直使法, which name day, hour and polarity but no year. Every printed value matches. Nothing checks the polarity boundary or the clock against a dated book chart. | Medium |
+| Hourly polarity turns at the 平氣 夏至 | RUN-0013, ADR-0007 | `dun` and the whole board of an hourly chart for up to about a day each June | Follows 金鏡's half-year rule; a program using the true 夏至 (kintaiyi, most modern apps) shows 陰遁 for those hours where the draft shows 陽遁. `xia_zhi_basis = ding_qi` reproduces it (APP-017). | Low–Medium |
+| 和/不和 by the 統宗 count lists | RUN-0007, ADR-0004 | `zhu_suan_class`, `ke_suan_class`, `zhu_suan_he`, `ke_suan_he` | 3 of the 13 verdicts printed in 金鏡 and 統宗 come out the other way (金鏡 陰局37 主一和; 統宗 甘露五年 客二七不和; 統宗 武德二年 主單一和), and 太乙秘書's habit of calling some single-digit counts 和 is not followed. The stated positional (張良) test is not emitted. Where 和/不和 decides which side is favoured, a reader following 秘書 or the positional test will sometimes disagree. | Medium |
+| 定算 for the 統宗 profile only | RUN-0009, ADR-0005 | `ding_ji_mu`, `ding_suan`, `ding_da_jiang`, `ding_can_jiang` | A 金鏡-profile chart has no 定算 at all, so the guest's "second look" (重審為客) is missing there. Under 統宗 it rests on the method text alone: no dated example states a 定算. | Medium |
+| Year boundary defaults to the 天正冬至 | RUN-0011, ADR-0006 | every field of an annual chart for instants between the winter solstice and 立春 / 正月朔 | The default follows 王希明's solstice-based 積年. Someone used to the 立春 (四柱) or civil-year convention gets next year's chart for about six weeks unless they set `year_rollover`. No example can test it. | Medium |
+| 統宗 門具 and 將發 by the 卷之二 gate rule | RUN-0014, K13, APP-018 | `tai_yi_men_ju`, `zhu_men_ju`, `ke_men_ju`, `jiang_fa` (統宗 profile) | The rule text is explicit, and every printed 發 and 杜 fits, but no chart in the books prints a 門具 verdict, so the gate direction and the handling of an eye between palaces are the draft's reading. | Medium |
+| 門具將發 from the printed 金鏡 table | RUN-0010, K12 (plan the user approved) | `zhu_men_ju_jiang_fa` (金鏡 profile only) | 13 of 128 printed cells disagree with the simple reading of the table, and several look shifted by one cell in the print; they are kept as printed. 3 blank cells are filled by the reading. Under 統宗 the field is absent, because 統宗 defines 門具 by gate positions. | Low–Medium |
+| 統宗-only rules moved to an informative annex | RUN-0018, ADR-0009 (replaces ADR-0008 D1) | `zhu_suan_class`, `ke_suan_class`, `zhu_suan_he`, `ke_suan_he`, `ding_*`, `tai_yi_men_ju`, `zhu_men_ju`, `ke_men_ju`, `jiang_fa`, and `zhi_ti` under `tongzong_dade`: no longer emitted | A chart no longer says whether a count is 和 or 不和, gives no 定算 or 定計 generals, and under the 統宗 profile gives no 門具/將發 or 執提. These are judgments a reader leans on; they stay written in specs/annex_tongzong.md, unverified, outside the contract. | Medium |
+| Day-anchored hourly charts accepted as the hourly examples | RUN-0017, ADR-0008 D2 | the whole shi_jia chart | No book prints an hourly chart with its year, so the year-to-day link is checked only against published solstice instants (tests/port_shi_cases.json). | Low |
+| Mean 冬至, hourly 合神/門具 and the variant 太乙 left out of Tier 1 | RUN-0017, ADR-0008 D3 | none emitted | See the next table; 金鏡 prints 闕 where its own mean-冬至 constant and hourly gate count should be. | Low |
+
+## Readings chosen where the witnesses disagree (apparatus)
+
+| Item | Where | Fields affected | Effect | Importance |
+|---|---|---|---|---|
+| 局 table cells that contradict the witness's own rules | GAP-003, APP-001/004 | `board` counts for the 12 rows whose printed cell breaks the rule (陽39, 50; 陰11, 15, 25, 26, 27, 37, 43, 44, 46, 70) | For those 局, the count (and so the generals and flags) follows the rule, not the printed cell. RUN-0015 found that each such cell disagrees with another cell of the same table for the same eye and palace, and that cell gives the rule value, so these are slips of the print. | Low |
+| 内/外 orientation | APP-009 | flags `*_wai`/`*_nei` | One dated 統宗 example (建安十八年) and 秘書 陽4 swap inner and outer; the draft follows the other 21 examples. | Low |
+| 執提 read differently per profile | N4.2/N4.3, APP-014 | `zhi_ti` | The 金鏡 profile flags different years from the 統宗 profile; only the 統宗 reading has a dated example. 伍子胥's wider 三門 reading is not used. | Low–Medium |
+| 四郭杜 on a wider reading | K8.8, APP-013 | `board.si_guo_du` | The definition names one pairing (客參將 with 文昌); the clause takes any general with 文昌 because each of the three dated examples uses a different one. A strict reader would flag fewer charts. | Low–Medium |
+| 四郭固 on two examples | K8.7 | `board.si_guo_gu` | Rests on the definition and two dated examples; the books print 固 only now and then. | Low |
+| 提挾 by 李淳風 only | K8.6, APP-011 | flags `xie_*` | The wider readings (張良: the guest eye also flanks, Tai-Yi can be flanked; 秘書: Tai-Yi's palace can be flanked) are not used. The draft flags 挾 in many charts where the books print none; the books label 挾 only now and then. | Low |
+| 金鏡 上和 三十三 read as 三十六 | ADR-0004 | count classes | Follows 統宗 and 秘書; 金鏡's own page has the slip. | Low |
+
+## Rules resting on thin evidence
+
+| Item | Where | Fields affected | Effect | Importance |
+|---|---|---|---|---|
+| Hourly chart read on the caller's clock | shi_jia.md S0.1 | `ji_shi_360`, `ju`, board, near each double-hour boundary | The books reckon double-hours on local apparent solar time; the draft takes the clock it is given. Near a boundary (and by up to ~1 h in wide time zones) a caller who does not convert gets the neighbouring double-hour's chart. | Medium |
+| Hourly 冬至 from the Port's true solstice | GAP-006 | `dun` for a few hours each December | The witnesses' own mean-冬至 constants are incomplete: 金鏡 prints 闕 in its 時計 constant on the page itself (RUN-0016), so the Port's true 冬至 stands in for them. | Low |
+| Zero-units 大將 for counts 20 and 40 | K7.1, APP-007 | `*_da_jiang`, `*_can_jiang` and their flags | Rests on analogy with 10 and 30; no example prints a count of 20 or 40 with its general. | Low |
+| Rule text checked on the page images | RUN-0015–0018 | all normative fields | Every normative clause and table rests on 金鏡 passages read on the 文淵閣 page images; three faults are in the print itself (two 闕, 積三萬一筭). | Low |
+| Board rows reached by vectors | GAP-016 (closed) | `board` | Every one of the 144 局 rows now has a vector that asserts its six printed values (RUN-0016); 133 of those vectors are day-and-hour charts chosen to land on a row, not dated examples from the books. | Low |
+
+## Not in the spec yet (a reading done from the books would have these)
+
+| Item | Gap | Effect | Importance |
+|---|---|---|---|
+| Hourly 合神, 定算 and 門具 (left out by ADR-0008) | GAP-006, S3.1/S4 | An hourly chart has its board and duty gate but not these; one example suggests 合神 follows the day branch. | Medium |
+| The guest side's 門具 under the 金鏡 profile | APP-012 | 金鏡's printed table covers the host only. | Low–Medium |
+| 長/短 and 無地/無人 (三才) count classes | GAP-017 notes | Labels a reader uses to weigh a count; 統宗's text for 無地/無人 is garbled. | Low–Medium |
+| Annual variant 太乙 (五福, 君基, 大遊, 小遊 …) (left out by ADR-0008) | GAP-011 | Not part of the mission; a fuller reading would use them. | Out of scope |
+| Labels not emitted: 掩 of 天目, 關 between an eye and a general, 二目關 | K8.5 | Occasional labels in the books are missing. | Low |

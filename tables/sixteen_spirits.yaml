@@ -1,0 +1,27 @@
+# 十六神 ring (Shiliu Shen) in the base witness's order. ring_index is 0-based, increasing in the
+# direction the witness counts 算 (子 → 丑 → 艮 → 寅 → 卯 …), i.e. 地主 → 陽德 → 和德 → 呂申 → 高叢 …
+table_id: TBL-SIXTEEN-SPIRITS
+source_id: SRC-JJ-WS
+juan_passage: "卷二 推十六神所主法 (Page 878-879)"
+corroboration: [{source_id: SRC-TZ-SDG-A, juan_passage: "卷一 求四計天目文昌所在 (spirit names only)"}]
+evidence_tier: 1
+confidence: VERIFIED_PRIMARY   # RUN-0017: names and order read on the page images (Pages 878-879) in RUN-0016; the order reproduces all 144 局 rows
+rows:
+  - {ring_index: 0,  spirit: di_zhu,   zh: 地主, position: 子, position_kind: branch,   palace: 8}
+  - {ring_index: 1,  spirit: yang_de,  zh: 陽德, position: 丑, position_kind: branch,   palace: null}
+  - {ring_index: 2,  spirit: he_de,    zh: 和德, position: 艮, position_kind: trigram,  palace: 3}
+  - {ring_index: 3,  spirit: lu_shen,  zh: 呂申, position: 寅, position_kind: branch,   palace: null}
+  - {ring_index: 4,  spirit: gao_cong, zh: 高叢, position: 卯, position_kind: branch,   palace: 4}
+  - {ring_index: 5,  spirit: tai_yang, zh: 太陽, position: 辰, position_kind: branch,   palace: null}
+  - {ring_index: 6,  spirit: da_jiong, zh: 大炅, position: 巽, position_kind: trigram,  palace: 9, variant_forms: [太炅]}
+  - {ring_index: 7,  spirit: da_shen,  zh: 大神, position: 巳, position_kind: branch,   palace: null, variant_forms: [太神]}
+  - {ring_index: 8,  spirit: da_wei,   zh: 大威, position: 午, position_kind: branch,   palace: 2}
+  - {ring_index: 9,  spirit: tian_dao, zh: 天道, position: 未, position_kind: branch,   palace: null}
+  - {ring_index: 10, spirit: da_wu,    zh: 大武, position: 坤, position_kind: trigram,  palace: 7}
+  - {ring_index: 11, spirit: wu_de,    zh: 武德, position: 申, position_kind: branch,   palace: null}
+  - {ring_index: 12, spirit: tai_cu,   zh: 太蔟, position: 酉, position_kind: branch,   palace: 6}
+  - {ring_index: 13, spirit: yin_zhu,  zh: 陰主, position: 戌, position_kind: branch,   palace: null}
+  - {ring_index: 14, spirit: yin_de,   zh: 陰德, position: 乾, position_kind: trigram,  palace: 1}
+  - {ring_index: 15, spirit: da_yi,    zh: 大義, position: 亥, position_kind: branch,   palace: null}
+notes:
+  - "INFORMATIVE: palace = null marks a 間神 (intercalary position); non-null marks a 正宮 position carrying its Tai-Yi palace number."

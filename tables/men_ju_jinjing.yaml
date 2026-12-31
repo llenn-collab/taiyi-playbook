@@ -1,0 +1,136 @@
+# 金鏡 卷三 太乙三門五將立成勝敗鈐 — host 門具將發 by 天目 and Tai-Yi palace (core_kernel.md K12).
+# Source: SRC-JJ-WS Page 884–886 (page images read in RUN-0008/0009/0010 for the rows marked scan_read).
+# printed_cell: the status text printed in the cell (unproofread; "" = nothing printed).
+# men_ju_jiang_fa: true when the printed cell says 門具將發; filled by the K12.2 candidate rule only where the cell
+# prints no status (fill: rule). Cells where print and rule differ are listed in APP-012 and kept as printed.
+source_id: SRC-JJ-WS
+profile: jinjing_kaiyuan
+rows:
+  - {tianmu: wu_de, taiyi_palace: 1, printed_cell: "參將囚", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: wu_de, taiyi_palace: 2, printed_cell: "大將囚", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: wu_de, taiyi_palace: 3, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "884"}
+  - {tianmu: wu_de, taiyi_palace: 4, printed_cell: "大將迫", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: wu_de, taiyi_palace: 6, printed_cell: "天目内迫大將迫", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: wu_de, taiyi_palace: 7, printed_cell: "天目外迫參將内迫", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: wu_de, taiyi_palace: 8, printed_cell: "大將迫", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: wu_de, taiyi_palace: 9, printed_cell: "參將囚", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: tai_cu, taiyi_palace: 1, printed_cell: "天目内迫", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: tai_cu, taiyi_palace: 2, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "884"}
+  - {tianmu: tai_cu, taiyi_palace: 3, printed_cell: "八門杜先起敗", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: tai_cu, taiyi_palace: 4, printed_cell: "天目格參將囚", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: tai_cu, taiyi_palace: 6, printed_cell: "大將囚", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: tai_cu, taiyi_palace: 7, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, differs_from_rule: true, page: "884"}
+  - {tianmu: tai_cu, taiyi_palace: 8, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "884"}
+  - {tianmu: tai_cu, taiyi_palace: 9, printed_cell: "大將迫", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: yin_zhu, taiyi_palace: 1, printed_cell: "天目囚迫大將囚", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: yin_zhu, taiyi_palace: 2, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "884"}
+  - {tianmu: yin_zhu, taiyi_palace: 3, printed_cell: "參將囚", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: yin_zhu, taiyi_palace: 4, printed_cell: "大小將迫", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: yin_zhu, taiyi_palace: 6, printed_cell: "門杜外迫", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: yin_zhu, taiyi_palace: 7, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "884"}
+  - {tianmu: yin_zhu, taiyi_palace: 8, printed_cell: "大將格", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: yin_zhu, taiyi_palace: 9, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "884"}
+  - {tianmu: yin_de, taiyi_palace: 1, printed_cell: "闗囚", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: yin_de, taiyi_palace: 2, printed_cell: "門杜", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: yin_de, taiyi_palace: 3, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "884"}
+  - {tianmu: yin_de, taiyi_palace: 4, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "884"}
+  - {tianmu: yin_de, taiyi_palace: 6, printed_cell: "天目外格大將格", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: yin_de, taiyi_palace: 7, printed_cell: "門囚", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: yin_de, taiyi_palace: 8, printed_cell: "大將天目", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: yin_de, taiyi_palace: 9, printed_cell: "天目格", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: da_yi, taiyi_palace: 1, printed_cell: "天目外迫", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: da_yi, taiyi_palace: 2, printed_cell: "杜門", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: da_yi, taiyi_palace: 3, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "884"}
+  - {tianmu: da_yi, taiyi_palace: 4, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "884"}
+  - {tianmu: da_yi, taiyi_palace: 6, printed_cell: "大將格", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: da_yi, taiyi_palace: 7, printed_cell: "大將囚", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: da_yi, taiyi_palace: 8, printed_cell: "天目内迫", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: da_yi, taiyi_palace: 9, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "884"}
+  - {tianmu: di_zhu, taiyi_palace: 1, printed_cell: "天目外迫", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: di_zhu, taiyi_palace: 2, printed_cell: "天目格", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: di_zhu, taiyi_palace: 3, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, differs_from_rule: true, page: "884"}
+  - {tianmu: di_zhu, taiyi_palace: 4, printed_cell: "天目内迫", men_ju_jiang_fa: false, fill: printed, differs_from_rule: true, page: "884"}
+  - {tianmu: di_zhu, taiyi_palace: 6, printed_cell: "門杜", men_ju_jiang_fa: false, fill: printed, differs_from_rule: true, page: "884"}
+  - {tianmu: di_zhu, taiyi_palace: 7, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, differs_from_rule: true, page: "884"}
+  - {tianmu: di_zhu, taiyi_palace: 8, printed_cell: "天目囚", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: di_zhu, taiyi_palace: 9, printed_cell: "八門杜", men_ju_jiang_fa: false, fill: printed, page: "884"}
+  - {tianmu: yang_de, taiyi_palace: 1, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "884-885"}
+  - {tianmu: yang_de, taiyi_palace: 2, printed_cell: "大將外迫", men_ju_jiang_fa: false, fill: printed, page: "884-885"}
+  - {tianmu: yang_de, taiyi_palace: 3, printed_cell: "天目内迫", men_ju_jiang_fa: false, fill: printed, page: "884-885"}
+  - {tianmu: yang_de, taiyi_palace: 4, printed_cell: "大將囚", men_ju_jiang_fa: false, fill: printed, page: "884-885"}
+  - {tianmu: yang_de, taiyi_palace: 6, printed_cell: "大將囚", men_ju_jiang_fa: false, fill: printed, page: "884-885"}
+  - {tianmu: yang_de, taiyi_palace: 7, printed_cell: "天目外迫", men_ju_jiang_fa: false, fill: printed, page: "884-885"}
+  - {tianmu: yang_de, taiyi_palace: 8, printed_cell: "參將囚", men_ju_jiang_fa: false, fill: printed, page: "884-885"}
+  - {tianmu: yang_de, taiyi_palace: 9, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "884-885"}
+  - {tianmu: he_de, taiyi_palace: 1, printed_cell: "大將闗囚", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: he_de, taiyi_palace: 2, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "885"}
+  - {tianmu: he_de, taiyi_palace: 3, printed_cell: "天目囚", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: he_de, taiyi_palace: 4, printed_cell: "天目内迫", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: he_de, taiyi_palace: 6, printed_cell: "八門杜", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: he_de, taiyi_palace: 7, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, differs_from_rule: true, page: "885"}
+  - {tianmu: he_de, taiyi_palace: 8, printed_cell: "天目外迫", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: he_de, taiyi_palace: 9, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "885"}
+  - {tianmu: lu_shen, taiyi_palace: 1, printed_cell: "大将格客", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: lu_shen, taiyi_palace: 2, printed_cell: "大将闗囚", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: lu_shen, taiyi_palace: 3, printed_cell: "天目外迫", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: lu_shen, taiyi_palace: 4, printed_cell: "門具将發", men_ju_jiang_fa: true, fill: printed, differs_from_rule: true, page: "885"}
+  - {tianmu: lu_shen, taiyi_palace: 6, printed_cell: "大將闗囚", men_ju_jiang_fa: false, fill: printed, differs_from_rule: true, page: "885"}
+  - {tianmu: lu_shen, taiyi_palace: 7, printed_cell: "大将外迫", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: lu_shen, taiyi_palace: 8, printed_cell: "八門杜", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: lu_shen, taiyi_palace: 9, printed_cell: "先勝後敗", men_ju_jiang_fa: false, fill: rule, page: "885"}
+  - {tianmu: gao_cong, taiyi_palace: 1, printed_cell: "大將外迫", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: gao_cong, taiyi_palace: 2, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "885"}
+  - {tianmu: gao_cong, taiyi_palace: 3, printed_cell: "天目外迫", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: gao_cong, taiyi_palace: 4, printed_cell: "天目囚大將闗", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: gao_cong, taiyi_palace: 6, printed_cell: "天目格參將囚", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: gao_cong, taiyi_palace: 7, printed_cell: "八門杜", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: gao_cong, taiyi_palace: 8, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "885"}
+  - {tianmu: gao_cong, taiyi_palace: 9, printed_cell: "天目内迫", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: tai_yang, taiyi_palace: 1, printed_cell: "八門杜主勝", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: tai_yang, taiyi_palace: 2, printed_cell: "門具将發", men_ju_jiang_fa: true, fill: printed, page: "885"}
+  - {tianmu: tai_yang, taiyi_palace: 3, printed_cell: "大將外迫", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: tai_yang, taiyi_palace: 4, printed_cell: "大小将發", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: tai_yang, taiyi_palace: 6, printed_cell: "門具将發", men_ju_jiang_fa: true, fill: printed, page: "885"}
+  - {tianmu: tai_yang, taiyi_palace: 7, printed_cell: "小将闗囚", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: tai_yang, taiyi_palace: 8, printed_cell: "小将闗囚", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: tai_yang, taiyi_palace: 9, printed_cell: "天目内迫小将格", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: da_jiong, taiyi_palace: 1, printed_cell: "天目格", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: da_jiong, taiyi_palace: 2, printed_cell: "天目内迫", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: da_jiong, taiyi_palace: 3, printed_cell: "大将闗囚", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: da_jiong, taiyi_palace: 4, printed_cell: "天目外迫", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: da_jiong, taiyi_palace: 6, printed_cell: "門具将發", men_ju_jiang_fa: true, fill: printed, page: "885"}
+  - {tianmu: da_jiong, taiyi_palace: 7, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "885"}
+  - {tianmu: da_jiong, taiyi_palace: 8, printed_cell: "八門杜", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: da_jiong, taiyi_palace: 9, printed_cell: "天目闗囚", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: da_shen, taiyi_palace: 1, printed_cell: "大小將迫", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: da_shen, taiyi_palace: 2, printed_cell: "天目外迫", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: da_shen, taiyi_palace: 3, printed_cell: "八門杜", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: da_shen, taiyi_palace: 4, printed_cell: "大小將闗", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: da_shen, taiyi_palace: 6, printed_cell: "大将外迫", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: da_shen, taiyi_palace: 7, printed_cell: "門具将發", men_ju_jiang_fa: true, fill: printed, differs_from_rule: true, page: "885"}
+  - {tianmu: da_shen, taiyi_palace: 8, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "885"}
+  - {tianmu: da_shen, taiyi_palace: 9, printed_cell: "天目外迫", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: da_wei, taiyi_palace: 1, printed_cell: "八門杜", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: da_wei, taiyi_palace: 2, printed_cell: "天目大將闗", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: da_wei, taiyi_palace: 3, printed_cell: "", men_ju_jiang_fa: false, fill: rule, page: "885"}
+  - {tianmu: da_wei, taiyi_palace: 4, printed_cell: "大將外迫", men_ju_jiang_fa: false, fill: printed, differs_from_rule: true, page: "885"}
+  - {tianmu: da_wei, taiyi_palace: 6, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "885"}
+  - {tianmu: da_wei, taiyi_palace: 7, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, differs_from_rule: true, page: "885"}
+  - {tianmu: da_wei, taiyi_palace: 8, printed_cell: "天目内迫", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: da_wei, taiyi_palace: 9, printed_cell: "先起敗囚", men_ju_jiang_fa: false, fill: printed, page: "885"}
+  - {tianmu: tian_dao, taiyi_palace: 1, printed_cell: "門具将發", men_ju_jiang_fa: true, fill: printed, page: "885-886"}
+  - {tianmu: tian_dao, taiyi_palace: 2, printed_cell: "天目外迫", men_ju_jiang_fa: false, fill: printed, page: "885-886"}
+  - {tianmu: tian_dao, taiyi_palace: 3, printed_cell: "大将囚", men_ju_jiang_fa: false, fill: printed, page: "885-886"}
+  - {tianmu: tian_dao, taiyi_palace: 4, printed_cell: "大將格", men_ju_jiang_fa: false, fill: printed, page: "885-886"}
+  - {tianmu: tian_dao, taiyi_palace: 6, printed_cell: "門具将發", men_ju_jiang_fa: true, fill: printed, page: "885-886"}
+  - {tianmu: tian_dao, taiyi_palace: 7, printed_cell: "天目内迫", men_ju_jiang_fa: false, fill: printed, page: "885-886"}
+  - {tianmu: tian_dao, taiyi_palace: 8, printed_cell: "八門杜", men_ju_jiang_fa: false, fill: printed, page: "885-886"}
+  - {tianmu: tian_dao, taiyi_palace: 9, printed_cell: "參將囚", men_ju_jiang_fa: false, fill: printed, page: "885-886"}
+  - {tianmu: da_wu, taiyi_palace: 1, printed_cell: "門具將發", men_ju_jiang_fa: true, fill: printed, page: "886"}
+  - {tianmu: da_wu, taiyi_palace: 2, printed_cell: "天目外迫", men_ju_jiang_fa: false, fill: printed, page: "886"}
+  - {tianmu: da_wu, taiyi_palace: 3, printed_cell: "天目格", men_ju_jiang_fa: false, fill: printed, page: "886"}
+  - {tianmu: da_wu, taiyi_palace: 4, printed_cell: "八門杜", men_ju_jiang_fa: false, fill: printed, page: "886"}
+  - {tianmu: da_wu, taiyi_palace: 6, printed_cell: "天目囚", men_ju_jiang_fa: false, fill: printed, page: "886"}
+  - {tianmu: da_wu, taiyi_palace: 7, printed_cell: "門具将發", men_ju_jiang_fa: true, fill: printed, differs_from_rule: true, page: "886"}
+  - {tianmu: da_wu, taiyi_palace: 8, printed_cell: "大将囚", men_ju_jiang_fa: false, fill: printed, differs_from_rule: true, page: "886"}
+  - {tianmu: da_wu, taiyi_palace: 9, printed_cell: "客大勝", men_ju_jiang_fa: false, fill: rule, page: "886"}

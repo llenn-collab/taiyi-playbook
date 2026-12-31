@@ -1,0 +1,209 @@
+# Apparatus criticus: every cross-witness or intra-witness disagreement, recorded as data.
+# selected_profile: the lineage_profile whose reading the playbook follows, or null while unresolved.
+# No silent blending: an entry stays open (selected_profile: null) until a GAP resolution or ADR selects a reading.
+entries:
+  - id: APP-001
+    locus: "陰局 27 主算 (shi_jia kernel table)"
+    base_witness: {source_id: SRC-JJ-WS, passage: "卷三 隂局立成 row 27", reading: 39}
+    variant_witness: {source_id: SRC-JJ-WS, passage: "卷一 推太公考時法 worked example (假十月五日庚申…二十七局…主筭得二十九)", reading: 29}
+    rule_check: "卷二 運式 第八 算 rule, applied in scratch audit, gives 29 (大武7+太蔟6+陰德1+地主8+和德3+高叢4)"
+    likely_cause: "numeral glyph 二/三 (OCR or copyist)"
+    rule_impact: "zhu_suan, and every flag that reads 主算 parity (陰陽和不和); 主大將/主參將 palaces unchanged (9, 7) either way"
+    severity: CORE_STRUCTURAL
+    gap_id: GAP-004
+    scan_check: "RUN-0004: 文淵閣四庫全書 冊0810 page image (Wikisource Page:…djvu/889, 葉3536–3537) prints 三十九 unambiguously, so the table reading is the witness's own, not an OCR slip."
+    resolution: "RUN-0004: select 29. The witness's own 算 rule (卷二 第八) and its own worked example (卷一 推太公考時法, same 局) both give 29 against the single table cell; K6.3 computes 29. Table reading 39 kept here as the variant."
+    selected_reading: 29
+    selected_profile: null
+  - id: APP-002
+    locus: "上元積年 counting convention"
+    base_witness: {source_id: SRC-JJ-WS, passage: "卷一 推上元積年: 至今大唐開元十二年甲子嵗積得一百九十三萬七千二百八十一筭", reading: "1937281 at 724 CE (甲子 year gives remainder 1 mod 60 → inclusive count)"}
+    variant_witness: {source_id: SRC-TZ-SDG-A, passage: "卷一 求太乙積年術: 距大元大德七年癸卯歲積一千零一十五萬五千二百一十九年", reading: "10155219 at 1303 CE (癸卯 gives remainder 39 mod 60 → elapsed / 0-based count)"}
+    also_attested: [{source_id: SRC-JJ-WS, passage: "卷七 推太乙積年法 (景祐 interpolation): 至今大宋景祐元年甲戌嵗得一千一十五萬四十九百五十", reading: "10154950 at 1034 CE (same epoch as 統宗; OCR '四十九百五十' read as 四千九百五十)"}, {source_id: SRC-SKZM-111, passage: "太乙統宗寶鑒 提要 quoting 王肯堂", reading: "10155219 at 大德七年"}]
+    rule_impact: "局 number, 太乙 palace, 天目, 計神, 太歲 for every nian_jia chart if the two counts are fed to one rule set"
+    audit_note: "Scratch audit RUN-0001 (verification only): reading the 金鏡 count as 1-based and the 統宗/景祐 count as 0-based (elapsed), both give the same 太歲, the same 局 (724→49, 1034→71, 1303→52), the same 紀 for all 8 checked 帝王年紀 entries, and all 17 dated 八門 examples. Working hypothesis: one epoch, two notations. Not yet normative."
+    severity: LINEAGE_DISPUTED
+    gap_id: GAP-002
+    resolution: "RUN-0003: notation only. specs/adapters/nian_jia.md N1.1-N1.3 define E per profile; the offsets differ by 720 x 11,413, so all Tier-1 annual outputs coincide (INV-06, 47 vectors). Both profiles remain available; neither reading is blended."
+    selected_profile: jinjing_kaiyuan
+  - id: APP-003
+    locus: "陽局 41 計神"
+    base_witness: {source_id: SRC-JJ-WS, passage: "卷三 陽局立成 row 41", reading: "戊"}
+    variant_witness: {source_id: null, passage: "branch sequence of the same column (寅 retrograde) and 計神 rule (卷一)", reading: "戌"}
+    likely_cause: "high-risk glyph pair 戊/戌"
+    rule_impact: "jishen; transcribed as 戌 in TBL-JU-JINJING with raw text preserved"
+    severity: CORE_STRUCTURAL
+    gap_id: GAP-014
+    scan_check: "RUN-0004: Wikisource Page:…djvu/887 image (low-resolution page view, about 4x zoom) reads 戌; the 戊 is the OCR's error, not the witness's. A full-resolution look would make this firm."
+    resolution: "RUN-0004: 戌 (agrees with the K4.1 retrograde sequence)."
+    selected_reading: "xu"
+    selected_profile: null
+  - id: APP-004
+    locus: "陽局 39, 50 / 陰局 11, 15, 25, 26, 37, 43, 44, 46, 70 (11 further rows)"
+    base_witness: {source_id: SRC-JJ-WS, passage: "卷三 陽局/陰局 立成", reading: "see tables/ju_lookup_jinjing.yaml rows with rule_consistency: mismatch"}
+    variant_witness: {source_id: null, passage: "re-derivation from the witness's own stated rules (scratch audit RUN-0001)", reading: "differs in zhu_suan, ke_suan or ke_mu"}
+    likely_cause: "mostly numeral 二/三 and 一/二 slips; 陰局 43-45 客目 column looks shifted by one row; 陰37 大威/大武"
+    rule_impact: "zhu_suan / ke_suan / ke_mu for those 局"
+    severity: CORE_STRUCTURAL
+    gap_id: GAP-003
+    scan_check: "RUN-0004: all 11 rows read on the 文淵閣 page images (Page:…djvu/887, 889, 890). Every cell prints exactly as transcribed (陽39 二十五, 陽50 六, 陰11 三十六, 陰15 二十九, 陰25 二十一, 陰26 三十一, 陰37 大威, 陰43 大武 三十八, 陰44 太蔟 三十一, 陰46 二, 陰70 二十二), so these are errors of the witness's table, not of the OCR. 陰43–45: the page shows 44 and 45 both as 太蔟 三十一 and 43 as 大武 三十八 (the rule value of 44), i.e. a one-row upward shift in the 客目/客算 columns."
+    corroboration: "RUN-0004: SRC-TZ-SDG-A 卷四 gives the rule value for two rows from dated 歲計 examples: 唐大中十二年戊寅 (局39) 主筭得三十五; 漢平帝元始五年乙丑 (局50) 主筭得十六. No same-lineage witness yet for the nine 陰局 rows."
+    resolution: "RUN-0004: 陽39 → 35 and 陽50 → 16 (base-text rule + same-lineage dated corroboration, vectors V-NJ-0307/0308). The nine 陰局 rows follow the K6 rule but stay PROVISIONAL until a second 陰局 witness is read (GAP-003)."
+    corroboration_run5: "RUN-0005: SRC-TYMS-WS (太乙秘書, rank 3) prints the rule reading for 陰11 (客算二十六), 陰15 (客算二十五), 陰25 (主算三十一), 陰26 (主算三十), 陰43 (始擊大神 客算一), 陰44 (始擊大武 客算三十八), 陰46 (客算一) and for 陰37's 客目 (始擊將大武). It does not settle 陰70 (主算十, with 主大將二宮, which fits both 22 and 32) and gives a third value for 陽50 (三十六; 主大將六宮 under all three readings)."
+    cross_check_run15: "RUN-0015: all 144 rows read on the page images. The count depends only on the eye and Tai-Yi's palace, and the two tables share those pairs; every disputed cell disagrees with another printed cell of the same pair, which gives the rule value: 陰70 二十二 vs 陽26 三十二 (天目 陽德, Tai-Yi 一宮); 陽39 二十五 vs 陰12 三十五; 陽50 六 vs 陰24 十六; 陰26 三十一 vs 陽70 三十; 陰27 三十九 vs 陽71 and 陽72 二十九. No other pair disagrees."
+    resolution_run15: "RUN-0015: 陰70 → 32. The base witness itself prints 三十二 for the same 天目 and Tai-Yi palace (陽局 row 26), and the K6 rule gives 32 (陽德 1 + 3 + 4 + 9 + 2 + 7 + 6); the printed 二十二 is a 二/三 slip. GAP-003 closed."
+    resolution_run5: "RUN-0005: select the rule reading for 陰11, 15, 25, 26, 37 (客目 da_wu), 43, 44, 46: the base witness's own rule against a single table cell, broken in favour of the rule by an independent later witness. 陰70 stays open (GAP-003). Outputs are unchanged, because K6 computes from the rule."
+    selected_profile: null
+  - id: APP-005
+    locus: "帝王年紀 / 八門略例 era names"
+    base_witness: {source_id: SRC-JJ-WS, passage: "卷二 推帝王年紀法: 大唐髙祖龍𦍤四年甲子入第二紀", reading: "高祖 龍朔四年"}
+    variant_witness: {source_id: null, passage: "standard chronology", reading: "龍朔 is an era of 高宗; 龍朔四年 = 664 CE (甲子)"}
+    other_loci: ["SRC-TZ-SDG-A 卷一 八門略例 '中統元年甲子' (中統元年 is 1260 庚申; the 甲子 year is 1264)", "SRC-TZ-SDG-A 卷一 '至元和年甲午' (read as 至和元年 1054 甲午)", "SRC-TZ-SDG-A 卷一 '豎正和四年' (read as 政和四年 1114)"]
+    rule_impact: "historical calendar bridge inputs for primary vectors (not kernel rules)"
+    severity: null   # input-side textual error in era names, not a rule disagreement
+    gap_id: GAP-013
+    selected_profile: null
+  - id: APP-006
+    locus: "卷二 推帝王年紀法 lines 3-4"
+    base_witness: {source_id: SRC-JJ-WS, passage: "周恵王二十一年甲子入第三紀 / 周桓王三年甲子入第四紀", reading: "惠王 line before 桓王 line"}
+    variant_witness: {source_id: null, passage: "standard chronology and the list's own 60-year spacing", reading: "桓王三年 (717 BCE) precedes 惠王 (657 BCE); the two names appear transposed"}
+    rule_impact: "ji_sixty vectors for those two lines; both lines excluded from tests/golden_vectors.json"
+    severity: null   # input-side textual error
+    gap_id: GAP-013
+    selected_profile: null
+  - id: APP-007
+    locus: "K7.1 大將 for a count whose units digit is 0"
+    base_witness: {source_id: SRC-JJ-WS, passage: "卷二 推太乙運式法 第八: 若得十置一若得二十四棄二十置四餘皆以例而推之", reading: "10 → 1 stated; 20, 30, 40 left to analogy"}
+    variant_witness: {source_id: null, passage: "a reading in which every multiple of ten places the general in 1 (taking 若得十 as 'any ten')", reading: "20, 30, 40 → 1"}
+    attestation: "SRC-TZ-SDG-A 卷四 晋太元十年乙酉 (局70): 主筭得三十 … 主大將三宫 … 主參將在九宫 → 30 → 3, which rules out the variant for 30. 後梁龍德二年 (局31) 客筭得單十 … 客參將三宫 → 10 → 1. 20 → 2 and 40 → 4 are not yet attested by an example."
+    rule_impact: "zhu_da_jiang / ke_da_jiang and their 參將 when 算 ∈ {20, 40}"
+    oracle_run12: "kintaiyi 0.2.3 puts the general on 中五 for every multiple of ten; the books contradict it (統宗 卷之二 第八 以九去之; 統宗 卷四 太元十年 30 → 三宮). Oracle defect, tests/oracle/README.md §3.1."
+    severity: BOUNDARY_PRECISION
+    gap_id: GAP-010
+    resolution: "RUN-0004: tens digit (K7.1). The variant contradicts the 30 → 3 example."
+    selected_profile: null
+  - id: APP-008
+    locus: "SRC-TZ-SDG-A 卷四 dated examples: internal slips"
+    base_witness: {source_id: SRC-TZ-SDG-A, passage: "卷四 釋迫 / 釋擊 / 釋囚 / 釋提挾 / 釋四郭固 / 釋四郭杜", reading: "see items"}
+    items:
+      - "秦始皇三十年辛卯: 始皇三十年 is 甲申 (217 BCE); the 辛卯 year is 始皇三十七年 (210 BCE). The 干支, 局52 and all stated board values fit 210 BCE. Vector V-NJ-0310 uses 210 BCE."
+      - "晋孝武帝寧康十年乙酉: 寧康 ended in 375; 乙酉 = 太元十年 (385). Vector V-NJ-0304 uses 385."
+      - "梁貞明四年戊寅: printed 第二十九局, but 918 gives 局27 and every stated board value is the 局27 row. /ju not asserted in V-NJ-0312."
+      - "漢元始五年乙丑: printed 第二紀; 金鏡 卷二 puts 元始四年甲子 at the start of 第三紀. /ji_sixty not asserted in V-NJ-0307."
+      - "後梁龍德二年 局31: printed 主筭得三十, table and rule give 三十三 (主大將三宫 either way). Not used as a vector."
+      - "秦始皇六年庚申: printed 局69, but 241 BCE gives 局21; its board numbers repeat the 太元九年甲申 (局69) example word for word. Not used as a vector."
+      - "魏甘露五年庚辰: printed 第五紀; 260 gives 第一紀 (甲子元 and 局17 agree). Not used as a vector."
+    severity: null
+    gap_id: GAP-013
+    selected_profile: null
+  - id: APP-009
+    locus: "K8.1 内/外 orientation of 迫 and 擊"
+    base_witness: {source_id: SRC-JJ-WS, passage: "卷三 推迫法: 在太乙前一宫為外宫迫後一宫為内宫迫", reading: "前 (ahead in ring order) = 外"}
+    variant_witness: {source_id: SRC-TZ-SDG-A, passage: "卷四 釋提挾 漢建安十八年 (局42, 太乙七宫): 客大將二宫，外迫 … 客參將六宫，内迫", reading: "palace 2 (behind 坤 in ring order) called 外; palace 6 (ahead) called 内"}
+    also_attested: [{source_id: SRC-TYMS-WS, passage: "陽局 第四局 (太乙二宮): 客大將七宮，內迫", reading: "palace 7 (ahead of 離) called 内"}]
+    weight_of_evidence: "Seven other dated 統宗 卷四 examples (元始五年, 元平元年, 秦辛卯, 天祐二年, 同光元年, 元狩四年, 太元十年) and 秘書 陽局 2, 7, 10, 12, 14, 15, 20, 21, 42 follow ring order; 秘書 陽局 42 is the same board as 建安十八年 and reads 客大將二宮內迫，客參將六宮外迫."
+    severity: BOUNDARY_PRECISION
+    gap_id: GAP-009
+    resolution: "RUN-0005: ring order (K8.1). The two variants are slips; V-NJ-0303 does not assert the swapped flags."
+    selected_profile: null
+  - id: APP-010
+    locus: "和/不和 (陰陽和) of a count"
+    base_witness: {source_id: SRC-JJ-WS, passage: "卷二 推隂陽和不和 (張良 parity of eye position and of Tai-Yi palace; 王希明 lists of 上/次/下和, 重陽, 重陰, 雜陽, 雜陰)", reading: "two schemes in one passage; OCR garbled in places (33 listed both as 重陽 and 上和)"}
+    also_attested: [{source_id: SRC-JJ-WS, passage: "卷三 立成 printed verdicts: 陽1 主七〈單陽不和〉 客十三〈不和〉; 陰37 主一和 客二十五不和; 陰49 主十六和 客一不和", reading: "6 verdicts"}, {source_id: SRC-TZ-SDG-A, passage: "卷四 dated examples (筭和 / 單四不和 / 單七不和 / 二七不和 …)", reading: "6 verdicts"}, {source_id: SRC-TYMS-WS, passage: "七十二局賦 (天目在陽算得偶為和 …), 主客算 lists, 144 局 verdicts", reading: "12 verdicts sampled"}]
+    rule_check: "RUN-0005 scratch test of 5 candidate rules on 24 verdicts (6 base, 6 統宗, 12 秘書): eye parity 14/24; Tai-Yi palace parity 10/24; both 12/24; 王希明 和 list 13/24; single count 不和 else eye parity 15/24. No rule fits even the 6 base-table verdicts (best 5/6). The witnesses also contradict one another on the same cell (陽1 客十三: 金鏡 不和, 秘書 和)."
+    severity: LINEAGE_DISPUTED
+    gap_id: GAP-017
+    sourcing_run6: "RUN-0006 (AUTHORIZE_SOURCING on DEV-001): 統宗 卷三 read. It states the same 張良 positional test and gives complete class lists, with the digit reasoning (明太乙陰陽相資爲用術): 上和 14, 18; 次和 23, 29, 32, 36; 下和 12, 16, 21, 27, 34, 38; 純陽 33, 39; 純陰 22, 26; 陰中重陽 11, 17; 雜重陽 13, 19, 31, 37; 雜重陰 24, 28; 單陽 10, 30; 孤陰 20, 40; 無天 1–9; 八門杜 5, 15, 25, 35 (秘書 identical). 金鏡 卷二 page image (Page 880) prints 上和 十四 十八 三十三 and omits 21 and 36; its own earlier line lists 三十三 as 重陽, so 三十三 in 上和 reads as a slip for 三十六. One more dated verdict: 統宗 卷三 唐武德二年 (局16) 主筭得單一，筭和."
+    rule_check_run6: "Class lists (統宗 version) as the verdict: 10 of 13 verdicts in 金鏡 and 統宗 (misses: 金鏡 陰37 主一和; 統宗 甘露五年 客二七不和; 統宗 武德二年 單一筭和), 13 of 25 overall (秘書 often calls single counts 和). Class lists for two-digit counts plus the positional test for single counts: 8 of 13. The stated positional test alone: 12 of 24."
+    resolution: "RUN-0007: Tanish chose 'Adopt the count lists' (DEV-002, SWITCH_LINEAGE, 2026-12-31 09:32 UTC). ADR-0004: the 統宗 卷三 class lists are normative for both profiles (core_kernel.md K9.1); 和 = 上和, 次和 or 下和 (K9.2). Recorded, not followed: 金鏡 卷三 陰局 37 主一和; 統宗 卷四 甘露五年 客二七不和; 統宗 卷三 武德二年 主單一筭和; 秘書's single-count 和 verdicts; the positional parity test as a rule. 金鏡's 上和 三十三 read as 三十六."
+    selected_profile: both
+  - id: APP-011
+    locus: "board.flags 提挾 (K8.6)"
+    base_witness: "SRC-JJ-WS 卷三 推提挾法 (李淳風): a side's two generals, or one general with Tai-Yi, flank an eye or general on a 正宮 (提挾), or the generals with Tai-Yi flank an eye on a 間神 (挾閉)"
+    variant_witness:
+      - "SRC-JJ-WS 卷三 推提挾法 (張良云): 客目大將參將挾主目 … 挾太乙 — the guest eye counts as a flanker, and Tai-Yi can be flanked"
+      - "SRC-TYMS-WS: 大小將在主客目或太乙宮前后為挾 — Tai-Yi's palace can be the flanked place"
+      - "Printed instances (SRC-TZ-SDG-A 卷四): 建安十八年 主大將 客挾; 寧康十年 客大將 主挾; 貞明四年 客大將 主挾 — all three are two generals of one side flanking a general of the other side"
+    rule_impact: "K8.6 follows 李淳風: flankers are a side's generals plus Tai-Yi, targets are the other side's eye and generals. The 張良 and 秘書 extensions would add tokens; none of the three printed instances needs them. Most charts that K8.6 flags print no 挾, since the witnesses label it only now and then; no printed instance contradicts K8.6."
+    severity: INFORMATIVE
+    gap_id: GAP-009
+    resolution: "RUN-0008: base witness reading adopted (K8.6; PROVISIONAL then, VERIFIED_PRIMARY on the page image since RUN-0016)"
+    selected_profile: both
+  - id: APP-012
+    locus: "門具將發 (GAP-009; not yet emitted)"
+    base_witness: "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐 (Page 884–886): a printed label for each 天目 (16) and Tai-Yi palace (8); 門具將發 is the label where nothing is wrong"
+    variant_witness:
+      - "SRC-TZ-SDG-B 卷之二 明太乙八門所主術: 門具 by gates — 開門 placed on the Tai-Yi (or a 大將's) palace, with the eye(s) and Tai-Yi read against 開, 休, 生 (the received text says 不在, which may be a slip)"
+    rule_check_run9: "Scratch test (ephemeral) against the transcribed table: 門具將發 = host count not ending in 5, and no 囚, 迫 or 格/對 on 天目 or 主大將, and no 囚 on 主參將 — agrees with 109 of 120 cells read (15 of 16 rows; 大威 has a cell missing in the OCR); 9 rows agree in every cell. The Page 884 image shows the 地主 disagreements are printed that way, not OCR slips. The 統宗 gate reading fits the per-row counts in 6 of 16 rows."
+    rule_impact: "Base text is a lookup table; the candidate rule reproduces most of it. Next run: read every cell from the page images, make the printed table normative for jinjing_kaiyuan, keep the rule INFORMATIVE, and list the cells it misses."
+    severity: INFORMATIVE
+    gap_id: GAP-009
+    resolution_run14: "Under tongzong_dade, 門具 now follows the 統宗 gate reading (K13.1) and 將發 the per-general labels of 統宗 卷四 (K13.2); the 不在 wording is confirmed by 統宗 A and by 金鏡 卷一 (李淳風 and 太公考時法). kintaiyi's hypothesis (year gate on the Tai-Yi palace) is not used."
+    resolution: "RUN-0010: the printed table is normative for jinjing_kaiyuan (K12.1, tables/men_ju_jinjing.yaml). 125 cells copied as printed, including 13 that disagree with the K12.2 reading (太蔟 7, 地主 3, 4, 6, 7, 和德 7, 呂申 4, 6, 大神 7, 大威 4, 7, 大武 7, 8; 地主 and 大武 look shifted by one cell in the print). 3 cells print no status and are filled by K12.2 (呂申 9, 大威 3, 大武 9). Under tongzong_dade the field is absent pending the 統宗 gate rule."
+    selected_profile: jinjing_kaiyuan
+  - id: APP-013
+    locus: "四郭杜 (GAP-009; not emitted)"
+    base_witness: "SRC-JJ-WS 卷三 郭杜法: 客參將與文昌將并，主大將與客大將并，兼之掩迫關格提挾"
+    variant_witness:
+      - "SRC-TZ-SDG-A 卷四 釋四郭杜, 晋太元九年 (局69): 客大將 with 文昌 (二宮), 主大將 with 客參將 (六宮) — both pairs differ from the definition"
+      - "SRC-TZ-SDG-A 卷四 釋四郭杜, 梁貞明四年 (局29): only 主參將 with 文昌 (三宮); no host–guest general pair"
+      - "SRC-TZ-SDG-A 卷四 釋四郭杜, 假令 庚子元 47局: 文昌 with 主大將 (四宮); no host–guest general pair"
+    rule_impact: "No exact pairing fits the definition and the three examples. RUN-0011 noted a wider reading fitting two of three; rechecked in RUN-0012 on the boards the kernel gives for each dated year (貞明四年 is 局27; the print says 二十九), 文昌 sharing a palace with any general fits all three."
+    severity: LINEAGE_DISPUTED
+    gap_id: GAP-009
+    resolution: "RUN-0012: K8.8 adopts the wider reading: away from the Tai-Yi palace, 文昌 with any general, or 主大將 with 客大將 (the definition's second clause). Fits 3 of 3 printed examples; fires on 36 of 144 boards. PROVISIONAL then; RUN-0016: the definition text read on the page image (Page 883) and K8.8 VERIFIED_PRIMARY, the wider reading remaining this entry's recorded choice."
+    selected_profile: both
+  - id: APP-014
+    locus: "執提 (nian_jia.md N4.2, N4.3)"
+    base_witness: "SRC-JJ-WS 卷三 推執提法: 假令開門為直事，不可與開門合衝；生門為直事，不可與生門合衝 — read with the gates in their own palaces (開 乾一, 生 艮三)"
+    variant_witness:
+      - "SRC-TZ-SDG-B 卷之二 明太乙八門所主術: 置所求八門直事，視太乙在何宮分，即命直事加之 — the year's gate is placed on the Tai-Yi palace, so 開 or 生 opposes Tai-Yi when the year's gate is 杜 or 死"
+      - "SRC-JJ-WS 卷三 (伍子胥曰): 三門皆不可與太乙相衝 — a wider reading taking 休門 too (year gate 杜, 景 or 死 under the 統宗 placement); not adopted"
+    rule_impact: "The profiles disagree on which years are 執提. The one dated example (統宗 卷四 梁乾化二年, 死門 year, Tai-Yi 八宮) fits the 統宗 placement and not the 金鏡 home-palace reading."
+    severity: LINEAGE_DISPUTED
+    gap_id: GAP-009
+    resolution: "RUN-0011: each profile follows its own witness (N4.2 for jinjing_kaiyuan, N4.3 for tongzong_dade), both PROVISIONAL. RUN-0016: N4.2 VERIFIED_PRIMARY. RUN-0018: N4.3 moved to the informative annex (ADR-0009); zhi_ti is emitted under jinjing_kaiyuan only."
+    selected_profile: both
+  - id: APP-015
+    locus: "K7.1 大將 for a count of 1"
+    base_witness: "SRC-JJ-WS 卷二 推太乙運式法 第八 (units digit; 若得十置一): a count of 1 places the 大將 in 一宮"
+    variant_witness:
+      - "ORACLE kintaiyi 0.2.3 (home_general): a count of 1 places the 大將 on the Tai-Yi palace (tests/oracle/README.md §3.2)"
+    rule_impact: "zhu_da_jiang / ke_da_jiang and their 參將 when a count is 1 and Tai-Yi is not in 一宮 (e.g. 陰局 37)"
+    severity: BOUNDARY_PRECISION
+    gap_id: GAP-010
+    resolution: "Spec keeps K7.1. No book example has a count of 1 with Tai-Yi outside 一宮 (秘書 陽局3 has Tai-Yi in 一宮, so it cannot tell). Oracle reading held as a hypothesis."
+    selected_profile: both
+  - id: APP-016
+    locus: "Default year boundary (nian_jia.md N0.4)"
+    base_witness: "SRC-JJ-WS 卷一 推上元積年 and 求冬至法 (solstice-based 積年): default dong_zhi (ADR-0006)"
+    variant_witness:
+      - "ORACLE kintaiyi 0.2.3: the annual 積年 and 太歲 turn at 正月朔 (2026-02-03 still gives 乙巳; 2026-02-20 gives 丙午) — modern practice"
+    rule_impact: "Every field of an annual chart for instants between the winter solstice and 正月朔"
+    severity: BOUNDARY_PRECISION
+    gap_id: GAP-005
+    resolution: "User kept dong_zhi as the default (2026-12-31 10:21 UTC). The variant is reproduced by year_rollover = lunar_new_year."
+    selected_profile: both
+  - id: APP-017
+    locus: "Hourly yin half begins at 夏至 (shi_jia.md S2.2)"
+    base_witness: "SRC-JJ-WS 卷一 求太乙冬夏至入紀 (凡一百八十二日 … 為太乙變行): half a year after 冬至, i.e. the 平氣 夏至 (default ping_qi, ADR-0007)"
+    variant_witness:
+      - "Modern practice and ORACLE kintaiyi 0.2.3: the true (定氣) 夏至 (tests/oracle/README.md §5.3); kintaiyi also turns about 7½ days early, a defect (§5.2)"
+    rule_impact: "dun and the whole hourly board for up to about a day each June"
+    severity: BOUNDARY_PRECISION
+    gap_id: GAP-006
+    resolution: "Default ping_qi; the true 夏至 is available as xia_zhi_basis = ding_qi. No dated example falls in the window."
+    selected_profile: both
+  - id: APP-018
+    locus: "統宗 門具 geometry and 將發 (core_kernel.md K13)"
+    base_witness: "SRC-TZ-SDG-B 卷之二 明太乙八門所主術: 開門 on Tai-Yi's or a 大將's palace; 門具 when the named spirits are not under 開, 休, 生"
+    variant_witness:
+      - "Reading of 不在 as a slip for 在 (APP-012 note, RUN-0009): rejected, since 統宗 A has 不在 too and 金鏡 卷一 explains 三門具 as the three gates being clear (清虗謂門無凶惡之神)"
+      - "Direction of 休 and 生 from 開: K13.1 goes forward (李淳風 左行, 開乾 休坎 生艮); no example tests it"
+      - "Eye on a 間神: K13.1 treats it as under no gate; a reader could assign it to a neighbouring palace's gate"
+      - "將發: K13.2 lets 關 stand (建安二十年甲申 主大將 發 while sharing 客參將's palace); 金鏡 推太公考時法 lists 闗 among things that spoil 五將發 for the chart as a whole"
+    rule_impact: "tai_yi_men_ju, zhu_men_ju, ke_men_ju, jiang_fa under tongzong_dade"
+    severity: BOUNDARY_PRECISION
+    gap_id: GAP-009
+    resolution: "RUN-0014: K13 as written; every printed 發 and 杜 in 統宗 卷四 is reproduced (V-NJ-0304, 0306, 0307, 0308, 0318, 0319, 0322). No printed 門具 verdict exists to test the geometry."
+    selected_profile: tongzong_dade

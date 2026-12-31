@@ -1,0 +1,24 @@
+# Candidate primary-text worked examples found in open witnesses (RUN-0001 survey).
+# Basis for the min_primary_vectors proposal in RUN_STATE.yaml. These are NOT yet conformance vectors:
+# each becomes a vector only once the kernel/adapters are specified and inputs.calendrical_port is pinned.
+# anchoring: FULL = absolute date/era+year recoverable (pending historical bridge, GAP-013);
+#            PARTIAL = some calendrical facts given but not enough to pin the Calendrical Port;
+#            NONE = kernel-level (date-free) assertion.
+nian_jia:
+  - {id: PEX-N-001, source_id: SRC-JJ-WS, passage: "卷一 推上元積年", assertion: "開元十二年甲子 (724) 積年 = 1,937,281 (inclusive count)", fields: [ji_nian, taisui], anchoring: FULL}
+  - {id: PEX-N-002, source_id: SRC-JJ-WS, passage: "卷一 推八門占嵗計法", assertion: "開元十二年甲子: 開門 直使", fields: [ba_men_year], anchoring: FULL}
+  - {id: PEX-N-003, source_id: SRC-JJ-WS, passage: "卷一 推八門占嵗計法", assertion: "(開元十二年起) 三十一年甲午 [= 754]: 休門 直使", fields: [ba_men_year], anchoring: FULL, note: "year reading '三十一年' counted inclusively from 開元12; bridge to CE is a hand step"}
+  - {id: PEX-N-004, source_id: SRC-JJ-WS, passage: "卷二 推帝王年紀法", assertion: "27 甲子 years with their 紀 number (周厲王三十七年 … 開元十二年 入第三紀)", fields: [ji_sixty], anchoring: FULL, count: 27, note: "era-name errors recorded in APP-005; 8 entries spot-checked consistent in scratch audit"}
+  - {id: PEX-N-005, source_id: SRC-JJ-WS, passage: "卷五 推小遊太乙積年法", assertion: "開元十二年 小遊積年 (演紀上元甲子) = 3,361", fields: [ji_nian], anchoring: FULL, note: "short epoch; congruent with 1,937,281 mod 720"}
+  - {id: PEX-N-006, source_id: SRC-JJ-WS, passage: "卷七 推太乙積年法 (景祐 interpolation)", assertion: "景祐元年甲戌 (1034) 積年 = 10,154,950 (OCR '四十九百五十')", fields: [ji_nian], anchoring: FULL, lineage_profile: tongzong_dade}
+  - {id: PEX-N-007, source_id: SRC-TZ-SDG-A, passage: "卷一 求太乙積年術", assertion: "大德七年癸卯 (1303) 積年 = 10,155,219", fields: [ji_nian, taisui], anchoring: FULL, lineage_profile: tongzong_dade, corroboration: SRC-SKZM-111}
+  - {id: PEX-N-008, source_id: SRC-TZ-SDG-A, passage: "卷一 求歲計八門略例", assertion: "15 dated 甲子/甲午 years with their 八門 直事 (乾德二年 開 … 洪武十七年 死)", fields: [ba_men_year], anchoring: FULL, count: 15, lineage_profile: tongzong_dade, note: "all 15 + PEX-N-002/003 consistent in scratch audit"}
+  - {id: PEX-N-K01, source_id: SRC-JJ-WS, passage: "卷三 陽局立成", assertion: "72 rows 局 → 太乙宮/天目/主算/客目/客算/計神", fields: [taiyi, tianmu, zhu_suan, shiji, ke_suan, jishen], anchoring: NONE, count: 72}
+  - {id: PEX-N-K02, source_id: SRC-JJ-WS, passage: "卷二 推太乙運式法", assertion: "太乙九宮, 天目 大義 → 主算 16", fields: [zhu_suan], anchoring: NONE}
+shi_jia:
+  - {id: PEX-S-001, source_id: SRC-JJ-WS, passage: "卷一 推太公考時法", assertion: "十月五日 庚申日 戊寅時, 立冬氣第六日, 陰遁, 第六紀, 壬子元, 二十七局: 太乙九宮, 天目大武, 計神午, 合神巳, 主算29, 主大將9, 主參將7, 始擊高叢, 客算4, 客大將4, 客參將2", fields: [ju, taiyi, tianmu, jishen, heshen, zhu_suan, zhu_da_jiang, zhu_can_jiang, shiji, ke_suan, ke_da_jiang, ke_can_jiang], anchoring: PARTIAL, note: "year not stated, so the Calendrical Port (冬至 instant, 積日) cannot be pinned from the text alone"}
+  - {id: PEX-S-K01, source_id: SRC-JJ-WS, passage: "卷三 隂局立成", assertion: "72 rows 陰局 → 太乙宮/天目/主算/客目/客算/計神", fields: [taiyi, tianmu, zhu_suan, shiji, ke_suan, jishen], anchoring: NONE, count: 72}
+summary:
+  nian_jia_date_anchored_examples: 48   # 1+1+1+27+1+1+1+15 assertions (PEX-N-001..008)
+  shi_jia_date_anchored_examples: 0     # PEX-S-001 is PARTIAL (no year)
+  shi_jia_partially_anchored_examples: 1

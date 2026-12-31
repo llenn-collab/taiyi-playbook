@@ -2,6 +2,408 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "chart_state.schema.json",
   "title": "ChartState",
-  "description": "Pure ChartState output contract.",
-  "type": "object"
+  "description": "Pure read-model projection of one Tai-Yi chart. Linked to its DerivationTrace only by chart_id. Contains no derivation prose and no trace or debug keys. RUN-0018: 統宗-only fields (count classes, 定算, 統宗 門具/將發, 統宗 執提) moved to specs/annex_tongzong.md and removed (ADR-0009). RUN-0014 draft: 統宗 門具/將發 (K13), hourly duty gate (S5.1); 時計 fields and boundary (shi_jia S0-S3, ADR-0007); 四郭杜 (K8.8); 四郭固 (K8.7) and annual 執提 (N4.2/N4.3); 定算 fields (K11) under tongzong_dade only; 門具將發 (K12) under jinjing_kaiyuan only; generals (K7), positional flags with 提挾 (K8) and count classes (K9) present; 四郭/執提/門具/將發 and 定算 are not yet specified (GAP-009, GAP-012) and are therefore absent.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "chart_id",
+    "lineage_profile",
+    "boundary_params",
+    "scale",
+    "ju",
+    "dun",
+    "board"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "scale"
+        ],
+        "properties": {
+          "scale": {
+            "const": "nian_jia"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "boundary_params": {
+            "required": [
+              "year_rollover"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "lineage_profile"
+              ],
+              "properties": {
+                "lineage_profile": {
+                  "const": "tongzong_dade"
+                }
+              }
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "zhi_ti"
+                ]
+              },
+              "properties": {
+                "board": {
+                  "not": {
+                    "required": [
+                      "zhu_men_ju_jiang_fa"
+                    ]
+                  }
+                }
+              }
+            },
+            "else": {
+              "required": [
+                "zhi_ti"
+              ],
+              "properties": {
+                "board": {
+                  "required": [
+                    "zhu_men_ju_jiang_fa"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "else": {
+        "required": [
+          "ji_shi_360",
+          "ba_men_shi"
+        ],
+        "not": {
+          "required": [
+            "zhi_ti"
+          ]
+        },
+        "properties": {
+          "boundary_params": {
+            "required": [
+              "xia_zhi_basis"
+            ]
+          },
+          "board": {
+            "not": {
+              "required": [
+                "zhu_men_ju_jiang_fa"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "chart_id": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "lineage_profile": {
+      "enum": [
+        "jinjing_kaiyuan",
+        "tongzong_dade"
+      ]
+    },
+    "boundary_params": {
+      "$ref": "#/$defs/boundary_params"
+    },
+    "scale": {
+      "enum": [
+        "nian_jia",
+        "shi_jia"
+      ]
+    },
+    "ji_nian_native": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ji_nian_notation": {
+      "enum": [
+        "inclusive",
+        "elapsed"
+      ]
+    },
+    "taisui": {
+      "$ref": "#/$defs/sexagenary_index"
+    },
+    "heshen": {
+      "$ref": "#/$defs/branch"
+    },
+    "ji_shi_360": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 359,
+      "description": "S1.1 (shi_jia only)."
+    },
+    "ji_sixty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+    },
+    "wu_zi_yuan": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "ba_men_year": {
+      "$ref": "#/$defs/gate"
+    },
+    "ba_men_shi": {
+      "$ref": "#/$defs/gate",
+      "description": "shi_jia S5.1."
+    },
+    "zhi_ti": {
+      "type": "boolean",
+      "description": "N4.2; nian_jia under jinjing_kaiyuan only (the 統宗 reading is in specs/annex_tongzong.md A4)."
+    },
+    "ju": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 72
+    },
+    "dun": {
+      "enum": [
+        "yang_dun",
+        "yin_dun"
+      ]
+    },
+    "board": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "taiyi_palace",
+        "tianmu",
+        "jishen",
+        "shiji",
+        "zhu_suan",
+        "ke_suan",
+        "zhu_da_jiang",
+        "zhu_can_jiang",
+        "ke_da_jiang",
+        "ke_can_jiang",
+        "flags",
+        "si_guo_gu",
+        "si_guo_du"
+      ],
+      "properties": {
+        "taiyi_palace": {
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "tianmu": {
+          "$ref": "#/$defs/spirit"
+        },
+        "jishen": {
+          "$ref": "#/$defs/branch"
+        },
+        "shiji": {
+          "$ref": "#/$defs/spirit"
+        },
+        "zhu_suan": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 40
+        },
+        "ke_suan": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 40
+        },
+        "zhu_da_jiang": {
+          "$ref": "#/$defs/general_palace"
+        },
+        "zhu_can_jiang": {
+          "$ref": "#/$defs/general_palace"
+        },
+        "ke_da_jiang": {
+          "$ref": "#/$defs/general_palace"
+        },
+        "ke_can_jiang": {
+          "$ref": "#/$defs/general_palace"
+        },
+        "si_guo_gu": {
+          "type": "boolean",
+          "description": "K8.7."
+        },
+        "si_guo_du": {
+          "type": "boolean",
+          "description": "K8.8."
+        },
+        "zhu_men_ju_jiang_fa": {
+          "type": "boolean",
+          "description": "K12.1; jinjing_kaiyuan only."
+        },
+        "flags": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tianmu",
+            "shiji",
+            "zhu_da_jiang",
+            "zhu_can_jiang",
+            "ke_da_jiang",
+            "ke_can_jiang"
+          ],
+          "properties": {
+            "tianmu": {
+              "$ref": "#/$defs/flag_list"
+            },
+            "shiji": {
+              "$ref": "#/$defs/flag_list"
+            },
+            "zhu_da_jiang": {
+              "$ref": "#/$defs/flag_list"
+            },
+            "zhu_can_jiang": {
+              "$ref": "#/$defs/flag_list"
+            },
+            "ke_da_jiang": {
+              "$ref": "#/$defs/flag_list"
+            },
+            "ke_can_jiang": {
+              "$ref": "#/$defs/flag_list"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "boundary_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "year_rollover": {
+          "enum": [
+            "li_chun",
+            "dong_zhi",
+            "lunar_new_year",
+            "named_sui"
+          ],
+          "description": "nian_jia N0.2/N0.4."
+        },
+        "xia_zhi_basis": {
+          "enum": [
+            "ping_qi",
+            "ding_qi",
+            "named"
+          ],
+          "description": "shi_jia S2.2; default ping_qi (ADR-0007)."
+        }
+      }
+    },
+    "general_palace": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9,
+      "description": "Palace number of a general; 5 (中五) is legal (K7.1)."
+    },
+    "flag_list": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/flag_token"
+      },
+      "description": "Sorted by code point (K8.0)."
+    },
+    "flag_token": {
+      "enum": [
+        "dui",
+        "ge",
+        "guan_ke_can_jiang",
+        "guan_ke_da_jiang",
+        "guan_zhu_can_jiang",
+        "guan_zhu_da_jiang",
+        "ji_chen_nei",
+        "ji_chen_wai",
+        "ji_gong_nei",
+        "ji_gong_wai",
+        "po_chen_nei",
+        "po_chen_wai",
+        "po_gong_nei",
+        "po_gong_wai",
+        "qiu",
+        "xie_bi_ke",
+        "xie_bi_zhu",
+        "xie_ke",
+        "xie_zhu",
+        "yan",
+        "yan_zhu_can_jiang",
+        "yan_zhu_da_jiang"
+      ]
+    },
+    "sexagenary_index": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 59
+    },
+    "branch": {
+      "enum": [
+        "zi",
+        "chou",
+        "yin_branch",
+        "mao",
+        "chen",
+        "si",
+        "wu_branch",
+        "wei",
+        "shen",
+        "you",
+        "xu",
+        "hai"
+      ]
+    },
+    "spirit": {
+      "enum": [
+        "di_zhu",
+        "yang_de",
+        "he_de",
+        "lu_shen",
+        "gao_cong",
+        "tai_yang",
+        "da_jiong",
+        "da_shen",
+        "da_wei",
+        "tian_dao",
+        "da_wu",
+        "wu_de",
+        "tai_cu",
+        "yin_zhu",
+        "yin_de",
+        "da_yi"
+      ]
+    },
+    "gate": {
+      "enum": [
+        "kai_men",
+        "xiu_men",
+        "sheng_men",
+        "shang_men",
+        "du_men",
+        "jing3_men",
+        "si_men",
+        "jing1_men"
+      ]
+    }
+  }
 }

@@ -1,2 +1,329 @@
-# Bilingual glossary: Traditional Chinese + Pinyin + English ID
-terms: []
+# Closed symbol table: Traditional Chinese + Pinyin + fixed English identifier.
+# Every schema key, table field and normative spec token MUST resolve here (exit-gate item 9).
+# status: SEEDED (RUN-0001) entries may still be renamed by ADR before any schema references them.
+schema_version: "1.0"
+terms:
+  # --- scales ---
+  - {id: nian_jia, zh: 年家, pinyin: nián jiā, en: "annual reckoning (歲計)", kind: scale}
+  - {id: shi_jia, zh: 時家, pinyin: shí jiā, en: "hourly reckoning (時計)", kind: scale}
+  # --- core bodies ---
+  - {id: taiyi, zh: 太乙, pinyin: tài yǐ, en: "Tai-Yi (the presiding spirit; occupies a palace)", kind: body}
+  - {id: tianmu, zh: 天目, pinyin: tiān mù, en: "Heavenly Eye = 文昌 (host eye)", kind: body, aliases: [wenchang, zhu_mu]}
+  - {id: wenchang, zh: 文昌, pinyin: wén chāng, en: "Wenchang general (alias of tianmu)", kind: alias_of, target: tianmu}
+  - {id: shiji, zh: 始擊, pinyin: shǐ jī, en: "Initial-Strike general (guest eye)", kind: body, aliases: [ke_mu]}
+  - {id: ke_mu, zh: 客目, pinyin: kè mù, en: "guest eye (alias of shiji)", kind: alias_of, target: shiji}
+  - {id: zhu_mu, zh: 主目, pinyin: zhǔ mù, en: "host eye (alias of tianmu)", kind: alias_of, target: tianmu}
+  - {id: jishen, zh: 計神, pinyin: jì shén, en: "Reckoning Spirit (a branch position)", kind: body}
+  - {id: heshen, zh: 合神, pinyin: hé shén, en: "Combining Spirit (branch combined with Tai-Sui)", kind: body}
+  - {id: taisui, zh: 太歲, pinyin: tài suì, en: "Tai-Sui (year branch/stem-branch)", kind: body}
+  - {id: zhu_da_jiang, zh: 主大將, pinyin: zhǔ dà jiàng, en: "host grand general", kind: body}
+  - {id: zhu_can_jiang, zh: 主參將, pinyin: zhǔ cān jiàng, en: "host deputy general", kind: body}
+  - {id: ke_da_jiang, zh: 客大將, pinyin: kè dà jiàng, en: "guest grand general", kind: body}
+  - {id: ke_can_jiang, zh: 客參將, pinyin: kè cān jiàng, en: "guest deputy general", kind: body}
+  - {id: ding_da_jiang, zh: 定大將, pinyin: dìng dà jiàng, en: "fixed-count grand general (定計目大將; not in base witness, GAP-012)", kind: body}
+  - {id: ding_can_jiang, zh: 定參將, pinyin: dìng cān jiàng, en: "fixed-count deputy general (GAP-012)", kind: body}
+  # --- counts ---
+  - {id: zhu_suan, zh: 主算, pinyin: zhǔ suàn, en: "host count", kind: count}
+  - {id: ke_suan, zh: 客算, pinyin: kè suàn, en: "guest count", kind: count}
+  - {id: ding_suan, zh: 定算, pinyin: dìng suàn, en: "fixed count (GAP-012)", kind: count}
+  - {id: c, zh: 筭, pinyin: suàn, en: "a count (zhu_suan or ke_suan) used as the argument of da_jiang in K7.1", kind: count}
+  - {id: da_jiang, zh: 大將, pinyin: dà jiàng, en: "great-general placement function of a count (K7.1)", kind: count}
+  - {id: can_jiang, zh: 參將, pinyin: cān jiàng, en: "deputy-general placement, (3 x da_jiang) mod 10 (K7.2)", kind: count}
+  - {id: general_palace, zh: 將宮, pinyin: jiàng gōng, en: "palace number 1-9 of a general; 5 (zhong_wu) allowed", kind: geometry}
+  # --- geometry ---
+  - {id: palace, zh: 宮, pinyin: gōng, en: "palace (1-9, Tai-Yi numbering)", kind: geometry}
+  - {id: zhong_wu, zh: 中五, pinyin: zhōng wǔ, en: "central palace 5 (Tai-Yi does not stop here)", kind: geometry}
+  - {id: ring_index, zh: 十六神位, pinyin: shí liù shén wèi, en: "0-based index on the 16-position ring", kind: geometry}
+  - {id: jian_shen, zh: 間神, pinyin: jiàn shén, en: "intercalary ring position (no palace number)", kind: geometry}
+  - {id: zheng_gong, zh: 正宮, pinyin: zhèng gōng, en: "ring position carrying a palace number", kind: geometry}
+  # --- the sixteen spirits (十六神) ---
+  - {id: di_zhu,   zh: 地主, pinyin: dì zhǔ,   en: "Earth Lord (子)", kind: spirit}
+  - {id: yang_de,  zh: 陽德, pinyin: yáng dé,  en: "Yang Virtue (丑)", kind: spirit}
+  - {id: he_de,    zh: 和德, pinyin: hé dé,    en: "Harmony Virtue (艮)", kind: spirit}
+  - {id: lu_shen,  zh: 呂申, pinyin: lǚ shēn,  en: "Lü Shen (寅)", kind: spirit}
+  - {id: gao_cong, zh: 高叢, pinyin: gāo cóng, en: "High Thicket (卯)", kind: spirit}
+  - {id: tai_yang, zh: 太陽, pinyin: tài yáng, en: "Great Yang (辰)", kind: spirit}
+  - {id: da_jiong, zh: 大炅, pinyin: dà jiǒng, en: "Great Blaze (巽); variant 太炅", kind: spirit}
+  - {id: da_shen,  zh: 大神, pinyin: dà shén,  en: "Great Spirit (巳); variant 太神", kind: spirit}
+  - {id: da_wei,   zh: 大威, pinyin: dà wēi,   en: "Great Majesty (午)", kind: spirit}
+  - {id: tian_dao, zh: 天道, pinyin: tiān dào, en: "Heaven's Way (未)", kind: spirit}
+  - {id: da_wu,    zh: 大武, pinyin: dà wǔ,    en: "Great Martial (坤)", kind: spirit}
+  - {id: wu_de,    zh: 武德, pinyin: wǔ dé,    en: "Martial Virtue (申)", kind: spirit}
+  - {id: tai_cu,   zh: 太蔟, pinyin: tài cù,   en: "Great Cluster (酉)", kind: spirit}
+  - {id: yin_zhu,  zh: 陰主, pinyin: yīn zhǔ,  en: "Yin Lord (戌)", kind: spirit}
+  - {id: yin_de,   zh: 陰德, pinyin: yīn dé,   en: "Yin Virtue (乾)", kind: spirit}
+  - {id: da_yi,    zh: 大義, pinyin: dà yì,    en: "Great Righteousness (亥)", kind: spirit}
+  # --- earthly branches (ids avoid collisions with spirit/scale ids) ---
+  - {id: zi, zh: 子, pinyin: zǐ, en: "branch 1", kind: branch}
+  - {id: chou, zh: 丑, pinyin: chǒu, en: "branch 2", kind: branch}
+  - {id: yin_branch, zh: 寅, pinyin: yín, en: "branch 3", kind: branch}
+  - {id: mao, zh: 卯, pinyin: mǎo, en: "branch 4", kind: branch}
+  - {id: chen, zh: 辰, pinyin: chén, en: "branch 5", kind: branch}
+  - {id: si, zh: 巳, pinyin: sì, en: "branch 6", kind: branch}
+  - {id: wu_branch, zh: 午, pinyin: wǔ, en: "branch 7", kind: branch}
+  - {id: wei, zh: 未, pinyin: wèi, en: "branch 8", kind: branch}
+  - {id: shen, zh: 申, pinyin: shēn, en: "branch 9", kind: branch}
+  - {id: you, zh: 酉, pinyin: yǒu, en: "branch 10", kind: branch}
+  - {id: xu, zh: 戌, pinyin: xū, en: "branch 11", kind: branch}
+  - {id: hai, zh: 亥, pinyin: hài, en: "branch 12", kind: branch}
+  # --- cycles and epochs ---
+  - {id: ju, zh: 局, pinyin: jú, en: "board number 1-72", kind: cycle}
+  - {id: yang_dun, zh: 陽遁, pinyin: yáng dùn, en: "yang polarity (順行)", kind: polarity}
+  - {id: yin_dun, zh: 陰遁, pinyin: yīn dùn, en: "yin polarity (逆行; shi_jia after 夏至)", kind: polarity}
+  - {id: shang_yuan, zh: 上元, pinyin: shàng yuán, en: "Supreme Epoch", kind: epoch}
+  - {id: ji_nian, zh: 積年, pinyin: jī nián, en: "accumulated years since 上元 (counting convention: GAP-002)", kind: epoch}
+  - {id: ji_shi, zh: 積時, pinyin: jī shí, en: "accumulated double-hours (shi_jia)", kind: epoch}
+  - {id: ji_sixty, zh: 紀, pinyin: jì, en: "60-unit period within the 360 cycle", kind: cycle}
+  - {id: liu_ji, zh: 六紀, pinyin: liù jì, en: "six 紀 = 360 (周紀法)", kind: cycle}
+  - {id: wu_zi_yuan, zh: 五子元, pinyin: wǔ zǐ yuán, en: "five 子-元 of 72 (甲子/丙子/戊子/庚子/壬子)", kind: cycle}
+  - {id: zhou_ji_fa, zh: 周紀法, pinyin: zhōu jì fǎ, en: "modulus 360", kind: constant}
+  - {id: yuan_fa, zh: 元法, pinyin: yuán fǎ, en: "modulus 72", kind: constant}
+  - {id: xiao_zhou_fa, zh: 太乙小周法, pinyin: tài yǐ xiǎo zhōu fǎ, en: "modulus 24", kind: constant}
+  - {id: tianmu_zhou_fa, zh: 天目周法, pinyin: tiān mù zhōu fǎ, en: "modulus 18", kind: constant}
+  - {id: suan_wai, zh: 筭外, pinyin: suàn wài, en: "'counted outside' remainder convention (GAP-002)", kind: convention}
+  # --- eight gates (八門) ---
+  - {id: kai_men, zh: 開門, pinyin: kāi mén, en: "Open gate", kind: gate}
+  - {id: xiu_men, zh: 休門, pinyin: xiū mén, en: "Rest gate", kind: gate}
+  - {id: sheng_men, zh: 生門, pinyin: shēng mén, en: "Life gate", kind: gate}
+  - {id: shang_men, zh: 傷門, pinyin: shāng mén, en: "Harm gate", kind: gate}
+  - {id: du_men, zh: 杜門, pinyin: dù mén, en: "Block gate", kind: gate}
+  - {id: jing3_men, zh: 景門, pinyin: jǐng mén, en: "View gate", kind: gate}
+  - {id: si_men, zh: 死門, pinyin: sǐ mén, en: "Death gate", kind: gate}
+  - {id: jing1_men, zh: 驚門, pinyin: jīng mén, en: "Fright gate", kind: gate}
+  # --- configuration flags (base witness 卷三 inventory; mission's 破 unattested: GAP-009) ---
+  - {id: yan, zh: 掩, pinyin: yǎn, en: "eclipse (始擊 on Tai-Yi palace)", kind: flag}
+  - {id: ji_strike, zh: 擊, pinyin: jī, en: "strike", kind: flag}
+  - {id: po_press, zh: 迫, pinyin: pò, en: "press (adjacent palace/position)", kind: flag}
+  - {id: qiu, zh: 囚, pinyin: qiú, en: "imprison (same palace as Tai-Yi)", kind: flag}
+  - {id: guan, zh: 關, pinyin: guān, en: "bar (generals share a palace)", kind: flag}
+  - {id: ge, zh: 格, pinyin: gé, en: "obstruct (opposite Tai-Yi)", kind: flag}
+  - {id: dui, zh: 對, pinyin: duì, en: "face (文昌 opposite Tai-Yi)", kind: flag}
+  - {id: si_guo_gu, zh: 四郭固, pinyin: sì guō gù, en: "four-walls-firm", kind: flag}
+  - {id: si_guo_du, zh: 四郭杜, pinyin: sì guō dù, en: "four-walls-blocked", kind: flag}
+  - {id: zhi_ti, zh: 執提, pinyin: zhí tí, en: "seize-lift", kind: flag}
+  - {id: ti_xie, zh: 提挾, pinyin: tí xié, en: "lift-clasp", kind: flag}
+  - {id: men_ju, zh: 門具, pinyin: mén jù, en: "gates complete", kind: flag}
+  - {id: jiang_fa, zh: 將發, pinyin: jiàng fā, en: "generals released", kind: flag}
+  - {id: flags, zh: 式格, pinyin: shì gé, en: "board field: per-actor lists of positional flag tokens (K8)", kind: field}
+  - {id: flag_list, zh: 格目, pinyin: gé mù, en: "schema def: sorted, duplicate-free array of flag_token", kind: field}
+  - {id: flag_token, zh: 格名, pinyin: gé míng, en: "schema def: closed set of flag tokens (K8.2-K8.4)", kind: field}
+  - {id: ji_chen_wai, zh: 外辰擊, pinyin: wài chén jī, en: "始擊 one ring step ahead of Tai-Yi", kind: flag}
+  - {id: ji_chen_nei, zh: 内辰擊, pinyin: nèi chén jī, en: "始擊 one ring step behind Tai-Yi", kind: flag}
+  - {id: ji_gong_wai, zh: 外宫擊, pinyin: wài gōng jī, en: "始擊 on the palace ahead of Tai-Yi", kind: flag}
+  - {id: ji_gong_nei, zh: 内宫擊, pinyin: nèi gōng jī, en: "始擊 on the palace behind Tai-Yi", kind: flag}
+  - {id: po_chen_wai, zh: 外辰迫, pinyin: wài chén pò, en: "文昌 one ring step ahead of Tai-Yi", kind: flag}
+  - {id: po_chen_nei, zh: 内辰迫, pinyin: nèi chén pò, en: "文昌 one ring step behind Tai-Yi", kind: flag}
+  - {id: po_gong_wai, zh: 外宫迫, pinyin: wài gōng pò, en: "文昌 or a general on the palace ahead of Tai-Yi", kind: flag}
+  - {id: po_gong_nei, zh: 内宫迫, pinyin: nèi gōng pò, en: "文昌 or a general on the palace behind Tai-Yi", kind: flag}
+  - {id: yan_zhu_da_jiang, zh: 掩主大將, pinyin: yǎn zhǔ dà jiàng, en: "始擊 on the host great general's palace", kind: flag}
+  - {id: yan_zhu_can_jiang, zh: 掩主參將, pinyin: yǎn zhǔ cān jiàng, en: "始擊 on the host deputy general's palace", kind: flag}
+  - {id: guan_zhu_da_jiang, zh: 關主大將, pinyin: guān zhǔ dà jiàng, en: "a guest general shares a palace with the host great general", kind: flag}
+  - {id: guan_zhu_can_jiang, zh: 關主參將, pinyin: guān zhǔ cān jiàng, en: "a guest general shares a palace with the host deputy general", kind: flag}
+  - {id: guan_ke_da_jiang, zh: 關客大將, pinyin: guān kè dà jiàng, en: "a host general shares a palace with the guest great general", kind: flag}
+  - {id: guan_ke_can_jiang, zh: 關客參將, pinyin: guān kè cān jiàng, en: "a host general shares a palace with the guest deputy general", kind: flag}
+  - {id: d, zh: 距, pinyin: jù, en: "ring distance (p - R) mod 16 from Tai-Yi to an actor (K8.0)", kind: geometry}
+  - {id: p, zh: 位, pinyin: wèi, en: "ring position of an actor (K8.0)", kind: geometry}
+  - {id: match, zh: 比對, pinyin: bǐ duì, en: "vector expectation field: how value is compared (absent = equal)", kind: vector}
+  - {id: contains, zh: 含, pinyin: hán, en: "match value: the array at the pointer contains every listed element", kind: vector}
+  - {id: match_semantics, zh: 比對法, pinyin: bǐ duì fǎ, en: "vectors file field documenting match", kind: vector}
+  # --- calendrical port vocabulary ---
+  - {id: jieqi, zh: 節氣, pinyin: jié qì, en: "solar term", kind: calendrical}
+  - {id: dong_zhi, zh: 冬至, pinyin: dōng zhì, en: "winter solstice", kind: calendrical}
+  - {id: xia_zhi, zh: 夏至, pinyin: xià zhì, en: "summer solstice", kind: calendrical}
+  - {id: li_chun, zh: 立春, pinyin: lì chūn, en: "start of spring", kind: calendrical}
+  - {id: gan_zhi, zh: 干支, pinyin: gān zhī, en: "stem-branch pillar", kind: calendrical}
+  - {id: zi_shi, zh: 子時, pinyin: zǐ shí, en: "zi double-hour (23:00-01:00 local)", kind: calendrical}
+  - {id: nianhao, zh: 年號, pinyin: nián hào, en: "era name", kind: calendrical}
+  - {id: true_solar_time, zh: 真太陽時, pinyin: zhēn tài yáng shí, en: "apparent solar time", kind: calendrical}
+  # --- lineage profiles ---
+  - {id: jinjing_kaiyuan, zh: 金鏡開元本, pinyin: jīn jìng kāi yuán běn, en: "profile: 太乙金鏡式經, 王希明 開元 layer (default)", kind: lineage_profile}
+  - {id: tongzong_dade, zh: 統宗大德本, pinyin: tǒng zōng dà dé běn, en: "profile: 太乙統宗寶鑑, 大德七年 epoch (alternative)", kind: lineage_profile}
+  # --- table structure and provenance fields (non-Chinese metadata keys; registered so the lint is closed) ---
+  - {id: table_id, zh: null, pinyin: null, en: "table identifier", kind: field}
+  - {id: source_id, zh: null, pinyin: null, en: "sources/registry.yaml id", kind: field}
+  - {id: juan_passage, zh: 卷段, pinyin: juàn duàn, en: "juan + passage locator", kind: field}
+  - {id: evidence_tier, zh: null, pinyin: null, en: "epistemic precedence tier 1-4", kind: field}
+  - {id: confidence, zh: null, pinyin: null, en: "VERIFIED_PRIMARY | CROSS_CHECKED_ORACLE | PROVISIONAL | BLOCKED_EXTERNAL", kind: field}
+  - {id: corroboration, zh: null, pinyin: null, en: "list of corroborating source passages", kind: field}
+  - {id: columns, zh: null, pinyin: null, en: "ordered column ids", kind: field}
+  - {id: column_notes, zh: null, pinyin: null, en: "per-column notes (INFORMATIVE)", kind: field}
+  - {id: omitted, zh: null, pinyin: null, en: "note on columns the witness omits", kind: field}
+  - {id: rows, zh: null, pinyin: null, en: "table rows", kind: field}
+  - {id: raw, zh: 原文, pinyin: yuán wén, en: "row text exactly as captured from the witness", kind: field}
+  - {id: rule_consistency, zh: null, pinyin: null, en: "scratch-audit annotation: consistent | mismatch (never an expected value)", kind: field}
+  - {id: mismatch_fields, zh: null, pinyin: null, en: "fields that differ from re-derivation", kind: field}
+  - {id: yang_ju, zh: 陽局, pinyin: yáng jú, en: "the 72 yang boards", kind: field}
+  - {id: yin_ju, zh: 陰局, pinyin: yīn jú, en: "the 72 yin boards", kind: field}
+  - {id: taiyi_palace, zh: 太乙宮, pinyin: tài yǐ gōng, en: "palace occupied by Tai-Yi", kind: field}
+  - {id: spirit, zh: 神, pinyin: shén, en: "16-spirit id", kind: field}
+  - {id: zh, zh: 漢字, pinyin: hàn zì, en: "Traditional Chinese form", kind: field}
+  - {id: position, zh: 位, pinyin: wèi, en: "ring position (branch or trigram)", kind: field}
+  - {id: position_kind, zh: null, pinyin: null, en: "branch | trigram", kind: field}
+  - {id: variant_forms, zh: 異寫, pinyin: yì xiě, en: "attested variant spellings", kind: field}
+  - {id: trigram, zh: 卦, pinyin: guà, en: "trigram of a palace", kind: field}
+  - {id: direction, zh: 方, pinyin: fāng, en: "compass direction", kind: field}
+  - {id: region, zh: 分野, pinyin: fēn yě, en: "allotted region (INFORMATIVE)", kind: field}
+  - {id: note, zh: null, pinyin: null, en: "INFORMATIVE note", kind: field}
+  - {id: notes, zh: null, pinyin: null, en: "INFORMATIVE notes", kind: field}
+  - {id: travel_orders, zh: 行宮次序, pinyin: xíng gōng cì xù, en: "palace travel sequences by polarity", kind: field}
+  - {id: sequence, zh: 次序, pinyin: cì xù, en: "ordered palace list", kind: field}
+  - {id: rule_text, zh: 原文, pinyin: yuán wén, en: "quoted witness rule", kind: field}
+  - {id: years_or_hours_per_palace, zh: 三年徙一宫, pinyin: sān nián xǐ yī gōng, en: "units spent in each palace (3)", kind: field}
+  - {id: scale, zh: null, pinyin: null, en: "nian_jia | shi_jia", kind: field}
+  - {id: palace_classes, zh: 宮類, pinyin: gōng lèi, en: "named palace groupings", kind: field}
+  - {id: members, zh: null, pinyin: null, en: "palace numbers in a grouping", kind: field}
+  - {id: text, zh: 原文, pinyin: yuán wén, en: "quoted witness text", kind: field}
+  - {id: yang_palaces, zh: 陽宮, pinyin: yáng gōng, en: "palaces 8, 3, 4, 9", kind: field}
+  - {id: yin_palaces, zh: 陰宮, pinyin: yīn gōng, en: "palaces 2, 7, 6, 1", kind: field}
+  - {id: inner_palaces, zh: 内宮, pinyin: nèi gōng, en: "palaces 1-4", kind: field}
+  - {id: outer_palaces, zh: 外宮, pinyin: wài gōng, en: "palaces 6-9", kind: field}
+  - {id: di_nei, zh: 地内, pinyin: dì nèi, en: "palaces 8, 3, 4 (aid the host)", kind: field}
+  - {id: tian_wai, zh: 天外, pinyin: tiān wài, en: "palaces 9, 2, 7, 6 (aid the guest)", kind: field}
+  # --- RUN-0003: chart, port, boundary and adapter fields ---
+  - {id: chart_id, zh: null, pinyin: null, en: "content address: sha256 of RFC 8785 JCS of {boundary_params, inputs, lineage_profile}", kind: field}
+  - {id: lineage_profile, zh: 傳本, pinyin: chuán běn, en: "active lineage profile id", kind: field}
+  - {id: boundary_params, zh: 邊界參數, pinyin: biān jiè cān shù, en: "parameterised boundary contract", kind: field}
+  - {id: year_rollover, zh: 歲首, pinyin: suì shǒu, en: "which instant starts the 歲 (GAP-005)", kind: field}
+  - {id: named_sui, zh: 指名之歲, pinyin: zhǐ míng zhī suì, en: "caller names the 歲 directly; Port applies no rollover", kind: enum_value}
+  - {id: lunar_new_year, zh: 正月朔, pinyin: zhēng yuè shuò, en: "first day of the first lunar month", kind: enum_value}
+  - {id: inputs, zh: null, pinyin: null, en: "chart inputs (scale + calendrical_port)", kind: field}
+  - {id: calendrical_port, zh: 曆法埠, pinyin: lì fǎ bù, en: "pinned outputs of the hermetic Calendrical Input Port", kind: field}
+  - {id: sui_year_astronomical, zh: 歲之天文紀年, pinyin: suì zhī tiān wén jì nián, en: "astronomical year number of the 歲 (1 BCE = 0)", kind: field}
+  - {id: sui_sexagenary_index, zh: 歲干支序, pinyin: suì gān zhī xù, en: "sexagenary index 0-59 of the 歲 (0 = 甲子)", kind: field}
+  - {id: sexagenary_index, zh: 干支序, pinyin: gān zhī xù, en: "integer 0-59, 0 = 甲子", kind: field}
+  - {id: ji_nian_native, zh: 積年原數, pinyin: jī nián yuán shù, en: "積年 in the profile's own notation", kind: field}
+  - {id: ji_nian_notation, zh: 積年記法, pinyin: jī nián jì fǎ, en: "inclusive | elapsed", kind: field}
+  - {id: inclusive, zh: 連本年, pinyin: lián běn nián, en: "count includes the current year (金鏡 開元 notation)", kind: enum_value}
+  - {id: elapsed, zh: 已過年, pinyin: yǐ guò nián, en: "count of years elapsed (統宗 notation)", kind: enum_value}
+  - {id: ba_men_year, zh: 歲計八門直使, pinyin: suì jì bā mén zhí shǐ, en: "gate on duty for the year", kind: field}
+  - {id: dun, zh: 遁, pinyin: dùn, en: "polarity: yang_dun | yin_dun", kind: field}
+  - {id: board, zh: 式盤, pinyin: shì pán, en: "kernel output object", kind: field}
+  - {id: branch, zh: 支, pinyin: zhī, en: "earthly-branch id type", kind: field}
+  - {id: gate, zh: 門, pinyin: mén, en: "gate id type", kind: field}
+  - {id: branch_order, zh: 十二支序, pinyin: shí èr zhī xù, en: "branch ids in order 子…亥", kind: field}
+  - {id: branch_ring_index, zh: 支位, pinyin: zhī wèi, en: "ring_index of each branch", kind: field}
+  - {id: gate_order, zh: 八門序, pinyin: bā mén xù, en: "gate ids in rotation order", kind: field}
+  - {id: taiyi_palace_sequence, zh: 太乙行宮序, pinyin: tài yǐ xíng gōng xù, en: "palace travel order by dun", kind: field}
+  - {id: tianmu_cycle, zh: 天目周, pinyin: tiān mù zhōu, en: "18-step 天目 sequence by dun", kind: field}
+  - {id: jishen_start, zh: 計神起, pinyin: jì shén qǐ, en: "start branch and direction of 計神", kind: field}
+  - {id: start_branch, zh: 起支, pinyin: qǐ zhī, en: "starting branch", kind: field}
+  - {id: count, zh: 行筭, pinyin: xíng suàn, en: "kernel count function (K6.1)", kind: function}
+  - {id: palace_at, zh: null, pinyin: null, en: "kernel function: palace number at a ring position or null", kind: function}
+  - {id: ring_of_palace, zh: null, pinyin: null, en: "kernel function: ring position of a palace", kind: function}
+  - {id: spirit_at, zh: null, pinyin: null, en: "kernel function: spirit id at a ring position", kind: function}
+  # --- derivation trace fields ---
+  - {id: steps, zh: 步驟, pinyin: bù zhòu, en: "ordered trace steps", kind: field}
+  - {id: step_id, zh: null, pinyin: null, en: "1-based step number", kind: field}
+  - {id: rule_ref, zh: null, pinyin: null, en: "spec clause id, e.g. K6.1", kind: field}
+  - {id: table_ref, zh: null, pinyin: null, en: "table id or null", kind: field}
+  - {id: provenance_ref, zh: null, pinyin: null, en: "source_id backing the step", kind: field}
+  - {id: formula, zh: 術, pinyin: shù, en: "formula as written in the spec", kind: field}
+  - {id: intermediates, zh: null, pinyin: null, en: "intermediate values", kind: field}
+  - {id: remainders, zh: 不盡, pinyin: bù jìn, en: "remainders of each division", kind: field}
+  - {id: output, zh: null, pinyin: null, en: "step output", kind: field}
+  # --- conformance vector fields ---
+  - {id: vectors, zh: null, pinyin: null, en: "list of conformance vectors", kind: field}
+  - {id: vector_id, zh: null, pinyin: null, en: "vector identifier", kind: field}
+  - {id: inputs_note, zh: null, pinyin: null, en: "INFORMATIVE note on how inputs were bridged", kind: field}
+  - {id: expected, zh: null, pinyin: null, en: "expected values keyed by JSON Pointer", kind: field}
+  - {id: value, zh: null, pinyin: null, en: "expected value", kind: field}
+  - {id: expected_origin, zh: null, pinyin: null, en: "primary_text | hand_derivation | oracle", kind: field}
+  - {id: origin_ref, zh: null, pinyin: null, en: "passage, arithmetic note, or oracle commit/URL", kind: field}
+  - {id: primary_text, zh: 原文, pinyin: yuán wén, en: "expected value read from a witness", kind: enum_value}
+  - {id: hand_derivation, zh: 手算, pinyin: shǒu suàn, en: "expected value from written-out arithmetic", kind: enum_value}
+  - {id: oracle, zh: null, pinyin: null, en: "expected value from a reference oracle", kind: enum_value}
+  - {id: invariants, zh: null, pinyin: null, en: "cyclic/algebraic invariants", kind: field}
+  - {id: statement, zh: null, pinyin: null, en: "invariant statement", kind: field}
+  - {id: rule_refs, zh: null, pinyin: null, en: "spec clauses an invariant checks", kind: field}
+  - {id: scope, zh: null, pinyin: null, en: "core_kernel | nian_jia | shi_jia", kind: field}
+  - {id: id, zh: null, pinyin: null, en: "identifier", kind: field}
+  - {id: description, zh: null, pinyin: null, en: "INFORMATIVE description", kind: field}
+  - {id: spec_draft, zh: null, pinyin: null, en: "run id of the spec draft vectors target", kind: field}
+  - {id: expected_path_syntax, zh: null, pinyin: null, en: "path syntax of expected keys", kind: field}
+  # --- apparatus fields ---
+  - {id: locus, zh: 位置, pinyin: wèi zhì, en: "where the disagreement sits", kind: field}
+  - {id: base_witness, zh: 底本, pinyin: dǐ běn, en: "base-witness reading", kind: field}
+  - {id: variant_witness, zh: 異本, pinyin: yì běn, en: "variant reading", kind: field}
+  - {id: also_attested, zh: null, pinyin: null, en: "further attestations", kind: field}
+  - {id: passage, zh: 原文段, pinyin: yuán wén duàn, en: "passage locator", kind: field}
+  - {id: reading, zh: 讀法, pinyin: dú fǎ, en: "the reading given", kind: field}
+  - {id: rule_check, zh: null, pinyin: null, en: "result of applying the stated rule", kind: field}
+  - {id: rule_impact, zh: null, pinyin: null, en: "fields affected", kind: field}
+  - {id: likely_cause, zh: null, pinyin: null, en: "suspected cause of the variant", kind: field}
+  - {id: audit_note, zh: null, pinyin: null, en: "scratch-audit note (verification only)", kind: field}
+  - {id: other_loci, zh: null, pinyin: null, en: "further places with the same issue", kind: field}
+  - {id: severity, zh: null, pinyin: null, en: "CORE_STRUCTURAL | LINEAGE_DISPUTED | BOUNDARY_PRECISION | null", kind: field}
+  - {id: gap_id, zh: null, pinyin: null, en: "GAP_REGISTER id", kind: field}
+  - {id: selected_profile, zh: null, pinyin: null, en: "lineage profile whose reading is followed, or null", kind: field}
+  - {id: entries, zh: null, pinyin: null, en: "apparatus entries", kind: field}
+  - {id: resolution, zh: 定讞, pinyin: dìng yàn, en: "how an apparatus entry or memo was resolved", kind: field}
+  - {id: scan_check, zh: 書影校, pinyin: shū yǐng jiào, en: "apparatus field: result of comparing a reading with the page image", kind: apparatus}
+  - {id: scan_checked, zh: 已校書影, pinyin: yǐ jiào shū yǐng, en: "table field: row compared with the page image, with the outcome", kind: table}
+  - {id: selected_reading, zh: 擇定異文, pinyin: zé dìng yì wén, en: "apparatus field: the reading the spec adopts", kind: apparatus}
+  - {id: selected_zhu_suan, zh: 擇定主算, pinyin: zé dìng zhǔ suàn, en: "table field: adopted 主算 where the printed cell is a witness error", kind: table}
+  - {id: selected_ref, zh: 擇定所據, pinyin: zé dìng suǒ jù, en: "table field: apparatus entry behind selected_zhu_suan", kind: table}
+  - {id: selected_ke_suan, zh: 擇定客算, pinyin: zé dìng kè suàn, en: "table field: adopted 客算 where the printed cell is a witness error", kind: table}
+  - {id: selected_ke_mu, zh: 擇定客目, pinyin: zé dìng kè mù, en: "table field: adopted 客目 where the printed cell is a witness error", kind: table}
+  - {id: corroboration_run5, zh: 五輪旁證, pinyin: wǔ lún páng zhèng, en: "apparatus field: corroboration added in RUN-0005", kind: apparatus}
+  - {id: resolution_run5, zh: 五輪定讞, pinyin: wǔ lún dìng yàn, en: "apparatus field: resolution added in RUN-0005", kind: apparatus}
+  - {id: sourcing_run6, zh: 六輪補源, pinyin: liù lún bǔ yuán, en: "apparatus field: sources read in RUN-0006", kind: apparatus}
+  - {id: rule_check_run6, zh: 六輪驗規, pinyin: liù lún yàn guī, en: "apparatus field: rule retest in RUN-0006", kind: apparatus}
+  - {id: rule_check_run9, zh: 九輪驗規, pinyin: jiǔ lún yàn guī, en: "apparatus field: rule retest in RUN-0009", kind: apparatus}
+  - {id: oracle_run12, zh: 十二輪對照, pinyin: shí èr lún duì zhào, en: "apparatus field: oracle comparison in RUN-0012", kind: apparatus}
+  - {id: suan_class, zh: 筭類, pinyin: suàn lèi, en: "K9.1 function: the class of a count 1-40", kind: function}
+  - {id: zhu_suan_class, zh: 主筭類, pinyin: zhǔ suàn lèi, en: "class of the host count (K9.1)", kind: field}
+  - {id: ke_suan_class, zh: 客筭類, pinyin: kè suàn lèi, en: "class of the guest count (K9.1)", kind: field}
+  - {id: zhu_suan_he, zh: 主筭和, pinyin: zhǔ suàn hé, en: "true when the host count is 和 (K9.2)", kind: field}
+  - {id: ke_suan_he, zh: 客筭和, pinyin: kè suàn hé, en: "true when the guest count is 和 (K9.2)", kind: field}
+  - {id: men_du, zh: 八門杜塞, pinyin: bā mén dù sè, en: "count class: 5, 15, 25, 35 (gates blocked)", kind: count_class}
+  - {id: wu_tian, zh: 無天, pinyin: wú tiān, en: "count class: single-digit counts other than 5", kind: count_class}
+  - {id: dan_yang, zh: 單陽, pinyin: dān yáng, en: "count class: 10, 30", kind: count_class}
+  - {id: gu_yin, zh: 孤陰, pinyin: gū yīn, en: "count class: 20, 40", kind: count_class}
+  - {id: shang_he, zh: 上和, pinyin: shàng hé, en: "count class: 14, 18 (和)", kind: count_class}
+  - {id: ci_he, zh: 次和, pinyin: cì hé, en: "count class: 23, 29, 32, 36 (和)", kind: count_class}
+  - {id: xia_he, zh: 下和, pinyin: xià hé, en: "count class: 12, 16, 21, 27, 34, 38 (和)", kind: count_class}
+  - {id: chun_yang, zh: 純陽 / 重陽, pinyin: chún yáng, en: "count class: 33, 39", kind: count_class}
+  - {id: chun_yin, zh: 純陰 / 重陰, pinyin: chún yīn, en: "count class: 22, 26", kind: count_class}
+  - {id: yin_zhong_chong_yang, zh: 陰中重陽, pinyin: yīn zhōng chóng yáng, en: "count class: 11, 17", kind: count_class}
+  - {id: za_chong_yang, zh: 雜重陽, pinyin: zá chóng yáng, en: "count class: 13, 19, 31, 37", kind: count_class}
+  - {id: za_chong_yin, zh: 雜重陰, pinyin: zá chóng yīn, en: "count class: 24, 28", kind: count_class}
+  - {id: zhu, zh: 主, pinyin: zhǔ, en: "host side (K8.6 side identifier)", kind: side}
+  - {id: ke, zh: 客, pinyin: kè, en: "guest side (K8.6 side identifier)", kind: side}
+  - {id: x, zh: 位, pinyin: wèi, en: "ring position of the flanked actor in K8.6", kind: variable}
+  - {id: xie_zhu, zh: 主挾, pinyin: zhǔ xié, en: "flag: flanked on a 正宮 by the host side (提挾, K8.6)", kind: flag}
+  - {id: xie_ke, zh: 客挾, pinyin: kè xié, en: "flag: flanked on a 正宮 by the guest side (提挾, K8.6)", kind: flag}
+  - {id: xie_bi_zhu, zh: 主挾閉, pinyin: zhǔ xié bì, en: "flag: eye flanked on a 間神 by the host side (挾閉, K8.6)", kind: flag}
+  - {id: xie_bi_ke, zh: 客挾閉, pinyin: kè xié bì, en: "flag: eye flanked on a 間神 by the guest side (挾閉, K8.6)", kind: flag}
+  - {id: ding_ji_mu, zh: 定計目, pinyin: dìng jì mù, en: "fixed-reckoning eye (K11.1, tongzong_dade only)", kind: body}
+  - {id: ding_suan, zh: 定算, pinyin: dìng suàn, en: "count from the fixed-reckoning eye to Tai-Yi (K11.2)", kind: count}
+  - {id: ding_da_jiang, zh: 定大將, pinyin: dìng dà jiàng, en: "fixed-reckoning great general (K11.2)", kind: general}
+  - {id: ding_can_jiang, zh: 定參將, pinyin: dìng cān jiàng, en: "fixed-reckoning adjutant general (K11.2)", kind: general}
+  - {id: ji_branch, zh: 計辰, pinyin: jì chén, en: "branch of the reckoning passed to K11 (year branch for nian_jia)", kind: input}
+  - {id: ji_heshen, zh: 計合神, pinyin: jì hé shén, en: "combining branch of ji_branch, passed to K11", kind: input}
+  - {id: zhu_men_ju_jiang_fa, zh: 主門具將發, pinyin: zhǔ mén jù jiàng fā, en: "host gates complete and generals ready (K12.1, jinjing_kaiyuan only)", kind: field}
+  - {id: men_ju_jiang_fa, zh: 門具將發, pinyin: mén jù jiàng fā, en: "table field: the cell reads 門具將發 (tables/men_ju_jinjing.yaml)", kind: table}
+  - {id: printed_cell, zh: 印本格, pinyin: yìn běn gé, en: "table field: status text printed in the cell", kind: table}
+  - {id: fill, zh: 補, pinyin: bǔ, en: "table field: printed, or rule where the cell prints no status", kind: table}
+  - {id: differs_from_rule, zh: 異於規, pinyin: yì yú guī, en: "table field: printed value disagrees with the K12.2 reading", kind: table}
+  - {id: page, zh: 頁, pinyin: yè, en: "table field: page of the 文淵閣 scan", kind: table}
+  - {id: profile, zh: 譜系, pinyin: pǔ xì, en: "table field: lineage profile the table serves", kind: table}
+  - {id: weight_of_evidence, zh: 證據權衡, pinyin: zhèng jù quán héng, en: "apparatus field: count of witnesses on each side", kind: apparatus}
+  - {id: attestation, zh: 例證, pinyin: lì zhèng, en: "apparatus field: worked examples that bear on the locus", kind: apparatus}
+  - {id: items, zh: 條目, pinyin: tiáo mù, en: "apparatus field: list of separate slips grouped under one entry", kind: apparatus}
+  - {id: ji_shi_360, zh: 積時周紀餘, pinyin: jī shí zhōu jì yú, en: "accumulated double-hours reduced by 360 (shi_jia S1.1)", kind: field}
+  - {id: day_sexagenary_index, zh: 日干支序, pinyin: rì gān zhī xù, en: "Port fact: sexagenary index of the day, 甲子 = 0, day opening at 23:00 (S0.1)", kind: field}
+  - {id: shi_branch_index, zh: 時支序, pinyin: shí zhī xù, en: "Port fact: double-hour index, 子 = 0 (S0.1)", kind: field}
+  - {id: solar_half, zh: 二至半歲, pinyin: èr zhì bàn suì, en: "Port fact: which solstice the instant follows (S0.1, S2.2)", kind: field}
+  - {id: after_dong_zhi, zh: 冬至後, pinyin: dōng zhì hòu, en: "solar_half value: from 冬至 to the yin boundary (陽遁)", kind: field}
+  - {id: after_xia_zhi, zh: 夏至後, pinyin: xià zhì hòu, en: "solar_half value: from the yin boundary to the next 冬至 (陰遁)", kind: field}
+  - {id: xia_zhi_basis, zh: 夏至取法, pinyin: xià zhì qǔ fǎ, en: "boundary parameter: how the hourly yin half begins (S2.2, ADR-0007)", kind: calendrical}
+  - {id: ping_qi, zh: 平氣, pinyin: píng qì, en: "xia_zhi_basis value: 冬至 + half the 冬至-to-冬至 interval (default)", kind: calendrical}
+  - {id: ding_qi, zh: 定氣, pinyin: dìng qì, en: "xia_zhi_basis value: the true 夏至 instant", kind: calendrical}
+  - {id: named, zh: 文中所名, pinyin: wén zhōng suǒ míng, en: "xia_zhi_basis value: the witness names the polarity", kind: calendrical}
+  - {id: ba_men_shi, zh: 時計直使門, pinyin: shí jì zhí shǐ mén, en: "hourly duty gate (shi_jia S5.1)", kind: field}
+  - {id: tai_yi_men_ju, zh: 太乙門具, pinyin: tài yǐ mén jù, en: "Tai-Yi's three gates clear of 天目 (K13.1, tongzong_dade only)", kind: field}
+  - {id: zhu_men_ju, zh: 主門具, pinyin: zhǔ mén jù, en: "host's three gates clear of Tai-Yi and 文昌 (K13.1, tongzong_dade only)", kind: field}
+  - {id: ke_men_ju, zh: 客門具, pinyin: kè mén jù, en: "guest's three gates clear of Tai-Yi and 始擊 (K13.1, tongzong_dade only)", kind: field}
+  - {id: resolution_run14, zh: 十四輪結論, pinyin: shí sì lún jié lùn, en: "apparatus field: how RUN-0014 settled the entry", kind: apparatus}
+  - {id: cross_check_run15, zh: 十五輪互校, pinyin: shí wǔ lún hù jiào, en: "apparatus field: same-eye, same-palace cross-check of the printed tables (RUN-0015)", kind: apparatus}
+  - {id: resolution_run15, zh: 十五輪結論, pinyin: shí wǔ lún jié lùn, en: "apparatus field: how RUN-0015 settled the entry", kind: apparatus}
