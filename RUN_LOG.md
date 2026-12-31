@@ -19,6 +19,7 @@ Append-only audit trail of every run and deviation memo.
 | RUN-0012 (part 2) | 2026-12-31 | ACTIVE → ACTIVE | kintaiyi 0.2.3 run on the user's yes: 786/820 (96%) agreement on book-anchored fields of the vector charts; 144 boards checked; 34 disagreements traced to 5 oracle defects, each contradicted by the books; year-boundary variant (lunar new year) and count-1 general logged as hypotheses (APP-015/016). GAP-015 closed. No spec change; 0 oracle-only vectors. |
 | RUN-0013 | 2026-12-31 | ACTIVE → ACTIVE | Hourly (時計) rules written: Port facts, 積時/紀/元/局, polarity with 平氣 夏至 default (shi_jia.md S0–S3, ADR-0007). 金鏡 worked example (庚申日 寅時 陰遁二十七局) reproduced in every printed value; V-SJ-0001–0005 added; coverage 43/43; INV-19/20. kintaiyi cross-check: 統宗-mode 局 382/382; its 金鏡-mode count and early polarity switch contradicted by the books. APP-017. |
 | RUN-0014 | 2026-12-31 | ACTIVE → ACTIVE | 統宗 門具/將發 written (K13; all 4 printed 發 and 4 printed 杜 reproduced; APP-018). Hourly duty gate written (S5.1, 金鏡 推八門用法). 金鏡 直使法 紀 starts give 12 more hourly book charts (V-SJ-0006–0017), all reproduced; GAP-007 and GAP-009 closed. 86/86 vectors, 22/22 invariants. Remaining work estimated at 3 runs (RUN_STATE remaining_to_exit). |
+| RUN-0015 | 2026-12-31 | ACTIVE → ACTIVE | All 144 局-table rows read on the 文淵閣 page images (Pages 886–890): 144/144 match the transcription. Same-eye, same-palace cross-check: each of the 12 disputed cells contradicts another printed cell that gives the rule value; 陰70 settled at 32 by 陽26 (GAP-003 closed). V-SJ-0018, INV-23. 87/87 vectors, 23/23 invariants. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -357,3 +358,17 @@ gives the base witness's own evidence for the 陰局 天目 start (GAP-007). No 
 **Oracle (check only):** kintaiyi's hourly 八門值事 uses the annual eight-gate count (62/310 agree); books side with the spec.
 
 **Remaining to exit:** RUN_STATE `remaining_to_exit` (3 runs) and `user_decisions_needed` (3 decisions).
+
+## RUN-0015 (2026-12-31) — 局 tables read on the page images
+
+**Trigger:** Tanish, 2026-12-31 12:48 UTC, "Start Run 15".
+
+**Method:** each page image (Wikisource Page:文淵閣四庫全書_0810冊.djvu/886–890, the scan linked from the page) was read
+column by column at 2–3× zoom; the six value columns (太乙, 天目, 主算, 客目, 客算, 計神) of every row were typed from the
+image and compared with tables/ju_lookup_jinjing.yaml by script. Result: 144 of 144 rows identical.
+
+**Cross-check:** a count depends only on the eye and Tai-Yi's palace, and the 陽 and 陰 tables share such pairs. Only six
+pairs disagree inside the book, and each involves one of the 12 rows already disputed (陰70/陽26, 陽39/陰12, 陽50/陰24,
+陰26/陽70, 陰27/陽71–72, 陰37's 客目); in each, the other cell carries the rule value. 陰70 → 32 (APP-004 resolution_run15).
+
+**Gaps:** GAP-003 closed; GAP-014 narrowed to rule prose. Next: RUN-0016, the rule passages behind the PROVISIONAL clauses.

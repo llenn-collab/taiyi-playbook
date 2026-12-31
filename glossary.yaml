@@ -325,3 +325,5 @@ terms:
   - {id: zhu_men_ju, zh: 主門具, pinyin: zhǔ mén jù, en: "host's three gates clear of Tai-Yi and 文昌 (K13.1, tongzong_dade only)", kind: field}
   - {id: ke_men_ju, zh: 客門具, pinyin: kè mén jù, en: "guest's three gates clear of Tai-Yi and 始擊 (K13.1, tongzong_dade only)", kind: field}
   - {id: resolution_run14, zh: 十四輪結論, pinyin: shí sì lún jié lùn, en: "apparatus field: how RUN-0014 settled the entry", kind: apparatus}
+  - {id: cross_check_run15, zh: 十五輪互校, pinyin: shí wǔ lún hù jiào, en: "apparatus field: same-eye, same-palace cross-check of the printed tables (RUN-0015)", kind: apparatus}
+  - {id: resolution_run15, zh: 十五輪結論, pinyin: shí wǔ lún jié lùn, en: "apparatus field: how RUN-0015 settled the entry", kind: apparatus}

@@ -1,7 +1,7 @@
 # Delta from tradition (INFORMATIVE)
 
 What this draft gives up or leaves out compared with a reading done straight from the books, which chart fields each
-item touches, and how much it matters to a reading. Kept current by each run; as of RUN-0014 (2026-12-31). RUN-0012 also checked the spec against the kintaiyi program (tests/oracle/README.md): it agrees on 96% of book-anchored fields, and where it differs the books side with the spec, except the year boundary, where it follows the lunar new year.
+item touches, and how much it matters to a reading. Kept current by each run; as of RUN-0015 (2026-12-31). RUN-0012 also checked the spec against the kintaiyi program (tests/oracle/README.md): it agrees on 96% of book-anchored fields, and where it differs the books side with the spec, except the year boundary, where it follows the lunar new year.
 
 Importance: **High** = can change the chart itself or leave a whole scale unchecked; **Medium** = can change a judgment
 an interpreter would draw (who is favoured, an omen present or absent); **Low** = edge cases or labels.
@@ -22,7 +22,7 @@ an interpreter would draw (who is favoured, an omen present or absent); **Low** 
 
 | Item | Where | Fields affected | Effect | Importance |
 |---|---|---|---|---|
-| 局 table cells that contradict the witness's own rules | GAP-003, APP-001/004 | `board` counts for 陰局 70 (still open) and the 3 cells replaced in RUN-0004 (陰27, 陽39, 陽50) | For those 局, the count (and so the generals and flags) follows the rule, not the printed table. 陰局 70 is unsettled. | Medium (few 局) |
+| 局 table cells that contradict the witness's own rules | GAP-003, APP-001/004 | `board` counts for the 12 rows whose printed cell breaks the rule (陽39, 50; 陰11, 15, 25, 26, 27, 37, 43, 44, 46, 70) | For those 局, the count (and so the generals and flags) follows the rule, not the printed cell. RUN-0015 found that each such cell disagrees with another cell of the same table for the same eye and palace, and that cell gives the rule value, so these are slips of the print. | Low |
 | 内/外 orientation | APP-009 | flags `*_wai`/`*_nei` | One dated 統宗 example (建安十八年) and 秘書 陽4 swap inner and outer; the draft follows the other 21 examples. | Low |
 | 執提 read differently per profile | N4.2/N4.3, APP-014 | `zhi_ti` | The 金鏡 profile flags different years from the 統宗 profile; only the 統宗 reading has a dated example. 伍子胥's wider 三門 reading is not used. | Low–Medium |
 | 四郭杜 on a wider reading | K8.8, APP-013 | `board.si_guo_du` | The definition names one pairing (客參將 with 文昌); the clause takes any general with 文昌 because each of the three dated examples uses a different one. A strict reader would flag fewer charts. | Low–Medium |
@@ -37,7 +37,7 @@ an interpreter would draw (who is favoured, an omen present or absent); **Low** 
 | Hourly chart read on the caller's clock | shi_jia.md S0.1 | `ji_shi_360`, `ju`, board, near each double-hour boundary | The books reckon double-hours on local apparent solar time; the draft takes the clock it is given. Near a boundary (and by up to ~1 h in wide time zones) a caller who does not convert gets the neighbouring double-hour's chart. | Medium |
 | Hourly 冬至 from the Port's true solstice | GAP-006 | `dun` for a few hours each December | The witnesses' own mean-冬至 constants are garbled in the OCR, so the Port's true 冬至 stands in for them. | Low |
 | Zero-units 大將 for counts 20 and 40 | K7.1, APP-007 | `*_da_jiang`, `*_can_jiang` and their flags | Rests on analogy with 10 and 30; no example prints a count of 20 or 40 with its general. | Low |
-| PROVISIONAL clauses and OCR-grade table cells | RUN_STATE metrics | most board fields | 33 clauses are PROVISIONAL and 143 table cells are unproofread OCR not yet checked against the page images. A wrong cell would change a board for one 局. | Medium |
+| PROVISIONAL clauses | RUN_STATE metrics | most board fields | 46 clauses are PROVISIONAL: their rule text is unproofread OCR not yet checked against the page images. The 局 tables were all checked on the images in RUN-0015. | Medium |
 | Board rows reached by vectors | GAP-016 | `board` | 24 of 72 陽局 rows are reached by dated vectors; the rest are checked only by the kernel sweep against the transcribed tables. | Medium |
 
 ## Not in the spec yet (a reading done from the books would have these)

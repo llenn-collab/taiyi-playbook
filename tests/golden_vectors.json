@@ -1,6 +1,6 @@
 {
   "description": "Conformance vectors and invariants for the Tai-Yi Tier-1 playbook. Expected values are tagged expected_origin in {primary_text, hand_derivation, oracle}; none comes from agent code. chart_id is a content address (sha256 of RFC 8785 JCS of {boundary_params, inputs, lineage_profile}), not a tradition-expected value.",
-  "spec_draft": "RUN-0014",
+  "spec_draft": "RUN-0015",
   "expected_path_syntax": "JSON Pointer (RFC 6901) into ChartState",
   "match_semantics": "Default: the value at the pointer equals value. match = contains: the array at the pointer contains every element of value (the witness names a subset of the flags).",
   "vectors": [
@@ -6213,6 +6213,101 @@
           "origin_ref": "S5.1: (300 mod 120) / 30 = 2 -> 傷門"
         }
       }
+    },
+    {
+      "vector_id": "V-SJ-0018",
+      "scale": "shi_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "xia_zhi_basis": "ping_qi"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 5,
+          "shi_branch_index": 9,
+          "solar_half": "after_xia_zhi"
+        }
+      },
+      "inputs_note": "己巳日 酉時 in the yin half: 陰局 70, the last disputed table row (GAP-003, settled in RUN-0015).",
+      "chart_id": "sha256:9b475ac84f38a94db2d005cc8c376c2d07f4c2a31347647f6bcfd5f943b7af87",
+      "expected": {
+        "/ji_shi_360": {
+          "value": 69,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: (12 x 5 + 9) mod 360 = 69"
+        },
+        "/ju": {
+          "value": 70,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S1.1: 69 mod 72 = 69; ju = 70"
+        },
+        "/dun": {
+          "value": "yin_dun",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S2.1: solar_half = after_xia_zhi"
+        },
+        "/ba_men_shi": {
+          "value": "shang_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S5.1: (69 mod 120) / 30 = 2 -> 傷門"
+        },
+        "/board/taiyi_palace": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陰局立成 row 70 (Page 890; row selected by the hand-derived ju)"
+        },
+        "/board/tianmu": {
+          "value": "yang_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陰局立成 row 70 (Page 890; row selected by the hand-derived ju)"
+        },
+        "/board/jishen": {
+          "value": "hai",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陰局立成 row 70 (Page 890; row selected by the hand-derived ju)"
+        },
+        "/board/shiji": {
+          "value": "gao_cong",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陰局立成 row 70 (Page 890; row selected by the hand-derived ju)"
+        },
+        "/board/ke_suan": {
+          "value": 28,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陰局立成 row 70 (Page 890; row selected by the hand-derived ju)"
+        },
+        "/board/zhu_suan": {
+          "value": 32,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 26 (Page 887): 二十六 一 陽徳 三十二 — same 天目 and Tai-Yi palace as 陰局 row 70, whose printed 二十二 is rejected (APP-004 resolution_run15)"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.1: 32 mod 10 = 2"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 6,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.2: (3 x 2) mod 10 = 6"
+        },
+        "/board/ke_da_jiang": {
+          "value": 8,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.1: 28 mod 10 = 8"
+        },
+        "/board/ke_can_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K7.2: (3 x 8) mod 10 = 4"
+        },
+        "/board/zhu_suan_class": {
+          "value": "ci_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to 主筭 32"
+        }
+      }
     }
   ],
   "invariants": [
@@ -6410,6 +6505,16 @@
       "statement": "ba_men_shi repeats every 120 double-hours, holds each gate for 30, and runs 開 生 驚 休 in 陽遁 and 杜 死 傷 景 in 陰遁 from ji_shi_360 ≡ 0 (mod 120).",
       "rule_refs": [
         "S5.1"
+      ]
+    },
+    {
+      "id": "INV-23",
+      "scope": "tables",
+      "statement": "In tables/ju_lookup_jinjing.yaml, taking selected_* values where present, every (天目, Tai-Yi palace) pair carries one 主算 and every (客目, Tai-Yi palace) pair one 客算 across both tables, and K6 reproduces each; all 144 rows carry scan_checked.",
+      "rule_refs": [
+        "K6.1",
+        "K6.2",
+        "K6.3"
       ]
     }
   ]

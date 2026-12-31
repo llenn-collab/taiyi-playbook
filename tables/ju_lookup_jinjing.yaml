@@ -6,7 +6,7 @@ table_id: TBL-JU-JINJING
 source_id: SRC-JJ-WS
 juan_passage: "卷三 陽局天目地目計神主客大小將立成 / 隂局天目地目計神主客大小將立成 (文淵閣四庫全書 冊0810, Page 886-890, 葉3524a-3532b)"
 evidence_tier: 1
-confidence: PROVISIONAL   # OCR transcription on Wikisource is unproofread (0 proofread pages); scan-level check pending (GAP-003, GAP-014)
+confidence: PROVISIONAL   # transcription from unproofread Wikisource OCR; RUN-0015 read all 144 rows on the 文淵閣 page images and found no OCR error in these six columns beyond the 陽41 戊/戌 slip fixed in RUN-0004 (GAP-014)
 columns: [ju, taiyi_palace, tianmu, zhu_suan, ke_mu, ke_suan, jishen]
 column_notes:
   tianmu: "16-spirit id (glossary.yaml) of 天目 (= 文昌, host eye)"
@@ -19,148 +19,148 @@ column_notes:
   selected_ke_suan: "客算 selected by the apparatus where the printed cell is a witness error"
   selected_ref: "apparatus entry that selects selected_zhu_suan"
 yang_ju:
-  - {ju: 1, taiyi_palace: 1, tianmu: wu_de, zhu_suan: 7, ke_mu: da_wu, ke_suan: 13, jishen: yin_branch, raw: "子 一 一乾 武徳 七〈單陽不和〉七坤 一乾囚 大武 十三〈不和〉三艮 九〈格巽〉寅", rule_consistency: consistent}
-  - {ju: 2, taiyi_palace: 1, tianmu: tai_cu, zhu_suan: 6, ke_mu: yin_zhu, ke_suan: 1, jishen: chou, raw: "丑 二 一 太蔟 六 隂主 一 丑", rule_consistency: consistent}
-  - {ju: 3, taiyi_palace: 1, tianmu: yin_zhu, zhu_suan: 1, ke_mu: da_yi, ke_suan: 40, jishen: zi, raw: "寅 三 一 隂主 一 大義 四十 子", rule_consistency: consistent}
-  - {ju: 4, taiyi_palace: 2, tianmu: yin_de, zhu_suan: 25, ke_mu: yang_de, ke_suan: 17, jishen: hai, raw: "夘 四 二 隂徳 二十五 陽徳 十七 亥", rule_consistency: consistent}
-  - {ju: 5, taiyi_palace: 2, tianmu: yin_de, zhu_suan: 25, ke_mu: lu_shen, ke_suan: 14, jishen: xu, raw: "辰 五 二 隂徳 二十五 吕申 十四 戌", rule_consistency: consistent}
-  - {ju: 6, taiyi_palace: 2, tianmu: da_yi, zhu_suan: 25, ke_mu: tai_yang, ke_suan: 10, jishen: you, raw: "巳 六 二 大義 二十五 太陽 十 酉", rule_consistency: consistent}
-  - {ju: 7, taiyi_palace: 3, tianmu: di_zhu, zhu_suan: 8, ke_mu: da_shen, ke_suan: 25, jishen: shen, raw: "七 三 地主 八 大神 二十五 申", rule_consistency: consistent}
-  - {ju: 8, taiyi_palace: 3, tianmu: yang_de, zhu_suan: 1, ke_mu: da_wu, ke_suan: 22, jishen: wei, raw: "八 三 陽徳 一 大武 二十二 未", rule_consistency: consistent}
-  - {ju: 9, taiyi_palace: 3, tianmu: he_de, zhu_suan: 3, ke_mu: tai_cu, ke_suan: 15, jishen: wu_branch, raw: "九 三 和徳 三 太蔟 十五 午", rule_consistency: consistent}
-  - {ju: 10, taiyi_palace: 4, tianmu: lu_shen, zhu_suan: 1, ke_mu: yin_de, ke_suan: 12, jishen: si, raw: "十 四 吕申 一 隂徳 十二 巳", rule_consistency: consistent}
-  - {ju: 11, taiyi_palace: 4, tianmu: gao_cong, zhu_suan: 4, ke_mu: yang_de, ke_suan: 4, jishen: chen, raw: "十一 四 髙叢 四 陽徳 四 辰", rule_consistency: consistent}
-  - {ju: 12, taiyi_palace: 4, tianmu: tai_yang, zhu_suan: 37, ke_mu: lu_shen, ke_suan: 1, jishen: mao, raw: "十二 四 太陽 三十七 吕申 一 夘", rule_consistency: consistent}
-  - {ju: 13, taiyi_palace: 6, tianmu: da_jiong, zhu_suan: 18, ke_mu: tai_yang, ke_suan: 19, jishen: yin_branch, raw: "子 十三 六 大炅 十八 太陽 十九 寅", rule_consistency: consistent}
-  - {ju: 14, taiyi_palace: 6, tianmu: da_shen, zhu_suan: 10, ke_mu: da_wei, ke_suan: 9, jishen: chou, raw: "丑 十四 六 大神 十 大威 九 丑", rule_consistency: consistent}
-  - {ju: 15, taiyi_palace: 6, tianmu: da_wei, zhu_suan: 9, ke_mu: da_wu, ke_suan: 7, jishen: zi, raw: "十五 六 大威 九 大武 七 子", rule_consistency: consistent}
-  - {ju: 16, taiyi_palace: 7, tianmu: tian_dao, zhu_suan: 1, ke_mu: tai_cu, ke_suan: 33, jishen: hai, raw: "十六 七 天道 一 太蔟 三十三 亥", rule_consistency: consistent}
-  - {ju: 17, taiyi_palace: 7, tianmu: da_wu, zhu_suan: 7, ke_mu: da_yi, ke_suan: 27, jishen: xu, raw: "十七 七 大武 七 大義 二十七 戌", rule_consistency: consistent}
-  - {ju: 18, taiyi_palace: 7, tianmu: da_wu, zhu_suan: 7, ke_mu: di_zhu, ke_suan: 26, jishen: you, raw: "十八 七 大武 七 地主 二十六 酉", rule_consistency: consistent}
-  - {ju: 19, taiyi_palace: 8, tianmu: wu_de, zhu_suan: 8, ke_mu: he_de, ke_suan: 32, jishen: shen, raw: "十九 八 武徳 八 和徳 三十二 申", rule_consistency: consistent}
-  - {ju: 20, taiyi_palace: 8, tianmu: tai_cu, zhu_suan: 7, ke_mu: tai_yang, ke_suan: 26, jishen: wei, raw: "二十 八 太蔟 七 太陽 二十六 未", rule_consistency: consistent}
-  - {ju: 21, taiyi_palace: 8, tianmu: yin_zhu, zhu_suan: 2, ke_mu: da_shen, ke_suan: 17, jishen: wu_branch, raw: "二十一 八 隂主 二 大神 十七 午", rule_consistency: consistent}
-  - {ju: 22, taiyi_palace: 9, tianmu: yin_de, zhu_suan: 16, ke_mu: tian_dao, ke_suan: 30, jishen: si, raw: "二十二 九 隂徳 十六 天道 三十 巳", rule_consistency: consistent}
-  - {ju: 23, taiyi_palace: 9, tianmu: yin_de, zhu_suan: 16, ke_mu: wu_de, ke_suan: 23, jishen: chen, raw: "二十三 九 隂徳 十六 武徳 二十三 辰", rule_consistency: consistent}
-  - {ju: 24, taiyi_palace: 9, tianmu: da_yi, zhu_suan: 16, ke_mu: yin_zhu, ke_suan: 17, jishen: mao, raw: "二十四 九 大義 十六 隂主 十七 夘", rule_consistency: consistent}
-  - {ju: 25, taiyi_palace: 1, tianmu: di_zhu, zhu_suan: 39, ke_mu: da_yi, ke_suan: 40, jishen: yin_branch, raw: "子二十五一 地主 三十九 大義 四十 寅", rule_consistency: consistent}
-  - {ju: 26, taiyi_palace: 1, tianmu: yang_de, zhu_suan: 32, ke_mu: he_de, ke_suan: 31, jishen: chou, raw: "二十六 一 陽徳 三十二 和徳 三十一 丑", rule_consistency: consistent}
-  - {ju: 27, taiyi_palace: 1, tianmu: he_de, zhu_suan: 31, ke_mu: gao_cong, ke_suan: 28, jishen: zi, raw: "二十七 一 和徳 三十一 髙叢 二十八 子", rule_consistency: consistent}
-  - {ju: 28, taiyi_palace: 2, tianmu: lu_shen, zhu_suan: 14, ke_mu: da_jiong, ke_suan: 9, jishen: hai, raw: "二十八 二 呂申 十四 大炅 九 亥", rule_consistency: consistent}
-  - {ju: 29, taiyi_palace: 2, tianmu: gao_cong, zhu_suan: 13, ke_mu: tian_dao, ke_suan: 39, jishen: xu, raw: "二十九 二 髙叢 十三 天道 三十九 戌", rule_consistency: consistent}
-  - {ju: 30, taiyi_palace: 2, tianmu: tai_yang, zhu_suan: 10, ke_mu: wu_de, ke_suan: 32, jishen: you, raw: "三十 二 太陽 十 武徳 三十二 酉", rule_consistency: consistent}
-  - {ju: 31, taiyi_palace: 3, tianmu: da_jiong, zhu_suan: 33, ke_mu: yin_zhu, ke_suan: 10, jishen: shen, raw: "三十一 三 大炅 三十三 隂主 十 申", rule_consistency: consistent}
-  - {ju: 32, taiyi_palace: 3, tianmu: da_shen, zhu_suan: 25, ke_mu: di_zhu, ke_suan: 8, jishen: wei, raw: "三十二 三 大神 二十五 地主 八 未", rule_consistency: consistent}
-  - {ju: 33, taiyi_palace: 3, tianmu: da_wei, zhu_suan: 24, ke_mu: he_de, ke_suan: 3, jishen: wu_branch, raw: "三十三 三 大威 二十四 和徳 三 午", rule_consistency: consistent}
-  - {ju: 34, taiyi_palace: 4, tianmu: tian_dao, zhu_suan: 26, ke_mu: gao_cong, ke_suan: 4, jishen: si, raw: "三十四 四 天道 二十六 髙叢 四 巳", rule_consistency: consistent}
-  - {ju: 35, taiyi_palace: 4, tianmu: da_wu, zhu_suan: 25, ke_mu: da_shen, ke_suan: 28, jishen: chen, raw: "三十五 四 大武 二十五 大神 二十八 辰", rule_consistency: consistent}
-  - {ju: 36, taiyi_palace: 4, tianmu: da_wu, zhu_suan: 25, ke_mu: da_wei, ke_suan: 27, jishen: mao, raw: "三十六 四 大武 二十五 大威 二十七 夘", rule_consistency: consistent}
-  - {ju: 37, taiyi_palace: 6, tianmu: wu_de, zhu_suan: 1, ke_mu: da_wu, ke_suan: 7, jishen: yin_branch, raw: "子三十七六 武徳 一 大武 七 寅", rule_consistency: consistent}
-  - {ju: 38, taiyi_palace: 6, tianmu: tai_cu, zhu_suan: 6, ke_mu: yin_zhu, ke_suan: 35, jishen: chou, raw: "三十八 六 太蔟 六 隂主 三十五 丑", rule_consistency: consistent}
+  - {ju: 1, taiyi_palace: 1, tianmu: wu_de, zhu_suan: 7, ke_mu: da_wu, ke_suan: 13, jishen: yin_branch, raw: "子 一 一乾 武徳 七〈單陽不和〉七坤 一乾囚 大武 十三〈不和〉三艮 九〈格巽〉寅", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 2, taiyi_palace: 1, tianmu: tai_cu, zhu_suan: 6, ke_mu: yin_zhu, ke_suan: 1, jishen: chou, raw: "丑 二 一 太蔟 六 隂主 一 丑", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 3, taiyi_palace: 1, tianmu: yin_zhu, zhu_suan: 1, ke_mu: da_yi, ke_suan: 40, jishen: zi, raw: "寅 三 一 隂主 一 大義 四十 子", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 4, taiyi_palace: 2, tianmu: yin_de, zhu_suan: 25, ke_mu: yang_de, ke_suan: 17, jishen: hai, raw: "夘 四 二 隂徳 二十五 陽徳 十七 亥", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 5, taiyi_palace: 2, tianmu: yin_de, zhu_suan: 25, ke_mu: lu_shen, ke_suan: 14, jishen: xu, raw: "辰 五 二 隂徳 二十五 吕申 十四 戌", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 6, taiyi_palace: 2, tianmu: da_yi, zhu_suan: 25, ke_mu: tai_yang, ke_suan: 10, jishen: you, raw: "巳 六 二 大義 二十五 太陽 十 酉", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 7, taiyi_palace: 3, tianmu: di_zhu, zhu_suan: 8, ke_mu: da_shen, ke_suan: 25, jishen: shen, raw: "七 三 地主 八 大神 二十五 申", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 8, taiyi_palace: 3, tianmu: yang_de, zhu_suan: 1, ke_mu: da_wu, ke_suan: 22, jishen: wei, raw: "八 三 陽徳 一 大武 二十二 未", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 9, taiyi_palace: 3, tianmu: he_de, zhu_suan: 3, ke_mu: tai_cu, ke_suan: 15, jishen: wu_branch, raw: "九 三 和徳 三 太蔟 十五 午", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 10, taiyi_palace: 4, tianmu: lu_shen, zhu_suan: 1, ke_mu: yin_de, ke_suan: 12, jishen: si, raw: "十 四 吕申 一 隂徳 十二 巳", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 11, taiyi_palace: 4, tianmu: gao_cong, zhu_suan: 4, ke_mu: yang_de, ke_suan: 4, jishen: chen, raw: "十一 四 髙叢 四 陽徳 四 辰", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 12, taiyi_palace: 4, tianmu: tai_yang, zhu_suan: 37, ke_mu: lu_shen, ke_suan: 1, jishen: mao, raw: "十二 四 太陽 三十七 吕申 一 夘", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 13, taiyi_palace: 6, tianmu: da_jiong, zhu_suan: 18, ke_mu: tai_yang, ke_suan: 19, jishen: yin_branch, raw: "子 十三 六 大炅 十八 太陽 十九 寅", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 14, taiyi_palace: 6, tianmu: da_shen, zhu_suan: 10, ke_mu: da_wei, ke_suan: 9, jishen: chou, raw: "丑 十四 六 大神 十 大威 九 丑", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 15, taiyi_palace: 6, tianmu: da_wei, zhu_suan: 9, ke_mu: da_wu, ke_suan: 7, jishen: zi, raw: "十五 六 大威 九 大武 七 子", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 16, taiyi_palace: 7, tianmu: tian_dao, zhu_suan: 1, ke_mu: tai_cu, ke_suan: 33, jishen: hai, raw: "十六 七 天道 一 太蔟 三十三 亥", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 17, taiyi_palace: 7, tianmu: da_wu, zhu_suan: 7, ke_mu: da_yi, ke_suan: 27, jishen: xu, raw: "十七 七 大武 七 大義 二十七 戌", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 18, taiyi_palace: 7, tianmu: da_wu, zhu_suan: 7, ke_mu: di_zhu, ke_suan: 26, jishen: you, raw: "十八 七 大武 七 地主 二十六 酉", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 19, taiyi_palace: 8, tianmu: wu_de, zhu_suan: 8, ke_mu: he_de, ke_suan: 32, jishen: shen, raw: "十九 八 武徳 八 和徳 三十二 申", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 20, taiyi_palace: 8, tianmu: tai_cu, zhu_suan: 7, ke_mu: tai_yang, ke_suan: 26, jishen: wei, raw: "二十 八 太蔟 七 太陽 二十六 未", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 21, taiyi_palace: 8, tianmu: yin_zhu, zhu_suan: 2, ke_mu: da_shen, ke_suan: 17, jishen: wu_branch, raw: "二十一 八 隂主 二 大神 十七 午", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/886) prints as transcribed"}
+  - {ju: 22, taiyi_palace: 9, tianmu: yin_de, zhu_suan: 16, ke_mu: tian_dao, ke_suan: 30, jishen: si, raw: "二十二 九 隂徳 十六 天道 三十 巳", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 23, taiyi_palace: 9, tianmu: yin_de, zhu_suan: 16, ke_mu: wu_de, ke_suan: 23, jishen: chen, raw: "二十三 九 隂徳 十六 武徳 二十三 辰", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 24, taiyi_palace: 9, tianmu: da_yi, zhu_suan: 16, ke_mu: yin_zhu, ke_suan: 17, jishen: mao, raw: "二十四 九 大義 十六 隂主 十七 夘", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 25, taiyi_palace: 1, tianmu: di_zhu, zhu_suan: 39, ke_mu: da_yi, ke_suan: 40, jishen: yin_branch, raw: "子二十五一 地主 三十九 大義 四十 寅", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 26, taiyi_palace: 1, tianmu: yang_de, zhu_suan: 32, ke_mu: he_de, ke_suan: 31, jishen: chou, raw: "二十六 一 陽徳 三十二 和徳 三十一 丑", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 27, taiyi_palace: 1, tianmu: he_de, zhu_suan: 31, ke_mu: gao_cong, ke_suan: 28, jishen: zi, raw: "二十七 一 和徳 三十一 髙叢 二十八 子", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 28, taiyi_palace: 2, tianmu: lu_shen, zhu_suan: 14, ke_mu: da_jiong, ke_suan: 9, jishen: hai, raw: "二十八 二 呂申 十四 大炅 九 亥", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 29, taiyi_palace: 2, tianmu: gao_cong, zhu_suan: 13, ke_mu: tian_dao, ke_suan: 39, jishen: xu, raw: "二十九 二 髙叢 十三 天道 三十九 戌", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 30, taiyi_palace: 2, tianmu: tai_yang, zhu_suan: 10, ke_mu: wu_de, ke_suan: 32, jishen: you, raw: "三十 二 太陽 十 武徳 三十二 酉", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 31, taiyi_palace: 3, tianmu: da_jiong, zhu_suan: 33, ke_mu: yin_zhu, ke_suan: 10, jishen: shen, raw: "三十一 三 大炅 三十三 隂主 十 申", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 32, taiyi_palace: 3, tianmu: da_shen, zhu_suan: 25, ke_mu: di_zhu, ke_suan: 8, jishen: wei, raw: "三十二 三 大神 二十五 地主 八 未", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 33, taiyi_palace: 3, tianmu: da_wei, zhu_suan: 24, ke_mu: he_de, ke_suan: 3, jishen: wu_branch, raw: "三十三 三 大威 二十四 和徳 三 午", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 34, taiyi_palace: 4, tianmu: tian_dao, zhu_suan: 26, ke_mu: gao_cong, ke_suan: 4, jishen: si, raw: "三十四 四 天道 二十六 髙叢 四 巳", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 35, taiyi_palace: 4, tianmu: da_wu, zhu_suan: 25, ke_mu: da_shen, ke_suan: 28, jishen: chen, raw: "三十五 四 大武 二十五 大神 二十八 辰", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 36, taiyi_palace: 4, tianmu: da_wu, zhu_suan: 25, ke_mu: da_wei, ke_suan: 27, jishen: mao, raw: "三十六 四 大武 二十五 大威 二十七 夘", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 37, taiyi_palace: 6, tianmu: wu_de, zhu_suan: 1, ke_mu: da_wu, ke_suan: 7, jishen: yin_branch, raw: "子三十七六 武徳 一 大武 七 寅", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 38, taiyi_palace: 6, tianmu: tai_cu, zhu_suan: 6, ke_mu: yin_zhu, ke_suan: 35, jishen: chou, raw: "三十八 六 太蔟 六 隂主 三十五 丑", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
   - {ju: 39, taiyi_palace: 6, tianmu: yin_zhu, zhu_suan: 25, ke_mu: da_yi, ke_suan: 34, jishen: zi, raw: "三十九 六 隂主 二十五 大義 三十四 子", rule_consistency: mismatch, mismatch_fields: [zhu_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_zhu_suan: 35, selected_ref: APP-004}
-  - {ju: 40, taiyi_palace: 7, tianmu: yin_de, zhu_suan: 27, ke_mu: yang_de, ke_suan: 19, jishen: hai, raw: "四十 七 隂徳 二十七 陽徳 十九 亥", rule_consistency: consistent}
+  - {ju: 40, taiyi_palace: 7, tianmu: yin_de, zhu_suan: 27, ke_mu: yang_de, ke_suan: 19, jishen: hai, raw: "四十 七 隂徳 二十七 陽徳 十九 亥", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
   - {ju: 41, taiyi_palace: 7, tianmu: yin_de, zhu_suan: 27, ke_mu: lu_shen, ke_suan: 16, jishen: xu, raw: "四十一 七 隂徳 二十七 吕申 十六 戊", rule_consistency: consistent, scan_checked: "RUN-0004: page image reads 戌; the raw 戊 is OCR (APP-003)"}
-  - {ju: 42, taiyi_palace: 7, tianmu: da_yi, zhu_suan: 27, ke_mu: tai_yang, ke_suan: 12, jishen: you, raw: "四十二 七 大義 二十七 太陽 十二 酉", rule_consistency: consistent}
-  - {ju: 43, taiyi_palace: 8, tianmu: di_zhu, zhu_suan: 8, ke_mu: da_shen, ke_suan: 17, jishen: shen, raw: "四十三 八 地主 八 大神 十七 申", rule_consistency: consistent}
-  - {ju: 44, taiyi_palace: 8, tianmu: yang_de, zhu_suan: 33, ke_mu: da_wu, ke_suan: 14, jishen: wei, raw: "四十四 八 陽徳 三十三 大武 十四 未", rule_consistency: consistent}
-  - {ju: 45, taiyi_palace: 8, tianmu: he_de, zhu_suan: 32, ke_mu: tai_cu, ke_suan: 7, jishen: wu_branch, raw: "四十五 八 和徳 三十二 太蔟 七 午", rule_consistency: consistent}
-  - {ju: 46, taiyi_palace: 9, tianmu: lu_shen, zhu_suan: 5, ke_mu: yin_de, ke_suan: 16, jishen: si, raw: "四十六九 吕申 五 隂徳 十六 巳", rule_consistency: consistent}
-  - {ju: 47, taiyi_palace: 9, tianmu: gao_cong, zhu_suan: 4, ke_mu: yang_de, ke_suan: 8, jishen: chen, raw: "四十七九 髙叢 四 陽徳 八 辰", rule_consistency: consistent}
-  - {ju: 48, taiyi_palace: 9, tianmu: tai_yang, zhu_suan: 1, ke_mu: lu_shen, ke_suan: 5, jishen: mao, raw: "四十八九 太陽 一 吕申 五 夘", rule_consistency: consistent}
-  - {ju: 49, taiyi_palace: 1, tianmu: da_jiong, zhu_suan: 24, ke_mu: tai_yang, ke_suan: 25, jishen: yin_branch, raw: "子四十九一大炅 二十四 太陽 二十五 寅", rule_consistency: consistent}
+  - {ju: 42, taiyi_palace: 7, tianmu: da_yi, zhu_suan: 27, ke_mu: tai_yang, ke_suan: 12, jishen: you, raw: "四十二 七 大義 二十七 太陽 十二 酉", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 43, taiyi_palace: 8, tianmu: di_zhu, zhu_suan: 8, ke_mu: da_shen, ke_suan: 17, jishen: shen, raw: "四十三 八 地主 八 大神 十七 申", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 44, taiyi_palace: 8, tianmu: yang_de, zhu_suan: 33, ke_mu: da_wu, ke_suan: 14, jishen: wei, raw: "四十四 八 陽徳 三十三 大武 十四 未", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 45, taiyi_palace: 8, tianmu: he_de, zhu_suan: 32, ke_mu: tai_cu, ke_suan: 7, jishen: wu_branch, raw: "四十五 八 和徳 三十二 太蔟 七 午", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 46, taiyi_palace: 9, tianmu: lu_shen, zhu_suan: 5, ke_mu: yin_de, ke_suan: 16, jishen: si, raw: "四十六九 吕申 五 隂徳 十六 巳", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 47, taiyi_palace: 9, tianmu: gao_cong, zhu_suan: 4, ke_mu: yang_de, ke_suan: 8, jishen: chen, raw: "四十七九 髙叢 四 陽徳 八 辰", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 48, taiyi_palace: 9, tianmu: tai_yang, zhu_suan: 1, ke_mu: lu_shen, ke_suan: 5, jishen: mao, raw: "四十八九 太陽 一 吕申 五 夘", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 49, taiyi_palace: 1, tianmu: da_jiong, zhu_suan: 24, ke_mu: tai_yang, ke_suan: 25, jishen: yin_branch, raw: "子四十九一大炅 二十四 太陽 二十五 寅", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
   - {ju: 50, taiyi_palace: 1, tianmu: da_shen, zhu_suan: 6, ke_mu: da_wei, ke_suan: 15, jishen: chou, raw: "五十 一 大神 六 大威 十五 丑", rule_consistency: mismatch, mismatch_fields: [zhu_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_zhu_suan: 16, selected_ref: APP-004}
-  - {ju: 51, taiyi_palace: 1, tianmu: da_wei, zhu_suan: 15, ke_mu: da_wu, ke_suan: 13, jishen: zi, raw: "五十一一 大威 十五 大武 十三 子", rule_consistency: consistent}
-  - {ju: 52, taiyi_palace: 2, tianmu: tian_dao, zhu_suan: 39, ke_mu: tai_cu, ke_suan: 31, jishen: hai, raw: "五十二二 天道 三十九 太蔟 三十一 亥", rule_consistency: consistent}
-  - {ju: 53, taiyi_palace: 2, tianmu: da_wu, zhu_suan: 38, ke_mu: da_yi, ke_suan: 25, jishen: xu, raw: "五十三二 大武 三十八 大義 二十五 戌", rule_consistency: consistent}
-  - {ju: 54, taiyi_palace: 2, tianmu: da_wu, zhu_suan: 38, ke_mu: di_zhu, ke_suan: 24, jishen: you, raw: "五十四 二 大武 三十八 地主 二十四 酉", rule_consistency: consistent}
-  - {ju: 55, taiyi_palace: 3, tianmu: wu_de, zhu_suan: 16, ke_mu: he_de, ke_suan: 3, jishen: shen, raw: "五十五 三 武徳 十六 和徳 三 申", rule_consistency: consistent}
-  - {ju: 56, taiyi_palace: 3, tianmu: tai_cu, zhu_suan: 15, ke_mu: tai_yang, ke_suan: 34, jishen: wei, raw: "五十六 三 太蔟 十五 太陽 三十四 未", rule_consistency: consistent}
-  - {ju: 57, taiyi_palace: 3, tianmu: yin_zhu, zhu_suan: 10, ke_mu: da_shen, ke_suan: 25, jishen: wu_branch, raw: "五十七 三 隂主 十 大神 二十五 午", rule_consistency: consistent}
-  - {ju: 58, taiyi_palace: 4, tianmu: yin_de, zhu_suan: 12, ke_mu: tian_dao, ke_suan: 26, jishen: si, raw: "五十八 四 隂徳 十二 天道 二十六 巳", rule_consistency: consistent}
-  - {ju: 59, taiyi_palace: 4, tianmu: yin_de, zhu_suan: 12, ke_mu: wu_de, ke_suan: 19, jishen: chen, raw: "五十九 四 隂徳 十二 武徳 十九 辰", rule_consistency: consistent}
-  - {ju: 60, taiyi_palace: 4, tianmu: da_yi, zhu_suan: 12, ke_mu: yin_zhu, ke_suan: 13, jishen: mao, raw: "六十 四 大義 十二 隂主 十三 夘", rule_consistency: consistent}
-  - {ju: 61, taiyi_palace: 6, tianmu: di_zhu, zhu_suan: 33, ke_mu: da_yi, ke_suan: 34, jishen: yin_branch, raw: "子六十一六 地主 三十三 大義 三十四 寅", rule_consistency: consistent}
-  - {ju: 62, taiyi_palace: 6, tianmu: yang_de, zhu_suan: 26, ke_mu: he_de, ke_suan: 25, jishen: chou, raw: "六十二 六 陽徳 二十六 和徳 二十五 丑", rule_consistency: consistent}
-  - {ju: 63, taiyi_palace: 6, tianmu: he_de, zhu_suan: 25, ke_mu: gao_cong, ke_suan: 22, jishen: zi, raw: "六十三 六 和徳 二十五 髙叢 二十二 子", rule_consistency: consistent}
-  - {ju: 64, taiyi_palace: 7, tianmu: lu_shen, zhu_suan: 16, ke_mu: da_jiong, ke_suan: 11, jishen: hai, raw: "六十四 七 吕申 十六 大炅 十一 亥", rule_consistency: consistent}
-  - {ju: 65, taiyi_palace: 7, tianmu: gao_cong, zhu_suan: 15, ke_mu: tian_dao, ke_suan: 1, jishen: xu, raw: "六十五 七 髙叢 十五 天道 一 戌", rule_consistency: consistent}
-  - {ju: 66, taiyi_palace: 7, tianmu: tai_yang, zhu_suan: 12, ke_mu: wu_de, ke_suan: 34, jishen: you, raw: "六十六 七 太陽 十二 武徳 三十四 酉", rule_consistency: consistent}
-  - {ju: 67, taiyi_palace: 8, tianmu: da_jiong, zhu_suan: 25, ke_mu: yin_zhu, ke_suan: 2, jishen: shen, raw: "六十七 八 太炅 二十五 隂主 二 申", rule_consistency: consistent}
-  - {ju: 68, taiyi_palace: 8, tianmu: da_shen, zhu_suan: 17, ke_mu: di_zhu, ke_suan: 8, jishen: wei, raw: "六十八 八 大神 十七 地主 八 未", rule_consistency: consistent}
-  - {ju: 69, taiyi_palace: 8, tianmu: da_wei, zhu_suan: 16, ke_mu: he_de, ke_suan: 32, jishen: wu_branch, raw: "六十九 八 大威 十六 和徳 三十二 午", rule_consistency: consistent}
-  - {ju: 70, taiyi_palace: 9, tianmu: tian_dao, zhu_suan: 30, ke_mu: gao_cong, ke_suan: 4, jishen: si, raw: "七十 九 天道 三十 髙叢 四 巳", rule_consistency: consistent}
-  - {ju: 71, taiyi_palace: 9, tianmu: da_wu, zhu_suan: 29, ke_mu: da_shen, ke_suan: 32, jishen: chen, raw: "七十一 九 大武 二十九 大神 三十二 辰", rule_consistency: consistent}
-  - {ju: 72, taiyi_palace: 9, tianmu: da_wu, zhu_suan: 29, ke_mu: da_wei, ke_suan: 31, jishen: mao, raw: "七十二 九 大武 二十九 大威 三十一 夘", rule_consistency: consistent}
+  - {ju: 51, taiyi_palace: 1, tianmu: da_wei, zhu_suan: 15, ke_mu: da_wu, ke_suan: 13, jishen: zi, raw: "五十一一 大威 十五 大武 十三 子", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 52, taiyi_palace: 2, tianmu: tian_dao, zhu_suan: 39, ke_mu: tai_cu, ke_suan: 31, jishen: hai, raw: "五十二二 天道 三十九 太蔟 三十一 亥", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 53, taiyi_palace: 2, tianmu: da_wu, zhu_suan: 38, ke_mu: da_yi, ke_suan: 25, jishen: xu, raw: "五十三二 大武 三十八 大義 二十五 戌", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/887) prints as transcribed"}
+  - {ju: 54, taiyi_palace: 2, tianmu: da_wu, zhu_suan: 38, ke_mu: di_zhu, ke_suan: 24, jishen: you, raw: "五十四 二 大武 三十八 地主 二十四 酉", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 55, taiyi_palace: 3, tianmu: wu_de, zhu_suan: 16, ke_mu: he_de, ke_suan: 3, jishen: shen, raw: "五十五 三 武徳 十六 和徳 三 申", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 56, taiyi_palace: 3, tianmu: tai_cu, zhu_suan: 15, ke_mu: tai_yang, ke_suan: 34, jishen: wei, raw: "五十六 三 太蔟 十五 太陽 三十四 未", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 57, taiyi_palace: 3, tianmu: yin_zhu, zhu_suan: 10, ke_mu: da_shen, ke_suan: 25, jishen: wu_branch, raw: "五十七 三 隂主 十 大神 二十五 午", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 58, taiyi_palace: 4, tianmu: yin_de, zhu_suan: 12, ke_mu: tian_dao, ke_suan: 26, jishen: si, raw: "五十八 四 隂徳 十二 天道 二十六 巳", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 59, taiyi_palace: 4, tianmu: yin_de, zhu_suan: 12, ke_mu: wu_de, ke_suan: 19, jishen: chen, raw: "五十九 四 隂徳 十二 武徳 十九 辰", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 60, taiyi_palace: 4, tianmu: da_yi, zhu_suan: 12, ke_mu: yin_zhu, ke_suan: 13, jishen: mao, raw: "六十 四 大義 十二 隂主 十三 夘", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 61, taiyi_palace: 6, tianmu: di_zhu, zhu_suan: 33, ke_mu: da_yi, ke_suan: 34, jishen: yin_branch, raw: "子六十一六 地主 三十三 大義 三十四 寅", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 62, taiyi_palace: 6, tianmu: yang_de, zhu_suan: 26, ke_mu: he_de, ke_suan: 25, jishen: chou, raw: "六十二 六 陽徳 二十六 和徳 二十五 丑", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 63, taiyi_palace: 6, tianmu: he_de, zhu_suan: 25, ke_mu: gao_cong, ke_suan: 22, jishen: zi, raw: "六十三 六 和徳 二十五 髙叢 二十二 子", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 64, taiyi_palace: 7, tianmu: lu_shen, zhu_suan: 16, ke_mu: da_jiong, ke_suan: 11, jishen: hai, raw: "六十四 七 吕申 十六 大炅 十一 亥", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 65, taiyi_palace: 7, tianmu: gao_cong, zhu_suan: 15, ke_mu: tian_dao, ke_suan: 1, jishen: xu, raw: "六十五 七 髙叢 十五 天道 一 戌", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 66, taiyi_palace: 7, tianmu: tai_yang, zhu_suan: 12, ke_mu: wu_de, ke_suan: 34, jishen: you, raw: "六十六 七 太陽 十二 武徳 三十四 酉", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 67, taiyi_palace: 8, tianmu: da_jiong, zhu_suan: 25, ke_mu: yin_zhu, ke_suan: 2, jishen: shen, raw: "六十七 八 太炅 二十五 隂主 二 申", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 68, taiyi_palace: 8, tianmu: da_shen, zhu_suan: 17, ke_mu: di_zhu, ke_suan: 8, jishen: wei, raw: "六十八 八 大神 十七 地主 八 未", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 69, taiyi_palace: 8, tianmu: da_wei, zhu_suan: 16, ke_mu: he_de, ke_suan: 32, jishen: wu_branch, raw: "六十九 八 大威 十六 和徳 三十二 午", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 70, taiyi_palace: 9, tianmu: tian_dao, zhu_suan: 30, ke_mu: gao_cong, ke_suan: 4, jishen: si, raw: "七十 九 天道 三十 髙叢 四 巳", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 71, taiyi_palace: 9, tianmu: da_wu, zhu_suan: 29, ke_mu: da_shen, ke_suan: 32, jishen: chen, raw: "七十一 九 大武 二十九 大神 三十二 辰", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 72, taiyi_palace: 9, tianmu: da_wu, zhu_suan: 29, ke_mu: da_wei, ke_suan: 31, jishen: mao, raw: "七十二 九 大武 二十九 大威 三十一 夘", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
 yin_ju:
-  - {ju: 1, taiyi_palace: 9, tianmu: lu_shen, zhu_suan: 5, ke_mu: da_wu, ke_suan: 29, jishen: shen, raw: "子 一 九 吕申 五 五 五 大武 二十九 九 七 申", rule_consistency: consistent}
-  - {ju: 2, taiyi_palace: 9, tianmu: gao_cong, zhu_suan: 4, ke_mu: yin_zhu, ke_suan: 17, jishen: wei, raw: "丑二九 髙叢 四 隂主 十七 未", rule_consistency: consistent}
-  - {ju: 3, taiyi_palace: 9, tianmu: tai_yang, zhu_suan: 1, ke_mu: da_yi, ke_suan: 16, jishen: wu_branch, raw: "寅三九 太陽 一 大義 十六 午", rule_consistency: consistent}
-  - {ju: 4, taiyi_palace: 8, tianmu: da_jiong, zhu_suan: 25, ke_mu: yang_de, ke_suan: 33, jishen: si, raw: "四 八 大炅 二十五 陽徳 三十三 巳", rule_consistency: consistent}
-  - {ju: 5, taiyi_palace: 8, tianmu: da_jiong, zhu_suan: 25, ke_mu: lu_shen, ke_suan: 30, jishen: chen, raw: "五 八 大炅 二十五 吕申 三十 辰", rule_consistency: consistent}
-  - {ju: 6, taiyi_palace: 8, tianmu: da_shen, zhu_suan: 17, ke_mu: tai_yang, ke_suan: 26, jishen: mao, raw: "六 八 大神 十七 太陽 二十六 夘", rule_consistency: consistent}
-  - {ju: 7, taiyi_palace: 7, tianmu: da_wei, zhu_suan: 2, ke_mu: da_shen, ke_suan: 3, jishen: yin_branch, raw: "七 七 大威 二 大神 三 寅", rule_consistency: consistent}
-  - {ju: 8, taiyi_palace: 7, tianmu: tian_dao, zhu_suan: 1, ke_mu: da_wu, ke_suan: 7, jishen: chou, raw: "八 七 天道 一 大武 七 丑", rule_consistency: consistent}
-  - {ju: 9, taiyi_palace: 7, tianmu: da_wu, zhu_suan: 7, ke_mu: tai_cu, ke_suan: 33, jishen: zi, raw: "九 七 大武 七 太蔟 三十三 子", rule_consistency: consistent}
-  - {ju: 10, taiyi_palace: 6, tianmu: wu_de, zhu_suan: 1, ke_mu: yin_de, ke_suan: 34, jishen: hai, raw: "十 六 武徳 一 隂徳 三十四 亥", rule_consistency: consistent}
+  - {ju: 1, taiyi_palace: 9, tianmu: lu_shen, zhu_suan: 5, ke_mu: da_wu, ke_suan: 29, jishen: shen, raw: "子 一 九 吕申 五 五 五 大武 二十九 九 七 申", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 2, taiyi_palace: 9, tianmu: gao_cong, zhu_suan: 4, ke_mu: yin_zhu, ke_suan: 17, jishen: wei, raw: "丑二九 髙叢 四 隂主 十七 未", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 3, taiyi_palace: 9, tianmu: tai_yang, zhu_suan: 1, ke_mu: da_yi, ke_suan: 16, jishen: wu_branch, raw: "寅三九 太陽 一 大義 十六 午", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 4, taiyi_palace: 8, tianmu: da_jiong, zhu_suan: 25, ke_mu: yang_de, ke_suan: 33, jishen: si, raw: "四 八 大炅 二十五 陽徳 三十三 巳", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 5, taiyi_palace: 8, tianmu: da_jiong, zhu_suan: 25, ke_mu: lu_shen, ke_suan: 30, jishen: chen, raw: "五 八 大炅 二十五 吕申 三十 辰", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 6, taiyi_palace: 8, tianmu: da_shen, zhu_suan: 17, ke_mu: tai_yang, ke_suan: 26, jishen: mao, raw: "六 八 大神 十七 太陽 二十六 夘", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 7, taiyi_palace: 7, tianmu: da_wei, zhu_suan: 2, ke_mu: da_shen, ke_suan: 3, jishen: yin_branch, raw: "七 七 大威 二 大神 三 寅", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 8, taiyi_palace: 7, tianmu: tian_dao, zhu_suan: 1, ke_mu: da_wu, ke_suan: 7, jishen: chou, raw: "八 七 天道 一 大武 七 丑", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 9, taiyi_palace: 7, tianmu: da_wu, zhu_suan: 7, ke_mu: tai_cu, ke_suan: 33, jishen: zi, raw: "九 七 大武 七 太蔟 三十三 子", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/888) prints as transcribed"}
+  - {ju: 10, taiyi_palace: 6, tianmu: wu_de, zhu_suan: 1, ke_mu: yin_de, ke_suan: 34, jishen: hai, raw: "十 六 武徳 一 隂徳 三十四 亥", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
   - {ju: 11, taiyi_palace: 6, tianmu: tai_cu, zhu_suan: 6, ke_mu: yang_de, ke_suan: 36, jishen: xu, raw: "十一 六 太蔟 六 陽徳 三十六 戌", rule_consistency: mismatch, mismatch_fields: [ke_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_ke_suan: 26, selected_ref: APP-004}
-  - {ju: 12, taiyi_palace: 6, tianmu: yin_zhu, zhu_suan: 35, ke_mu: lu_shen, ke_suan: 23, jishen: you, raw: "十二 六 隂主 三十五 吕申 二十三 酉", rule_consistency: consistent}
-  - {ju: 13, taiyi_palace: 4, tianmu: yin_de, zhu_suan: 12, ke_mu: tai_yang, ke_suan: 37, jishen: shen, raw: "子十三四 隂徳 十二 太陽 三十七 申", rule_consistency: consistent}
-  - {ju: 14, taiyi_palace: 4, tianmu: da_yi, zhu_suan: 12, ke_mu: da_wei, ke_suan: 27, jishen: wei, raw: "十四 四 大義 十二 大威 二十七 未", rule_consistency: consistent}
+  - {ju: 12, taiyi_palace: 6, tianmu: yin_zhu, zhu_suan: 35, ke_mu: lu_shen, ke_suan: 23, jishen: you, raw: "十二 六 隂主 三十五 吕申 二十三 酉", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 13, taiyi_palace: 4, tianmu: yin_de, zhu_suan: 12, ke_mu: tai_yang, ke_suan: 37, jishen: shen, raw: "子十三四 隂徳 十二 太陽 三十七 申", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 14, taiyi_palace: 4, tianmu: da_yi, zhu_suan: 12, ke_mu: da_wei, ke_suan: 27, jishen: wei, raw: "十四 四 大義 十二 大威 二十七 未", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
   - {ju: 15, taiyi_palace: 4, tianmu: di_zhu, zhu_suan: 11, ke_mu: da_wu, ke_suan: 29, jishen: wu_branch, raw: "十五 四 地主 十一 大武 二十九 午", rule_consistency: mismatch, mismatch_fields: [ke_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_ke_suan: 25, selected_ref: APP-004}
-  - {ju: 16, taiyi_palace: 3, tianmu: yang_de, zhu_suan: 1, ke_mu: tai_cu, ke_suan: 15, jishen: si, raw: "十六 三 陽徳 一 太蔟 十五 巳", rule_consistency: consistent}
-  - {ju: 17, taiyi_palace: 3, tianmu: he_de, zhu_suan: 3, ke_mu: da_yi, ke_suan: 9, jishen: chen, raw: "十七 三 和徳 三 大義 九 辰", rule_consistency: consistent}
-  - {ju: 18, taiyi_palace: 3, tianmu: he_de, zhu_suan: 3, ke_mu: di_zhu, ke_suan: 8, jishen: mao, raw: "十八 三 和徳 三 地主 八 夘", rule_consistency: consistent}
-  - {ju: 19, taiyi_palace: 2, tianmu: lu_shen, zhu_suan: 14, ke_mu: he_de, ke_suan: 16, jishen: yin_branch, raw: "十九 二 吕申 十四 和徳 十六 寅", rule_consistency: consistent}
-  - {ju: 20, taiyi_palace: 2, tianmu: gao_cong, zhu_suan: 13, ke_mu: tai_yang, ke_suan: 10, jishen: chou, raw: "二十 二 髙叢 十三 太陽 十 丑", rule_consistency: consistent}
-  - {ju: 21, taiyi_palace: 2, tianmu: tai_yang, zhu_suan: 10, ke_mu: da_shen, ke_suan: 1, jishen: zi, raw: "二十一 二 太陽 十 大神 一 子", rule_consistency: consistent}
-  - {ju: 22, taiyi_palace: 1, tianmu: da_jiong, zhu_suan: 24, ke_mu: tian_dao, ke_suan: 14, jishen: hai, raw: "二十二 一 大炅 二十四 天道 十四 亥", rule_consistency: consistent}
-  - {ju: 23, taiyi_palace: 1, tianmu: da_jiong, zhu_suan: 24, ke_mu: wu_de, ke_suan: 7, jishen: xu, raw: "二十三 一 大炅 二十四 武徳 七 戌", rule_consistency: consistent}
-  - {ju: 24, taiyi_palace: 1, tianmu: da_shen, zhu_suan: 16, ke_mu: yin_zhu, ke_suan: 1, jishen: you, raw: "二十四 一 大神 十六 隂主 一 酉", rule_consistency: consistent}
+  - {ju: 16, taiyi_palace: 3, tianmu: yang_de, zhu_suan: 1, ke_mu: tai_cu, ke_suan: 15, jishen: si, raw: "十六 三 陽徳 一 太蔟 十五 巳", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 17, taiyi_palace: 3, tianmu: he_de, zhu_suan: 3, ke_mu: da_yi, ke_suan: 9, jishen: chen, raw: "十七 三 和徳 三 大義 九 辰", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 18, taiyi_palace: 3, tianmu: he_de, zhu_suan: 3, ke_mu: di_zhu, ke_suan: 8, jishen: mao, raw: "十八 三 和徳 三 地主 八 夘", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 19, taiyi_palace: 2, tianmu: lu_shen, zhu_suan: 14, ke_mu: he_de, ke_suan: 16, jishen: yin_branch, raw: "十九 二 吕申 十四 和徳 十六 寅", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 20, taiyi_palace: 2, tianmu: gao_cong, zhu_suan: 13, ke_mu: tai_yang, ke_suan: 10, jishen: chou, raw: "二十 二 髙叢 十三 太陽 十 丑", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 21, taiyi_palace: 2, tianmu: tai_yang, zhu_suan: 10, ke_mu: da_shen, ke_suan: 1, jishen: zi, raw: "二十一 二 太陽 十 大神 一 子", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 22, taiyi_palace: 1, tianmu: da_jiong, zhu_suan: 24, ke_mu: tian_dao, ke_suan: 14, jishen: hai, raw: "二十二 一 大炅 二十四 天道 十四 亥", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 23, taiyi_palace: 1, tianmu: da_jiong, zhu_suan: 24, ke_mu: wu_de, ke_suan: 7, jishen: xu, raw: "二十三 一 大炅 二十四 武徳 七 戌", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 24, taiyi_palace: 1, tianmu: da_shen, zhu_suan: 16, ke_mu: yin_zhu, ke_suan: 1, jishen: you, raw: "二十四 一 大神 十六 隂主 一 酉", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
   - {ju: 25, taiyi_palace: 9, tianmu: da_wei, zhu_suan: 21, ke_mu: da_yi, ke_suan: 16, jishen: shen, raw: "子二十五九 大威 二十一 大義 十六 申", rule_consistency: mismatch, mismatch_fields: [zhu_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_zhu_suan: 31, selected_ref: APP-004}
   - {ju: 26, taiyi_palace: 9, tianmu: tian_dao, zhu_suan: 31, ke_mu: he_de, ke_suan: 7, jishen: wei, raw: "二十六九 天道 三十一 和徳 七 未", rule_consistency: mismatch, mismatch_fields: [zhu_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_zhu_suan: 30, selected_ref: APP-004}
   - {ju: 27, taiyi_palace: 9, tianmu: da_wu, zhu_suan: 39, ke_mu: gao_cong, ke_suan: 4, jishen: wu_branch, raw: "二十七九 大武 三十九 髙叢 四 午", rule_consistency: mismatch, mismatch_fields: [zhu_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_zhu_suan: 29, selected_ref: APP-001}
-  - {ju: 28, taiyi_palace: 8, tianmu: wu_de, zhu_suan: 8, ke_mu: da_jiong, ke_suan: 25, jishen: si, raw: "二十八八 武徳 八 大炅 二十五 巳", rule_consistency: consistent}
-  - {ju: 29, taiyi_palace: 8, tianmu: tai_cu, zhu_suan: 7, ke_mu: tian_dao, ke_suan: 15, jishen: chen, raw: "二十九八 太蔟 七 天道 十五 辰", rule_consistency: consistent}
-  - {ju: 30, taiyi_palace: 8, tianmu: yin_zhu, zhu_suan: 2, ke_mu: wu_de, ke_suan: 8, jishen: mao, raw: "三十 八 隂主 二 武徳 八 夘", rule_consistency: consistent}
-  - {ju: 31, taiyi_palace: 7, tianmu: yin_de, zhu_suan: 27, ke_mu: yin_zhu, ke_suan: 28, jishen: yin_branch, raw: "三十一七 隂徳 二十七 隂主 二十八 寅", rule_consistency: consistent}
-  - {ju: 32, taiyi_palace: 7, tianmu: da_yi, zhu_suan: 27, ke_mu: di_zhu, ke_suan: 26, jishen: chou, raw: "三十二七 大義 二十七 地主 二十六 丑", rule_consistency: consistent}
-  - {ju: 33, taiyi_palace: 7, tianmu: di_zhu, zhu_suan: 26, ke_mu: he_de, ke_suan: 18, jishen: zi, raw: "三十三七 地主 二十六 和徳 十八 子", rule_consistency: consistent}
-  - {ju: 34, taiyi_palace: 6, tianmu: yang_de, zhu_suan: 26, ke_mu: gao_cong, ke_suan: 22, jishen: hai, raw: "三十四六 陽徳 二十六 髙叢 二十二 亥", rule_consistency: consistent}
-  - {ju: 35, taiyi_palace: 6, tianmu: he_de, zhu_suan: 25, ke_mu: da_shen, ke_suan: 10, jishen: xu, raw: "三十五六 和徳 二十五 大神 十 戌", rule_consistency: consistent}
-  - {ju: 36, taiyi_palace: 6, tianmu: he_de, zhu_suan: 25, ke_mu: da_wei, ke_suan: 9, jishen: you, raw: "三十六六 和徳 二十五 大威 九 酉", rule_consistency: consistent}
+  - {ju: 28, taiyi_palace: 8, tianmu: wu_de, zhu_suan: 8, ke_mu: da_jiong, ke_suan: 25, jishen: si, raw: "二十八八 武徳 八 大炅 二十五 巳", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 29, taiyi_palace: 8, tianmu: tai_cu, zhu_suan: 7, ke_mu: tian_dao, ke_suan: 15, jishen: chen, raw: "二十九八 太蔟 七 天道 十五 辰", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 30, taiyi_palace: 8, tianmu: yin_zhu, zhu_suan: 2, ke_mu: wu_de, ke_suan: 8, jishen: mao, raw: "三十 八 隂主 二 武徳 八 夘", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 31, taiyi_palace: 7, tianmu: yin_de, zhu_suan: 27, ke_mu: yin_zhu, ke_suan: 28, jishen: yin_branch, raw: "三十一七 隂徳 二十七 隂主 二十八 寅", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 32, taiyi_palace: 7, tianmu: da_yi, zhu_suan: 27, ke_mu: di_zhu, ke_suan: 26, jishen: chou, raw: "三十二七 大義 二十七 地主 二十六 丑", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 33, taiyi_palace: 7, tianmu: di_zhu, zhu_suan: 26, ke_mu: he_de, ke_suan: 18, jishen: zi, raw: "三十三七 地主 二十六 和徳 十八 子", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 34, taiyi_palace: 6, tianmu: yang_de, zhu_suan: 26, ke_mu: gao_cong, ke_suan: 22, jishen: hai, raw: "三十四六 陽徳 二十六 髙叢 二十二 亥", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 35, taiyi_palace: 6, tianmu: he_de, zhu_suan: 25, ke_mu: da_shen, ke_suan: 10, jishen: xu, raw: "三十五六 和徳 二十五 大神 十 戌", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 36, taiyi_palace: 6, tianmu: he_de, zhu_suan: 25, ke_mu: da_wei, ke_suan: 9, jishen: you, raw: "三十六六 和徳 二十五 大威 九 酉", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
   - {ju: 37, taiyi_palace: 4, tianmu: lu_shen, zhu_suan: 1, ke_mu: da_wei, ke_suan: 25, jishen: shen, raw: "子三十七四吕申 一和 大威 二十五不和申", rule_consistency: mismatch, mismatch_fields: [ke_mu], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_ke_mu: da_wu, selected_ref: APP-004}
-  - {ju: 38, taiyi_palace: 4, tianmu: gao_cong, zhu_suan: 4, ke_mu: yin_zhu, ke_suan: 13, jishen: wei, raw: "三十八四 髙叢 四 隂主 十三 未", rule_consistency: consistent}
-  - {ju: 39, taiyi_palace: 4, tianmu: tai_yang, zhu_suan: 37, ke_mu: da_yi, ke_suan: 12, jishen: wu_branch, raw: "三十九四 太陽 三十七 大義 十二 午", rule_consistency: consistent}
-  - {ju: 40, taiyi_palace: 3, tianmu: da_jiong, zhu_suan: 33, ke_mu: yang_de, ke_suan: 1, jishen: si, raw: "四十 三 大炅 三十三 陽徳 一 巳", rule_consistency: consistent}
-  - {ju: 41, taiyi_palace: 3, tianmu: da_jiong, zhu_suan: 33, ke_mu: lu_shen, ke_suan: 38, jishen: chen, raw: "四十一三 大炅 三十三 吕申 三十八 辰", rule_consistency: consistent}
-  - {ju: 42, taiyi_palace: 3, tianmu: da_shen, zhu_suan: 25, ke_mu: tai_yang, ke_suan: 34, jishen: mao, raw: "四十二 三 大神 二十五 太陽 三十四 夘", rule_consistency: consistent}
+  - {ju: 38, taiyi_palace: 4, tianmu: gao_cong, zhu_suan: 4, ke_mu: yin_zhu, ke_suan: 13, jishen: wei, raw: "三十八四 髙叢 四 隂主 十三 未", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 39, taiyi_palace: 4, tianmu: tai_yang, zhu_suan: 37, ke_mu: da_yi, ke_suan: 12, jishen: wu_branch, raw: "三十九四 太陽 三十七 大義 十二 午", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 40, taiyi_palace: 3, tianmu: da_jiong, zhu_suan: 33, ke_mu: yang_de, ke_suan: 1, jishen: si, raw: "四十 三 大炅 三十三 陽徳 一 巳", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 41, taiyi_palace: 3, tianmu: da_jiong, zhu_suan: 33, ke_mu: lu_shen, ke_suan: 38, jishen: chen, raw: "四十一三 大炅 三十三 吕申 三十八 辰", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/889) prints as transcribed"}
+  - {ju: 42, taiyi_palace: 3, tianmu: da_shen, zhu_suan: 25, ke_mu: tai_yang, ke_suan: 34, jishen: mao, raw: "四十二 三 大神 二十五 太陽 三十四 夘", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
   - {ju: 43, taiyi_palace: 2, tianmu: da_wei, zhu_suan: 2, ke_mu: da_wu, ke_suan: 38, jishen: yin_branch, raw: "四十三 二 大威 二 大武 三十八 寅", rule_consistency: mismatch, mismatch_fields: [ke_mu, ke_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_ke_mu: da_shen, selected_ke_suan: 1, selected_ref: APP-004}
   - {ju: 44, taiyi_palace: 2, tianmu: tian_dao, zhu_suan: 39, ke_mu: tai_cu, ke_suan: 31, jishen: chou, raw: "四十四 二 天道 三十九 太蔟 三十一 丑", rule_consistency: mismatch, mismatch_fields: [ke_mu, ke_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_ke_mu: da_wu, selected_ke_suan: 38, selected_ref: APP-004}
-  - {ju: 45, taiyi_palace: 2, tianmu: da_wu, zhu_suan: 38, ke_mu: tai_cu, ke_suan: 31, jishen: zi, raw: "四十五 二 大武 三十八 太蔟 三十一 子", rule_consistency: consistent}
+  - {ju: 45, taiyi_palace: 2, tianmu: da_wu, zhu_suan: 38, ke_mu: tai_cu, ke_suan: 31, jishen: zi, raw: "四十五 二 大武 三十八 太蔟 三十一 子", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
   - {ju: 46, taiyi_palace: 1, tianmu: wu_de, zhu_suan: 7, ke_mu: yin_de, ke_suan: 2, jishen: hai, raw: "四十六 一 武徳 七 隂徳 二 亥", rule_consistency: mismatch, mismatch_fields: [ke_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_ke_suan: 1, selected_ref: APP-004}
-  - {ju: 47, taiyi_palace: 1, tianmu: tai_cu, zhu_suan: 6, ke_mu: yang_de, ke_suan: 32, jishen: xu, raw: "四十七 一 太蔟 六 陽徳 三十二 戌", rule_consistency: consistent}
-  - {ju: 48, taiyi_palace: 1, tianmu: yin_zhu, zhu_suan: 1, ke_mu: lu_shen, ke_suan: 29, jishen: you, raw: "四十八 一 隂主 一 呂申 二十九 酉", rule_consistency: consistent}
-  - {ju: 49, taiyi_palace: 9, tianmu: yin_de, zhu_suan: 16, ke_mu: tai_yang, ke_suan: 1, jishen: shen, raw: "子四十九九絶隂隂徳 十六和太陽撃一不和 申", rule_consistency: consistent}
-  - {ju: 50, taiyi_palace: 9, tianmu: da_yi, zhu_suan: 16, ke_mu: da_wei, ke_suan: 31, jishen: wei, raw: "五十 九 大義 十六 大威 三十一 未", rule_consistency: consistent}
-  - {ju: 51, taiyi_palace: 9, tianmu: di_zhu, zhu_suan: 15, ke_mu: da_wu, ke_suan: 29, jishen: wu_branch, raw: "五十一 九 地主 十五 大武 二十九 午", rule_consistency: consistent}
-  - {ju: 52, taiyi_palace: 8, tianmu: yang_de, zhu_suan: 33, ke_mu: tai_cu, ke_suan: 7, jishen: si, raw: "五十二 八 陽徳 三十三 太蔟 七 巳", rule_consistency: consistent}
-  - {ju: 53, taiyi_palace: 8, tianmu: he_de, zhu_suan: 32, ke_mu: da_yi, ke_suan: 1, jishen: chen, raw: "五十三 八 和徳 三十二 大義 一 辰", rule_consistency: consistent}
-  - {ju: 54, taiyi_palace: 8, tianmu: he_de, zhu_suan: 32, ke_mu: di_zhu, ke_suan: 8, jishen: mao, raw: "五十四 八 和徳 三十二 地主 八 夘", rule_consistency: consistent}
-  - {ju: 55, taiyi_palace: 7, tianmu: lu_shen, zhu_suan: 16, ke_mu: he_de, ke_suan: 18, jishen: yin_branch, raw: "五十五 七 吕申 十六 和徳 十八 寅", rule_consistency: consistent}
-  - {ju: 56, taiyi_palace: 7, tianmu: gao_cong, zhu_suan: 15, ke_mu: tai_yang, ke_suan: 12, jishen: chou, raw: "五十六 七 髙叢 十五 太陽 十二 丑", rule_consistency: consistent}
-  - {ju: 57, taiyi_palace: 7, tianmu: tai_yang, zhu_suan: 12, ke_mu: da_shen, ke_suan: 3, jishen: zi, raw: "五十七 七 太陽 十二 大神 三 子", rule_consistency: consistent}
-  - {ju: 58, taiyi_palace: 6, tianmu: da_jiong, zhu_suan: 18, ke_mu: tian_dao, ke_suan: 8, jishen: hai, raw: "五十八六 大炅 十八 天道 八 亥", rule_consistency: consistent}
-  - {ju: 59, taiyi_palace: 6, tianmu: da_jiong, zhu_suan: 18, ke_mu: wu_de, ke_suan: 1, jishen: xu, raw: "五十九六 大炅 十八 武徳 一 戌", rule_consistency: consistent}
-  - {ju: 60, taiyi_palace: 6, tianmu: da_shen, zhu_suan: 10, ke_mu: yin_zhu, ke_suan: 35, jishen: you, raw: "六十 六 大神 十 隂主 三十五 酉", rule_consistency: consistent}
-  - {ju: 61, taiyi_palace: 4, tianmu: da_wei, zhu_suan: 27, ke_mu: da_yi, ke_suan: 12, jishen: shen, raw: "子六十一四大威 二十七 大義 十二 申", rule_consistency: consistent}
-  - {ju: 62, taiyi_palace: 4, tianmu: tian_dao, zhu_suan: 26, ke_mu: he_de, ke_suan: 3, jishen: wei, raw: "六十二四 天道 二十六 和徳 三 未", rule_consistency: consistent}
-  - {ju: 63, taiyi_palace: 4, tianmu: da_wu, zhu_suan: 25, ke_mu: gao_cong, ke_suan: 4, jishen: wu_branch, raw: "六十三四 大武 二十五 髙叢 四 午", rule_consistency: consistent}
-  - {ju: 64, taiyi_palace: 3, tianmu: wu_de, zhu_suan: 16, ke_mu: da_jiong, ke_suan: 33, jishen: si, raw: "六十四三 武徳 十六 大炅 三十三 巳", rule_consistency: consistent}
-  - {ju: 65, taiyi_palace: 3, tianmu: tai_cu, zhu_suan: 15, ke_mu: tian_dao, ke_suan: 23, jishen: chen, raw: "六十五三 太蔟 十五 天道 二十三 辰", rule_consistency: consistent}
-  - {ju: 66, taiyi_palace: 3, tianmu: yin_zhu, zhu_suan: 10, ke_mu: wu_de, ke_suan: 16, jishen: mao, raw: "六十六三 隂主 十 武徳 十六 卯", rule_consistency: consistent}
-  - {ju: 67, taiyi_palace: 2, tianmu: yin_de, zhu_suan: 25, ke_mu: yin_zhu, ke_suan: 26, jishen: yin_branch, raw: "六十七二 隂徳 二十五 隂主 二十六 寅", rule_consistency: consistent}
-  - {ju: 68, taiyi_palace: 2, tianmu: da_yi, zhu_suan: 25, ke_mu: di_zhu, ke_suan: 24, jishen: chou, raw: "六十八二 大義 二十五 地主 二十四 丑", rule_consistency: consistent}
-  - {ju: 69, taiyi_palace: 2, tianmu: di_zhu, zhu_suan: 24, ke_mu: he_de, ke_suan: 16, jishen: zi, raw: "六十九二 地主 二十四 和徳 十六 子", rule_consistency: consistent}
-  - {ju: 70, taiyi_palace: 1, tianmu: yang_de, zhu_suan: 22, ke_mu: gao_cong, ke_suan: 28, jishen: hai, raw: "七十 一 陽徳 二十二 髙叢 二十八 亥", rule_consistency: mismatch, mismatch_fields: [zhu_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed"}
-  - {ju: 71, taiyi_palace: 1, tianmu: he_de, zhu_suan: 31, ke_mu: da_shen, ke_suan: 16, jishen: xu, raw: "七十一一 和徳 三十一 大神 十六 戌", rule_consistency: consistent}
-  - {ju: 72, taiyi_palace: 1, tianmu: he_de, zhu_suan: 31, ke_mu: da_wei, ke_suan: 15, jishen: you, raw: "七十二一 和徳 三十一 大威 十五 酉", rule_consistency: consistent}
+  - {ju: 47, taiyi_palace: 1, tianmu: tai_cu, zhu_suan: 6, ke_mu: yang_de, ke_suan: 32, jishen: xu, raw: "四十七 一 太蔟 六 陽徳 三十二 戌", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 48, taiyi_palace: 1, tianmu: yin_zhu, zhu_suan: 1, ke_mu: lu_shen, ke_suan: 29, jishen: you, raw: "四十八 一 隂主 一 呂申 二十九 酉", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 49, taiyi_palace: 9, tianmu: yin_de, zhu_suan: 16, ke_mu: tai_yang, ke_suan: 1, jishen: shen, raw: "子四十九九絶隂隂徳 十六和太陽撃一不和 申", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 50, taiyi_palace: 9, tianmu: da_yi, zhu_suan: 16, ke_mu: da_wei, ke_suan: 31, jishen: wei, raw: "五十 九 大義 十六 大威 三十一 未", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 51, taiyi_palace: 9, tianmu: di_zhu, zhu_suan: 15, ke_mu: da_wu, ke_suan: 29, jishen: wu_branch, raw: "五十一 九 地主 十五 大武 二十九 午", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 52, taiyi_palace: 8, tianmu: yang_de, zhu_suan: 33, ke_mu: tai_cu, ke_suan: 7, jishen: si, raw: "五十二 八 陽徳 三十三 太蔟 七 巳", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 53, taiyi_palace: 8, tianmu: he_de, zhu_suan: 32, ke_mu: da_yi, ke_suan: 1, jishen: chen, raw: "五十三 八 和徳 三十二 大義 一 辰", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 54, taiyi_palace: 8, tianmu: he_de, zhu_suan: 32, ke_mu: di_zhu, ke_suan: 8, jishen: mao, raw: "五十四 八 和徳 三十二 地主 八 夘", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 55, taiyi_palace: 7, tianmu: lu_shen, zhu_suan: 16, ke_mu: he_de, ke_suan: 18, jishen: yin_branch, raw: "五十五 七 吕申 十六 和徳 十八 寅", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 56, taiyi_palace: 7, tianmu: gao_cong, zhu_suan: 15, ke_mu: tai_yang, ke_suan: 12, jishen: chou, raw: "五十六 七 髙叢 十五 太陽 十二 丑", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 57, taiyi_palace: 7, tianmu: tai_yang, zhu_suan: 12, ke_mu: da_shen, ke_suan: 3, jishen: zi, raw: "五十七 七 太陽 十二 大神 三 子", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 58, taiyi_palace: 6, tianmu: da_jiong, zhu_suan: 18, ke_mu: tian_dao, ke_suan: 8, jishen: hai, raw: "五十八六 大炅 十八 天道 八 亥", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 59, taiyi_palace: 6, tianmu: da_jiong, zhu_suan: 18, ke_mu: wu_de, ke_suan: 1, jishen: xu, raw: "五十九六 大炅 十八 武徳 一 戌", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 60, taiyi_palace: 6, tianmu: da_shen, zhu_suan: 10, ke_mu: yin_zhu, ke_suan: 35, jishen: you, raw: "六十 六 大神 十 隂主 三十五 酉", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 61, taiyi_palace: 4, tianmu: da_wei, zhu_suan: 27, ke_mu: da_yi, ke_suan: 12, jishen: shen, raw: "子六十一四大威 二十七 大義 十二 申", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 62, taiyi_palace: 4, tianmu: tian_dao, zhu_suan: 26, ke_mu: he_de, ke_suan: 3, jishen: wei, raw: "六十二四 天道 二十六 和徳 三 未", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 63, taiyi_palace: 4, tianmu: da_wu, zhu_suan: 25, ke_mu: gao_cong, ke_suan: 4, jishen: wu_branch, raw: "六十三四 大武 二十五 髙叢 四 午", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 64, taiyi_palace: 3, tianmu: wu_de, zhu_suan: 16, ke_mu: da_jiong, ke_suan: 33, jishen: si, raw: "六十四三 武徳 十六 大炅 三十三 巳", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 65, taiyi_palace: 3, tianmu: tai_cu, zhu_suan: 15, ke_mu: tian_dao, ke_suan: 23, jishen: chen, raw: "六十五三 太蔟 十五 天道 二十三 辰", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 66, taiyi_palace: 3, tianmu: yin_zhu, zhu_suan: 10, ke_mu: wu_de, ke_suan: 16, jishen: mao, raw: "六十六三 隂主 十 武徳 十六 卯", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 67, taiyi_palace: 2, tianmu: yin_de, zhu_suan: 25, ke_mu: yin_zhu, ke_suan: 26, jishen: yin_branch, raw: "六十七二 隂徳 二十五 隂主 二十六 寅", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 68, taiyi_palace: 2, tianmu: da_yi, zhu_suan: 25, ke_mu: di_zhu, ke_suan: 24, jishen: chou, raw: "六十八二 大義 二十五 地主 二十四 丑", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 69, taiyi_palace: 2, tianmu: di_zhu, zhu_suan: 24, ke_mu: he_de, ke_suan: 16, jishen: zi, raw: "六十九二 地主 二十四 和徳 十六 子", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 70, taiyi_palace: 1, tianmu: yang_de, zhu_suan: 22, ke_mu: gao_cong, ke_suan: 28, jishen: hai, raw: "七十 一 陽徳 二十二 髙叢 二十八 亥", rule_consistency: mismatch, mismatch_fields: [zhu_suan], scan_checked: "RUN-0004: 文淵閣 page image prints as transcribed", selected_zhu_suan: 32, selected_ref: APP-004}
+  - {ju: 71, taiyi_palace: 1, tianmu: he_de, zhu_suan: 31, ke_mu: da_shen, ke_suan: 16, jishen: xu, raw: "七十一一 和徳 三十一 大神 十六 戌", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
+  - {ju: 72, taiyi_palace: 1, tianmu: he_de, zhu_suan: 31, ke_mu: da_wei, ke_suan: 15, jishen: you, raw: "七十二一 和徳 三十一 大威 十五 酉", rule_consistency: consistent, scan_checked: "RUN-0015: page image (Page:…djvu/890) prints as transcribed"}
