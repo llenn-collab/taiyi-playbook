@@ -19,6 +19,15 @@ locked_baselines:
     justification: null
     lineage_profiles: []        # Max 2 active alternatives
 
+serialization:
+  canonical_scheme: "RFC8785-JCS"
+  chart_id_formula: "sha256(JCS({boundary_params, inputs, lineage_profile}))"
+  chart_id_format: "sha256:<64-lowercase-hex>"
+
+min_primary_vectors:
+  nian_jia: null   # Proposed & locked in Run 1 after primary-text survey
+  shi_jia: null    # Proposed & locked in Run 1 after primary-text survey
+
 retry_budget_max: 3
 retry_counts: {}                # e.g., { "GAP-014": 1 }
 
@@ -26,10 +35,12 @@ active_blocker: null            # Populated when status == PAUSED_NEEDS_SOURCE
 # Expected shape when paused:
 #   id: "BLK-001"
 #   gap_id: "GAP-XXX"
+#   kind: "source_missing" | "primary_vector_floor"
 #   title: "..."
 #   url: "..."
 #   capture_instructions: ["step 1...", "step 2..."]
-#   drop_in_path: "sources/drop_in/..."
+#   drop_in_path: "sources/drop_in/..."  # Must exist AND be non-empty to resume
+#   origin_memo_id: null                 # Set when transitioning from AUTHORIZE_SOURCING
 #   cleared: false
 
 active_deviation_memo: null     # Populated when status == PAUSED_NEEDS_WAIVER
@@ -47,8 +58,14 @@ waived_tolerances: []           # Only user-approved waivers live here
 
 exit_gate_metrics:
   tier1_formulas_cited_pct: 0
+  output_affecting_provisional_or_blocked: null
   open_high_severity_gaps: null
   schemas_validated: false
+  jcs_chart_id_verified: false
+  table_and_branch_coverage_pct: 0
+  primary_vectors_nian_jia: 0
+  primary_vectors_shi_jia: 0
+  expected_origin_valid: false
   golden_vectors_passed: 0
   golden_vectors_total: 0
   glossary_complete: false
