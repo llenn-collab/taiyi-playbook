@@ -299,6 +299,13 @@ terms:
   - {id: ding_can_jiang, zh: 定參將, pinyin: dìng cān jiàng, en: "fixed-reckoning adjutant general (K11.2)", kind: general}
   - {id: ji_branch, zh: 計辰, pinyin: jì chén, en: "branch of the reckoning passed to K11 (year branch for nian_jia)", kind: input}
   - {id: ji_heshen, zh: 計合神, pinyin: jì hé shén, en: "combining branch of ji_branch, passed to K11", kind: input}
+  - {id: zhu_men_ju_jiang_fa, zh: 主門具將發, pinyin: zhǔ mén jù jiàng fā, en: "host gates complete and generals ready (K12.1, jinjing_kaiyuan only)", kind: field}
+  - {id: men_ju_jiang_fa, zh: 門具將發, pinyin: mén jù jiàng fā, en: "table field: the cell reads 門具將發 (tables/men_ju_jinjing.yaml)", kind: table}
+  - {id: printed_cell, zh: 印本格, pinyin: yìn běn gé, en: "table field: status text printed in the cell", kind: table}
+  - {id: fill, zh: 補, pinyin: bǔ, en: "table field: printed, or rule where the cell prints no status", kind: table}
+  - {id: differs_from_rule, zh: 異於規, pinyin: yì yú guī, en: "table field: printed value disagrees with the K12.2 reading", kind: table}
+  - {id: page, zh: 頁, pinyin: yè, en: "table field: page of the 文淵閣 scan", kind: table}
+  - {id: profile, zh: 譜系, pinyin: pǔ xì, en: "table field: lineage profile the table serves", kind: table}
   - {id: weight_of_evidence, zh: 證據權衡, pinyin: zhèng jù quán héng, en: "apparatus field: count of witnesses on each side", kind: apparatus}
   - {id: attestation, zh: 例證, pinyin: lì zhèng, en: "apparatus field: worked examples that bear on the locus", kind: apparatus}
   - {id: items, zh: 條目, pinyin: tiáo mù, en: "apparatus field: list of separate slips grouped under one entry", kind: apparatus}

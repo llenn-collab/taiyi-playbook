@@ -5,9 +5,9 @@ scope:
   excluded: ["yue_jia", "ri_jia", "ming_fa", "fen_jia", "fu_zhou_ritual", "prose_interpretation", "ui"]
 
 status: "ACTIVE"   # ACTIVE | PAUSED_NEEDS_SOURCE | PAUSED_NEEDS_WAIVER | COMPLETE
-last_run_id: "RUN-0009"
-next_run_number: 10
-updated_at: "2026-12-31"   # RUN-0009
+last_run_id: "RUN-0010"
+next_run_number: 11
+updated_at: "2026-12-31"   # RUN-0010
 
 locked_baselines:
   nian_jia:
@@ -52,18 +52,18 @@ resolved_deviation_memos:
 
 waived_tolerances: []           # Only user-approved waivers live here
 
-exit_gate_metrics:               # as of RUN-0009
-  tier1_formulas_cited_pct: 100    # 35 of 35 NORMATIVE clauses written so far carry citations (K11.0-K11.2, N5.2 added); 四郭/執提/門具/將發 and all shi_jia rules are not yet written
-  output_affecting_provisional_or_blocked: 176   # 33 PROVISIONAL clauses (K7.1, K7.2 VERIFIED_PRIMARY) + 143 table items still OCR-grade
+exit_gate_metrics:               # as of RUN-0010
+  tier1_formulas_cited_pct: 100    # 36 of 36 NORMATIVE clauses written so far carry citations (K12.1 added); 四郭/執提 and all shi_jia rules are not yet written
+  output_affecting_provisional_or_blocked: 177   # 34 PROVISIONAL clauses (K7.1, K7.2 VERIFIED_PRIMARY) + 143 table items still OCR-grade
   open_high_severity_gaps: 7       # CORE_STRUCTURAL and OPEN: GAP-001, 003, 005, 006, 007, 009, 014 (GAP-012 closed by ADR-0005) (GAP-017 closed by ADR-0004)
   schemas_validated: true          # both schemas pass the 2020-12 meta-schema; 69 ChartStates and a sample trace validate; zero trace keys in ChartState
   jcs_chart_id_verified: true      # 69 of 69 fixture chart_ids recomputed
-  table_and_branch_coverage_pct: 92   # 33 of 36 rule branches exercised (K11 定算 added); the 3 yin_dun branches (K2-K4) need shi_jia vectors
+  table_and_branch_coverage_pct: 92   # 34 of 37 rule branches exercised (K12 門具將發 added); the 3 yin_dun branches (K2-K4) need shi_jia vectors
   primary_vectors_nian_jia: 65
   primary_vectors_shi_jia: 0
-  expected_origin_valid: true      # 373 primary_text + 288 hand_derivation expectations; 0 from code
+  expected_origin_valid: true      # 399 primary_text + 288 hand_derivation expectations; 0 from code
   golden_vectors_passed: 69
   golden_vectors_total: 69
-  invariants_passed: 14
-  invariants_total: 14
+  invariants_passed: 15
+  invariants_total: 15
   glossary_complete: true          # closed-symbol lint: 0 unresolved identifiers across tables, schemas, specs and vectors

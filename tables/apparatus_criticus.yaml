@@ -135,5 +135,5 @@ entries:
     rule_impact: "Base text is a lookup table; the candidate rule reproduces most of it. Next run: read every cell from the page images, make the printed table normative for jinjing_kaiyuan, keep the rule INFORMATIVE, and list the cells it misses."
     severity: INFORMATIVE
     gap_id: GAP-009
-    resolution: null
-    selected_profile: null
+    resolution: "RUN-0010: the printed table is normative for jinjing_kaiyuan (K12.1, tables/men_ju_jinjing.yaml). 125 cells copied as printed, including 13 that disagree with the K12.2 reading (太蔟 7, 地主 3, 4, 6, 7, 和德 7, 呂申 4, 6, 大神 7, 大威 4, 7, 大武 7, 8; 地主 and 大武 look shifted by one cell in the print). 3 cells print no status and are filled by K12.2 (呂申 9, 大威 3, 大武 9). Under tongzong_dade the field is absent pending the 統宗 gate rule."
+    selected_profile: jinjing_kaiyuan

@@ -13,6 +13,7 @@ Append-only audit trail of every run and deviation memo.
 | RUN-0007 | 2026-12-31 | PAUSED_NEEDS_WAIVER → ACTIVE | DEV-002 resolved SWITCH_LINEAGE ("Adopt the count lists"). ADR-0004; core_kernel.md K9.1 (12 count classes) and K9.2 (和 = 上/次/下和); schema fields; 74 new expectations on 37 sides of 24 vectors (7 from printed labels); INV-12. GAP-017 closed by ADR. 69/69 vectors, 12/12 invariants. |
 | RUN-0008 | 2026-12-31 | ACTIVE → ACTIVE | K8.6 提挾/挾閉 from 金鏡 卷三 (李淳风); reproduces all 3 printed 挾 instances; INV-13. 金鏡 三門五將立成鈐 transcribed for 門具將發; OCR order unreliable, page images next. 定算 scope put to the user. 69/69 vectors, 13/13 invariants. |
 | RUN-0009 | 2026-12-31 | ACTIVE → ACTIVE | 定算 scoped to tongzong_dade by the user (ADR-0005); K11 from 統宗 卷之二 第九, N5.2, schema allOf, 172 hand-derived expectations on 43 vectors, INV-14. 門具將發: Page 884 image read; candidate rule fits 109/120 cells; 統宗 gate definition recorded (APP-012). GAP-012 closed. 69/69 vectors, 14/14 invariants. |
+| RUN-0010 | 2026-12-31 | ACTIVE → ACTIVE | 門具將發 table copied from Pages 884–886 (128 cells) and made normative for jinjing_kaiyuan (K12); 26 vectors assert it; INV-15. DELTA_FROM_TRADITION.md written at the user's request. 四郭固/四郭杜/執提 not reached. 69/69 vectors, 15/15 invariants. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -255,3 +256,19 @@ Candidate rule fits 109 of 120 cells. 統宗 卷之二 also defines 門具 by ga
 every cell and makes the printed table normative.
 
 **Checks:** 69/69 vectors, 14/14 invariants, 0 unresolved glossary symbols, coverage 33 of 36 branches.
+
+## RUN-0010 (2026-12-31) — 門具將發 table; delta from tradition
+
+**Gate:** `status == ACTIVE`; Tanish said "Start Run 10" (2026-12-31 10:02 UTC) and asked what the compromises cost.
+
+**門具將發 (GAP-009):** Pages 885 and 886 read at full size (884 in RUN-0009). `tables/men_ju_jinjing.yaml` holds all 128
+cells with the printed text; K12.1 makes it normative under jinjing_kaiyuan. 13 printed cells disagree with the K12.2
+reading and are kept as printed; 3 cells print no status and are filled by K12.2 (APP-012). Under tongzong_dade the field
+is absent. All 26 jinjing_kaiyuan vectors now assert `zhu_men_ju_jiang_fa` (25 from printed cells). INV-06 adjusted,
+INV-15 added.
+
+**Delta:** `DELTA_FROM_TRADITION.md` lists every compromise so far with the fields it affects and its weight.
+
+**Not reached:** 四郭固, 四郭杜, 執提 (next run).
+
+**Checks:** 69/69 vectors, 15/15 invariants, 0 unresolved glossary symbols, coverage 34 of 37 branches.

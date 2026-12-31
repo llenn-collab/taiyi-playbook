@@ -1,6 +1,6 @@
 {
   "description": "Conformance vectors and invariants for the Tai-Yi Tier-1 playbook. Expected values are tagged expected_origin in {primary_text, hand_derivation, oracle}; none comes from agent code. chart_id is a content address (sha256 of RFC 8785 JCS of {boundary_params, inputs, lineage_profile}), not a tradition-expected value.",
-  "spec_draft": "RUN-0009",
+  "spec_draft": "RUN-0010",
   "expected_path_syntax": "JSON Pointer (RFC 6901) into ChartState",
   "match_semantics": "Default: the value at the pointer equals value. match = contains: the array at the pointer contains every element of value (the witness names a subset of the flags).",
   "vectors": [
@@ -115,6 +115,11 @@
           "value": false,
           "expected_origin": "hand_derivation",
           "origin_ref": "K9.2 applied to the printed 客筭 25 (class men_du)"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row da_jiong, 太乙一宫: 天目格 (Page 885)"
         }
       }
     },
@@ -144,6 +149,11 @@
           "value": 30,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷一 推八門占嵗計法: 三十一年甲午嵗"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": true,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row di_zhu, 太乙三宫: 門具將發 (Page 884; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -173,6 +183,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周厲王三十七年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row wu_de, 太乙一宫: 參將囚 (Page 884; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -202,6 +217,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周幽王五年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row di_zhu, 太乙六宫: 門杜 (Page 884; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -231,6 +251,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周定王十年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row di_zhu, 太乙一宫: 天目外迫 (Page 884; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -260,6 +285,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周景王八年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": true,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row da_jiong, 太乙六宫: 門具将發 (Page 885; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -289,6 +319,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周敬王四十三年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row wu_de, 太乙一宫: 參將囚 (Page 884; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -318,6 +353,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周威烈王九年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row di_zhu, 太乙六宫: 門杜 (Page 884; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -347,6 +387,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周顯王十二年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row da_jiong, 太乙一宫: 天目格 (Page 885; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -376,6 +421,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周赧王十八年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row wu_de, 太乙六宫: 天目内迫大將迫 (Page 884; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -405,6 +455,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 秦始皇十年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row di_zhu, 太乙一宫: 天目外迫 (Page 884; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -434,6 +489,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢文帝三年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": true,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row da_jiong, 太乙六宫: 門具将發 (Page 885; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -463,6 +523,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢武帝元狩六年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row wu_de, 太乙一宫: 參將囚 (Page 884; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -492,6 +557,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢宣帝五鳯元年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row di_zhu, 太乙六宫: 門杜 (Page 884; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -521,6 +591,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢平帝元始四年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row da_jiong, 太乙一宫: 天目格 (Page 885; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -550,6 +625,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢明帝永平七年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row wu_de, 太乙六宫: 天目内迫大將迫 (Page 884; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -579,6 +659,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢安帝延光三年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row di_zhu, 太乙一宫: 天目外迫 (Page 884; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -608,6 +693,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢靈帝中平元年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": true,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row da_jiong, 太乙六宫: 門具将發 (Page 885; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -637,6 +727,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 魏齊王正始五年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row wu_de, 太乙一宫: 參將囚 (Page 884; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -666,6 +761,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 晉恵帝永興元年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row di_zhu, 太乙六宫: 門杜 (Page 884; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -695,6 +795,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 晉哀帝興寧二年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row da_jiong, 太乙一宫: 天目格 (Page 885; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -724,6 +829,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 後魏太武元年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row wu_de, 太乙六宫: 天目内迫大將迫 (Page 884; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -753,6 +863,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 後魏太和八年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row di_zhu, 太乙一宫: 天目外迫 (Page 884; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -782,6 +897,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 西魏太武文統十年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": true,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row da_jiong, 太乙六宫: 門具将發 (Page 885; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -811,6 +931,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 隋文帝仁夀四年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row wu_de, 太乙一宫: 參將囚 (Page 884; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -840,6 +965,11 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 大唐髙祖龍𦍤四年甲子"
+        },
+        "/board/zhu_men_ju_jiang_fa": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row di_zhu, 太乙六宫: 門杜 (Page 884; row selected by the kernel's tianmu and taiyi_palace)"
         }
       }
     },
@@ -4792,11 +4922,12 @@
     {
       "id": "INV-06",
       "scope": "nian_jia",
-      "statement": "For every astronomical year Y in 1900..2100: all ChartState fields under jinjing_kaiyuan equal those under tongzong_dade except ji_nian_native, ji_nian_notation and the tongzong_dade-only board fields ding_ji_mu, ding_suan, ding_da_jiang and ding_can_jiang (K11).",
+      "statement": "For every astronomical year Y in 1900..2100: all ChartState fields under jinjing_kaiyuan equal those under tongzong_dade except ji_nian_native, ji_nian_notation the tongzong_dade-only board fields ding_ji_mu, ding_suan, ding_da_jiang and ding_can_jiang (K11), and the jinjing_kaiyuan-only zhu_men_ju_jiang_fa (K12).",
       "rule_refs": [
         "N1.1",
         "N1.3",
-        "K11.0"
+        "K11.0",
+        "K12.1"
       ]
     },
     {
@@ -4867,6 +4998,15 @@
         "K11.0",
         "K11.1",
         "N5.2"
+      ]
+    },
+    {
+      "id": "INV-15",
+      "scope": "core_kernel",
+      "statement": "tables/men_ju_jinjing.yaml has exactly one row for each of the 16 tianmu spirits and each Tai-Yi palace 1-4 and 6-9 (128 rows), and every row marked fill: rule equals the K12.2 reading.",
+      "rule_refs": [
+        "K12.1",
+        "K12.2"
       ]
     }
   ]

@@ -16,8 +16,9 @@ reads a date.
 The kernel output is the `board` object of `ChartState`: `taiyi_palace`, `tianmu`, `jishen`, `shiji`,
 `zhu_suan`, `ke_suan`, `zhu_da_jiang`, `zhu_can_jiang`, `ke_da_jiang`, `ke_can_jiang` (K7, RUN-0004)
 and `flags` (K8, RUN-0005), `zhu_suan_class`, `ke_suan_class`, `zhu_suan_he`, `ke_suan_he` (K9, RUN-0007), and under `tongzong_dade` only
-`ding_ji_mu`, `ding_suan`, `ding_da_jiang`, `ding_can_jiang` (K11, RUN-0009).
-四郭, 執提 and 門具/將發 are NOT yet specified (GAP-009) and MUST NOT be emitted by an implementation claiming conformance to this draft.
+`ding_ji_mu`, `ding_suan`, `ding_da_jiang`, `ding_can_jiang` (K11, RUN-0009); under `jinjing_kaiyuan` only
+`zhu_men_ju_jiang_fa` (K12, RUN-0010).
+四郭 and 執提 are NOT yet specified (GAP-009) and MUST NOT be emitted by an implementation claiming conformance to this draft.
 - provenance: structural decision; see ADR-0001/0002.
 
 ## K1. Ring and palaces
@@ -239,9 +240,23 @@ ke_suan_class  = suan_class(ke_suan)
 follow from `ding_suan` by K7.1 and K7.2.
 - source_id: SRC-TZ-SDG-B · juan_passage: 卷之二 第九 (與二目取算相同，依宮間之神算至太乙前，視得幾何，仍去十用零，命為定計大將之宮，三因取參將) · evidence_tier: 2 · confidence: PROVISIONAL
 
+## K12. Host gates and generals ready (`zhu_men_ju_jiang_fa`, 門具將發), `jinjing_kaiyuan` only
+
+**K12.1 NORMATIVE.** Under `jinjing_kaiyuan`, `zhu_men_ju_jiang_fa` is the `men_ju_jiang_fa` value of the row of
+`tables/men_ju_jinjing.yaml` keyed by (`tianmu`, `taiyi_palace`). Under `tongzong_dade` the field MUST be absent (統宗
+defines 門具 by gates instead; GAP-009, APP-012).
+- source_id: SRC-JJ-WS · juan_passage: 卷三 太乙三門五將立成勝敗鈐 (16 天目 rows by Tai-Yi palaces 1–4 and 6–9; cell text 門具將發 or a warning such as 大將囚, 天目外迫, 八門杜) · evidence_tier: 1 · confidence: PROVISIONAL
+- NOTE (INFORMATIVE): the table is printed, not derived; 125 of 128 cells print a status and are copied as printed,
+  including 13 that disagree with K12.2 (several look like cells shifted by one in the print). The 3 cells that print no
+  status (呂申 九宮, 大威 三宮, 大武 九宮) are filled by K12.2.
+
+**K12.2 INFORMATIVE.** Candidate reading of the table: 門具將發 holds when the host count does not end in 5 (門具), and
+`tianmu` carries no 囚, 迫 or 對, `zhu_da_jiang` no 囚, 迫 or 格, and `zhu_can_jiang` no 囚 (將發). It agrees with 112
+of the 125 printed cells.
+
 ## K10. Pending (not yet normative)
 
 | Topic | Gap |
 |---|---|
-| 四郭固, 四郭杜, 執提, 門具, 將發 | GAP-009 |
+| 四郭固, 四郭杜, 執提; 門具/將發 under `tongzong_dade` | GAP-009 |
 | 無地 / 無人 (三才) classes | GAP-017 |
