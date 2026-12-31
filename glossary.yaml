@@ -266,6 +266,8 @@ terms:
   - {id: selected_ke_mu, zh: 擇定客目, pinyin: zé dìng kè mù, en: "table field: adopted 客目 where the printed cell is a witness error", kind: table}
   - {id: corroboration_run5, zh: 五輪旁證, pinyin: wǔ lún páng zhèng, en: "apparatus field: corroboration added in RUN-0005", kind: apparatus}
   - {id: resolution_run5, zh: 五輪定讞, pinyin: wǔ lún dìng yàn, en: "apparatus field: resolution added in RUN-0005", kind: apparatus}
+  - {id: sourcing_run6, zh: 六輪補源, pinyin: liù lún bǔ yuán, en: "apparatus field: sources read in RUN-0006", kind: apparatus}
+  - {id: rule_check_run6, zh: 六輪驗規, pinyin: liù lún yàn guī, en: "apparatus field: rule retest in RUN-0006", kind: apparatus}
   - {id: weight_of_evidence, zh: 證據權衡, pinyin: zhèng jù quán héng, en: "apparatus field: count of witnesses on each side", kind: apparatus}
   - {id: attestation, zh: 例證, pinyin: lì zhèng, en: "apparatus field: worked examples that bear on the locus", kind: apparatus}
   - {id: items, zh: 條目, pinyin: tiáo mù, en: "apparatus field: list of separate slips grouped under one entry", kind: apparatus}

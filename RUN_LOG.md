@@ -9,6 +9,7 @@ Append-only audit trail of every run and deviation memo.
 | RUN-0003 | 2026-12-31 | PAUSED_NEEDS_SOURCE → ACTIVE | BLK-002 cleared by user override `min_primary_vectors.shi_jia = 0`. Clusters: kernel 局→board (K0–K6) and annual epoch (N0–N5). 21 cited NORMATIVE clauses, 2 strict schemas, 47 nian_jia vectors (43 primary-text) and 7 invariants, all passing; 47/47 chart_ids verified; glossary lint clean. GAP-002 closed. Exit gate not met. |
 | RUN-0004 | 2026-12-31 | ACTIVE → ACTIVE | Clusters: scan check of the disputed 局 rows (GAP-003/004/014) and generals (GAP-010). All 12 disputed rows print as transcribed on the 文淵閣 page images (witness errors, not OCR); 陰27 → 29, 陽39 → 35, 陽50 → 16 selected; 陽41 reads 戌. Kernel K7.1/K7.2 written; 12 dated vectors from 統宗 卷四. 59/59 vectors, 9/9 invariants pass; lint clean. GAP-004, GAP-010 closed; GAP-017, 018 opened. Exit gate not met. |
 | RUN-0005 | 2026-12-31 | ACTIVE → PAUSED_NEEDS_WAIVER | Clusters: positional flags (GAP-009) and count classes (GAP-017). Kernel K8 written (掩 擊 迫 囚 關 格 對), matching 21 of 22 dated 統宗 examples; 10 new dated vectors, 22 vectors assert flags; 69/69 vectors, 11/11 invariants. New witness 太乙秘書 settles 7 more disputed 陰局 rows. 和/不和: 5 rules falsified (best 15/24) → DEV-001. |
+| RUN-0006 | 2026-12-31 | PAUSED_NEEDS_WAIVER → ACTIVE → PAUSED_NEEDS_WAIVER | DEV-001 resolved AUTHORIZE_SOURCING. Read 統宗 卷三 and the 金鏡 卷二 page image: one shared set of count classes (金鏡 has a 33/36 slip). As the 和 verdict it fits 10 of 13 senior verdicts, 13 of 25 overall. New memo DEV-002 asks whether to adopt it. No spec change. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -181,3 +182,20 @@ rule-branch coverage 27/30 (yin_dun branches need shi_jia vectors); glossary lin
 
 **Next target clusters (after DEV-001 is resolved):** (1) the DEV-001 path the user picks; (2) 提挾 and 門具/將發
 (GAP-009 remainder); (3) 定算 scope decision (GAP-012).
+
+## RUN-0006 (2026-12-31) — sourcing pass for DEV-001
+
+**Gate:** `status == PAUSED_NEEDS_WAIVER`, DEV-001. Tanish chose "Read more sources first" (2026-12-31 09:27 UTC), recorded
+as AUTHORIZE_SOURCING with `origin_memo_id: DEV-001`; status → ACTIVE for the sourcing pass.
+
+**Sources read:** 統宗 卷三 (SRC-TZ-SDG-A, opened from the book's own contents list as authorised): 張良 positional
+test, the full class lists and the digit reasoning behind them, plus three dated 單-count examples. 金鏡 卷二 Page 880 at
+3840 px: OCR faithful; the page prints 上和 十四 十八 三十三 and omits 21 and 36.
+
+**Retest (scratch, ephemeral):** class lists as the 和 verdict fit 10 of 13 verdicts in 金鏡 + 統宗 and 13 of 25 overall;
+class lists for two-digit counts with the positional test for single counts fit 8 of 13. No rule fits all, so per the
+user's instruction the choice goes back: DEV-002 (adopt the shared class lists, keep looking, or leave 和/不和 out).
+
+**Spec, vectors, invariants:** unchanged (69/69, 11/11).
+
+**Exit gate:** not met; paused on DEV-002.

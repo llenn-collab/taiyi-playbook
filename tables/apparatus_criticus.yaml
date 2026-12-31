@@ -110,5 +110,7 @@ entries:
     rule_check: "RUN-0005 scratch test of 5 candidate rules on 24 verdicts (6 base, 6 統宗, 12 秘書): eye parity 14/24; Tai-Yi palace parity 10/24; both 12/24; 王希明 和 list 13/24; single count 不和 else eye parity 15/24. No rule fits even the 6 base-table verdicts (best 5/6). The witnesses also contradict one another on the same cell (陽1 客十三: 金鏡 不和, 秘書 和)."
     severity: LINEAGE_DISPUTED
     gap_id: GAP-017
+    sourcing_run6: "RUN-0006 (AUTHORIZE_SOURCING on DEV-001): 統宗 卷三 read. It states the same 張良 positional test and gives complete class lists, with the digit reasoning (明太乙陰陽相資爲用術): 上和 14, 18; 次和 23, 29, 32, 36; 下和 12, 16, 21, 27, 34, 38; 純陽 33, 39; 純陰 22, 26; 陰中重陽 11, 17; 雜重陽 13, 19, 31, 37; 雜重陰 24, 28; 單陽 10, 30; 孤陰 20, 40; 無天 1–9; 八門杜 5, 15, 25, 35 (秘書 identical). 金鏡 卷二 page image (Page 880) prints 上和 十四 十八 三十三 and omits 21 and 36; its own earlier line lists 三十三 as 重陽, so 三十三 in 上和 reads as a slip for 三十六. One more dated verdict: 統宗 卷三 唐武德二年 (局16) 主筭得單一，筭和."
+    rule_check_run6: "Class lists (統宗 version) as the verdict: 10 of 13 verdicts in 金鏡 and 統宗 (misses: 金鏡 陰37 主一和; 統宗 甘露五年 客二七不和; 統宗 武德二年 單一筭和), 13 of 25 overall (秘書 often calls single counts 和). Class lists for two-digit counts plus the positional test for single counts: 8 of 13. The stated positional test alone: 12 of 24."
     resolution: null
     selected_profile: null

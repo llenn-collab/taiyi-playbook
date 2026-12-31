@@ -5,9 +5,9 @@ scope:
   excluded: ["yue_jia", "ri_jia", "ming_fa", "fen_jia", "fu_zhou_ritual", "prose_interpretation", "ui"]
 
 status: "PAUSED_NEEDS_WAIVER"   # ACTIVE | PAUSED_NEEDS_SOURCE | PAUSED_NEEDS_WAIVER | COMPLETE
-last_run_id: "RUN-0005"
-next_run_number: 6
-updated_at: "2026-12-31"   # RUN-0005
+last_run_id: "RUN-0006"
+next_run_number: 7
+updated_at: "2026-12-31"   # RUN-0006
 
 locked_baselines:
   nian_jia:
@@ -31,7 +31,7 @@ min_primary_vectors:
 
 retry_budget_max: 3
 retry_counts:
-  GAP-017: 3                    # RUN-0005: 5 和/不和 rules falsified (eye parity, Tai-Yi parity, both, 王希明 list, single-count + eye parity); budget max 3 reached
+  GAP-017: 3                    # RUN-0005 (RUN-0006 sourcing pass added 2 more tested readings; no new budget): 5 和/不和 rules falsified (eye parity, Tai-Yi parity, both, 王希明 list, single-count + eye parity); budget max 3 reached
 
 active_blocker: null            # BLK-002 cleared in RUN-0003 by user override of min_primary_vectors.shi_jia
 # Expected shape when paused:
@@ -46,29 +46,27 @@ active_blocker: null            # BLK-002 cleared in RUN-0003 by user override o
 #   cleared: false
 
 active_deviation_memo:
-  id: "DEV-001"
+  id: "DEV-002"
   gap_id: "GAP-017"
   severity: "LINEAGE_DISPUTED"
-  title: "和/不和 (陰陽和) of a count: no rule fits the witnesses"
+  origin_memo_id: "DEV-001"        # DEV-001 resolved AUTHORIZE_SOURCING by Tanish, 2026-12-31 09:27 UTC ("Read more sources first"); sourcing done in RUN-0006
+  title: "和/不和 of a count: adopt the shared class lists?"
   attempts_summary:
-    - "H1 eye parity (eye on 正宮 wants an even count, on 間神 an odd count; 金鏡 卷二 張良): 14/24 verdicts; misses base 陽1 主, 陰49 客"
-    - "H2 Tai-Yi palace parity (8 3 4 9 want even, 2 7 6 1 odd): 10/24; misses base 陽1 主, 陽1 客, 陰37 主"
-    - "H3 both H1 and H2 (統宗 卷三 / 秘書 子房曰 as stated): 12/24; misses base 陽1 主, 陰37 主"
-    - "H4 王希明 上/次/下和 lists (金鏡 卷二): 13/24; misses base 陰37 主"
-    - "H5 single-digit count 不和, otherwise H1: 15/24; misses base 陰37 主"
-  evidence: "24 printed verdicts: 6 in 金鏡 卷三 立成 (局1, 陰37, 陰49), 6 in dated 統宗 卷四 examples, 12 sampled from 太乙秘書 144 局. The witnesses contradict each other on the same cell (陽1 客十三: 金鏡 不和, 秘書 和). APP-010."
-  blast_radius: { scales: ["nian_jia", "shi_jia"], date_ranges: ["all"], fields: ["a future board count-class field (主算/客算 和, 單, 長/短); not emitted today, so no current output changes"] }
-  quantified_delta: "Best candidate agrees with 15 of 24 verdicts (62%); the stated 統宗/秘書 rule (H3) agrees with 12 of 24 (50%); every candidate misses at least one of the 6 base-table verdicts."
+    - "RUN-0005: H1 eye parity 14/24; H2 Tai-Yi parity 10/24; H3 stated positional test 12/24; H4 金鏡 list 13/24; H5 single-count 不和 + H1 15/24"
+    - "RUN-0006: H4' 統宗 complete class lists 10/13 on 金鏡 + 統宗, 13/25 overall; H8 class lists for two-digit counts + H3 for single counts 8/13 on 金鏡 + 統宗"
+  evidence: "統宗 卷三 (明太乙主客陰陽不和之數術; 明太乙陰陽相資爲用術), 金鏡 卷二 Page 880 page image, 秘書 主客算. All three books give the same class lists except 金鏡's 上和 三十三 (a slip for 三十六; 金鏡 also lists 33 as 重陽) and its missing 21 and 36. APP-010."
+  blast_radius: { scales: ["nian_jia", "shi_jia"], date_ranges: ["all"], fields: ["proposed board.zhu_suan_class and board.ke_suan_class; nothing emitted today"] }
+  quantified_delta: "Recommended option agrees with 10 of 13 verdicts printed by the base witness and its same-lineage witness; the 3 misses are 金鏡 陰37 主一和, 統宗 甘露五年 客二七不和 and 統宗 武德二年 單一筭和."
   options: ["APPROVE_WAIVER", "SWITCH_LINEAGE", "AUTHORIZE_SOURCING"]
   option_notes:
-    APPROVE_WAIVER: "Not available: the mission allows it only for BOUNDARY_PRECISION, and this is LINEAGE_DISPUTED."
-    SWITCH_LINEAGE: "Adopt the rule the 統宗/秘書 lineage states in words (H3: 和 only when the count's parity suits both the Tai-Yi palace and the eye's position) as normative for both profiles, and record the 金鏡 table verdicts as variants. Agreement today: 12 of 24."
-    AUTHORIZE_SOURCING: "Let the next run open 統宗 卷三 (明太乙主客分陰陽和不和之術) from the book's own contents page on 識典古籍 and the 文淵閣 page image of 金鏡 卷二 (Page 880) to repair the OCR of the 和 passage, then retest. A rule that still fails comes back here."
-  resolution: null            # Set by user to resume
+    APPROVE_WAIVER: "Not available: the mission allows it only for BOUNDARY_PRECISION."
+    SWITCH_LINEAGE: "Adopt the 統宗 class lists (shared by 秘書 and, apart from one slip, by 金鏡) as normative for both profiles: board.zhu_suan_class / ke_suan_class, with 和 = 上和, 次和 or 下和. The 3 contrary verdicts and 秘書's practice go in the apparatus."
+    AUTHORIZE_SOURCING: "Keep looking: 統宗 卷五 (明數有孤單 … ) and 卷十八 (局 tables), which the book's contents list now shows."
+  resolution: null            # Set by user to resume (they may also say to leave 和/不和 out of the spec)
 
 waived_tolerances: []           # Only user-approved waivers live here
 
-exit_gate_metrics:               # as of RUN-0005
+exit_gate_metrics:               # as of RUN-0006 (no spec change since RUN-0005)
   tier1_formulas_cited_pct: 100    # 28 of 28 NORMATIVE clauses written so far carry citations; 提挾/四郭/執提, count classes, 定算 and all shi_jia rules are not yet written
   output_affecting_provisional_or_blocked: 169   # 26 PROVISIONAL clauses (K7.1, K7.2 VERIFIED_PRIMARY) + 143 table items still OCR-grade
   open_high_severity_gaps: 8       # CORE_STRUCTURAL and OPEN: GAP-001, 003, 005, 006, 007, 009, 012, 014 (GAP-017 is LINEAGE_DISPUTED and BLOCKED on DEV-001)
