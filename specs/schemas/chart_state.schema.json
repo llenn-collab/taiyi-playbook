@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "chart_state.schema.json",
   "title": "ChartState",
-  "description": "Pure read-model projection of one Tai-Yi chart. Linked to its DerivationTrace only by chart_id. Contains no derivation prose and no trace or debug keys. RUN-0011 draft: 四郭固 (K8.7) and annual 執提 (N4.2/N4.3); 定算 fields (K11) under tongzong_dade only; 門具將發 (K12) under jinjing_kaiyuan only; generals (K7), positional flags with 提挾 (K8) and count classes (K9) present; 四郭/執提/門具/將發 and 定算 are not yet specified (GAP-009, GAP-012) and are therefore absent.",
+  "description": "Pure read-model projection of one Tai-Yi chart. Linked to its DerivationTrace only by chart_id. Contains no derivation prose and no trace or debug keys. RUN-0012 draft: 四郭杜 (K8.8); 四郭固 (K8.7) and annual 執提 (N4.2/N4.3); 定算 fields (K11) under tongzong_dade only; 門具將發 (K12) under jinjing_kaiyuan only; generals (K7), positional flags with 提挾 (K8) and count classes (K9) present; 四郭/執提/門具/將發 and 定算 are not yet specified (GAP-009, GAP-012) and are therefore absent.",
   "type": "object",
   "additionalProperties": false,
   "required": ["chart_id", "lineage_profile", "boundary_params", "scale", "ju", "dun", "board"],
@@ -27,7 +27,7 @@
     "board": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["taiyi_palace", "tianmu", "jishen", "shiji", "zhu_suan", "ke_suan", "zhu_da_jiang", "zhu_can_jiang", "ke_da_jiang", "ke_can_jiang", "flags", "zhu_suan_class", "ke_suan_class", "zhu_suan_he", "ke_suan_he", "si_guo_gu"],
+      "required": ["taiyi_palace", "tianmu", "jishen", "shiji", "zhu_suan", "ke_suan", "zhu_da_jiang", "zhu_can_jiang", "ke_da_jiang", "ke_can_jiang", "flags", "zhu_suan_class", "ke_suan_class", "zhu_suan_he", "ke_suan_he", "si_guo_gu", "si_guo_du"],
       "properties": {
         "taiyi_palace": {"enum": [1, 2, 3, 4, 6, 7, 8, 9]},
         "tianmu": {"$ref": "#/$defs/spirit"},
@@ -44,6 +44,7 @@
         "zhu_suan_he": {"type": "boolean"},
         "ke_suan_he": {"type": "boolean"},
         "si_guo_gu": {"type": "boolean", "description": "K8.7."},
+        "si_guo_du": {"type": "boolean", "description": "K8.8."},
         "zhu_men_ju_jiang_fa": {"type": "boolean", "description": "K12.1; jinjing_kaiyuan only."},
         "ding_ji_mu": {"$ref": "#/$defs/spirit", "description": "K11.1; tongzong_dade only."},
         "ding_suan": {"type": "integer", "minimum": 1, "maximum": 40, "description": "K11.2; tongzong_dade only."},

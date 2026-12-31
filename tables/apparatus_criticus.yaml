@@ -144,11 +144,11 @@ entries:
       - "SRC-TZ-SDG-A 卷四 釋四郭杜, 晋太元九年 (局69): 客大將 with 文昌 (二宮), 主大將 with 客參將 (六宮) — both pairs differ from the definition"
       - "SRC-TZ-SDG-A 卷四 釋四郭杜, 梁貞明四年 (局29): only 主參將 with 文昌 (三宮); no host–guest general pair"
       - "SRC-TZ-SDG-A 卷四 釋四郭杜, 假令 庚子元 47局: 文昌 with 主大將 (四宮); no host–guest general pair"
-    rule_impact: "No single pairing rule fits the definition and the three examples, so 四郭杜 is not written. A wider reading (any eye sharing a palace with any general, plus any general pair) would fit two of three."
+    rule_impact: "No exact pairing fits the definition and the three examples. RUN-0011 noted a wider reading fitting two of three; rechecked in RUN-0012 on the boards the kernel gives for each dated year (貞明四年 is 局27; the print says 二十九), 文昌 sharing a palace with any general fits all three."
     severity: LINEAGE_DISPUTED
     gap_id: GAP-009
-    resolution: null
-    selected_profile: null
+    resolution: "RUN-0012: K8.8 adopts the wider reading: away from the Tai-Yi palace, 文昌 with any general, or 主大將 with 客大將 (the definition's second clause). Fits 3 of 3 printed examples; fires on 36 of 144 boards. PROVISIONAL."
+    selected_profile: both
   - id: APP-014
     locus: "執提 (nian_jia.md N4.2, N4.3)"
     base_witness: "SRC-JJ-WS 卷三 推執提法: 假令開門為直事，不可與開門合衝；生門為直事，不可與生門合衝 — read with the gates in their own palaces (開 乾一, 生 艮三)"

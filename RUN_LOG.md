@@ -15,6 +15,7 @@ Append-only audit trail of every run and deviation memo.
 | RUN-0009 | 2026-12-31 | ACTIVE → ACTIVE | 定算 scoped to tongzong_dade by the user (ADR-0005); K11 from 統宗 卷之二 第九, N5.2, schema allOf, 172 hand-derived expectations on 43 vectors, INV-14. 門具將發: Page 884 image read; candidate rule fits 109/120 cells; 統宗 gate definition recorded (APP-012). GAP-012 closed. 69/69 vectors, 14/14 invariants. |
 | RUN-0010 | 2026-12-31 | ACTIVE → ACTIVE | 門具將發 table copied from Pages 884–886 (128 cells) and made normative for jinjing_kaiyuan (K12); 26 vectors assert it; INV-15. DELTA_FROM_TRADITION.md written at the user's request. 四郭固/四郭杜/執提 not reached. 69/69 vectors, 15/15 invariants. |
 | RUN-0011 | 2026-12-31 | ACTIVE → ACTIVE | Year boundary: N0.2 defines all three, N0.4 default dong_zhi (ADR-0006), port cases + INV-16; GAP-005 closed. 四郭固 K8.7 (2 examples); 執提 N4.2/N4.3 per profile (APP-014), INV-17. 四郭杜 not written (APP-013). 69/69 vectors, 17/17 invariants. |
+| RUN-0012 | 2026-12-31 | ACTIVE → ACTIVE (part 1) | Solstice default kept by the user. 四郭杜 K8.8 on a wider reading fitting all 3 dated examples (APP-013); INV-18. Oracle search: kintaiyi (MIT, Python) is the only open calculator found; running it waits on the user's yes to download it. 69/69 vectors, 18/18 invariants. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -289,3 +290,19 @@ fits only that placement. Each profile follows its own witness (N4.2, N4.3; APP-
 dated examples pair eyes and generals three different ways, none as defined (APP-013); not written.
 
 **Checks:** 69/69 vectors, 17/17 invariants, 0 unresolved glossary symbols, coverage 36 of 39 branches.
+
+## RUN-0012 part 1 (2026-12-31) — 四郭杜; oracle search
+
+**Gate:** `status == ACTIVE`; Tanish kept the winter-solstice default and said to start Run 12 (2026-12-31 10:21 UTC),
+asking for a differential test against open Tai-Yi calculators across the open gaps.
+
+**四郭杜:** rechecked the three dated examples on the boards the kernel gives for their years (貞明四年 is 局27; the
+print says 二十九). 文昌 sharing a palace with any general, away from the Tai-Yi palace, fits all three; K8.8 adds the
+definition's 主大將–客大將 clause as well. 36 of 144 boards fire. INV-18.
+
+**Oracles:** web searches found one open implementation, kintaiyi 0.2.3 (PyPI, MIT, github.com/kentang2017/kintaiyi,
+naming 統宗, 金鏡 and 淘金歌 as sources); the rest are closed phone apps. GitHub blocks reading its source pages to this
+browser (robots), so a comparison means downloading and running it, which waits on the user's yes. Probe plan recorded
+in the run notes.
+
+**Checks:** 69/69 vectors, 18/18 invariants, 0 unresolved glossary symbols.

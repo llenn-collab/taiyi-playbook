@@ -17,8 +17,8 @@ The kernel output is the `board` object of `ChartState`: `taiyi_palace`, `tianmu
 `zhu_suan`, `ke_suan`, `zhu_da_jiang`, `zhu_can_jiang`, `ke_da_jiang`, `ke_can_jiang` (K7, RUN-0004)
 and `flags` (K8, RUN-0005), `zhu_suan_class`, `ke_suan_class`, `zhu_suan_he`, `ke_suan_he` (K9, RUN-0007), and under `tongzong_dade` only
 `ding_ji_mu`, `ding_suan`, `ding_da_jiang`, `ding_can_jiang` (K11, RUN-0009); under `jinjing_kaiyuan` only
-`zhu_men_ju_jiang_fa` (K12, RUN-0010); `si_guo_gu` (K8.7, RUN-0011).
-四郭杜 is NOT yet specified (GAP-009) and MUST NOT be emitted by an implementation claiming conformance to this draft.
+`zhu_men_ju_jiang_fa` (K12, RUN-0010); `si_guo_gu` (K8.7, RUN-0011); `si_guo_du` (K8.8, RUN-0012).
+門具/將發 under `tongzong_dade` is NOT yet specified (GAP-009) and MUST NOT be emitted by an implementation claiming conformance to this draft.
 - provenance: structural decision; see ADR-0001/0002.
 
 ## K1. Ring and palaces
@@ -192,8 +192,15 @@ on the Tai-Yi palace (掩); or `ke_da_jiang` and `ke_can_jiang` share a palace. 
 - source_id: SRC-JJ-WS · juan_passage: 卷三 推四郭固法 (四郭固者，文昌將囚太乙宮，至大將參將又相關，或客目臨之，或客大小將相關，皆四郭固也) · evidence_tier: 1 · confidence: PROVISIONAL
 - corroboration: SRC-TZ-SDG-A 卷四 釋四郭固, 魏嘉平六年 (文昌囚於太乙宮 … 主大將與客大將俱在四宮) and 魏甘露五年 (文昌因(囚)乙宮 … 主大將七宮囚 … 客大將七宮囚), both reproduced (V-NJ-0320, V-NJ-0321).
 - NOTE (INFORMATIVE): the third example under 釋四郭固 (唐乾符四年) has 文昌 off the Tai-Yi palace and prints no 固, so
-  it neither supports nor contradicts the clause. 四郭杜 is not written: its three dated examples pair the eyes and
-  generals in three different ways, none matching the definition's own pairing (APP-013).
+  it neither supports nor contradicts the clause.
+
+**K8.8 NORMATIVE.** 四郭杜 (`board.si_guo_du`, boolean) is true when, away from the Tai-Yi palace, `tianmu` shares a
+palace with any general, or `zhu_da_jiang` shares a palace with `ke_da_jiang`. A `tianmu` on a 間神 has no palace and
+cannot meet a general; generals on 中五 never count.
+- source_id: SRC-JJ-WS · juan_passage: 卷三 郭杜法 (四郭杜者，為客參將與文昌將并，主大將與客大將并，兼之掩迫關格提挾，以出兵為閉杜不通) · evidence_tier: 1 · confidence: PROVISIONAL
+- corroboration: SRC-TZ-SDG-A 卷四 釋四郭杜, three examples, all reproduced: 晋太元九年 (文昌 with 客大將 in 二宮; V-NJ-0322), 梁貞明四年 (文昌 with 主參將 in 三宮; V-NJ-0312, printed 局 二十九 for 二十七), and the 假令 庚子元 四十七局 (文昌 with 主大將 in 四宮).
+- NOTE (INFORMATIVE): the definition names only 客參將 with 文昌; each dated example pairs 文昌 with a different general,
+  so the clause takes any general (APP-013). It fires on 36 of the 144 boards.
 
 **K8.5 INFORMATIVE.** Verification (scratch, ephemeral): these clauses reproduce every flag stated in 21 of the 22 dated
 歲計 examples of 統宗 卷四 that give one; the exception swaps 内/外 (APP-009). Labels the witnesses also use but this
@@ -267,5 +274,5 @@ of the 125 printed cells.
 
 | Topic | Gap |
 |---|---|
-| 四郭杜; 門具/將發 under `tongzong_dade` | GAP-009 |
+| 門具/將發 under `tongzong_dade` | GAP-009 |
 | 無地 / 無人 (三才) classes | GAP-017 |

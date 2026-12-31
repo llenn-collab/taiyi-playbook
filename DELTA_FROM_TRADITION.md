@@ -1,7 +1,7 @@
 # Delta from tradition (INFORMATIVE)
 
 What this draft gives up or leaves out compared with a reading done straight from the books, which chart fields each
-item touches, and how much it matters to a reading. Kept current by each run; as of RUN-0011 (2026-12-31).
+item touches, and how much it matters to a reading. Kept current by each run; as of RUN-0012 (2026-12-31).
 
 Importance: **High** = can change the chart itself or leave a whole scale unchecked; **Medium** = can change a judgment
 an interpreter would draw (who is favoured, an omen present or absent); **Low** = edge cases or labels.
@@ -23,6 +23,7 @@ an interpreter would draw (who is favoured, an omen present or absent); **Low** 
 | 局 table cells that contradict the witness's own rules | GAP-003, APP-001/004 | `board` counts for 陰局 70 (still open) and the 3 cells replaced in RUN-0004 (陰27, 陽39, 陽50) | For those 局, the count (and so the generals and flags) follows the rule, not the printed table. 陰局 70 is unsettled. | Medium (few 局) |
 | 内/外 orientation | APP-009 | flags `*_wai`/`*_nei` | One dated 統宗 example (建安十八年) and 秘書 陽4 swap inner and outer; the draft follows the other 21 examples. | Low |
 | 執提 read differently per profile | N4.2/N4.3, APP-014 | `zhi_ti` | The 金鏡 profile flags different years from the 統宗 profile; only the 統宗 reading has a dated example. 伍子胥's wider 三門 reading is not used. | Low–Medium |
+| 四郭杜 on a wider reading | K8.8, APP-013 | `board.si_guo_du` | The definition names one pairing (客參將 with 文昌); the clause takes any general with 文昌 because each of the three dated examples uses a different one. A strict reader would flag fewer charts. | Low–Medium |
 | 四郭固 on two examples | K8.7 | `board.si_guo_gu` | Rests on the definition and two dated examples; the books print 固 only now and then. | Low |
 | 提挾 by 李淳風 only | K8.6, APP-011 | flags `xie_*` | The wider readings (張良: the guest eye also flanks, Tai-Yi can be flanked; 秘書: Tai-Yi's palace can be flanked) are not used. The draft flags 挾 in many charts where the books print none; the books label 挾 only now and then. | Low |
 | 金鏡 上和 三十三 read as 三十六 | ADR-0004 | count classes | Follows 統宗 and 秘書; 金鏡's own page has the slip. | Low |
@@ -40,7 +41,6 @@ an interpreter would draw (who is favoured, an omen present or absent); **Low** 
 | Item | Gap | Effect | Importance |
 |---|---|---|---|
 | Hourly (時計) rules | GAP-001, 006, 007 | No normative hourly chart at all (see above). | High |
-| 四郭杜 | GAP-009, APP-013 | An omen a reader would look for is absent; its examples disagree with its definition. | Medium |
 | 門具/將發 under the 統宗 profile; the guest side's 門具 | GAP-009, APP-012 | A 統宗 reader gets no 門具將發; the guest side is not given at all. | Medium |
 | 長/短 and 無地/無人 (三才) count classes | GAP-017 notes | Labels a reader uses to weigh a count; 統宗's text for 無地/無人 is garbled. | Low–Medium |
 | Annual variant 太乙 (五福, 君基, 大遊, 小遊 …) | GAP-011 | Not part of the mission; a fuller reading would use them. | Out of scope |

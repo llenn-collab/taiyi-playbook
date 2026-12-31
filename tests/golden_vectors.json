@@ -1,6 +1,6 @@
 {
   "description": "Conformance vectors and invariants for the Tai-Yi Tier-1 playbook. Expected values are tagged expected_origin in {primary_text, hand_derivation, oracle}; none comes from agent code. chart_id is a content address (sha256 of RFC 8785 JCS of {boundary_params, inputs, lineage_profile}), not a tradition-expected value.",
-  "spec_draft": "RUN-0011",
+  "spec_draft": "RUN-0012",
   "expected_path_syntax": "JSON Pointer (RFC 6901) into ChartState",
   "match_semantics": "Default: the value at the pointer equals value. match = contains: the array at the pointer contains every element of value (the witness names a subset of the flags).",
   "vectors": [
@@ -3879,6 +3879,11 @@
           "value": 2,
           "expected_origin": "hand_derivation",
           "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
+        },
+        "/board/si_guo_du": {
+          "value": true,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜 (貞明四年): 天目在和德 (三宮) … 主參將在三宫"
         }
       }
     },
@@ -4886,6 +4891,11 @@
           "value": 1,
           "expected_origin": "hand_derivation",
           "origin_ref": "K11.2 with K7.2: 3 x 7 mod 10"
+        },
+        "/board/si_guo_du": {
+          "value": true,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜 (太元九年): 文昌在大威 (二宮) … 客大將在二宫"
         }
       }
     }
@@ -5042,6 +5052,14 @@
       "rule_refs": [
         "N4.2",
         "N4.3"
+      ]
+    },
+    {
+      "id": "INV-18",
+      "scope": "core_kernel",
+      "statement": "Over the 144 boards (72 per dun), si_guo_du is true on exactly 36 (regression count for K8.8).",
+      "rule_refs": [
+        "K8.8"
       ]
     }
   ]

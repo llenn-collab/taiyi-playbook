@@ -57,7 +57,7 @@ Locked in RUN-0001 (see `adr/`):
 | 時計 adapter (GAP-001, 006) | transcriptions §卷一 時計, 統宗 §卷一 求時計…, `RUN_STATE.yaml` active_blocker |
 | Flags (GAP-009) | `specs/core_kernel.md` K8 (K8.6 提挾), transcriptions §卷三 flag definitions, §三門五將立成勝敗鈐, 統宗 §卷四, `sources/transcriptions/taiyi_mishu_wikisource_excerpts.md`, APP-008/009/011 |
 | Year boundary (N0.2, N0.4, ADR-0006) | `specs/adapters/nian_jia.md` N0, `tests/port_rollover_cases.json` |
-| 四郭固 (K8.7), 執提 (N4.2/N4.3) | `specs/core_kernel.md` K8.7, `specs/adapters/nian_jia.md` N4, APP-013/014 |
+| 四郭固 (K8.7), 四郭杜 (K8.8), 執提 (N4.2/N4.3) | `specs/core_kernel.md` K8.7, `specs/adapters/nian_jia.md` N4, APP-013/014 |
 | 門具將發 (K12, jinjing_kaiyuan only) | `specs/core_kernel.md` K12, `tables/men_ju_jinjing.yaml`, APP-012 |
 | What the draft gives up | `DELTA_FROM_TRADITION.md` |
 | 定算 (K11, ADR-0005, tongzong_dade only) | `specs/core_kernel.md` K11, `specs/adapters/nian_jia.md` N5.2, `sources/transcriptions/tongzong_b_shidianguji_excerpts.md` §卷之二 第九 |
