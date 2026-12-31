@@ -4,10 +4,10 @@ scope:
   included_scales: ["nian_jia", "shi_jia"]
   excluded: ["yue_jia", "ri_jia", "ming_fa", "fen_jia", "fu_zhou_ritual", "prose_interpretation", "ui"]
 
-status: "PAUSED_NEEDS_SOURCE"   # ACTIVE | PAUSED_NEEDS_SOURCE | PAUSED_NEEDS_WAIVER | COMPLETE
-last_run_id: "RUN-0002"
-next_run_number: 3
-updated_at: "2026-12-31"   # RUN-0002
+status: "ACTIVE"   # ACTIVE | PAUSED_NEEDS_SOURCE | PAUSED_NEEDS_WAIVER | COMPLETE
+last_run_id: "RUN-0003"
+next_run_number: 4
+updated_at: "2026-12-31"   # RUN-0003
 
 locked_baselines:
   nian_jia:
@@ -25,31 +25,24 @@ serialization:
   chart_id_format: "sha256:<64-lowercase-hex>"
 
 min_primary_vectors:
-  nian_jia: 8      # Proposed RUN-0001: 48 dated primary assertions found (sources/primary_examples_inventory.yaml); floor reachable
-  shi_jia: 3       # Proposed RUN-0001: 0 fully dated + 1 partial example in open witnesses; RUN-0002 drop-in added 0 -> floor still NOT reachable -> BLK-002
+  nian_jia: 8      # Proposed RUN-0001; RUN-0003 has 43 passing date-anchored primary_text vectors
+  shi_jia: 0       # USER OVERRIDE (RUN-0003, Tanish, 2026-12-31: "0, CLEARED"). Proposed value was 3; GAP-001 stays open.
 # A user may override either value with an explicit integer (see active_blocker.resume_predicate).
 
 retry_budget_max: 3
 retry_counts: {}                # no falsified hypotheses yet
 
-active_blocker:                 # Populated when status == PAUSED_NEEDS_SOURCE
-  id: "BLK-002"
-  gap_id: "GAP-001"
-  kind: "primary_vector_floor"
-  supersedes: "BLK-001 (resolved RUN-0002: file ingested, but it holds 十精/命法 material and no dated 時計 example)"
-  title: "太乙統宗寶鑑 二十卷, printed edition whose 目錄 matches SRC-TZ-SDG-A: 卷十八 明太乙七十二局陽/陰立成術 and 卷十九 … 明時計以占諸事術 — or any witness with fully dated 時計 worked examples"
-  url: "https://www.shidianguji.com/zh/book/CADAL02055529/chapter/1l5eribka3gh6 (this edition's 目錄 lists the needed juan, but the site shows only 卷首-卷十三; the remaining volumes of the same CADAL scan, or the ctext.org scanned volumes, are the likely route)"
-  passage: "卷十九 dated 時計 examples (年號 + year, month, day, hour → 陰/陽遁, 局, 太乙宮, 天目, 計神, 主算/客算, 大將/參將); 卷十八 陰局 立成 rows 11, 15, 25, 26, 27, 37, 43, 44, 46, 70"
-  capture_instructions:
-    - "Find a copy whose 卷十八 is the 七十二局 立成 table and whose 卷十九 contains 明時計以占諸事術 (check the first page of each juan against those titles)."
-    - "Export only the pages with dated 時計 examples and the 陰局 rows listed above, so the PDF stays under GitHub's 25 MB web-upload limit."
-    - "Name the file BLK-002_shi_jia_worked_examples.pdf on your computer before uploading (renaming on GitHub's website can blank the file)."
-    - "On GitHub, open branch reconciler/run-0001, go to sources/drop_in, choose Add file > Upload files, and commit to that branch."
-    - "Reply CLEARED (or set active_blocker.cleared: true). Alternatively, set min_primary_vectors.shi_jia to a lower integer you accept, together with clearance."
-  drop_in_path: "sources/drop_in/BLK-002_shi_jia_worked_examples.pdf"  # Must exist AND be non-empty to resume
-  resume_predicate: "(file at drop_in_path exists with >0 non-whitespace bytes AND (cleared == true OR user says CLEARED)) OR (user commits an explicit integer override in min_primary_vectors.shi_jia AND clearance)"
-  origin_memo_id: null
-  cleared: false
+active_blocker: null            # BLK-002 cleared in RUN-0003 by user override of min_primary_vectors.shi_jia
+# Expected shape when paused:
+#   id: "BLK-001"
+#   gap_id: "GAP-XXX"
+#   kind: "source_missing" | "primary_vector_floor"
+#   title: "..."
+#   url: "..."
+#   capture_instructions: ["step 1...", "step 2..."]
+#   drop_in_path: "sources/drop_in/..."  # Must exist AND be non-empty to resume
+#   origin_memo_id: null                 # Set when transitioning from AUTHORIZE_SOURCING
+#   cleared: false
 
 active_deviation_memo: null     # Populated when status == PAUSED_NEEDS_WAIVER
 # Expected shape when paused:
@@ -64,16 +57,18 @@ active_deviation_memo: null     # Populated when status == PAUSED_NEEDS_WAIVER
 
 waived_tolerances: []           # Only user-approved waivers live here
 
-exit_gate_metrics:               # as of RUN-0002 (unchanged from RUN-0001: no spec or vector work this run)
-  tier1_formulas_cited_pct: 0      # no NORMATIVE clauses written yet (bootstrap run)
-  output_affecting_provisional_or_blocked: 147   # 144 局 rows + 16-spirit table + palace table + 1 blocked source, all PROVISIONAL/BLOCKED
-  open_high_severity_gaps: 10      # CORE_STRUCTURAL gaps with status OPEN/BLOCKED (GAP-001,003,004,005,006,007,009,010,012,014)
-  schemas_validated: false
-  jcs_chart_id_verified: false
-  table_and_branch_coverage_pct: 0
-  primary_vectors_nian_jia: 0
+exit_gate_metrics:               # as of RUN-0003
+  tier1_formulas_cited_pct: 100    # 21 of 21 NORMATIVE clauses written so far carry citations; kernel generals/flags and all shi_jia rules are not yet written
+  output_affecting_provisional_or_blocked: 168   # 21 clauses + 147 table items, all PROVISIONAL (unproofread OCR, GAP-014)
+  open_high_severity_gaps: 10      # CORE_STRUCTURAL and OPEN: GAP-001, 003, 004, 005, 006, 007, 009, 010, 012, 014
+  schemas_validated: true          # both schemas pass the 2020-12 meta-schema; 47 ChartStates and a sample trace validate; zero trace keys in ChartState
+  jcs_chart_id_verified: true      # 47 of 47 fixture chart_ids recomputed
+  table_and_branch_coverage_pct: 84   # 16 of 19 rule branches exercised; the 3 yin_dun branches (K2-K4) need shi_jia vectors
+  primary_vectors_nian_jia: 43
   primary_vectors_shi_jia: 0
-  expected_origin_valid: true      # vacuously: tests/golden_vectors.json holds 0 vectors
-  golden_vectors_passed: 0
-  golden_vectors_total: 0
-  glossary_complete: false         # seeded (138 terms; closed over tables/); schemas and specs not yet written
+  expected_origin_valid: true      # 118 primary_text + 29 hand_derivation expectations; 0 from code
+  golden_vectors_passed: 47
+  golden_vectors_total: 47
+  invariants_passed: 7
+  invariants_total: 7
+  glossary_complete: true          # closed-symbol lint: 0 unresolved identifiers across tables, schemas, specs and vectors

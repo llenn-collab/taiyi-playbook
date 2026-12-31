@@ -153,3 +153,80 @@ terms:
   - {id: outer_palaces, zh: 外宮, pinyin: wài gōng, en: "palaces 6-9", kind: field}
   - {id: di_nei, zh: 地内, pinyin: dì nèi, en: "palaces 8, 3, 4 (aid the host)", kind: field}
   - {id: tian_wai, zh: 天外, pinyin: tiān wài, en: "palaces 9, 2, 7, 6 (aid the guest)", kind: field}
+  # --- RUN-0003: chart, port, boundary and adapter fields ---
+  - {id: chart_id, zh: null, pinyin: null, en: "content address: sha256 of RFC 8785 JCS of {boundary_params, inputs, lineage_profile}", kind: field}
+  - {id: lineage_profile, zh: 傳本, pinyin: chuán běn, en: "active lineage profile id", kind: field}
+  - {id: boundary_params, zh: 邊界參數, pinyin: biān jiè cān shù, en: "parameterised boundary contract", kind: field}
+  - {id: year_rollover, zh: 歲首, pinyin: suì shǒu, en: "which instant starts the 歲 (GAP-005)", kind: field}
+  - {id: named_sui, zh: 指名之歲, pinyin: zhǐ míng zhī suì, en: "caller names the 歲 directly; Port applies no rollover", kind: enum_value}
+  - {id: lunar_new_year, zh: 正月朔, pinyin: zhēng yuè shuò, en: "first day of the first lunar month", kind: enum_value}
+  - {id: inputs, zh: null, pinyin: null, en: "chart inputs (scale + calendrical_port)", kind: field}
+  - {id: calendrical_port, zh: 曆法埠, pinyin: lì fǎ bù, en: "pinned outputs of the hermetic Calendrical Input Port", kind: field}
+  - {id: sui_year_astronomical, zh: 歲之天文紀年, pinyin: suì zhī tiān wén jì nián, en: "astronomical year number of the 歲 (1 BCE = 0)", kind: field}
+  - {id: sui_sexagenary_index, zh: 歲干支序, pinyin: suì gān zhī xù, en: "sexagenary index 0-59 of the 歲 (0 = 甲子)", kind: field}
+  - {id: sexagenary_index, zh: 干支序, pinyin: gān zhī xù, en: "integer 0-59, 0 = 甲子", kind: field}
+  - {id: ji_nian_native, zh: 積年原數, pinyin: jī nián yuán shù, en: "積年 in the profile's own notation", kind: field}
+  - {id: ji_nian_notation, zh: 積年記法, pinyin: jī nián jì fǎ, en: "inclusive | elapsed", kind: field}
+  - {id: inclusive, zh: 連本年, pinyin: lián běn nián, en: "count includes the current year (金鏡 開元 notation)", kind: enum_value}
+  - {id: elapsed, zh: 已過年, pinyin: yǐ guò nián, en: "count of years elapsed (統宗 notation)", kind: enum_value}
+  - {id: ba_men_year, zh: 歲計八門直使, pinyin: suì jì bā mén zhí shǐ, en: "gate on duty for the year", kind: field}
+  - {id: dun, zh: 遁, pinyin: dùn, en: "polarity: yang_dun | yin_dun", kind: field}
+  - {id: board, zh: 式盤, pinyin: shì pán, en: "kernel output object", kind: field}
+  - {id: branch, zh: 支, pinyin: zhī, en: "earthly-branch id type", kind: field}
+  - {id: gate, zh: 門, pinyin: mén, en: "gate id type", kind: field}
+  - {id: branch_order, zh: 十二支序, pinyin: shí èr zhī xù, en: "branch ids in order 子…亥", kind: field}
+  - {id: branch_ring_index, zh: 支位, pinyin: zhī wèi, en: "ring_index of each branch", kind: field}
+  - {id: gate_order, zh: 八門序, pinyin: bā mén xù, en: "gate ids in rotation order", kind: field}
+  - {id: taiyi_palace_sequence, zh: 太乙行宮序, pinyin: tài yǐ xíng gōng xù, en: "palace travel order by dun", kind: field}
+  - {id: tianmu_cycle, zh: 天目周, pinyin: tiān mù zhōu, en: "18-step 天目 sequence by dun", kind: field}
+  - {id: jishen_start, zh: 計神起, pinyin: jì shén qǐ, en: "start branch and direction of 計神", kind: field}
+  - {id: start_branch, zh: 起支, pinyin: qǐ zhī, en: "starting branch", kind: field}
+  - {id: count, zh: 行筭, pinyin: xíng suàn, en: "kernel count function (K6.1)", kind: function}
+  - {id: palace_at, zh: null, pinyin: null, en: "kernel function: palace number at a ring position or null", kind: function}
+  - {id: ring_of_palace, zh: null, pinyin: null, en: "kernel function: ring position of a palace", kind: function}
+  - {id: spirit_at, zh: null, pinyin: null, en: "kernel function: spirit id at a ring position", kind: function}
+  # --- derivation trace fields ---
+  - {id: steps, zh: 步驟, pinyin: bù zhòu, en: "ordered trace steps", kind: field}
+  - {id: step_id, zh: null, pinyin: null, en: "1-based step number", kind: field}
+  - {id: rule_ref, zh: null, pinyin: null, en: "spec clause id, e.g. K6.1", kind: field}
+  - {id: table_ref, zh: null, pinyin: null, en: "table id or null", kind: field}
+  - {id: provenance_ref, zh: null, pinyin: null, en: "source_id backing the step", kind: field}
+  - {id: formula, zh: 術, pinyin: shù, en: "formula as written in the spec", kind: field}
+  - {id: intermediates, zh: null, pinyin: null, en: "intermediate values", kind: field}
+  - {id: remainders, zh: 不盡, pinyin: bù jìn, en: "remainders of each division", kind: field}
+  - {id: output, zh: null, pinyin: null, en: "step output", kind: field}
+  # --- conformance vector fields ---
+  - {id: vectors, zh: null, pinyin: null, en: "list of conformance vectors", kind: field}
+  - {id: vector_id, zh: null, pinyin: null, en: "vector identifier", kind: field}
+  - {id: inputs_note, zh: null, pinyin: null, en: "INFORMATIVE note on how inputs were bridged", kind: field}
+  - {id: expected, zh: null, pinyin: null, en: "expected values keyed by JSON Pointer", kind: field}
+  - {id: value, zh: null, pinyin: null, en: "expected value", kind: field}
+  - {id: expected_origin, zh: null, pinyin: null, en: "primary_text | hand_derivation | oracle", kind: field}
+  - {id: origin_ref, zh: null, pinyin: null, en: "passage, arithmetic note, or oracle commit/URL", kind: field}
+  - {id: primary_text, zh: 原文, pinyin: yuán wén, en: "expected value read from a witness", kind: enum_value}
+  - {id: hand_derivation, zh: 手算, pinyin: shǒu suàn, en: "expected value from written-out arithmetic", kind: enum_value}
+  - {id: oracle, zh: null, pinyin: null, en: "expected value from a reference oracle", kind: enum_value}
+  - {id: invariants, zh: null, pinyin: null, en: "cyclic/algebraic invariants", kind: field}
+  - {id: statement, zh: null, pinyin: null, en: "invariant statement", kind: field}
+  - {id: rule_refs, zh: null, pinyin: null, en: "spec clauses an invariant checks", kind: field}
+  - {id: scope, zh: null, pinyin: null, en: "core_kernel | nian_jia | shi_jia", kind: field}
+  - {id: id, zh: null, pinyin: null, en: "identifier", kind: field}
+  - {id: description, zh: null, pinyin: null, en: "INFORMATIVE description", kind: field}
+  - {id: spec_draft, zh: null, pinyin: null, en: "run id of the spec draft vectors target", kind: field}
+  - {id: expected_path_syntax, zh: null, pinyin: null, en: "path syntax of expected keys", kind: field}
+  # --- apparatus fields ---
+  - {id: locus, zh: 位置, pinyin: wèi zhì, en: "where the disagreement sits", kind: field}
+  - {id: base_witness, zh: 底本, pinyin: dǐ běn, en: "base-witness reading", kind: field}
+  - {id: variant_witness, zh: 異本, pinyin: yì běn, en: "variant reading", kind: field}
+  - {id: also_attested, zh: null, pinyin: null, en: "further attestations", kind: field}
+  - {id: passage, zh: 原文段, pinyin: yuán wén duàn, en: "passage locator", kind: field}
+  - {id: reading, zh: 讀法, pinyin: dú fǎ, en: "the reading given", kind: field}
+  - {id: rule_check, zh: null, pinyin: null, en: "result of applying the stated rule", kind: field}
+  - {id: rule_impact, zh: null, pinyin: null, en: "fields affected", kind: field}
+  - {id: likely_cause, zh: null, pinyin: null, en: "suspected cause of the variant", kind: field}
+  - {id: audit_note, zh: null, pinyin: null, en: "scratch-audit note (verification only)", kind: field}
+  - {id: other_loci, zh: null, pinyin: null, en: "further places with the same issue", kind: field}
+  - {id: severity, zh: null, pinyin: null, en: "CORE_STRUCTURAL | LINEAGE_DISPUTED | BOUNDARY_PRECISION | null", kind: field}
+  - {id: gap_id, zh: null, pinyin: null, en: "GAP_REGISTER id", kind: field}
+  - {id: selected_profile, zh: null, pinyin: null, en: "lineage profile whose reading is followed, or null", kind: field}
+  - {id: entries, zh: null, pinyin: null, en: "apparatus entries", kind: field}

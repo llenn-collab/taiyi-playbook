@@ -2,6 +2,32 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "derivation_trace.schema.json",
   "title": "DerivationTrace",
-  "description": "Separate DerivationTrace audit contract.",
-  "type": "object"
+  "description": "Immutable, ordered calculation ledger for one chart, auditable by hand. Linked to ChartState only by chart_id. Holds no ChartState read-model fields at the top level.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["chart_id", "lineage_profile", "steps"],
+  "properties": {
+    "chart_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "lineage_profile": {"enum": ["jinjing_kaiyuan", "tongzong_dade"]},
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["step_id", "rule_ref", "provenance_ref", "formula", "inputs", "output"],
+        "properties": {
+          "step_id": {"type": "integer", "minimum": 1},
+          "rule_ref": {"type": "string", "pattern": "^(K|N|S)[0-9]+\\.[0-9]+$"},
+          "table_ref": {"type": ["string", "null"], "pattern": "^TBL-[A-Z0-9-]+$"},
+          "provenance_ref": {"type": "string", "pattern": "^SRC-[A-Z0-9-]+$"},
+          "formula": {"type": "string"},
+          "inputs": {"type": "object"},
+          "intermediates": {"type": "object"},
+          "remainders": {"type": "object"},
+          "output": {"type": "object"}
+        }
+      }
+    }
+  }
 }

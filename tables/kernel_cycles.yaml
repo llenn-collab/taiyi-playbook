@@ -1,0 +1,37 @@
+# Kernel cycle tables used by specs/core_kernel.md. Every sequence below is a transcription of a rule
+# stated in words by a witness, written out position by position so implementations need no prose parsing.
+table_id: TBL-KERNEL-CYCLES
+evidence_tier: 1
+confidence: PROVISIONAL   # witness text is unproofread OCR (GAP-014); sequences agree with 132/144 局-table rows
+taiyi_palace_sequence:
+  yang_dun:
+    sequence: [1, 2, 3, 4, 6, 7, 8, 9]
+    source_id: SRC-JJ-WS
+    juan_passage: "卷一 積太乙所在法: 以三約之為宫數 … 命起一宫順行八宫不遊中五"
+  yin_dun:
+    sequence: [9, 8, 7, 6, 4, 3, 2, 1]
+    source_id: SRC-JJ-WS
+    juan_passage: "卷一 推冬夏二至以後太乙所在法: 隂遁命起九宫𨒫行八宫三時一移不遊中五"
+    corroboration: [{source_id: SRC-TZ-SDG-A, juan_passage: "卷一 求四計入太乙所在宫次術: 夏至後用陰局太乙，起九宫 … 逆行八宫"}]
+tianmu_cycle:   # 18 steps; ring spirit ids (tables/sixteen_spirits.yaml); doubled entries are the 重留一筭 positions
+  yang_dun:
+    sequence: [wu_de, tai_cu, yin_zhu, yin_de, yin_de, da_yi, di_zhu, yang_de, he_de, lu_shen, gao_cong, tai_yang, da_jiong, da_shen, da_wei, tian_dao, da_wu, da_wu]
+    source_id: SRC-JJ-WS
+    juan_passage: "卷一 推天目所在法: 以天目周法十八去之不滿者命起武徳順行十六神遇隂徳大武重留一筭"
+    corroboration: [{source_id: SRC-TZ-SDG-A, juan_passage: "卷一 求四計天文昌所在: 命起武德 … 次遇陰德、大武、乾坤之宫，重留一算"}]
+  yin_dun:
+    sequence: [lu_shen, gao_cong, tai_yang, da_jiong, da_jiong, da_shen, da_wei, tian_dao, da_wu, wu_de, tai_cu, yin_zhu, yin_de, da_yi, di_zhu, yang_de, he_de, he_de]
+    source_id: SRC-TZ-SDG-A
+    juan_passage: "卷一 求四計天文昌所在: 唯時計夏至後用陰局天目，命起吕申，過大炅、和德、巽、艮之宫，重留一算"
+    evidence_tier: 2
+    note: "Base witness states this only through its 陰局 table (GAP-007)."
+jishen_start:   # 計神 moves retrograde through the 12 branches, one step per 局
+  yang_dun: {start_branch: yin_branch, direction: retrograde, source_id: SRC-JJ-WS, juan_passage: "卷一 推計神所在法: 命起寅宫𨒫行十二辰"}
+  yin_dun:  {start_branch: shen, direction: retrograde, source_id: SRC-JJ-WS, juan_passage: "卷一 推隂陽二遁時計計神法: 隂遁命起申"}
+branch_order: [zi, chou, yin_branch, mao, chen, si, wu_branch, wei, shen, you, xu, hai]
+branch_ring_index: {zi: 0, chou: 1, yin_branch: 3, mao: 4, chen: 5, si: 7, wu_branch: 8, wei: 9, shen: 11, you: 12, xu: 13, hai: 15}
+gate_order:
+  sequence: [kai_men, xiu_men, sheng_men, shang_men, du_men, jing3_men, si_men, jing1_men]
+  source_id: SRC-JJ-WS
+  juan_passage: "卷一 推八門占嵗計法: 命起開門以次休生門左行八門; 卷二 推八門所主法 (開乾 休坎 生艮 傷震 杜巽 景離 死坤 驚兑)"
+  corroboration: [{source_id: SRC-TZ-SDG-A, juan_passage: "卷一 求歲計八門略例 (開→休→生→傷→杜→景→死→驚 in 30-year steps)"}]

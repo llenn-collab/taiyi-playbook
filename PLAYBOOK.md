@@ -32,6 +32,7 @@ Baseline justification, lineage map, and pointers to every project artifact.
   - [tables/ju_lookup_jinjing.yaml](tables/ju_lookup_jinjing.yaml) — 72 陽局 + 72 陰局 rows (太乙宮, 天目, 主算, 客目, 客算, 計神) — `core_kernel`, both scales
   - [tables/sixteen_spirits.yaml](tables/sixteen_spirits.yaml) — 十六神 ring order, positions, palace numbers — `core_kernel`
   - [tables/palaces.yaml](tables/palaces.yaml) — 九宮 geometry, travel orders, palace classes — `core_kernel`
+  - [tables/kernel_cycles.yaml](tables/kernel_cycles.yaml) — 太乙 travel order, 18-step 天目 cycles, 計神 starts, branch and gate orders — `core_kernel`, `nian_jia`
   - [tables/apparatus_criticus.yaml](tables/apparatus_criticus.yaml) — every witness disagreement, never blended
 
 ## Baseline Justification & Lineage Map
@@ -51,8 +52,8 @@ Locked in RUN-0001 (see `adr/`):
 
 | Gap cluster | Read |
 |---|---|
-| 局 table / kernel geometry (GAP-003, 004, 007, 010) | `tables/ju_lookup_jinjing.yaml`, `tables/sixteen_spirits.yaml`, `tables/palaces.yaml`, `sources/transcriptions/jinjing_wikisource_excerpts.md` §卷二–三 |
-| 積年 / epoch / boundary (GAP-002, 005, 013) | `tables/apparatus_criticus.yaml` APP-002/005, transcriptions §卷一/卷五/卷七, 統宗 §卷一 |
+| 局 table / kernel geometry (GAP-003, 004, 007, 010) | `specs/core_kernel.md`, `tables/kernel_cycles.yaml`, `tables/ju_lookup_jinjing.yaml`, `tables/sixteen_spirits.yaml`, `tables/palaces.yaml`, `sources/transcriptions/jinjing_wikisource_excerpts.md` §卷二–三 |
+| 積年 / epoch / boundary (GAP-005, 013; GAP-002 closed) | `specs/adapters/nian_jia.md`, `tables/apparatus_criticus.yaml` APP-002/005, transcriptions §卷一/卷五/卷七, 統宗 §卷一 |
 | 時計 adapter (GAP-001, 006) | transcriptions §卷一 時計, 統宗 §卷一 求時計…, `RUN_STATE.yaml` active_blocker |
 | Flags (GAP-009) | transcriptions §卷三 flag definitions |
 | Scope (GAP-011, 012) | ADR-0001 consequences, 統宗 §卷六 |

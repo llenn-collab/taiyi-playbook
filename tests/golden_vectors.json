@@ -1,4 +1,1697 @@
 {
-  "description": "Historical worked examples + 1900-2100 edge cases",
-  "vectors": []
+  "description": "Conformance vectors and invariants for the Tai-Yi Tier-1 playbook. Expected values are tagged expected_origin in {primary_text, hand_derivation, oracle}; none comes from agent code. chart_id is a content address (sha256 of RFC 8785 JCS of {boundary_params, inputs, lineage_profile}), not a tradition-expected value.",
+  "spec_draft": "RUN-0003",
+  "expected_path_syntax": "JSON Pointer (RFC 6901) into ChartState",
+  "vectors": [
+    {
+      "vector_id": "V-NJ-0001",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 724,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "開元十二年 = 724 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:7ac8011125cda850999e3070308222e3ff632f3ebe75bfc52be6ecc27e764200",
+      "expected": {
+        "/ji_nian_native": {
+          "value": 1937281,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推上元積年: 至今大唐開元十二年甲子嵗積得一百九十三萬七千二百八十一筭"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推上元積年: 開元十二年甲子嵗"
+        },
+        "/ji_sixty": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 大唐開元十二年甲子入第三紀"
+        },
+        "/ba_men_year": {
+          "value": "kai_men",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推八門占嵗計法: 假令今開元十二年甲子即開門為直使"
+        },
+        "/ju": {
+          "value": 49,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N1.1: E = 724 + 1936556 = 1937280; N3.3: 1937280 = 360 x 5381 + 120; 120 = 72 x 1 + 48; ju = 48 + 1 = 49"
+        },
+        "/board/taiyi_palace": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 49 (row selected by the hand-derived ju)"
+        },
+        "/board/tianmu": {
+          "value": "da_jiong",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 49 (row selected by the hand-derived ju)"
+        },
+        "/board/jishen": {
+          "value": "yin_branch",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 49 (row selected by the hand-derived ju)"
+        },
+        "/board/shiji": {
+          "value": "tai_yang",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 49 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_suan": {
+          "value": 24,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 49 (row selected by the hand-derived ju)"
+        },
+        "/board/ke_suan": {
+          "value": 25,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 49 (row selected by the hand-derived ju)"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0002",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 754,
+          "sui_sexagenary_index": 30
+        }
+      },
+      "inputs_note": "\"(開元十二年起) 三十一年甲午\": the 31st year counting 開元十二年 as year 1 = 754 CE (天寶十三載), a 甲午 year.",
+      "chart_id": "sha256:bdaf88b1979c4bae99ef2a76fdc6599c00bea2b2631062f423390c2f94698c50",
+      "expected": {
+        "/ba_men_year": {
+          "value": "xiu_men",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推八門占嵗計法: 至三十一年甲午嵗即休門為直使"
+        },
+        "/taisui": {
+          "value": 30,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推八門占嵗計法: 三十一年甲午嵗"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1003",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": -836,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 1 of 卷二 推帝王年紀法 (周厲王三十七年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 1 = 724 - 60 x 26 = astronomical year -836.",
+      "chart_id": "sha256:83683805f588e8c0f35be8152a62b971e9c75e2e06467036e0d9869eceb4c0f3",
+      "expected": {
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周厲王三十七年甲子入第一紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周厲王三十七年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1004",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": -776,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 2 of 卷二 推帝王年紀法 (周幽王五年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 2 = 724 - 60 x 25 = astronomical year -776.",
+      "chart_id": "sha256:0d2cd2f07212ee9ecddf812928bb014f6da9a6e1d7eb7f57bca861d650ed685d",
+      "expected": {
+        "/ji_sixty": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周幽王五年甲子入第二紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周幽王五年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1007",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": -596,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 5 of 卷二 推帝王年紀法 (周定王十年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 5 = 724 - 60 x 22 = astronomical year -596.",
+      "chart_id": "sha256:1c41823b04ffcb2b91e1084b184ec6f0e365148739eadb85018a74b539babbf0",
+      "expected": {
+        "/ji_sixty": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周定王十年甲子入第五紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周定王十年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1008",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": -536,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 6 of 卷二 推帝王年紀法 (周景王八年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 6 = 724 - 60 x 21 = astronomical year -536.",
+      "chart_id": "sha256:8674d170a357e550a1a07fc802d7ae6a6f4208fe515d52a89df491b5a3b6889b",
+      "expected": {
+        "/ji_sixty": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周景王八年甲子入第六紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周景王八年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1009",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": -476,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 7 of 卷二 推帝王年紀法 (周敬王四十三年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 7 = 724 - 60 x 20 = astronomical year -476.",
+      "chart_id": "sha256:2242b83e6aee0177fcc003abfa8d52ad5fdd4e55c44e773fb05e999ca810f2ce",
+      "expected": {
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周敬王四十三年甲子入第一紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周敬王四十三年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1010",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": -416,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 8 of 卷二 推帝王年紀法 (周威烈王九年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 8 = 724 - 60 x 19 = astronomical year -416.",
+      "chart_id": "sha256:e288bd844558125e67d26d8cb2f8e4a02b8326894fb2173b1f570ef9b3b3808b",
+      "expected": {
+        "/ji_sixty": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周威烈王九年甲子入第二紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周威烈王九年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1011",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": -356,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 9 of 卷二 推帝王年紀法 (周顯王十二年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 9 = 724 - 60 x 18 = astronomical year -356.",
+      "chart_id": "sha256:6ce4a4ad08aec5318dd52f0ab411dab4e83e9770ea754f636d010edd7a619d57",
+      "expected": {
+        "/ji_sixty": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周顯王十二年甲子入第三紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周顯王十二年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1012",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": -296,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 10 of 卷二 推帝王年紀法 (周赧王十八年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 10 = 724 - 60 x 17 = astronomical year -296.",
+      "chart_id": "sha256:e9228841807a2a795f416ece14f78270cbc61dc9095d5ec4e52873d7cea9e64b",
+      "expected": {
+        "/ji_sixty": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周赧王十八年甲子入第四紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 周赧王十八年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1013",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": -236,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 11 of 卷二 推帝王年紀法 (秦始皇十年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 11 = 724 - 60 x 16 = astronomical year -236.",
+      "chart_id": "sha256:daa7943b02a5975a223f10dbb8ba46c5184de1910f5b03310452f9bfac296cb9",
+      "expected": {
+        "/ji_sixty": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 秦始皇十年甲子入第五紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 秦始皇十年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1014",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": -176,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 12 of 卷二 推帝王年紀法 (漢文帝三年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 12 = 724 - 60 x 15 = astronomical year -176.",
+      "chart_id": "sha256:92a0b20723dd42e9ebcc6795daf6807119040365fcc77dd8c141a2e43753d66f",
+      "expected": {
+        "/ji_sixty": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢文帝三年甲子入第六紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢文帝三年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1015",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": -116,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 13 of 卷二 推帝王年紀法 (漢武帝元狩六年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 13 = 724 - 60 x 14 = astronomical year -116.",
+      "chart_id": "sha256:54c8d5ad9233ab6fc21ca3af92f24e70e835fd874e76a99411e2a09aafe19b72",
+      "expected": {
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢武帝元狩六年甲子入第一紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢武帝元狩六年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1016",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": -56,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 14 of 卷二 推帝王年紀法 (漢宣帝五鳯元年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 14 = 724 - 60 x 13 = astronomical year -56.",
+      "chart_id": "sha256:d0d05aff97fc06352a5cc9a2019a64361e352fe62b678a31e4ca57c3052e0214",
+      "expected": {
+        "/ji_sixty": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢宣帝五鳯元年甲子入第二紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢宣帝五鳯元年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1017",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 4,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 15 of 卷二 推帝王年紀法 (漢平帝元始四年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 15 = 724 - 60 x 12 = astronomical year 4.",
+      "chart_id": "sha256:9ff2e8c36470bc30aee633896b32842373f3660706d434d66dbda764c058a345",
+      "expected": {
+        "/ji_sixty": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢平帝元始四年甲子入第三紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢平帝元始四年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1018",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 64,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 16 of 卷二 推帝王年紀法 (漢明帝永平七年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 16 = 724 - 60 x 11 = astronomical year 64.",
+      "chart_id": "sha256:776bf6590a936118782c12d5853d9a399dce783846430346b1be8fa4773963e4",
+      "expected": {
+        "/ji_sixty": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢明帝永平七年甲子入第四紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢明帝永平七年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1019",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 124,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 17 of 卷二 推帝王年紀法 (漢安帝延光三年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 17 = 724 - 60 x 10 = astronomical year 124.",
+      "chart_id": "sha256:b58b3a09feb547c3e2007a4aa313e6a61269bd1e0df7e23979c756cefd97ed97",
+      "expected": {
+        "/ji_sixty": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢安帝延光三年甲子入第五紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢安帝延光三年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1020",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 184,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 18 of 卷二 推帝王年紀法 (漢靈帝中平元年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 18 = 724 - 60 x 9 = astronomical year 184.",
+      "chart_id": "sha256:221fed8d7106495b4e0c673622486b8131e81ffa9a165efd91ecc7eac7f96fb9",
+      "expected": {
+        "/ji_sixty": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢靈帝中平元年甲子入第六紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 漢靈帝中平元年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1021",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 244,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 19 of 卷二 推帝王年紀法 (魏齊王正始五年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 19 = 724 - 60 x 8 = astronomical year 244.",
+      "chart_id": "sha256:1c68e127000bda8dba9fd279f9813abaa0a6d446a329bc0f99d00103431cd839",
+      "expected": {
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 魏齊王正始五年甲子入第一紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 魏齊王正始五年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1022",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 304,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 20 of 卷二 推帝王年紀法 (晉恵帝永興元年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 20 = 724 - 60 x 7 = astronomical year 304.",
+      "chart_id": "sha256:980cd9c02a5dcd7fb8ed8ae0446726a6d6fdc90fcda1d9700228196f125429b0",
+      "expected": {
+        "/ji_sixty": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 晉恵帝永興元年甲子入第二紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 晉恵帝永興元年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1023",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 364,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 21 of 卷二 推帝王年紀法 (晉哀帝興寧二年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 21 = 724 - 60 x 6 = astronomical year 364.",
+      "chart_id": "sha256:ad6ac379feffc2b3f983ad9da6dc6d7c0cb8712b457b36756117bc95e437a120",
+      "expected": {
+        "/ji_sixty": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 晉哀帝興寧二年甲子入第三紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 晉哀帝興寧二年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1024",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 424,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 22 of 卷二 推帝王年紀法 (後魏太武元年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 22 = 724 - 60 x 5 = astronomical year 424.",
+      "chart_id": "sha256:e4850740fc0352504951cbb3463328c8f4baac05bc0802a92a6858400d1605cb",
+      "expected": {
+        "/ji_sixty": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 後魏太武元年甲子入第四紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 後魏太武元年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1025",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 484,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 23 of 卷二 推帝王年紀法 (後魏太和八年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 23 = 724 - 60 x 4 = astronomical year 484.",
+      "chart_id": "sha256:35c2ded53f009e76c12c38a20ef501ea9cb0573bbb778e4f3f50ff2c400c5d79",
+      "expected": {
+        "/ji_sixty": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 後魏太和八年甲子入第五紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 後魏太和八年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1026",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 544,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 24 of 卷二 推帝王年紀法 (西魏太武文統十年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 24 = 724 - 60 x 3 = astronomical year 544.",
+      "chart_id": "sha256:28cff570e97093f3f116212e6f13e85d93151eaaea5d7ab1438e3b51fd935c38",
+      "expected": {
+        "/ji_sixty": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 西魏太武文統十年甲子入第六紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 西魏太武文統十年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1027",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 604,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 25 of 卷二 推帝王年紀法 (隋文帝仁夀四年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 25 = 724 - 60 x 2 = astronomical year 604.",
+      "chart_id": "sha256:2528942639c180764f19936adcbbe56e2bb3f26ff5a13de21f4db1776f96e33a",
+      "expected": {
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 隋文帝仁夀四年甲子入第一紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 隋文帝仁夀四年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-1028",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 664,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "Line 26 of 卷二 推帝王年紀法 (大唐髙祖龍𦍤四年甲子). The witness lists successive 甲子 years 60 apart from 周厲王三十七年 to 開元十二年 and totals 1,561 years inclusive, so line 26 = 724 - 60 x 1 = astronomical year 664.",
+      "chart_id": "sha256:c9cacf0f14fd26d2c16c875a71b3842a7ece58e5db088df0b8e981fa8e7668a6",
+      "expected": {
+        "/ji_sixty": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 大唐髙祖龍𦍤四年甲子入第二紀"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷二 推帝王年紀法: 大唐髙祖龍𦍤四年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0101",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1034,
+          "sui_sexagenary_index": 10
+        }
+      },
+      "inputs_note": "景祐元年 = 1034 CE, 甲戌.",
+      "chart_id": "sha256:e76f12a871e66ac749ac49412d7a91c20fcb14ffaae4e61296080d8ff8eb53e4",
+      "expected": {
+        "/ji_nian_native": {
+          "value": 10154950,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷七 推太乙積年法: 至今大宋景祐元年甲戌嵗得一千一十五萬四十九百五十 (OCR 四十 read as 四千; glyph risk 十/千, GAP-014)"
+        },
+        "/taisui": {
+          "value": 10,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷七 推太乙積年法: 景祐元年甲戌嵗"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0102",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1303,
+          "sui_sexagenary_index": 39
+        }
+      },
+      "inputs_note": "大德七年 = 1303 CE, 癸卯.",
+      "chart_id": "sha256:3963333fe3c6179ca6078f70f018d431a76c8039c599379fd32d95c8ec95f52c",
+      "expected": {
+        "/ji_nian_native": {
+          "value": 10155219,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求太乙積年術: 距大元大德七年癸卯歲積一千零一十五萬五千二百一十九年"
+        },
+        "/taisui": {
+          "value": 39,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求太乙積年術: 大德七年癸卯"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0103",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 964,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "宋乾德二年甲子 = 964 CE.",
+      "chart_id": "sha256:b8796815664cd269c4aa56249346e2b0edebec0419e9c3b2f4a87b1635a8c34a",
+      "expected": {
+        "/ba_men_year": {
+          "value": "kai_men",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 宋乾德二年甲子，開門直事"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 宋乾德二年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0104",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 994,
+          "sui_sexagenary_index": 30
+        }
+      },
+      "inputs_note": "淳化五年甲午 = 994 CE.",
+      "chart_id": "sha256:52a750028c90fe5c4411660d2f7f3eb454edf4eb9a65cbdac385028425b7bd1f",
+      "expected": {
+        "/ba_men_year": {
+          "value": "xiu_men",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 淳化五年甲午，休門爲直事"
+        },
+        "/taisui": {
+          "value": 30,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 淳化五年甲午"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0105",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1024,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "天聖二年甲子 = 1024 CE.",
+      "chart_id": "sha256:efa67ec97308e7fa0f1609dadfb60370ebd4a5ce845857641256d0829f61644a",
+      "expected": {
+        "/ba_men_year": {
+          "value": "sheng_men",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 天聖二年甲子，生門爲直事"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 天聖二年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0106",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1054,
+          "sui_sexagenary_index": 30
+        }
+      },
+      "inputs_note": "至元和年甲午 = 1054 CE (read as 至和元年 (1054), APP-005).",
+      "chart_id": "sha256:8333c40f85d690c37744cac3219140e2d0265e28204a3b08818a7846fcd77da7",
+      "expected": {
+        "/ba_men_year": {
+          "value": "shang_men",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 至元和年甲午，傷門爲直事"
+        },
+        "/taisui": {
+          "value": 30,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 至元和年甲午"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0107",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1084,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "元豊七年甲子 = 1084 CE.",
+      "chart_id": "sha256:f3236f4e92b3fc06ba6c2e7164758a2898133ca6b075883682b74b8ac406d66c",
+      "expected": {
+        "/ba_men_year": {
+          "value": "du_men",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 元豊七年甲子，杜門爲直事"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 元豊七年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0108",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1114,
+          "sui_sexagenary_index": 30
+        }
+      },
+      "inputs_note": "豎正和四年，甲午 = 1114 CE (read as 政和四年 (1114), APP-005).",
+      "chart_id": "sha256:fe2c517d464e09d465bc97c093c3de3888cbe17cdea4941e98ca8b17ddfb599b",
+      "expected": {
+        "/ba_men_year": {
+          "value": "jing3_men",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 豎正和四年，甲午，景門爲直事"
+        },
+        "/taisui": {
+          "value": 30,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 豎正和四年，甲午"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0109",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1144,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "紹興十四年甲子 = 1144 CE.",
+      "chart_id": "sha256:c276f622ff4ff1ab3f9a6981abfa724aea7c61ac48bc9dbe080d1c5252255a25",
+      "expected": {
+        "/ba_men_year": {
+          "value": "si_men",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 紹興十四年甲子，死門爲直事"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 紹興十四年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0110",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1174,
+          "sui_sexagenary_index": 30
+        }
+      },
+      "inputs_note": "淳熙元年甲午 = 1174 CE.",
+      "chart_id": "sha256:5e39fe2000752b32a8ebbacfa4ba34d543909a26f58dc23a71e11deb3cfa1de1",
+      "expected": {
+        "/ba_men_year": {
+          "value": "jing1_men",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 淳熙元年甲午，驚門爲直事"
+        },
+        "/taisui": {
+          "value": 30,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 淳熙元年甲午"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0111",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1204,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "嘉泰四年甲子 = 1204 CE.",
+      "chart_id": "sha256:2b03d38531d00fea0fa88c23e6df2546a07dec78ecbcc15618b43ee05ccfae52",
+      "expected": {
+        "/ba_men_year": {
+          "value": "kai_men",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 嘉泰四年甲子，開門爲直事"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 嘉泰四年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0112",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1234,
+          "sui_sexagenary_index": 30
+        }
+      },
+      "inputs_note": "端平元年甲午 = 1234 CE.",
+      "chart_id": "sha256:7fd1434d2b3f253b69dc57e1bd1c3b2485d87a42a403034648059d3eded85983",
+      "expected": {
+        "/ba_men_year": {
+          "value": "xiu_men",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 端平元年甲午，休門爲直事"
+        },
+        "/taisui": {
+          "value": 30,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 端平元年甲午"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0113",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1264,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "中統元年甲子 = 1264 CE (中統元年 is 1260 庚申; the 甲子 year in the 30-year sequence is 1264 (中統五年/至元元年), APP-005).",
+      "chart_id": "sha256:b73f96e8db6b0506d8f7047f1faf546bcec9717c03fe71b5b0f55f8bb366da65",
+      "expected": {
+        "/ba_men_year": {
+          "value": "sheng_men",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 中統元年甲子，生門爲直事"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 中統元年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0114",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1294,
+          "sui_sexagenary_index": 30
+        }
+      },
+      "inputs_note": "至元三十一年甲午 = 1294 CE.",
+      "chart_id": "sha256:0d745d297f59c048d8f07d00c6014f8a2b41395bd30275d39a75bc1b031ddd05",
+      "expected": {
+        "/ba_men_year": {
+          "value": "shang_men",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 至元三十一年甲午，傷門爲直事"
+        },
+        "/taisui": {
+          "value": 30,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 至元三十一年甲午"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0115",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1324,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "泰定元年甲子 = 1324 CE.",
+      "chart_id": "sha256:e3fdb10ad48386c979b282762d062e4061700dce6f93a1acfa37ed5b8c2fc0e2",
+      "expected": {
+        "/ba_men_year": {
+          "value": "du_men",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 泰定元年甲子，杜門爲直事"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 泰定元年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0116",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1354,
+          "sui_sexagenary_index": 30
+        }
+      },
+      "inputs_note": "至正十四年甲午 = 1354 CE.",
+      "chart_id": "sha256:3ee28d73fb38d81e4f0da76aa73c6642c8c49f1464104614175f45923c5abab3",
+      "expected": {
+        "/ba_men_year": {
+          "value": "jing3_men",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 至正十四年甲午，景門爲直事"
+        },
+        "/taisui": {
+          "value": 30,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 至正十四年甲午"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0117",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1384,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "洪武十七年甲子 = 1384 CE.",
+      "chart_id": "sha256:d56c37d0fdf3e4ed6126ece075d86be0bda888372c284971458785ee5b4ba177",
+      "expected": {
+        "/ba_men_year": {
+          "value": "si_men",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 洪武十七年甲子，死門爲直事"
+        },
+        "/taisui": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 洪武十七年甲子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0201",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1900,
+          "sui_sexagenary_index": 36
+        }
+      },
+      "inputs_note": "1900 CE, 庚子 (calendar fact).",
+      "chart_id": "sha256:034930cb02a8438f85b1b325b9b80d242fc8ea5489703a6d6c3be80ce7639742",
+      "expected": {
+        "/ji_nian_native": {
+          "value": 10155816,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N1.1: E = 1900 + 10153916 = 10155816"
+        },
+        "/taisui": {
+          "value": 36,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N2.1: 10155816 mod 60 = 36"
+        },
+        "/ju": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N3.3: 10155816 mod 360 = 216; 216 mod 72 = 0; ju = 1"
+        },
+        "/ji_sixty": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N3.1: floor(216 / 60) + 1 = 4"
+        },
+        "/wu_zi_yuan": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N3.2: floor(216 / 72) = 3"
+        },
+        "/ba_men_year": {
+          "value": "jing1_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N4.1: 10155816 mod 240 = 216; floor(216 / 30) = 7 -> jing1_men"
+        },
+        "/heshen": {
+          "value": "chou",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N2.2: taisui 36 mod 12 = 0; (1 - 0) mod 12 = 1 -> chou"
+        },
+        "/board/taiyi_palace": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 1 (row selected by the hand-derived ju)"
+        },
+        "/board/tianmu": {
+          "value": "wu_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 1 (row selected by the hand-derived ju)"
+        },
+        "/board/jishen": {
+          "value": "yin_branch",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 1 (row selected by the hand-derived ju)"
+        },
+        "/board/shiji": {
+          "value": "da_wu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 1 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_suan": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 1 (row selected by the hand-derived ju)"
+        },
+        "/board/ke_suan": {
+          "value": 13,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 1 (row selected by the hand-derived ju)"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0202",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 2000,
+          "sui_sexagenary_index": 16
+        }
+      },
+      "inputs_note": "2000 CE, 庚辰 (calendar fact).",
+      "chart_id": "sha256:220bd9302003fce81fe2f9748ec275f126568bea537a188a43ac8dbf6be259b8",
+      "expected": {
+        "/ji_nian_native": {
+          "value": 10155916,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N1.1: E = 2000 + 10153916 = 10155916"
+        },
+        "/taisui": {
+          "value": 16,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N2.1: 10155916 mod 60 = 16"
+        },
+        "/ju": {
+          "value": 29,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N3.3: 10155916 mod 360 = 316; 316 mod 72 = 28; ju = 29"
+        },
+        "/ji_sixty": {
+          "value": 6,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N3.1: floor(316 / 60) + 1 = 6"
+        },
+        "/wu_zi_yuan": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N3.2: floor(316 / 72) = 4"
+        },
+        "/ba_men_year": {
+          "value": "sheng_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N4.1: 10155916 mod 240 = 76; floor(76 / 30) = 2 -> sheng_men"
+        },
+        "/heshen": {
+          "value": "you",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N2.2: taisui 16 mod 12 = 4; (1 - 4) mod 12 = 9 -> you"
+        },
+        "/board/taiyi_palace": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 29 (row selected by the hand-derived ju)"
+        },
+        "/board/tianmu": {
+          "value": "gao_cong",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 29 (row selected by the hand-derived ju)"
+        },
+        "/board/jishen": {
+          "value": "xu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 29 (row selected by the hand-derived ju)"
+        },
+        "/board/shiji": {
+          "value": "tian_dao",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 29 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_suan": {
+          "value": 13,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 29 (row selected by the hand-derived ju)"
+        },
+        "/board/ke_suan": {
+          "value": 39,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 29 (row selected by the hand-derived ju)"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0203",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 2100,
+          "sui_sexagenary_index": 56
+        }
+      },
+      "inputs_note": "2100 CE, 庚申 (calendar fact).",
+      "chart_id": "sha256:7721c09ad61ccfe6adf19061928581ec0f30d520c1a36922e4acb4e5db849323",
+      "expected": {
+        "/ji_nian_native": {
+          "value": 10156016,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N1.1: E = 2100 + 10153916 = 10156016"
+        },
+        "/taisui": {
+          "value": 56,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N2.1: 10156016 mod 60 = 56"
+        },
+        "/ju": {
+          "value": 57,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N3.3: 10156016 mod 360 = 56; 56 mod 72 = 56; ju = 57"
+        },
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N3.1: floor(56 / 60) + 1 = 1"
+        },
+        "/wu_zi_yuan": {
+          "value": 0,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N3.2: floor(56 / 72) = 0"
+        },
+        "/ba_men_year": {
+          "value": "jing3_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N4.1: 10156016 mod 240 = 176; floor(176 / 30) = 5 -> jing3_men"
+        },
+        "/heshen": {
+          "value": "si",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N2.2: taisui 56 mod 12 = 8; (1 - 8) mod 12 = 5 -> si"
+        },
+        "/board/taiyi_palace": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 57 (row selected by the hand-derived ju)"
+        },
+        "/board/tianmu": {
+          "value": "yin_zhu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 57 (row selected by the hand-derived ju)"
+        },
+        "/board/jishen": {
+          "value": "wu_branch",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 57 (row selected by the hand-derived ju)"
+        },
+        "/board/shiji": {
+          "value": "da_shen",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 57 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_suan": {
+          "value": 10,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 57 (row selected by the hand-derived ju)"
+        },
+        "/board/ke_suan": {
+          "value": 25,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 57 (row selected by the hand-derived ju)"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0204",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1904,
+          "sui_sexagenary_index": 40
+        }
+      },
+      "inputs_note": "1904 CE, 甲辰 (calendar fact). Chosen to exercise the doubled 天目 step (ju 5 = second 陰德 step).",
+      "chart_id": "sha256:f987537b4b2a37bbab50966cd2ba9f2a9dd34c8de63f7a214a63042351944881",
+      "expected": {
+        "/ji_nian_native": {
+          "value": 10155820,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N1.1: E = 1904 + 10153916 = 10155820"
+        },
+        "/taisui": {
+          "value": 40,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N2.1: 10155820 mod 60 = 40"
+        },
+        "/ju": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N3.3: 10155820 mod 360 = 220; 220 mod 72 = 4; ju = 5"
+        },
+        "/ji_sixty": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N3.1: floor(220 / 60) + 1 = 4"
+        },
+        "/wu_zi_yuan": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N3.2: floor(220 / 72) = 3"
+        },
+        "/ba_men_year": {
+          "value": "jing1_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N4.1: 10155820 mod 240 = 220; floor(220 / 30) = 7 -> jing1_men"
+        },
+        "/heshen": {
+          "value": "you",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "N2.2: taisui 40 mod 12 = 4; (1 - 4) mod 12 = 9 -> you"
+        },
+        "/board/taiyi_palace": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 5 (row selected by the hand-derived ju)"
+        },
+        "/board/tianmu": {
+          "value": "yin_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 5 (row selected by the hand-derived ju)"
+        },
+        "/board/jishen": {
+          "value": "xu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 5 (row selected by the hand-derived ju)"
+        },
+        "/board/shiji": {
+          "value": "lu_shen",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 5 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_suan": {
+          "value": 25,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 5 (row selected by the hand-derived ju)"
+        },
+        "/board/ke_suan": {
+          "value": 14,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷三 陽局立成 row 5 (row selected by the hand-derived ju)"
+        }
+      }
+    }
+  ],
+  "invariants": [
+    {
+      "id": "INV-01",
+      "scope": "core_kernel",
+      "statement": "For every dun and ju in 1..72: board(ju) depends on ju only through (ju-1) mod 24 for taiyi_palace, (ju-1) mod 18 for tianmu and (ju-1) mod 12 for jishen.",
+      "rule_refs": [
+        "K2.1",
+        "K3.1",
+        "K4.1"
+      ]
+    },
+    {
+      "id": "INV-02",
+      "scope": "core_kernel",
+      "statement": "For every dun and ju: 1 <= zhu_suan <= 40 and 1 <= ke_suan <= 40.",
+      "rule_refs": [
+        "K6.1",
+        "K6.2"
+      ]
+    },
+    {
+      "id": "INV-03",
+      "scope": "core_kernel",
+      "statement": "For every dun and ju: shiji is the ring position of tianmu shifted by ring_index(he_de) - branch_ring_index[jishen], modulo 16.",
+      "rule_refs": [
+        "K5.1"
+      ]
+    },
+    {
+      "id": "INV-04",
+      "scope": "nian_jia",
+      "statement": "For every astronomical year Y: ju(Y+1) = ju(Y) mod 72 + 1, and ju(Y+360) = ju(Y).",
+      "rule_refs": [
+        "N3.3"
+      ]
+    },
+    {
+      "id": "INV-05",
+      "scope": "nian_jia",
+      "statement": "For every astronomical year Y: taisui(Y) = (Y - 4) mod 60 (proleptic sexagenary year count).",
+      "rule_refs": [
+        "N2.1"
+      ]
+    },
+    {
+      "id": "INV-06",
+      "scope": "nian_jia",
+      "statement": "For every astronomical year Y in 1900..2100: all ChartState fields under jinjing_kaiyuan equal those under tongzong_dade except ji_nian_native and ji_nian_notation.",
+      "rule_refs": [
+        "N1.1",
+        "N1.3"
+      ]
+    },
+    {
+      "id": "INV-07",
+      "scope": "nian_jia",
+      "statement": "For every astronomical year Y: ba_men_year(Y+30) is the next gate in gate_order after ba_men_year(Y) when (E mod 30) is held fixed.",
+      "rule_refs": [
+        "N4.1"
+      ]
+    }
+  ]
 }

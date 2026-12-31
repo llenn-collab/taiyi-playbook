@@ -6,6 +6,7 @@ Append-only audit trail of every run and deviation memo.
 |-----|------|--------|---------|
 | RUN-0001 | 2026-12-31 | ACTIVE → PAUSED_NEEDS_SOURCE | Bootstrap. Surveyed 太乙金鏡式經 (卷1–5, 7) and 太乙統宗寶鑑 (卷1, 6); locked ADR-0001/0002/0003; transcribed 72+72 局 tables, 16-spirit ring, palace geometry; seeded glossary (138 terms), registry, apparatus (5 entries), gap register (15 gaps); proposed min_primary_vectors nian_jia 8 / shi_jia 3; paused on BLK-001 (shi_jia floor). |
 | RUN-0002 | 2026-12-31 | PAUSED_NEEDS_SOURCE → ACTIVE → PAUSED_NEEDS_SOURCE | Resume predicate passed for BLK-001 (25.9 MB PDF + CLEARED); ingested and surveyed the 136-page manuscript; it holds 十精 and 太乙命法 material, no dated 時計 example and no palace-number 陰局 table; shi_jia floor still 0/3; paused on BLK-002. |
+| RUN-0003 | 2026-12-31 | PAUSED_NEEDS_SOURCE → ACTIVE | BLK-002 cleared by user override `min_primary_vectors.shi_jia = 0`. Clusters: kernel 局→board (K0–K6) and annual epoch (N0–N5). 21 cited NORMATIVE clauses, 2 strict schemas, 47 nian_jia vectors (43 primary-text) and 7 invariants, all passing; 47/47 chart_ids verified; glossary lint clean. GAP-002 closed. Exit gate not met. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -60,3 +61,38 @@ Append-only audit trail of every run and deviation memo.
   5. Reply `CLEARED`.
 - **Alternative:** set `min_primary_vectors.shi_jia` to a lower integer, with clearance.
 - **Resume predicate:** file exists with > 0 non-whitespace bytes and clearance; `CLEARED` alone is never enough (except the integer override).
+
+## RUN-0003 (2026-12-31) — resume by override; kernel and annual epoch
+
+**Gate:** `status == PAUSED_NEEDS_SOURCE`, `active_blocker.kind == primary_vector_floor` (BLK-002). The drop-in file
+for BLK-002 does not exist, but the user committed an explicit integer override with clearance ("0, CLEARED",
+2026-12-31 08:32 UTC), which the Run 1 floor exception accepts. Recorded `min_primary_vectors.shi_jia = 0`; cleared
+BLK-002; status → ACTIVE. A plain-text OCR file the user sent in chat (from a 109-page scan) was unreadable noise and
+was not ingested.
+
+**Clusters selected (core_kernel CORE_STRUCTURAL first):**
+1. Kernel 局 → board: `specs/core_kernel.md` K0–K6 (ring, palaces, 太乙宮, 天目, 計神, 始擊, 主算/客算), with
+   `tables/kernel_cycles.yaml`. Generals, 定算 and flags stay pending (GAP-009, 010, 012).
+2. Annual epoch: `specs/adapters/nian_jia.md` N0–N5 (Port contract, 積年 per profile, 太歲, 合神, 紀, 五子元, 局,
+   八門, board). Closes GAP-002 as notation only.
+
+**Contracts:** `specs/schemas/chart_state.schema.json` and `derivation_trace.schema.json` written (strict,
+`additionalProperties: false`, no shared trace keys).
+
+**Vectors:** `tests/golden_vectors.json` holds 47 nian_jia vectors: 43 date-anchored with primary_text expectations
+(開元十二年, 天寶十三載, 24 帝王年紀 lines, 景祐元年, 大德七年, 15 八門略例 years) and 4 hand-derived boundary
+fixtures (1900, 1904, 2000, 2100) whose board fields come from the transcribed 陽局 rows. Every vector pins
+`inputs.calendrical_port` and carries an RFC 8785 `chart_id`. Lines 3–4 of 帝王年紀 excluded (APP-006).
+
+**Scratch verification (ephemeral):** independent implementation of K/N clauses — 47/47 vectors, 0 field failures;
+47/47 chart_ids; both schemas meta-valid, all 47 ChartStates and a sample trace validate, zero trace keys in ChartState;
+invariants INV-01…07 pass (kernel sweep both dun; −1000…2199 cycle sweep; 1900–2100 profile equivalence);
+rule-branch coverage 16/19 (yin_dun branches need shi_jia vectors); glossary lint 0 unresolved.
+
+**Retry counts:** none (no falsified hypotheses).
+
+**Exit gate:** not met — all clauses PROVISIONAL (GAP-014), 10 open CORE_STRUCTURAL gaps, coverage 84%,
+generals/flags/定算 and the whole shi_jia adapter unwritten.
+
+**Next target clusters:** (1) scan-check the 12 disputed 局 rows and 陰局 27 主算 (GAP-003/004/014) against the
+文淵閣 page images; (2) generals 大將/參將 placement (GAP-010).
