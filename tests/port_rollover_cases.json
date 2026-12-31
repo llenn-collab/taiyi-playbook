@@ -1,0 +1,57 @@
+{
+  "description": "Calendrical Port year-rollover cases (nian_jia.md N0.2, N0.4). Positions are given relative to the three boundaries of the civil year Y = 2027 (丁未), whose 天正冬至 falls on 2026-12-22, 立春 on 2027-02-04 and 正月朔 on 2027-02-06 per the Port; the cases test the rule, not the astronomy.",
+  "civil_year": 2027,
+  "cases": [
+    {
+      "id": "PR-01",
+      "position": "before_dong_zhi",
+      "example_instant": "2026-12-10",
+      "expected": {
+        "dong_zhi": 2026,
+        "li_chun": 2026,
+        "lunar_new_year": 2026
+      }
+    },
+    {
+      "id": "PR-02",
+      "position": "after_dong_zhi_before_li_chun",
+      "example_instant": "2027-01-15",
+      "expected": {
+        "dong_zhi": 2027,
+        "li_chun": 2026,
+        "lunar_new_year": 2026
+      }
+    },
+    {
+      "id": "PR-03",
+      "position": "after_li_chun_before_lunar_new_year",
+      "example_instant": "2027-02-05",
+      "expected": {
+        "dong_zhi": 2027,
+        "li_chun": 2027,
+        "lunar_new_year": 2026
+      }
+    },
+    {
+      "id": "PR-04",
+      "position": "after_lunar_new_year",
+      "example_instant": "2027-03-01",
+      "expected": {
+        "dong_zhi": 2027,
+        "li_chun": 2027,
+        "lunar_new_year": 2027
+      }
+    },
+    {
+      "id": "PR-05",
+      "position": "after_next_dong_zhi",
+      "example_instant": "2027-12-25",
+      "expected": {
+        "dong_zhi": 2028,
+        "li_chun": 2027,
+        "lunar_new_year": 2027
+      }
+    }
+  ],
+  "default": "dong_zhi"
+}

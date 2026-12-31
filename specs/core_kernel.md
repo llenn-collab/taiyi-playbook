@@ -17,8 +17,8 @@ The kernel output is the `board` object of `ChartState`: `taiyi_palace`, `tianmu
 `zhu_suan`, `ke_suan`, `zhu_da_jiang`, `zhu_can_jiang`, `ke_da_jiang`, `ke_can_jiang` (K7, RUN-0004)
 and `flags` (K8, RUN-0005), `zhu_suan_class`, `ke_suan_class`, `zhu_suan_he`, `ke_suan_he` (K9, RUN-0007), and under `tongzong_dade` only
 `ding_ji_mu`, `ding_suan`, `ding_da_jiang`, `ding_can_jiang` (K11, RUN-0009); under `jinjing_kaiyuan` only
-`zhu_men_ju_jiang_fa` (K12, RUN-0010).
-四郭 and 執提 are NOT yet specified (GAP-009) and MUST NOT be emitted by an implementation claiming conformance to this draft.
+`zhu_men_ju_jiang_fa` (K12, RUN-0010); `si_guo_gu` (K8.7, RUN-0011).
+四郭杜 is NOT yet specified (GAP-009) and MUST NOT be emitted by an implementation claiming conformance to this draft.
 - provenance: structural decision; see ADR-0001/0002.
 
 ## K1. Ring and palaces
@@ -186,6 +186,15 @@ and `step = 1` on a 間神 (`x` odd; only eyes can stand there). The flanked act
   printed example contradicts the clause. Readings not adopted (APP-011): 張良's 客目 as a flanker, 秘書's Tai-Yi as a
   flanked target, and a side flanking its own actors.
 
+**K8.7 NORMATIVE.** 四郭固 (`board.si_guo_gu`, boolean) is true when `tianmu` is 囚 (stands on the Tai-Yi palace)
+and at least one of the following holds: a host general shares a palace with a guest general (關); `shiji` also stands
+on the Tai-Yi palace (掩); or `ke_da_jiang` and `ke_can_jiang` share a palace. Generals on 中五 never count.
+- source_id: SRC-JJ-WS · juan_passage: 卷三 推四郭固法 (四郭固者，文昌將囚太乙宮，至大將參將又相關，或客目臨之，或客大小將相關，皆四郭固也) · evidence_tier: 1 · confidence: PROVISIONAL
+- corroboration: SRC-TZ-SDG-A 卷四 釋四郭固, 魏嘉平六年 (文昌囚於太乙宮 … 主大將與客大將俱在四宮) and 魏甘露五年 (文昌因(囚)乙宮 … 主大將七宮囚 … 客大將七宮囚), both reproduced (V-NJ-0320, V-NJ-0321).
+- NOTE (INFORMATIVE): the third example under 釋四郭固 (唐乾符四年) has 文昌 off the Tai-Yi palace and prints no 固, so
+  it neither supports nor contradicts the clause. 四郭杜 is not written: its three dated examples pair the eyes and
+  generals in three different ways, none matching the definition's own pairing (APP-013).
+
 **K8.5 INFORMATIVE.** Verification (scratch, ephemeral): these clauses reproduce every flag stated in 21 of the 22 dated
 歲計 examples of 統宗 卷四 that give one; the exception swaps 内/外 (APP-009). Labels the witnesses also use but this
 draft does not emit: 掩 of 天目 (秘書 陰局 67), 關 between an eye and a general (統宗 卷四 quoting 宋琨), 二目關
@@ -258,5 +267,5 @@ of the 125 printed cells.
 
 | Topic | Gap |
 |---|---|
-| 四郭固, 四郭杜, 執提; 門具/將發 under `tongzong_dade` | GAP-009 |
+| 四郭杜; 門具/將發 under `tongzong_dade` | GAP-009 |
 | 無地 / 無人 (三才) classes | GAP-017 |

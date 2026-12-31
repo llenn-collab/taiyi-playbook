@@ -14,6 +14,7 @@ Append-only audit trail of every run and deviation memo.
 | RUN-0008 | 2026-12-31 | ACTIVE → ACTIVE | K8.6 提挾/挾閉 from 金鏡 卷三 (李淳风); reproduces all 3 printed 挾 instances; INV-13. 金鏡 三門五將立成鈐 transcribed for 門具將發; OCR order unreliable, page images next. 定算 scope put to the user. 69/69 vectors, 13/13 invariants. |
 | RUN-0009 | 2026-12-31 | ACTIVE → ACTIVE | 定算 scoped to tongzong_dade by the user (ADR-0005); K11 from 統宗 卷之二 第九, N5.2, schema allOf, 172 hand-derived expectations on 43 vectors, INV-14. 門具將發: Page 884 image read; candidate rule fits 109/120 cells; 統宗 gate definition recorded (APP-012). GAP-012 closed. 69/69 vectors, 14/14 invariants. |
 | RUN-0010 | 2026-12-31 | ACTIVE → ACTIVE | 門具將發 table copied from Pages 884–886 (128 cells) and made normative for jinjing_kaiyuan (K12); 26 vectors assert it; INV-15. DELTA_FROM_TRADITION.md written at the user's request. 四郭固/四郭杜/執提 not reached. 69/69 vectors, 15/15 invariants. |
+| RUN-0011 | 2026-12-31 | ACTIVE → ACTIVE | Year boundary: N0.2 defines all three, N0.4 default dong_zhi (ADR-0006), port cases + INV-16; GAP-005 closed. 四郭固 K8.7 (2 examples); 執提 N4.2/N4.3 per profile (APP-014), INV-17. 四郭杜 not written (APP-013). 69/69 vectors, 17/17 invariants. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -272,3 +273,19 @@ INV-15 added.
 **Not reached:** 四郭固, 四郭杜, 執提 (next run).
 
 **Checks:** 69/69 vectors, 15/15 invariants, 0 unresolved glossary symbols, coverage 34 of 37 branches.
+
+## RUN-0011 (2026-12-31) — year boundary, 四郭固, 執提
+
+**Gate:** `status == ACTIVE`; Tanish said "Start Run 11" (2026-12-31 10:08 UTC).
+
+**Year boundary (GAP-005):** no witness states the 歲計 boundary and no example gives a month. 王希明 builds his 積年 on
+a 四分曆 from the 上元甲子冬至 and turns 積年 straight into the 天正冬至 that opens the 歲 (金鏡 卷一). N0.2 now defines
+`dong_zhi`, `li_chun` and `lunar_new_year` for the Port; N0.4 makes `dong_zhi` the default (ADR-0006). Port cases and
+INV-16 fix the rule. The oracle (kintaiyi) page says nothing on the boundary.
+
+**四郭固:** K8.7 from 金鏡 卷三; reproduces both dated 統宗 examples (V-NJ-0320, 0321). **執提:** 金鏡's wording places
+the gates in their own palaces; 統宗 places the year's gate on the Tai-Yi palace, and its one dated example (乾化二年)
+fits only that placement. Each profile follows its own witness (N4.2, N4.3; APP-014); INV-17. **四郭杜:** the three
+dated examples pair eyes and generals three different ways, none as defined (APP-013); not written.
+
+**Checks:** 69/69 vectors, 17/17 invariants, 0 unresolved glossary symbols, coverage 36 of 39 branches.

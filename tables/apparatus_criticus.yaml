@@ -137,3 +137,26 @@ entries:
     gap_id: GAP-009
     resolution: "RUN-0010: the printed table is normative for jinjing_kaiyuan (K12.1, tables/men_ju_jinjing.yaml). 125 cells copied as printed, including 13 that disagree with the K12.2 reading (太蔟 7, 地主 3, 4, 6, 7, 和德 7, 呂申 4, 6, 大神 7, 大威 4, 7, 大武 7, 8; 地主 and 大武 look shifted by one cell in the print). 3 cells print no status and are filled by K12.2 (呂申 9, 大威 3, 大武 9). Under tongzong_dade the field is absent pending the 統宗 gate rule."
     selected_profile: jinjing_kaiyuan
+  - id: APP-013
+    locus: "四郭杜 (GAP-009; not emitted)"
+    base_witness: "SRC-JJ-WS 卷三 郭杜法: 客參將與文昌將并，主大將與客大將并，兼之掩迫關格提挾"
+    variant_witness:
+      - "SRC-TZ-SDG-A 卷四 釋四郭杜, 晋太元九年 (局69): 客大將 with 文昌 (二宮), 主大將 with 客參將 (六宮) — both pairs differ from the definition"
+      - "SRC-TZ-SDG-A 卷四 釋四郭杜, 梁貞明四年 (局29): only 主參將 with 文昌 (三宮); no host–guest general pair"
+      - "SRC-TZ-SDG-A 卷四 釋四郭杜, 假令 庚子元 47局: 文昌 with 主大將 (四宮); no host–guest general pair"
+    rule_impact: "No single pairing rule fits the definition and the three examples, so 四郭杜 is not written. A wider reading (any eye sharing a palace with any general, plus any general pair) would fit two of three."
+    severity: LINEAGE_DISPUTED
+    gap_id: GAP-009
+    resolution: null
+    selected_profile: null
+  - id: APP-014
+    locus: "執提 (nian_jia.md N4.2, N4.3)"
+    base_witness: "SRC-JJ-WS 卷三 推執提法: 假令開門為直事，不可與開門合衝；生門為直事，不可與生門合衝 — read with the gates in their own palaces (開 乾一, 生 艮三)"
+    variant_witness:
+      - "SRC-TZ-SDG-B 卷之二 明太乙八門所主術: 置所求八門直事，視太乙在何宮分，即命直事加之 — the year's gate is placed on the Tai-Yi palace, so 開 or 生 opposes Tai-Yi when the year's gate is 杜 or 死"
+      - "SRC-JJ-WS 卷三 (伍子胥曰): 三門皆不可與太乙相衝 — a wider reading taking 休門 too (year gate 杜, 景 or 死 under the 統宗 placement); not adopted"
+    rule_impact: "The profiles disagree on which years are 執提. The one dated example (統宗 卷四 梁乾化二年, 死門 year, Tai-Yi 八宮) fits the 統宗 placement and not the 金鏡 home-palace reading."
+    severity: LINEAGE_DISPUTED
+    gap_id: GAP-009
+    resolution: "RUN-0011: each profile follows its own witness (N4.2 for jinjing_kaiyuan, N4.3 for tongzong_dade), both PROVISIONAL."
+    selected_profile: both
