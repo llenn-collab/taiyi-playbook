@@ -3,7 +3,7 @@ table_id: TBL-PALACES
 source_id: SRC-JJ-WS
 juan_passage: "卷二 推九宫所主法 (Page 877); 卷一 推太乙所在法 / 推冬夏二至以後太乙所在法 (Page 865, 869)"
 evidence_tier: 1
-confidence: PROVISIONAL
+confidence: VERIFIED_PRIMARY   # RUN-0017: Pages 865, 869 and 877 read on the page images in RUN-0016
 rows:
   - {palace: 1, trigram: 乾, direction: northwest, region: 冀州并州}
   - {palace: 2, trigram: 離, direction: south,     region: 荆州}

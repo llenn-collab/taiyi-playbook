@@ -21,6 +21,7 @@ Append-only audit trail of every run and deviation memo.
 | RUN-0014 | 2026-12-31 | ACTIVE → ACTIVE | 統宗 門具/將發 written (K13; all 4 printed 發 and 4 printed 杜 reproduced; APP-018). Hourly duty gate written (S5.1, 金鏡 推八門用法). 金鏡 直使法 紀 starts give 12 more hourly book charts (V-SJ-0006–0017), all reproduced; GAP-007 and GAP-009 closed. 86/86 vectors, 22/22 invariants. Remaining work estimated at 3 runs (RUN_STATE remaining_to_exit). |
 | RUN-0015 | 2026-12-31 | ACTIVE → ACTIVE | All 144 局-table rows read on the 文淵閣 page images (Pages 886–890): 144/144 match the transcription. Same-eye, same-palace cross-check: each of the 12 disputed cells contradicts another printed cell that gives the rule value; 陰70 settled at 32 by 陽26 (GAP-003 closed). V-SJ-0018, INV-23. 87/87 vectors, 23/23 invariants. |
 | RUN-0016 | 2026-12-31 | ACTIVE → ACTIVE | Every 金鏡 passage behind a clause read on the page images (18 pages) and matched; 27 clauses VERIFIED_PRIMARY (was 2), 9 rest on 統宗 OCR alone. V-SJ-0019–0151 assert all 144 局 rows; GAP-016 closed; INV-24. 220/220 vectors, 24/24 invariants. |
+| RUN-0017 | 2026-12-31 | ACTIVE → PAUSED_NEEDS_SOURCE | Your three scope decisions recorded (ADR-0008); GAP-001, 006, 011 closed. 6 more clauses and 3 tables verified on the 金鏡 page images (Page 908 added): 33 of 49 clauses and all 5 tables VERIFIED_PRIMARY. Exit gate fails only on the 8 統宗-only clauses kept at transcription grade (items 2, 3), so BLK-003. 220/220 vectors, 24/24 invariants. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -399,3 +400,24 @@ are primary_text from the printed row (selected readings where the apparatus sel
 
 **Gaps:** GAP-016 closed; GAP-014 narrowed to the 統宗 text; GAP-006 note. 220/220 vectors, 24/24 invariants. Next: RUN-0017,
 the closing run, which needs the user's three decisions (RUN_STATE `user_decisions_needed`).
+
+## RUN-0017 (2026-12-31) — closing run; gate blocked only by the 統宗-only clauses
+
+**Trigger:** Tanish, 2026-12-31 13:12 UTC, "Yes to all" (to keep the 統宗-only clauses at transcription grade, accept the
+day-anchored hourly charts, and leave the mean 冬至, hourly 合神/門具 and variant 太乙 out). Recorded as ADR-0008.
+
+**Gaps closed by ADR-0008:** GAP-001 (D2), GAP-006 and GAP-011 (D3).
+
+**More clauses verified on the page images:** 金鏡 卷七 推太乙積年法 (Page 908) prints 一千一十五萬四十九百五十 for 景祐元年
+1034, which is the 統宗 offset (10153916 + 1034), and 若月日時並置其積同法求之: the hourly count is reduced as the annual one.
+With the passages read in RUN-0016 this makes K3.1 (陰遁 天目 from the 陰局 table's 天目 column, all 72 rows), N1.1 (統宗
+offset), N2.1, N3.2, N3.3 (annual `dun` from 積太乙所在法) and S1.1 VERIFIED_PRIMARY; 統宗 is kept as corroboration.
+kernel_cycles, palaces and sixteen_spirits tables are VERIFIED_PRIMARY (yin 天目 sequence now cited to the 陰局 table).
+
+**Exit gate (Section 7):** 1 pass (49/49 cited); 2 FAIL (8 PROVISIONAL output-affecting clauses: K9.1, K9.2, K11.1, K11.2,
+K13.1, K13.2, N4.3, N5.2); 3 FAIL (GAP-014 open for those clauses); 4 pass (schemas strict, 220/220 chart_ids); 5 pass
+(51/51 branches, 144/144 局 rows, all tables); 6 pass (nian_jia 65 ≥ 8, shi_jia 147 ≥ 0); 7 pass (1313 primary_text + 1183
+hand_derivation, 0 from code); 8 pass (220/220 vectors, 24/24 invariants); 9 pass (lint 0).
+
+**State:** Section 4 puts an output-affecting rule left unverified after the sourcing ladder into PAUSED_NEEDS_SOURCE, so
+BLK-003 asks for a 統宗 scan. The other way out is a decision to move the 8 clauses to an informative annex.

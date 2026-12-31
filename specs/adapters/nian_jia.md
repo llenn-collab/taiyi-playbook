@@ -46,8 +46,8 @@ offset[tongzong_dade]   = 10153916
 ```
 - jinjing_kaiyuan: source_id SRC-JJ-WS · juan_passage 卷一 推上元積年 (至今大唐開元十二年甲子嵗積得一百九十三萬七千二百八十一筭) · evidence_tier 1 · confidence VERIFIED_PRIMARY · scan_check RUN-0016 Page 865 (the figure reads 一百九十三萬七千二百八十一筭 on the image).
   The witness counts inclusively, so its printed figure is `E + 1` (724 → 1,937,281 → E = 1,937,280).
-- tongzong_dade: source_id SRC-TZ-SDG-A · juan_passage 卷一 求太乙積年術 (距大元大德七年癸卯歲積一千零一十五萬五千二百一十九年) · evidence_tier 2 · confidence PROVISIONAL;
-  corroborated by SRC-JJ-WS 卷七 (景祐元年 1034 → 10,154,950) and SRC-SKZM-111.
+- tongzong_dade: source_id SRC-JJ-WS · juan_passage 卷七 推太乙積年法 (置演紀上元甲子嵗至今大宋景祐元年甲戌嵗得一千一十五萬四十九百五十: 1034 → 10,154,950 = 1034 + 10153916) · evidence_tier 1 · confidence VERIFIED_PRIMARY · scan_check RUN-0017 Page 908 (the image prints 四十九百五十, i.e. 4,950).
+  corroboration: SRC-TZ-SDG-A 卷一 求太乙積年術 (距大元大德七年癸卯歲積一千零一十五萬五千二百一十九年: 1303 → 10,155,219) and SRC-SKZM-111.
 
 **N1.2 NORMATIVE.** `ji_nian_native` (ChartState) is the witness's own notation: `E + 1` with
 `ji_nian_notation = inclusive` under `jinjing_kaiyuan`; `E` with `ji_nian_notation = elapsed` under `tongzong_dade`.
@@ -59,7 +59,7 @@ divisor of 720) is identical under both profiles. This closes APP-002 as a diffe
 
 **N2.1 NORMATIVE.** `taisui` (sexagenary index, 0 = 甲子) = `E mod 60`. Implementations MUST check
 `taisui == sui_sexagenary_index` and reject the chart otherwise.
-- source_id SRC-TZ-SDG-A · juan_passage 卷一 求年計太歲所在辰次術 (置所求積年以紀法六十去之不𥁞命甲子算外) · evidence_tier 2 · confidence PROVISIONAL;
+- corroboration: SRC-TZ-SDG-A 卷一 求年計太歲所在辰次術 (置所求積年以紀法六十去之不𥁞命甲子算外), same rule in elapsed notation.
 - source_id SRC-JJ-WS · juan_passage 卷一 推太嵗所在法 (置上元甲子積年以三百六十去之不盡以六十去之又不盡命甲子筭外即太嵗所在辰也; the same rule in inclusive notation) · evidence_tier 1 · confidence VERIFIED_PRIMARY · scan_check RUN-0016 Page 865
 
 **N2.2 NORMATIVE.** `heshen` (branch) = `branch_order[(1 − (taisui mod 12)) mod 12]`.
@@ -71,12 +71,13 @@ divisor of 720) is identical under both profiles. This closes APP-002 as a diffe
 - source_id SRC-JJ-WS · juan_passage 卷一 推入六紀三元法; 卷二 推帝王年紀法 (27 dated 甲子 years) · evidence_tier 1 · confidence VERIFIED_PRIMARY · scan_check RUN-0016 Page 865 (rule) and 881 (23 of the 27 years)
 
 **N3.2 NORMATIVE.** `wu_zi_yuan` (0–4: 甲子元, 丙子元, 戊子元, 庚子元, 壬子元) = `floor((E mod 360) / 72)`.
-- source_id SRC-TZ-SDG-A · juan_passage 卷一 求歲計入太乙五元七十二局法 · evidence_tier 2 · confidence PROVISIONAL
+- corroboration: SRC-TZ-SDG-A 卷一 求歲計入太乙五元七十二局法
 - source_id SRC-JJ-WS · juan_passage 卷三 五子元積年立成法 (先以周紀法三百六十去之餘以七十二約之不盡為入元局數也: the quotient is the 元) · evidence_tier 1 · confidence VERIFIED_PRIMARY · scan_check RUN-0016 Page 891
 
 **N3.3 NORMATIVE.** `ju` = `(E mod 360) mod 72 + 1`; `dun` = `yang_dun` for every annual chart.
-- source_id SRC-TZ-SDG-A · juan_passage 卷一 求歲計入太乙五元七十二局法 (其入元數就起第一局) and 求四計入太乙所在宫次術 (歲、月、時四計皆同，唯時計夏至後用陰局) · evidence_tier 2 · confidence PROVISIONAL;
-- source_id SRC-JJ-WS · juan_passage 卷三 五子元積年立成法 (… 餘以七十二約之不盡為入元局數也) · evidence_tier 1 · confidence VERIFIED_PRIMARY · scan_check RUN-0016 Page 891 (the 局 reduction; the `dun` half rests on the 統宗 line above).
+- source_id SRC-JJ-WS · juan_passage 卷三 五子元積年立成法 (… 餘以七十二約之不盡為入元局數也) · evidence_tier 1 · confidence VERIFIED_PRIMARY · scan_check RUN-0016 Page 891 (the 局 reduction).
+- source_id SRC-JJ-WS · juan_passage 卷一 積太乙所在法 (推上元積年 … 命起一宫順行八宫不遊中五: the annual Tai-Yi runs the 陽遁 way) and 卷七 推太乙積年法 (若月日時並置其積同法求之惟隂遁取陽遁所衝各得所在也: only the 陰遁 of the shorter counts differs) · evidence_tier 1 · confidence VERIFIED_PRIMARY · scan_check RUN-0016 Page 865, RUN-0017 Page 908 (the `dun` half).
+- corroboration: SRC-TZ-SDG-A 卷一 求歲計入太乙五元七十二局法 (其入元數就起第一局) and 求四計入太乙所在宫次術 (歲、月、時四計皆同，唯時計夏至後用陰局).
   Its 積 figure "三萬一" is printed so on the image, so the corruption is in the 四庫 print, not the OCR (APP-002).
 
 ## N4. Annual gate (八門 直使)

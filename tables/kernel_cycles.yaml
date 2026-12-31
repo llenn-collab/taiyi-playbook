@@ -2,7 +2,7 @@
 # stated in words by a witness, written out position by position so implementations need no prose parsing.
 table_id: TBL-KERNEL-CYCLES
 evidence_tier: 1
-confidence: PROVISIONAL   # witness text is unproofread OCR (GAP-014); sequences agree with 132/144 局-table rows
+confidence: VERIFIED_PRIMARY   # RUN-0017: every 金鏡 passage below read on the page images in RUN-0016 (Pages 865, 869, 875, 877); the yin 天目 sequence is the 天目 column of 金鏡's 隂局 table (Pages 888–890, read in RUN-0015). Sequences reproduce all 144 printed rows once the apparatus readings are taken (INV-23, INV-24).
 taiyi_palace_sequence:
   yang_dun:
     sequence: [1, 2, 3, 4, 6, 7, 8, 9]
@@ -21,10 +21,11 @@ tianmu_cycle:   # 18 steps; ring spirit ids (tables/sixteen_spirits.yaml); doubl
     corroboration: [{source_id: SRC-TZ-SDG-A, juan_passage: "卷一 求四計天文昌所在: 命起武德 … 次遇陰德、大武、乾坤之宫，重留一算"}]
   yin_dun:
     sequence: [lu_shen, gao_cong, tai_yang, da_jiong, da_jiong, da_shen, da_wei, tian_dao, da_wu, wu_de, tai_cu, yin_zhu, yin_de, da_yi, di_zhu, yang_de, he_de, he_de]
-    source_id: SRC-TZ-SDG-A
-    juan_passage: "卷一 求四計天文昌所在: 唯時計夏至後用陰局天目，命起吕申，過大炅、和德、巽、艮之宫，重留一算"
-    evidence_tier: 2
-    note: "Base witness states this only through its 陰局 table (GAP-007)."
+    source_id: SRC-JJ-WS
+    juan_passage: "卷三 隂局天目地目計神主客大小將立成, 天目 column, rows 1-18 (each later block of 18 repeats it); 卷一 求隂遁太乙直使之法 (Page 870)"
+    corroboration: [{source_id: SRC-TZ-SDG-A, juan_passage: "卷一 求四計天文昌所在: 唯時計夏至後用陰局天目，命起吕申，過大炅、和德、巽、艮之宫，重留一算"}]
+    evidence_tier: 1
+    note: "Base witness states this only through its 陰局 table (GAP-007); the table prints the sequence in all 72 rows."
 jishen_start:   # 計神 moves retrograde through the 12 branches, one step per 局
   yang_dun: {start_branch: yin_branch, direction: retrograde, source_id: SRC-JJ-WS, juan_passage: "卷一 推計神所在法: 命起寅宫𨒫行十二辰"}
   yin_dun:  {start_branch: shen, direction: retrograde, source_id: SRC-JJ-WS, juan_passage: "卷一 推隂陽二遁時計計神法: 隂遁命起申"}

@@ -33,7 +33,8 @@ ji_sixty   = floor(ji_shi_360 / 60) + 1                                 # 紀 1-
 wu_zi_yuan = floor(ji_shi_360 / 72)                                     # 0 甲子元 … 4 壬子元
 ju         = (ji_shi_360 mod 72) + 1                                    # 局 1-72, 命起第一局 算外
 ```
-- source_id: SRC-TZ-SDG-A · juan_passage: 卷一 求時計入太乙紀元局法 (以周紀法三百六十去之 … 以紀法六十約而一，所得爲紀數 … 以元法七十二約之，爲元數 … 命起第一局，即得時計入局所在) · evidence_tier: 2 · confidence: PROVISIONAL
+- source_id: SRC-JJ-WS · juan_passage: 卷一 推冬至太乙加時變行 (… 為天正時實以周紀法去之不盡為入紀實, Page 868), 卷一 推入六紀三元法 (以周紀法三百六十去之不盡以紀法六十去之所得為紀數, Page 865), 卷三 五子元積年立成法 (餘以七十二約之不盡為入元局數, Page 891) and 卷七 推太乙積年法 (若月日時並置其積同法求之: the hourly count is reduced as the annual one, Page 908) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016/RUN-0017
+- corroboration: SRC-TZ-SDG-A 卷一 求時計入太乙紀元局法 (以周紀法三百六十去之 … 以紀法六十約而一，所得爲紀數 … 以元法七十二約之，爲元數 … 命起第一局，即得時計入局所在)
 - corroboration: SRC-JJ-WS 卷一 推太公考時法, worked example: 庚申日 寅時 → 入第六紀壬子元二十七局. With d = 56, b = 2:
   674 mod 360 = 314; 紀 = 5 + 1 = 6; 元 = 4 → 壬子; 局 = 26 + 1 = 27. All three printed values agree.
 - corroboration: SRC-JJ-WS 卷一 推求陽遁/隂遁太乙直使法: at 夜半甲子 of the paired days (甲子甲午 → 一紀, 己巳己亥 → 二紀,

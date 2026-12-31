@@ -1,7 +1,7 @@
 # Delta from tradition (INFORMATIVE)
 
 What this draft gives up or leaves out compared with a reading done straight from the books, which chart fields each
-item touches, and how much it matters to a reading. Kept current by each run; as of RUN-0015 (2026-12-31). RUN-0012 also checked the spec against the kintaiyi program (tests/oracle/README.md): it agrees on 96% of book-anchored fields, and where it differs the books side with the spec, except the year boundary, where it follows the lunar new year.
+item touches, and how much it matters to a reading. Kept current by each run; as of RUN-0017 (2026-12-31). RUN-0012 also checked the spec against the kintaiyi program (tests/oracle/README.md): it agrees on 96% of book-anchored fields, and where it differs the books side with the spec, except the year boundary, where it follows the lunar new year.
 
 Importance: **High** = can change the chart itself or leave a whole scale unchecked; **Medium** = can change a judgment
 an interpreter would draw (who is favoured, an omen present or absent); **Low** = edge cases or labels.
@@ -17,6 +17,9 @@ an interpreter would draw (who is favoured, an omen present or absent); **Low** 
 | Year boundary defaults to the 天正冬至 | RUN-0011, ADR-0006 | every field of an annual chart for instants between the winter solstice and 立春 / 正月朔 | The default follows 王希明's solstice-based 積年. Someone used to the 立春 (四柱) or civil-year convention gets next year's chart for about six weeks unless they set `year_rollover`. No example can test it. | Medium |
 | 統宗 門具 and 將發 by the 卷之二 gate rule | RUN-0014, K13, APP-018 | `tai_yi_men_ju`, `zhu_men_ju`, `ke_men_ju`, `jiang_fa` (統宗 profile) | The rule text is explicit, and every printed 發 and 杜 fits, but no chart in the books prints a 門具 verdict, so the gate direction and the handling of an eye between palaces are the draft's reading. | Medium |
 | 門具將發 from the printed 金鏡 table | RUN-0010, K12 (plan the user approved) | `zhu_men_ju_jiang_fa` (金鏡 profile only) | 13 of 128 printed cells disagree with the simple reading of the table, and several look shifted by one cell in the print; they are kept as printed. 3 blank cells are filled by the reading. Under 統宗 the field is absent, because 統宗 defines 門具 by gate positions. | Low–Medium |
+| 統宗-only clauses kept at transcription grade | RUN-0017, ADR-0008 D1 | count classes (`*_suan_class`, `*_suan_he`), 定算, 統宗 門具/將發, 統宗 執提 | These 8 clauses rest on OCR text with no page images; a misread glyph there would go unnoticed. The 金鏡 passages behind the other 33 clauses were all read on the page images. | Low–Medium |
+| Day-anchored hourly charts accepted as the hourly examples | RUN-0017, ADR-0008 D2 | the whole shi_jia chart | No book prints an hourly chart with its year, so the year-to-day link is checked only against published solstice instants (tests/port_shi_cases.json). | Low |
+| Mean 冬至, hourly 合神/門具 and the variant 太乙 left out of Tier 1 | RUN-0017, ADR-0008 D3 | none emitted | See the next table; 金鏡 prints 闕 where its own mean-冬至 constant and hourly gate count should be. | Low |
 
 ## Readings chosen where the witnesses disagree (apparatus)
 
@@ -37,15 +40,15 @@ an interpreter would draw (who is favoured, an omen present or absent); **Low** 
 | Hourly chart read on the caller's clock | shi_jia.md S0.1 | `ji_shi_360`, `ju`, board, near each double-hour boundary | The books reckon double-hours on local apparent solar time; the draft takes the clock it is given. Near a boundary (and by up to ~1 h in wide time zones) a caller who does not convert gets the neighbouring double-hour's chart. | Medium |
 | Hourly 冬至 from the Port's true solstice | GAP-006 | `dun` for a few hours each December | The witnesses' own mean-冬至 constants are incomplete: 金鏡 prints 闕 in its 時計 constant on the page itself (RUN-0016), so the Port's true 冬至 stands in for them. | Low |
 | Zero-units 大將 for counts 20 and 40 | K7.1, APP-007 | `*_da_jiang`, `*_can_jiang` and their flags | Rests on analogy with 10 and 30; no example prints a count of 20 or 40 with its general. | Low |
-| Clauses resting on 統宗 OCR alone | RUN_STATE metrics, GAP-014 | 統宗-profile fields (定算, 門具/將發, 執提), count classes, 陰遁 天目, hourly 紀/元 | 9 clauses rest only on 統宗 text, which has no page images online, and 5 more have a 統宗-only part (12 output-affecting in all). Every 金鏡 passage behind a clause was checked on the page images in RUN-0016 and matched; 27 clauses are now VERIFIED_PRIMARY. | Low |
+| Clauses resting on 統宗 OCR alone | RUN_STATE metrics, GAP-014, BLK-003 | count classes, 定算, 統宗 門具/將發, 統宗 執提 | 8 clauses rest only on 統宗 text, which has no page images online; 33 clauses and all 5 tables are VERIFIED_PRIMARY on the 金鏡 page images (RUN-0016/0017). | Low–Medium |
 | Board rows reached by vectors | GAP-016 (closed) | `board` | Every one of the 144 局 rows now has a vector that asserts its six printed values (RUN-0016); 133 of those vectors are day-and-hour charts chosen to land on a row, not dated examples from the books. | Low |
 
 ## Not in the spec yet (a reading done from the books would have these)
 
 | Item | Gap | Effect | Importance |
 |---|---|---|---|
-| Hourly 合神, 定算 and 門具 | GAP-006, S3.1/S4 | An hourly chart has its board and duty gate but not these; one example suggests 合神 follows the day branch. | Medium |
+| Hourly 合神, 定算 and 門具 (left out by ADR-0008) | GAP-006, S3.1/S4 | An hourly chart has its board and duty gate but not these; one example suggests 合神 follows the day branch. | Medium |
 | The guest side's 門具 under the 金鏡 profile | APP-012 | 金鏡's printed table covers the host only. | Low–Medium |
 | 長/短 and 無地/無人 (三才) count classes | GAP-017 notes | Labels a reader uses to weigh a count; 統宗's text for 無地/無人 is garbled. | Low–Medium |
-| Annual variant 太乙 (五福, 君基, 大遊, 小遊 …) | GAP-011 | Not part of the mission; a fuller reading would use them. | Out of scope |
+| Annual variant 太乙 (五福, 君基, 大遊, 小遊 …) (left out by ADR-0008) | GAP-011 | Not part of the mission; a fuller reading would use them. | Out of scope |
 | Labels not emitted: 掩 of 天目, 關 between an eye and a general, 二目關 | K8.5 | Occasional labels in the books are missing. | Low |

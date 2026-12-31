@@ -4,10 +4,10 @@ scope:
   included_scales: ["nian_jia", "shi_jia"]
   excluded: ["yue_jia", "ri_jia", "ming_fa", "fen_jia", "fu_zhou_ritual", "prose_interpretation", "ui"]
 
-status: "ACTIVE"   # ACTIVE | PAUSED_NEEDS_SOURCE | PAUSED_NEEDS_WAIVER | COMPLETE
-last_run_id: "RUN-0016"
-next_run_number: 17
-updated_at: "2026-12-31"   # RUN-0016
+status: "PAUSED_NEEDS_SOURCE"   # ACTIVE | PAUSED_NEEDS_SOURCE | PAUSED_NEEDS_WAIVER | COMPLETE
+last_run_id: "RUN-0017"
+next_run_number: 18
+updated_at: "2026-12-31"   # RUN-0017
 
 locked_baselines:
   nian_jia:
@@ -26,14 +26,33 @@ serialization:
 
 min_primary_vectors:
   nian_jia: 8      # Proposed RUN-0001; RUN-0005 has 65 passing date-anchored primary_text vectors
-  shi_jia: 0       # USER OVERRIDE (RUN-0003, Tanish, 2026-12-31: "0, CLEARED"). Proposed value was 3; GAP-001 stays open.
+  shi_jia: 0       # USER OVERRIDE (RUN-0003, Tanish, 2026-12-31: "0, CLEARED"). Proposed value was 3; GAP-001 closed by ADR-0008 D2 (13 day-anchored 金鏡 charts accepted).
 # A user may override either value with an explicit integer (see active_blocker.resume_predicate).
 
 retry_budget_max: 3
 retry_counts: {}               # GAP-017 closed by ADR-0004 in RUN-0007; its count was 3
 #  GAP-017: 3                    # RUN-0005 (RUN-0006 sourcing pass added 2 more tested readings; no new budget): 5 和/不和 rules falsified (eye parity, Tai-Yi parity, both, 王希明 list, single-count + eye parity); budget max 3 reached
 
-active_blocker: null            # BLK-002 cleared in RUN-0003 by user override of min_primary_vectors.shi_jia
+active_blocker:                 # RUN-0017: exit gate items 2 and 3 fail only on the 統宗-only clauses kept by ADR-0008 D1
+  id: "BLK-003"
+  gap_id: "GAP-014"
+  kind: "source_missing"
+  title: "太乙統宗寶鑑 (元 曉山老人), page images of the passages behind K9.1, K9.2, K11.1, K11.2, K13.1, K13.2, N4.3, N5.2"
+  url: "https://www.shidianguji.com/book/CADAL02094393/chapter/1lcppwp45lquq (識典古籍 text of 卷之二, OCR only; the scans behind it are CADAL02094393 and CADAL02055529)"
+  passages:
+    - "卷之二 明太乙運式之法 第九 詳定計目大小將所在 (K11.1, K11.2, N5.2)"
+    - "卷之二 明太乙八門所主術 (K13.1, N4.3)"
+    - "卷之三 明太乙主客陰陽不和之數術 and 明太乙陰陽相資爲用術 (K9.1, K9.2)"
+    - "卷四 dated charts printing 發 and 杜: 寧康十年, 乾符四年, 建安二十年甲申 (K13.2)"
+  capture_instructions:
+    - "Find any page scan of 太乙統宗寶鑑 that holds these juan: a library or CADAL copy, or the scanned volumes on ctext.org (open them yourself; the site forbids automated access)."
+    - "Save the pages that carry the passages above as one PDF or a set of images, readable at full size."
+    - "Put the file in the repo at the drop-in path below (it must not be empty), then say CLEARED."
+    - "Or, instead, tell me to move these eight clauses out of the normative contract into an informative annex; the gate then passes on the next run."
+  drop_in_path: "sources/drop_in/BLK-003_tongzong_rules.pdf"
+  origin_memo_id: null
+  cleared: false
+# BLK-002 cleared in RUN-0003 by user override of min_primary_vectors.shi_jia
 # Expected shape when paused:
 #   id: "BLK-001"
 #   gap_id: "GAP-XXX"
@@ -52,10 +71,10 @@ resolved_deviation_memos:
 
 waived_tolerances: []           # Only user-approved waivers live here
 
-exit_gate_metrics:               # as of RUN-0016
+exit_gate_metrics:               # as of RUN-0017 (gate NOT met: items 2 and 3)
   tier1_formulas_cited_pct: 100    # 49 of 49 NORMATIVE clauses carry citations (K13.1, K13.2, S5.1 added); hourly 合神 and 門具 not written
-  output_affecting_provisional_or_blocked: 12    # 49 NORMATIVE clauses: 27 VERIFIED_PRIMARY (every 金鏡 passage read on the page images, RUN-0016); 9 rest on 統宗 OCR alone (K9.1, K9.2, K11.1, K11.2, K13.1, K13.2, N4.3, N5.2, S1.1); 5 verified in 金鏡 with a 統宗-only part, of which K3.1 (陰遁 天目), N1.1 (統宗 offset) and N3.3 (annual dun) affect output; 8 structural (definitions, no source line). 0 table rows OCR-grade.
-  open_high_severity_gaps: 3       # CORE_STRUCTURAL and OPEN: GAP-001, 006, 014 (014 now only the 統宗 text; GAP-003 closed in RUN-0015) (GAP-005 closed by ADR-0006, GAP-012 by ADR-0005) (GAP-017 closed by ADR-0004)
+  output_affecting_provisional_or_blocked: 8     # 49 NORMATIVE clauses: 33 VERIFIED_PRIMARY (every 金鏡 passage read on the page images, RUN-0016/0017); 8 rest on 統宗 OCR alone and stay PROVISIONAL by ADR-0008 D1 (K9.1, K9.2, K11.1, K11.2, K13.1, K13.2, N4.3, N5.2); 8 structural (definitions, no source line). All 5 lookup tables VERIFIED_PRIMARY.
+  open_high_severity_gaps: 1       # CORE_STRUCTURAL and OPEN: GAP-014 (the 統宗 text only); GAP-001 and GAP-006 closed by ADR-0008 in RUN-0017
   schemas_validated: true          # both schemas pass the 2020-12 meta-schema; 220 ChartStates (151 shi_jia) and a sample trace validate; zero trace keys in ChartState
   jcs_chart_id_verified: true      # 220 of 220 fixture chart_ids recomputed
   table_and_branch_coverage_pct: 100  # 51 of 51 rule branches exercised; 144 of 144 局 rows asserted in full by vectors (INV-24, RUN-0016)
@@ -69,10 +88,8 @@ exit_gate_metrics:               # as of RUN-0016
   oracle_agreement_book_anchored: "786/820 (96%), kintaiyi 0.2.3, RUN-0012; hourly 局 382/382 in 統宗 mode (RUN-0013); oracle-only vectors: 0"
   glossary_complete: true          # closed-symbol lint: 0 unresolved identifiers across tables, schemas, specs and vectors
 
-remaining_to_exit:               # RUN-0016 estimate (Run 16 done: rule passages checked, all board rows asserted); see RUN_LOG
+remaining_to_exit:               # RUN-0017: gate fails only on the 8 統宗-only clauses (ADR-0008 D1); see RUN_LOG
   runs:
-  - {run: 17, work: "Closing run: fold in the user's decisions, close the informative gaps by ADR, re-run the exit gate, set COMPLETE", gaps: [GAP-001, GAP-006, GAP-008, GAP-011, GAP-013, GAP-014, GAP-018]}
+  - {run: 18, work: "Either read the dropped 統宗 scan and upgrade the 8 clauses, or (on the user's word) move them to an informative annex; then re-run the gate and set COMPLETE", gaps: [GAP-014]}
   user_decisions_needed:
-    - "統宗-only clauses (9, plus the 統宗 parts of K3.1, N1.1, N3.3): no page images exist online, so they can only stay OCR-grade unless a scan is supplied"
-    - "GAP-001: accept day-anchored hourly charts (13 from the books) in place of a year-dated one, which the open witnesses do not have"
-    - "GAP-006 rest and GAP-011: leave the mean-冬至 option (its 金鏡 constant prints 闕), hourly 合神/門具 and the annual variant 太乙 out of Tier 1"
+    - "BLK-003: supply a 統宗 scan, or move the 8 統宗-only clauses (count classes, 定算, 統宗 門具/將發, 統宗 執提, 定計 board) out of the normative contract"

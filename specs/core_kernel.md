@@ -50,7 +50,8 @@ taiyi_palace = taiyi_palace_sequence[dun][ floor(k / 3) ]      # tables/kernel_c
 tianmu = tianmu_cycle[dun][ (ju - 1) mod 18 ]                    # tables/kernel_cycles.yaml
 ```
 - yang: source_id: SRC-JJ-WS · juan_passage: 卷一 推天目所在法 · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 865
-- yin: source_id: SRC-TZ-SDG-A · juan_passage: 卷一 求四計天文昌所在 · evidence_tier: 2 · confidence: PROVISIONAL (GAP-007)
+- yin: source_id: SRC-JJ-WS · juan_passage: 卷三 隂局天目地目計神主客大小將立成, 天目 column (all 72 rows read on Pages 888–890 in RUN-0015; K3.1 reproduces every row) and 卷一 求隂遁太乙直使之法 (天目 at each 紀 start, Page 870) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0017
+- corroboration (yin): SRC-TZ-SDG-A 卷一 求四計天文昌所在, which states the rule in words (GAP-007)
 - NOTE (INFORMATIVE): table check 144/144 rows agree.
 
 ## K4. Reckoning Spirit (`jishen`)

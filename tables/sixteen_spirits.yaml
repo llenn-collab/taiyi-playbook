@@ -5,7 +5,7 @@ source_id: SRC-JJ-WS
 juan_passage: "卷二 推十六神所主法 (Page 878-879)"
 corroboration: [{source_id: SRC-TZ-SDG-A, juan_passage: "卷一 求四計天目文昌所在 (spirit names only)"}]
 evidence_tier: 1
-confidence: PROVISIONAL   # unproofread OCR; ordering also consistent with 132/144 局-table rows (scratch audit, RUN-0001)
+confidence: VERIFIED_PRIMARY   # RUN-0017: names and order read on the page images (Pages 878-879) in RUN-0016; the order reproduces all 144 局 rows
 rows:
   - {ring_index: 0,  spirit: di_zhu,   zh: 地主, position: 子, position_kind: branch,   palace: 8}
   - {ring_index: 1,  spirit: yang_de,  zh: 陽德, position: 丑, position_kind: branch,   palace: null}
