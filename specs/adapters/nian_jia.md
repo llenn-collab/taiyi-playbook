@@ -167,6 +167,19 @@ palace), and the others follow in number order.
 - source_id: SRC-TZ-IA · juan_passage: 卷六 明文昌九宮所主分野術 (以文昌大周法二千七百除之 … 命起一宮文昌順行九宮算外) · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0020 02094395.cn n64–n66
 - NOTE (INFORMATIVE): rule text only; the book prints no example.
 
+**N7.9 NORMATIVE.** 陽九 (`yang_jiu_xian`), `tongzong_dade` only: n = (E + 130) mod 4560; `xiao_xian` = `floor(n / 456) + 1`; `nian` = `(n mod 456) + 1`.
+- source_id: SRC-TZ-IA · juan_passage: 卷十 求陽九災變之期大小限數 (加陽盈差一百三十 … 四千五百六十除之 … 四百五十六約之) · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0023 02094397.cn n27–n28
+
+**N7.10 NORMATIVE.** 百六 (`bai_liu_xian`), `tongzong_dade` only: n = (E + 2050) mod 4320, in fifteen rounds of 288.
+- source_id: SRC-TZ-IA · juan_passage: 卷十 求百六災變之期大小限數術 (加陰盈差二千單五十) · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0023 n29
+
+**N7.11 NORMATIVE.** 九厄 (`jiu_e`), `tongzong_dade` only: n of N7.9 counted through nine 曆 of 106, 374, 480, 720, 720, 600, 600, 480 and 480 years. `li` is the
+曆, `nian` the year in it, `zai` and `zai_nian` the drought or flood the book puts at its end and its length.
+- source_id: SRC-TZ-IA · juan_passage: 卷十 陰陽水旱括 (n31–n32) and 求陰陽九厄水災旱期之會術 · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0023 n30–n42
+- NOTE (INFORMATIVE): the nine calamities add 57 years (總合一元起數四千六百一十七策), but the rule divides by 4560. Whether the calamity years fall inside the
+  曆 or after it is not said, so only the place in the 曆 is output (GAP-029).
+- outside check for N7.9 and N7.10: the 上元甲寅 epoch of 金鏡 (13,331 at 724) gives the same years, and so does kintaiyi 0.2.3. No dated example in the pages read.
+
 ## N6. Pending
 
 | Topic | Gap |

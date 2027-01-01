@@ -5,6 +5,7 @@ This is the only module that knows dates or astronomy.
 
 import math
 from datetime import date, datetime, time, timedelta, timezone
+from functools import cache
 from typing import Any
 
 import astronomy
@@ -14,10 +15,22 @@ BASES = ("ping_qi", "ding_qi")
 MONTH_ROLLOVERS = ("shuo", "jie_qi")
 DAY_ROLLOVERS = ("zi_zheng", "zi_chu")
 DAY_DUNS = ("yang_only",) + BASES
+DAY_COUNTS = ("modern_29277",)
+PILLAR_BASES = ("jie_qi", "shuo")
+MING_METHODS = ("xing_pan", "ming_shu")
+SEXES = ("nan", "nv")
 JDN_OF_ORDINAL = 1721425  # Julian day number of a civil date = toordinal() + this
 DEFAULT_PROFILE = "tongzong_dade"  # ADR-0015
 # R0.3, R0.5: each book's 積日 less one, mod 720, = (JDN + this) mod 720
 DAY_COUNT_OF_JDN = {"jinjing_kaiyuan": 49, "tongzong_dade": 649}
+MODERN_DAY_COUNT_OF_JDN = 229  # R0.6, mod 360 only: the (29277 + year) * 365.2425 formula, in no book
+BIRTH_COUNT_OF_JDN = 289  # M0.3: the 祖數 of 命法, 統宗's count with its 720 rounds cut 360 days apart
+# Y0.4: new moons so near midnight that the published calendar starts the month on the other day (Hong Kong Observatory tables)
+PUBLISHED_MONTH_START = {
+    date(1906, 4, 23): date(1906, 4, 24),
+    date(2057, 9, 29): date(2057, 9, 28),
+    date(2097, 8, 8): date(2097, 8, 7),
+}
 YEAR_MIN = 1900
 YEAR_MAX = 2100
 
@@ -36,15 +49,18 @@ def _utc(when: datetime) -> astronomy.Time:
     return astronomy.Time.Make(u.year, u.month, u.day, u.hour, u.minute, u.second + u.microsecond / 1e6)
 
 
+@cache
 def _dong_zhi(year: int) -> astronomy.Time:
     # SearchSunLongitude returns None when the window misses: start Dec 1, 40-day limit.
     return astronomy.SearchSunLongitude(270, astronomy.Time.Make(year, 12, 1, 0, 0, 0), 40)
 
 
+@cache
 def _li_chun(year: int) -> astronomy.Time:
     return astronomy.SearchSunLongitude(315, astronomy.Time.Make(year, 1, 20, 0, 0, 0), 40)
 
 
+@cache
 def _xia_zhi(year: int) -> astronomy.Time:
     return astronomy.SearchSunLongitude(90, astronomy.Time.Make(year, 6, 1, 0, 0, 0), 40)
 
@@ -61,6 +77,7 @@ def _terms_after(term: astronomy.Time, longitude: int, count: int) -> list[astro
     return found
 
 
+@cache
 def _sui_months(sui: int) -> list[tuple[date, int]]:
     """(first day, month_index) of each lunar month of 歲 sui, from its 天正十一月 (Y0.2).
 
@@ -85,7 +102,7 @@ def _sui_months(sui: int) -> list[tuple[date, int]]:
     end = day(month_11(sui))
     while day(following := new_moon(months[-1].AddDays(1))) < end:
         months.append(following)
-    starts = [day(t) for t in months]
+    starts = [PUBLISHED_MONTH_START.get(day(t), day(t)) for t in months]
     leap = None
     if len(starts) == 13:  # the first month without a 中氣 repeats the month before it
         terms = [day(t) for t in _terms_after(_dong_zhi(sui - 1), 270, 11)]
@@ -211,22 +228,33 @@ def daily_request(
     lineage_profile: str = DEFAULT_PROFILE,
     day_rollover: str = "zi_zheng",
     day_dun: str = "yang_only",
+    day_count: str | None = None,
 ) -> dict[str, Any]:
-    """Resolve the day of a dated instant into a day Request. The two books count days apart (ADR-0014)."""
+    """Resolve the day of a dated instant into a day Request. The two books count days apart (ADR-0014).
+
+    `day_count="modern_29277"` takes the count of present-day tutorials, which no book gives (ADR-0016).
+    """
     _check_clock(when)
     _choice(lineage_profile, "lineage_profile", tuple(DAY_COUNT_OF_JDN))
     _choice(day_rollover, "day_rollover", DAY_ROLLOVERS)
     _choice(day_dun, "day_dun", DAY_DUNS)
+    if day_count is not None:
+        _choice(day_count, "day_count", DAY_COUNTS)
     early = timedelta(hours=1) if day_rollover == "zi_chu" else timedelta(0)
     day = (when + early).date()
-    count = (day.toordinal() + JDN_OF_ORDINAL + DAY_COUNT_OF_JDN[lineage_profile]) % 720
+    jdn = day.toordinal() + JDN_OF_ORDINAL
+    count = (jdn + DAY_COUNT_OF_JDN[lineage_profile]) % 720
+    params = {"day_rollover": day_rollover, "day_dun": day_dun}
+    if day_count is not None:
+        params["day_count"] = day_count
+        count = (jdn + MODERN_DAY_COUNT_OF_JDN) % 360
     facts: dict[str, Any] = {"day_count_720": count, "day_sexagenary_index": count % 60}
     if day_dun != "yang_only":  # R0.4: the whole day takes the half in force when it ends
         last = datetime.combine(day, time(23, 59, 59), tzinfo=when.tzinfo) - early
         facts["solar_half"] = _solar_half(last, day_dun)
     return {
         "lineage_profile": lineage_profile,
-        "boundary_params": {"day_rollover": day_rollover, "day_dun": day_dun},
+        "boundary_params": params,
         "inputs": {"scale": "ri_jia", "calendrical_port": facts},
     }
 
@@ -284,3 +312,47 @@ def hourly_request(
             },
         },
     }
+
+
+def birth_request(
+    when: datetime,
+    sex: str,
+    sui: int | None = None,
+    ming_method: str = "xing_pan",
+    pillar_basis: str = "jie_qi",
+    longitude: float | None = None,
+) -> dict[str, Any]:
+    """Resolve an instant of birth into a 命法 Request (tongzong_dade), with a year of life when `sui` is given.
+
+    `pillar_basis` decides where the birth year and month turn: at 立春 and the twelve 節, or at the new moons.
+    """
+    _check_clock(when)
+    _choice(sex, "sex", SEXES)
+    _choice(ming_method, "ming_method", MING_METHODS)
+    _choice(pillar_basis, "pillar_basis", PILLAR_BASES)
+    clock = when if longitude is None else _local_apparent(when, longitude)
+    if pillar_basis == "jie_qi":
+        year = _sui_year(when, "li_chun")
+        sui_of_month, month = _solar_month(when)
+    else:
+        year = clock.year if clock.date() >= _lunar_new_year(clock.year) else clock.year - 1
+        sui_of_month, month = _lunar_month(clock.date())
+    jdn = (clock + timedelta(hours=1)).date().toordinal() + JDN_OF_ORDINAL
+    count = (jdn + BIRTH_COUNT_OF_JDN) % 720
+    params = {"ming_method": ming_method, "pillar_basis": pillar_basis}
+    if longitude is not None:
+        params["time_basis"] = "local_apparent"
+    inputs: dict[str, Any] = {
+        "scale": "ming_fa",
+        "xing_bie": sex,
+        "calendrical_port": {
+            "day_count_720": count,
+            "year_sexagenary_index": (year - 4) % 60,
+            "month_sexagenary_index": (12 * (sui_of_month - 4) + month) % 60,
+            "day_sexagenary_index": count % 60,
+            "hour_sexagenary_index": (12 * count + (clock.hour + 1) // 2 % 12) % 60,
+        },
+    }
+    if sui is not None:
+        inputs["sui"] = sui
+    return {"lineage_profile": "tongzong_dade", "boundary_params": params, "inputs": inputs}

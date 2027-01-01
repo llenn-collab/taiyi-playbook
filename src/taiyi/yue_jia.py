@@ -60,6 +60,7 @@ def derive(facts: dict[str, Any], epoch_offset: int, trace: Trace) -> dict[str, 
 
     board = kernel.board(ju, dun, trace)
     board.update(kernel.fixed_reckoning(board, kernel.BRANCH_ORDER[month], heshen, trace))
+    board.update(kernel.count_length(board, trace))
     board.update(kernel.tongzong_gates(board, trace))
     zhi_ti = kernel.zhi_ti_on_taiyi("Y4.2", "ba_men_yue", gate, trace)
     return {

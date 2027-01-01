@@ -33,6 +33,20 @@ jiu_xing:            # 卷六, 02094395.cn n55-n64; palace_of_stem: 甲 stays wi
   stars: [tian_peng, tian_nei, tian_chong, tian_fu_star, tian_qin, tian_xin, tian_zhu, tian_ren, tian_ying]
   palace_of_stem: [null, 9, 8, 7, 1, 2, 3, 4, 5, 6]
 wen_chang_jiu_gong: [wen_chang_star, xuan_feng, ming_xiong, yin_de_star, zhao_yao_star, hua_ming, xuan_wu, xuan_ming, xiong_ming]   # 卷六, n64-n66
+# 災厄: 卷十, 02094397.cn n28 (陽九), n29 (百六), n31-n32 (九厄)
+e_hui:
+  yang_jiu: {ying_cha: 130, da: 4560, xiao: 456}
+  bai_liu: {ying_cha: 2050, da: 4320, xiao: 288}
+  jiu_e:   # years of each 曆, what closes it, and for how many years
+    - [106, han, 9]
+    - [374, shui, 9]
+    - [480, han, 9]
+    - [720, shui, 7]
+    - [720, han, 7]
+    - [600, shui, 5]
+    - [600, han, 5]
+    - [480, shui, 3]
+    - [480, han, 3]
 # 十精 under 陽局, all four scales: SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 1-16
 shi_jing:
   tian_huang: [wu_de, tai_cu, yin_zhu, yin_de, yin_de, da_yi, di_zhu, yang_de, he_de, he_de, lu_shen, gao_cong, tai_yang, da_jiong, da_jiong, da_shen, da_wei, tian_dao, da_wu, da_wu]

@@ -41,7 +41,7 @@ an interpreter would draw (who is favoured, an omen present or absent); **Low** 
 |---|---|---|---|---|
 | Hourly chart read on the caller's clock | shi_jia.md S0.1, S0.3 | `ji_shi_360`, `ju`, board, near each double-hour boundary | The books' readers used sundials. Near a boundary the clock can give the neighbouring double-hour's chart; `--longitude` switches to sundial time. | Medium |
 | Day duty gate (統宗) | ri_jia.md R4.1, GAP-019 | `ba_men_ri`, day `zhi_ti` | The handwritten copy places the count 360 days away, which swaps 開 for 杜. The printed book is followed. | Medium |
-| Day count | ri_jia.md R0.3, R0.5, ADR-0014 | the day 局, 天目, 始擊, counts, generals | 金鏡 and 統宗 count days from different epochs, so a reader of one gets another 局 than a reader of the other. Each profile follows its book. The default is 統宗 (ADR-0015); the three dated day charts found follow 金鏡. | High |
+| Day count | ri_jia.md R0.3, R0.5, ADR-0014 | the day 局, 天目, 始擊, counts, generals | 金鏡 and 統宗 count days from different epochs, so a reader of one gets another 局 than a reader of the other. Each profile follows its book. The default is 統宗 (ADR-0015). Of four dated days found, three follow 金鏡 and one 統宗. Present-day tutorials use a third count (ADR-0016). | High |
 | Month charts | yue_jia.md, GAP-023 | the whole month chart | The rule is on the page image; no book prints a worked month chart. | Medium |
 | Hourly 冬至 from the Port's true solstice | GAP-006 | `dun` for a few hours each December | The witnesses' own mean-冬至 constants are incomplete: 金鏡 prints 闕 in its 時計 constant on the page itself (RUN-0016), so the Port's true 冬至 stands in for them. | Low |
 | Rule text checked on the page images | RUN-0015–0018 | all normative fields | Every normative clause and table rests on passages read on page images of 金鏡 or 統宗, except the phase of the day gate and 金鏡's day rules (R0.5, R2.3, read as text); three faults are in the print itself (two 闕, 積三萬一筭). | Low |
@@ -53,7 +53,9 @@ an interpreter would draw (who is favoured, an omen present or absent); **Low** 
 |---|---|---|---|
 | Hourly 門具 under the 金鏡 profile | GAP-009, S4 | 金鏡 lays the gates but does not print the full test; the 統宗 profile has it. | Low–Medium |
 | The guest side's 門具 under the 金鏡 profile | APP-012 | 金鏡's printed table covers the host only. | Low–Medium |
-| 長/短 and 多/少 readings of a count | GAP-017 | Labels a reader uses to weigh a count. | Low |
+| Hexagrams of an age: 大遊, 小遊 軌運卦, 統運卦 | GAP-030 | 統宗 gives five 卷 to them. | Medium |
+| 命法's second layer: 化曜, 廟旺, 科名, 祿庫, 格 | GAP-031 | A practitioner would weigh these beside the stars. | Medium |
+| A reign's length, 分野 | DOMAINS.md | Uses of 統宗 卷八 and 卷十 that the charts do not cover. | Low |
 | 飛行四殺 | ADR-0013 D6 | Cast from a city's name, not a date. | Low |
-| What each spirit foretells in each place | — | The books give omens at length; the calculator gives positions only. | Out of scope |
+| What each result foretells | ADR-0018 | 25 passages are quoted on request (`--meanings`); the books hold some 300 pages more. | Medium |
 | Labels not emitted: 掩 of 天目, 關 between an eye and a general, 二目關 | K8.5 | Occasional labels in the books are missing. | Low |

@@ -117,6 +117,7 @@ def derive(facts: dict[str, Any], lineage_profile: str, trace: Trace) -> dict[st
         board.update(
             kernel.fixed_reckoning(board, kernel.BRANCH_ORDER[taisui % 12], heshen, trace)
         )
+        board.update(kernel.count_length(board, trace))
         board.update(kernel.tongzong_gates(board, trace))
         zhi_ti = kernel.zhi_ti_on_taiyi("N4.3", "ba_men_year", ba_men_year, trace)
 

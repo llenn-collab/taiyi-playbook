@@ -2,7 +2,7 @@ from conftest import annual, assert_trace_accounts_for_state
 from taiyi.chart import cast
 from taiyi.tables import CYCLES, HOST_GATES, SPIRITS
 
-PROFILE_BOARD_FIELDS = {  # K12 under jinjing_kaiyuan; K11 and K13 under tongzong_dade
+PROFILE_BOARD_FIELDS = {  # K12 under jinjing_kaiyuan; K9.5, K11 and K13 under tongzong_dade
     "zhu_men_ju_jiang_fa",
     "ding_ji_mu",
     "ding_suan",
@@ -12,8 +12,11 @@ PROFILE_BOARD_FIELDS = {  # K12 under jinjing_kaiyuan; K11 and K13 under tongzon
     "zhu_men_ju",
     "ke_men_ju",
     "jiang_fa",
+    "zhu_suan_chang_duan",
+    "ke_suan_chang_duan",
+    "duo_suan",
 }
-TONGZONG_ONLY = {"jiu_gong_gui_shen", "san_qi", "jiu_xing", "wen_chang_jiu_gong", "shi_jing"}  # N7.5-N7.8, K14
+TONGZONG_ONLY = {"jiu_gong_gui_shen", "san_qi", "jiu_xing", "wen_chang_jiu_gong", "shi_jing", "yang_jiu_xian", "bai_liu_xian", "jiu_e"}  # N7.5-N7.11, K14
 GATES = CYCLES["gate_order"]["sequence"]
 
 

@@ -507,3 +507,17 @@ winter solstice year boundary stays. ADR-0014 D5 is superseded.
 **Trade-off:** the three dated day charts follow 金鏡's count, so the default day chart does not reproduce them.
 **Tests:** three assumed the old default and now name their profile; one new test holds the default in all four commands and in the library.
 430 pass on astronomy-engine 2.1.19. No existing `chart_id` changed.
+
+## RUN-0023 (2027-01-01) — every use of Tai-Yi, birth charts, and the modern day count
+
+**Trigger:** Tanish, 2027-01-01 10:20 UTC: the engine is for 2027 on, and is to be built "properly with ability to use on any basis or domain which is under tai yi."
+**New:** birth charts by two methods (`taiyi birth`, M0–M7, ADR-0017); 長短 and 多少 (K9.5); 陽九, 百六 and 九厄 for years (N7.9–N7.11); the modern day count
+as a labelled option (R0.6, ADR-0016); quoted meanings on request (ADR-0018); DOMAINS.md; a test that the glossary is complete.
+**Found:** the modern count comes from a shortened year epoch and no book has it. 圖書集成's worked birth of 1688-05-28 is a dated day on 統宗's count, the first
+known here. The handwritten copy teaches two birth methods that differ in the palaces.
+**Correction:** ADR-0014 and the coverage table said no dated day on 統宗's count existed among the books read. One does.
+**Calendar, 2027–2100:** 917 new moons checked. Computed month starts were a day late for 2057-09-28 and 2097-08-07, and a day early for 1906-04-24; all three now follow the
+published tables (Y0.4). Charts of 正月-based years and months near those dates are the only ones that change.
+**Checks:** every figure of the worked births and of the 25 legible rows of the star table was typed before the code ran on it. 531 tests pass on
+astronomy-engine 2.1.19. No vector's `chart_id` changed.
+**Not built:** 大遊, 小遊 and 統運 hexagrams, reign lengths, 分野, 命法's second layer. DOMAINS.md gives the size of each.

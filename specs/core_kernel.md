@@ -254,6 +254,12 @@ in a yang palace (8, 3, 4, 9), or odd and Tai-Yi is in a yin palace (2, 7, 6, 1)
   which only K9.2 gives; a worked hour chart (卷十九 n110) calls 客單七 和,
   which both reject. An implementation MUST output both and MUST NOT merge them.
 
+**K9.5 NORMATIVE.** Under `tongzong_dade`: `zhu_suan_chang_duan` and `ke_suan_chang_duan` are `chang` when the count is 11 or more, else `duan`.
+`duo_suan` is the side with the larger count, null when they are equal.
+- source_id: SRC-TZ-IA · juan_passage: 卷五 明長短之數以占緩急術 (數之十一以上為長 十一以下為短), 明多少之數占勝負術 · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0023 02094395.cn n13–n16
+- corroboration: 貞觀四年 (630) 主算三十一 長 there; 卷四 晋寧康十年 (385) 三十 長 and 單四 短, 梁乾化二年 (912) 單二 短; the day charts of 卷十七.
+- NOTE (INFORMATIVE): 秘書 calls a count of 10 長 (陰局70). Under this rule it is 短 (APP-030).
+
 ## K11. 定計目 and 定算 (ADR-0005, restored by ADR-0011)
 
 **K11.0 NORMATIVE.** K11 applies only when `lineage_profile = tongzong_dade` (ADR-0005). Under
@@ -333,4 +339,3 @@ elapsed years, months, days or double-hours of the scale.
 | Topic | Gap |
 |---|---|
 | Hourly 門具 under `jinjing_kaiyuan` (gate-laying printed, test not) | GAP-009 |
-| 長/短 and 多/少 readings of a count (統宗 卷五 n13) | GAP-017 |

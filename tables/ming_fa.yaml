@@ -1,0 +1,109 @@
+# 命法: birth charts (specs/adapters/ming_fa.md). Every course is the one the named page gives.
+# Sources: SRC-TSJC-698 = 古今圖書集成 藝術典 卷698 (太乙人道命法二); SRC-TZ-MS-CNTS = the handwritten 統宗 copy, by page number.
+table_id: TBL-MING-FA
+confidence: VERIFIED_PRIMARY
+
+gong_wei_order: [ming_gong, xiong_di, qi_qie, nan_nv, cai_bo, tian_zhai, guan_lu, nu_pu, ji_e, fu_de, xiang_mao, fu_mu]   # 命兄妻子財田官奴疾福相父
+
+# Where a star that stands on one of the sixteen positions, or in one of the nine palaces, falls among the twelve branches.
+methods:
+  xing_pan:   # 五福星盤 / 人道命法: 圖書集成 卷697-698; copy pp. 61-72
+    corner: {yin_de: hai, he_de: yin_branch, da_jiong: si, da_wu: shen}     # 乾寄亥 艮寄寅 巽寄巳 坤寄申
+    stations: [hai, wu_branch, yin_branch, mao, chen, you, shen, zi, si, xu, wei, chou]   # 十二宮神: 九宮, then 絳宮 明堂 玉堂
+    centre_zhu: {5: xu, 15: wei, 25: xu, 35: chou}       # 主算五寄戌 十五未 二十五戌 三十五丑
+    centre_ke: {5: chen, 15: wei, 25: xu, 35: chou}      # 客算五寄辰, the rest the same
+    deputy_opposite: true                                # 主參取對衝, 客參取對衝
+  ming_shu:   # 太乙命書: copy pp. 23-34, 53-56
+    corner: {yin_de: xu, he_de: chou, da_jiong: chen, da_wu: wei}           # 乾寄戌 艮寄丑 巽寄辰 坤寄未
+    stations: [hai, wu_branch, yin_branch, mao, chen, you, shen, zi, si, chou, wei, xu]   # 絳宮丑 明堂未 玉堂戌
+    centre_zhu: {5: chen, 15: wei, 25: xu, 35: chou}
+    centre_ke: {5: chen, 15: wei, 25: xu, 35: chou}
+    deputy_opposite: false
+palace_branch: {1: hai, 2: wu_branch, 3: yin_branch, 4: mao, 6: you, 7: shen, 8: zi, 9: si}
+stations_start: {si_shen: 1, tian_yi: 6, di_yi: 9, zhi_fu: 5}   # 四神起亥 天乙起酉 地乙起巳 飛符起辰
+course_days: {wu_fu: 19, jun_ji: 30, chen_ji: 3, min_ji: 1}      # each from its start branch, forward
+course_start: {wu_fu: hai, jun_ji: xu, chen_ji: xu, min_ji: xu}
+
+# Elements: number when born (生數), number born and completed (生成併), and the branch of 長生
+elements:
+  water: {sheng: 1, he: 7, chang_sheng: shen}
+  fire: {sheng: 2, he: 9, chang_sheng: yin_branch}
+  wood: {sheng: 3, he: 11, chang_sheng: hai}
+  metal: {sheng: 4, he: 13, chang_sheng: si}
+  earth: {sheng: 5, he: 15, chang_sheng: wu_branch}
+stem_element: [wood, wood, fire, fire, earth, earth, metal, metal, water, water]
+branch_element: [water, earth, wood, wood, earth, fire, fire, earth, metal, metal, earth, water]
+stem_hua: [earth, metal, water, wood, fire]                       # 甲己 乙庚 丙辛 丁壬 戊癸
+na_yin: [metal, fire, wood, earth, metal, fire, water, earth, metal, wood, water, earth, fire, wood, water, metal, fire, wood, earth, metal, fire, water, earth, metal, wood, water, earth, fire, wood, water]   # one per pair from 甲子
+
+lu_zhu: [jun_ji, zhu_da_jiang, ke_da_jiang, xiao_you, shiji]      # 天元祿主 by 甲己 乙庚 丙辛 丁壬 戊癸 (copy p. 70, 卷698)
+hei_fu: [yin_branch, mao, zi, hai, xu, you, shen, wei, wu_branch, si]   # by the stem of the hour
+# 大游真限: branches in order with the years spent in each (卷698, 大游限起法)
+da_you_zhen: [[chou, 5], [you, 6], [wu_branch, 7], [hai, 7], [yin_branch, 11], [si, 4], [zi, 4], [mao, 13], [chen, 12], [wei, 6], [shen, 5], [xu, 5]]
+
+# 六十四卦 in the order the copy numbers them (pp. 53-54); lines from the bottom, 1 = 陽
+gua:
+  - {gua: 1, zh: 乾, lines: "111111"}
+  - {gua: 2, zh: 坤, lines: "000000"}
+  - {gua: 3, zh: 屯, lines: "100010"}
+  - {gua: 4, zh: 蒙, lines: "010001"}
+  - {gua: 5, zh: 需, lines: "111010"}
+  - {gua: 6, zh: 訟, lines: "010111"}
+  - {gua: 7, zh: 師, lines: "010000"}
+  - {gua: 8, zh: 比, lines: "000010"}
+  - {gua: 9, zh: 小畜, lines: "111011"}
+  - {gua: 10, zh: 履, lines: "110111"}
+  - {gua: 11, zh: 泰, lines: "111000"}
+  - {gua: 12, zh: 否, lines: "000111"}
+  - {gua: 13, zh: 同人, lines: "101111"}
+  - {gua: 14, zh: 大有, lines: "111101"}
+  - {gua: 15, zh: 謙, lines: "001000"}
+  - {gua: 16, zh: 豫, lines: "000100"}
+  - {gua: 17, zh: 隨, lines: "100110"}
+  - {gua: 18, zh: 蠱, lines: "011001"}
+  - {gua: 19, zh: 臨, lines: "110000"}
+  - {gua: 20, zh: 觀, lines: "000011"}
+  - {gua: 21, zh: 噬嗑, lines: "100101"}
+  - {gua: 22, zh: 賁, lines: "101001"}
+  - {gua: 23, zh: 剝, lines: "000001"}
+  - {gua: 24, zh: 復, lines: "100000"}
+  - {gua: 25, zh: 无妄, lines: "100111"}
+  - {gua: 26, zh: 大畜, lines: "111001"}
+  - {gua: 27, zh: 頤, lines: "100001"}
+  - {gua: 28, zh: 大過, lines: "011110"}
+  - {gua: 29, zh: 坎, lines: "010010"}
+  - {gua: 30, zh: 離, lines: "101101"}
+  - {gua: 31, zh: 咸, lines: "001110"}
+  - {gua: 32, zh: 恆, lines: "011100"}
+  - {gua: 33, zh: 遯, lines: "001111"}
+  - {gua: 34, zh: 大壯, lines: "111100"}
+  - {gua: 35, zh: 晉, lines: "000101"}
+  - {gua: 36, zh: 明夷, lines: "101000"}
+  - {gua: 37, zh: 家人, lines: "101011"}
+  - {gua: 38, zh: 睽, lines: "110101"}
+  - {gua: 39, zh: 蹇, lines: "001010"}
+  - {gua: 40, zh: 解, lines: "010100"}
+  - {gua: 41, zh: 損, lines: "110001"}
+  - {gua: 42, zh: 益, lines: "100011"}
+  - {gua: 43, zh: 夬, lines: "111110"}
+  - {gua: 44, zh: 姤, lines: "011111"}
+  - {gua: 45, zh: 萃, lines: "000110"}
+  - {gua: 46, zh: 升, lines: "011000"}
+  - {gua: 47, zh: 困, lines: "010110"}
+  - {gua: 48, zh: 井, lines: "011010"}
+  - {gua: 49, zh: 革, lines: "101110"}
+  - {gua: 50, zh: 鼎, lines: "011101"}
+  - {gua: 51, zh: 震, lines: "100100"}
+  - {gua: 52, zh: 艮, lines: "001001"}
+  - {gua: 53, zh: 漸, lines: "001011"}
+  - {gua: 54, zh: 歸妹, lines: "110100"}
+  - {gua: 55, zh: 豐, lines: "101100"}
+  - {gua: 56, zh: 旅, lines: "001101"}
+  - {gua: 57, zh: 巽, lines: "011011"}
+  - {gua: 58, zh: 兌, lines: "110110"}
+  - {gua: 59, zh: 渙, lines: "010011"}
+  - {gua: 60, zh: 節, lines: "110010"}
+  - {gua: 61, zh: 中孚, lines: "110011"}
+  - {gua: 62, zh: 小過, lines: "001100"}
+  - {gua: 63, zh: 既濟, lines: "101010"}
+  - {gua: 64, zh: 未濟, lines: "010101"}

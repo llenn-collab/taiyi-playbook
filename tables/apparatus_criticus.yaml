@@ -292,3 +292,43 @@ entries:
     gap_id: null
     resolution: "RUN-0021: two schools; each profile keeps its own count (ADR-0014 D1)."
     selected_profile: jinjing_kaiyuan
+  - id: APP-027
+    locus: "命宮 and 身宮 (ming_fa.md M2.2)"
+    base_witness: "SRC-TSJC-698 定命宮, 定身宮, and SRC-TZ-MS-CNTS p. 62: 生年支加生月支 to the hour; 生月支加生日支 to the hour, the other way"
+    variant_witness:
+      - "SRC-TZ-MS-CNTS pp. 23-24 and 55: 月建加年支 to the hour; the same to the day's branch"
+    rule_impact: "命宮 of a forward birth, 身宮 of every birth, and which star falls in which palace"
+    severity: LINEAGE_DISPUTED
+    gap_id: null
+    resolution: "RUN-0023: two methods, `xing_pan` and `ming_shu` (ADR-0017 D1)."
+    selected_profile: tongzong_dade
+  - id: APP-028
+    locus: "受氣 of 百六 (ming_fa.md M5.2)"
+    base_witness: "SRC-TZ-MS-CNTS pp. 27-29: 甲子日 丙寅時 gives 60 + 55 - 60 = 55, back to 庚午; its table of the sixty pillars (pp. 52-53) fits"
+    variant_witness:
+      - "SRC-TSJC-698 起大限小限式: 辛未日 庚寅時 reckoned as 辛七未八, 庚八寅七, and counted to 壬戌. Its own text asks for 生成之數 and a backward count, which give another pillar"
+    rule_impact: "the start of 百六 and 百六小限, and the line in charge of the birth 卦"
+    severity: LINEAGE_DISPUTED
+    gap_id: null
+    resolution: "RUN-0023: the rule both books state, and the copy's example, are followed (ADR-0017 D5)."
+    selected_profile: tongzong_dade
+  - id: APP-029
+    locus: "七十二局十二神方位表 (ming_fa.md M3.3): 局54 主算, 局56 and 局66 客算"
+    base_witness: "SRC-JJ-WS 卷三 and SRC-TZ-IA 卷十八, 陽局立成: 38, 34 and 34"
+    variant_witness:
+      - "SRC-TSJC-698, page images: 二十八, 二十四 and 二十四"
+    rule_impact: "none: the generals printed in the same rows are those of 38, 34 and 34"
+    severity: INFORMATIVE
+    gap_id: null
+    resolution: "RUN-0023: a stroke of 三 dropped."
+    selected_profile: null
+  - id: APP-030
+    locus: "長短 of a count of 10 (core_kernel.md K9.5)"
+    base_witness: "SRC-TZ-IA 卷五 n13: 十一以上為長 十一以下為短"
+    variant_witness:
+      - "SRC-TYMS-WS 陰局 第七十局: 主算十算長"
+    rule_impact: "the label of a count of 10"
+    severity: LINEAGE_DISPUTED
+    gap_id: GAP-017
+    resolution: "RUN-0023: 統宗's rule is followed."
+    selected_profile: tongzong_dade

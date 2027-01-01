@@ -78,6 +78,7 @@ def derive(facts: dict[str, Any], lineage_profile: str, trace: Trace) -> dict[st
     more = {}
     if lineage_profile == "tongzong_dade":
         board.update(kernel.fixed_reckoning(board, kernel.BRANCH_ORDER[branch], heshen, trace))
+        board.update(kernel.count_length(board, trace))
         board.update(kernel.tongzong_gates(board, trace))
         more = spirits.shi_jing(double_hours, dun, trace)
     return {

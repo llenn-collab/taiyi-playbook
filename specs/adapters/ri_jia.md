@@ -27,6 +27,7 @@ that 冬至 day is 1302-12-14 (Julian), JDN 2196961;  170 - 2196961 = 649 (mod 7
 - source_id: SRC-TZ-IA · juan_passage: 卷一 求天正冬至積日術 (n33) and n29–n31 (constants) · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0019
 - corroboration: SRC-TZ-MS-CNTS pp. 47–48 gives the day figure of three 甲子 years (1444, 1504, 1564). All three match this
   count mod 360 to within 0.05 day, so the 局 is attested twice. They differ by exactly 360 mod 720 (GAP-019).
+- dated day: the print's worked birth, 1688-05-28 (ming_fa.md M0.3): 天數 188, and this rule gives 548 = 188 + 360. Found in RUN-0023.
 - NOTE (INFORMATIVE): the copy's two dated days (pp. 9–10 and 57, both added later) use the other count, R0.5. By the copy's own 求日計 rule
   (pp. 46–48) the 1569 day would be 局54, as this count gives.
 - corroboration: 局 1 of 甲子元 must be a 甲子 day, so 局 and day branch must agree mod 12. Both worked charts do.
@@ -44,6 +45,10 @@ that 冬至 day is 1302-12-14 (Julian), JDN 2196961;  170 - 2196961 = 649 (mod 7
 
 **R0.4 NORMATIVE.** When `solar_half` is supplied, the whole day takes the half in force when the day ends.
 - provenance: structural decision, ADR-0012; no witness states it.
+
+**R0.6 NORMATIVE, no book.** With `boundary_params.day_count = modern_29277` (`tongzong_dade` only), `day_count_720 = (JDN + 229) mod 360`.
+- provenance: ADR-0016. The count of present-day tutorials, `(29277 + year) × 365.2425`. **It rests on no book**, and is never a default.
+- It is known mod 360 only, so `ba_men_ri` and `zhi_ti` are absent.
 
 ## R1. 紀, 元 and 局
 

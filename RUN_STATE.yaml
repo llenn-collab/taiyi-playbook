@@ -1,13 +1,13 @@
 schema_version: "1.0"
 project: "taiyi-tier1-playbook"
 scope:
-  included_scales: ["nian_jia", "yue_jia", "ri_jia", "shi_jia"]
-  excluded: ["ming_fa", "fen_jia", "fu_zhou_ritual", "prose_interpretation", "ui"]
+  included_scales: ["nian_jia", "yue_jia", "ri_jia", "shi_jia", "ming_fa"]
+  excluded: ["fen_jia", "fu_zhou_ritual", "prose_interpretation", "ui"]
 
 status: "ACTIVE"   # ACTIVE | PAUSED_NEEDS_SOURCE | PAUSED_NEEDS_WAIVER | COMPLETE
-last_run_id: "RUN-0022"
-next_run_number: 23
-updated_at: "2027-01-01"   # RUN-0022
+last_run_id: "RUN-0023"
+next_run_number: 24
+updated_at: "2027-01-01"   # RUN-0023
 
 locked_baselines:
   nian_jia:
@@ -26,6 +26,10 @@ locked_baselines:
     primary_text: "SRC-JJ-KR"   # 金鏡 卷一; SRC-TZ-IA for tongzong_dade
     justification: "adr/ADR-0014-two-day-counts.md"
     lineage_profiles: ["tongzong_dade", "jinjing_kaiyuan"]
+  ming_fa:
+    primary_text: "SRC-TSJC-698"   # 圖書集成 卷697-698; SRC-TZ-MS-CNTS for ming_shu and the limits
+    justification: "adr/ADR-0017-birth-charts.md"
+    lineage_profiles: ["tongzong_dade"]
 
 serialization:
   canonical_scheme: "RFC8785-JCS"
@@ -61,19 +65,20 @@ resolved_deviation_memos:
 
 waived_tolerances: []           # Only user-approved waivers live here
 
-exit_gate_metrics:               # as of RUN-0022
+exit_gate_metrics:               # as of RUN-0023
   output_affecting_provisional_or_blocked: 2     # R4.1 and R4.2, the phase of the day gate (GAP-019)
   open_high_severity_gaps: 0       # no CORE_STRUCTURAL gap open; GAP-019, 022 and 026 are LINEAGE_DISPUTED
   schemas_validated: true          # every vector's ChartState and trace validate
-  jcs_chart_id_verified: true      # 257 of 257
-  primary_vectors: {nian_jia: 93, yue_jia: 1, ri_jia: 8, shi_jia: 154}   # vectors with at least one primary_text expectation
+  jcs_chart_id_verified: true      # 264 of 264
+  primary_vectors: {nian_jia: 93, yue_jia: 1, ri_jia: 9, shi_jia: 154, ming_fa: 4}   # vectors with at least one primary_text expectation
   worked_examples_outstanding: "no worked month chart and no worked 定算 is printed in either book"
-  expected_origin_valid: true      # 1520 primary_text + 1245 hand_derivation expectations; 0 from code
-  golden_vectors_passed: 257
-  golden_vectors_total: 257
-  tests_passed: "430 of 430 on astronomy-engine 2.1.19"
+  expected_origin_valid: true      # 1543 primary_text + 1249 hand_derivation expectations; 0 from code
+  golden_vectors_passed: 264
+  golden_vectors_total: 264
+  tests_passed: "531 of 531 on astronomy-engine 2.1.19"
   oracle: "kintaiyi 0.2.3: annual 786/820, hourly 局 382/382, month 局 132/132, day 局 0/158 (its count is impossible); oracle-only vectors: 0"
-  glossary_complete: true
+  glossary_complete: true          # tests/test_glossary.py
 
 remaining_to_exit:
   - "User's word on ADR-0012 (leap months)"
+  - "User's word on ADR-0017 D2 and D3 (the default birth method, and where the birth year turns)"
