@@ -9,6 +9,7 @@ from typing import NoReturn
 
 from .chart import cast
 from .port import (
+    DEFAULT_PROFILE,
     annual_request,
     daily_request,
     hourly_request,
@@ -41,7 +42,7 @@ def _parser() -> argparse.ArgumentParser:
         sub.add_argument("when", metavar="WHEN", help=when)
         if name != "monthly":
             sub.add_argument(
-                "--profile", choices=("jinjing_kaiyuan", "tongzong_dade"), default="jinjing_kaiyuan"
+                "--profile", choices=("tongzong_dade", "jinjing_kaiyuan"), default=DEFAULT_PROFILE
             )
         if name == "annual":
             sub.add_argument("--rollover", choices=("dong_zhi", "li_chun", "lunar_new_year"))

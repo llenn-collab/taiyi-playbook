@@ -15,6 +15,7 @@ MONTH_ROLLOVERS = ("shuo", "jie_qi")
 DAY_ROLLOVERS = ("zi_zheng", "zi_chu")
 DAY_DUNS = ("yang_only",) + BASES
 JDN_OF_ORDINAL = 1721425  # Julian day number of a civil date = toordinal() + this
+DEFAULT_PROFILE = "tongzong_dade"  # ADR-0015
 # R0.3, R0.5: each book's 積日 less one, mod 720, = (JDN + this) mod 720
 DAY_COUNT_OF_JDN = {"jinjing_kaiyuan": 49, "tongzong_dade": 649}
 YEAR_MIN = 1900
@@ -143,7 +144,7 @@ def _sui_year(when: datetime, rollover: str) -> int:
     return year if when.date() >= _lunar_new_year(year) else year - 1
 
 
-def named_sui_request(year: int, lineage_profile: str = "jinjing_kaiyuan") -> dict[str, Any]:
+def named_sui_request(year: int, lineage_profile: str = DEFAULT_PROFILE) -> dict[str, Any]:
     """Request for a named 歲 (no Port rollover)."""
     return {
         "lineage_profile": lineage_profile,
@@ -160,7 +161,7 @@ def named_sui_request(year: int, lineage_profile: str = "jinjing_kaiyuan") -> di
 
 def annual_request(
     when: datetime,
-    lineage_profile: str = "jinjing_kaiyuan",
+    lineage_profile: str = DEFAULT_PROFILE,
     year_rollover: str = "dong_zhi",
 ) -> dict[str, Any]:
     """Resolve the 歲 of a dated instant into an annual Request."""
@@ -207,7 +208,7 @@ def monthly_request(when: datetime, month_rollover: str = "shuo") -> dict[str, A
 
 def daily_request(
     when: datetime,
-    lineage_profile: str = "jinjing_kaiyuan",
+    lineage_profile: str = DEFAULT_PROFILE,
     day_rollover: str = "zi_zheng",
     day_dun: str = "yang_only",
 ) -> dict[str, Any]:
@@ -253,7 +254,7 @@ def _local_apparent(when: datetime, longitude: float) -> datetime:
 
 def hourly_request(
     when: datetime,
-    lineage_profile: str = "jinjing_kaiyuan",
+    lineage_profile: str = DEFAULT_PROFILE,
     xia_zhi_basis: str = "ping_qi",
     longitude: float | None = None,
 ) -> dict[str, Any]:

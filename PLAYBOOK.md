@@ -50,7 +50,7 @@ Baseline justification, lineage map, and pointers to every project artifact.
 Locked in RUN-0001 (see `adr/`):
 
 - **Base witness, both scales:** 太乙金鏡式經 (唐 王希明), 文淵閣四庫全書本, 開元 layer — `SRC-JJ-WS` ([ADR-0001](adr/ADR-0001-base-witness-nian-jia.md), [ADR-0002](adr/ADR-0002-base-witness-shi-jia.md)).
-- **Lineage profiles** ([ADR-0003](adr/ADR-0003-lineage-profiles-and-apparatus.md)): `jinjing_kaiyuan` (default) and `tongzong_dade` (太乙統宗寶鑑, 元 曉山老人, epoch anchored at 大德七年癸卯 = 10,155,219; the 金鏡 卷七 景祐 interpolation belongs here).
+- **Lineage profiles** ([ADR-0003](adr/ADR-0003-lineage-profiles-and-apparatus.md)): `jinjing_kaiyuan` and `tongzong_dade` (the default since [ADR-0015](adr/ADR-0015-tongzong-default.md); 太乙統宗寶鑑, 元 曉山老人, epoch anchored at 大德七年癸卯 = 10,155,219; the 金鏡 卷七 景祐 interpolation belongs here).
 
 ```
 王希明 太乙金鏡式經 (開元, 724)  ──►  景祐 interpolation in 金鏡 卷七 (1034)

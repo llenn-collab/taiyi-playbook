@@ -1,6 +1,6 @@
 # ADR-0014: Two day counts, one polarity
 
-- Status: PROPOSED (RUN-0021, 2027-01-01). D1 to D4 follow the evidence; D5 is a default and waits for Tanish's word.
+- Status: PROPOSED (RUN-0021, 2027-01-01). D1 to D4 follow the evidence. D5 is superseded by ADR-0015: the default is now `tongzong_dade`.
 - Asked for by: Tanish, 2027-01-01 09:40 UTC ("Settle the day charts").
 - Supersedes: ADR-0012 D1 for day charts, and settles ADR-0012 D2. Gaps: closes GAP-020, narrows GAP-019, opens GAP-026.
 

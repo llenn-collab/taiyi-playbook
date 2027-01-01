@@ -136,7 +136,7 @@ terms:
   - {id: nianhao, zh: 年號, pinyin: nián hào, en: "era name", kind: calendrical}
   - {id: true_solar_time, zh: 真太陽時, pinyin: zhēn tài yáng shí, en: "apparent solar time", kind: calendrical}
   # --- lineage profiles ---
-  - {id: jinjing_kaiyuan, zh: 金鏡開元本, pinyin: jīn jìng kāi yuán běn, en: "profile: 太乙金鏡式經, 王希明 開元 layer (default)", kind: lineage_profile}
+  - {id: jinjing_kaiyuan, zh: 金鏡開元本, pinyin: jīn jìng kāi yuán běn, en: "profile: 太乙金鏡式經, 王希明 開元 layer", kind: lineage_profile}
   - {id: tongzong_dade, zh: 統宗大德本, pinyin: tǒng zōng dà dé běn, en: "profile: 太乙統宗寶鑑, 大德七年 epoch (alternative)", kind: lineage_profile}
   # --- table structure and provenance fields (non-Chinese metadata keys; registered so the lint is closed) ---
   - {id: table_id, zh: null, pinyin: null, en: "table identifier", kind: field}

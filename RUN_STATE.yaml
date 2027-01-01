@@ -5,19 +5,19 @@ scope:
   excluded: ["ming_fa", "fen_jia", "fu_zhou_ritual", "prose_interpretation", "ui"]
 
 status: "ACTIVE"   # ACTIVE | PAUSED_NEEDS_SOURCE | PAUSED_NEEDS_WAIVER | COMPLETE
-last_run_id: "RUN-0021"
-next_run_number: 22
-updated_at: "2027-01-01"   # RUN-0021
+last_run_id: "RUN-0022"
+next_run_number: 23
+updated_at: "2027-01-01"   # RUN-0022
 
 locked_baselines:
   nian_jia:
     primary_text: "SRC-JJ-WS"   # 太乙金鏡式經 (唐 王希明), 文淵閣四庫全書本, 開元 layer
     justification: "adr/ADR-0001-base-witness-nian-jia.md"
-    lineage_profiles: ["jinjing_kaiyuan", "tongzong_dade"]   # default first; see adr/ADR-0003
+    lineage_profiles: ["tongzong_dade", "jinjing_kaiyuan"]   # default first; see adr/ADR-0015
   shi_jia:
     primary_text: "SRC-JJ-WS"   # 太乙金鏡式經 卷一 時計 rules + 卷三 陽/陰局 tables
     justification: "adr/ADR-0002-base-witness-shi-jia.md"
-    lineage_profiles: ["jinjing_kaiyuan", "tongzong_dade"]
+    lineage_profiles: ["tongzong_dade", "jinjing_kaiyuan"]
   yue_jia:
     primary_text: "SRC-TZ-IA"   # 太乙統宗寶鑑 卷一, 卷二, page images
     justification: "adr/ADR-0012-month-and-day-charts.md"
@@ -25,7 +25,7 @@ locked_baselines:
   ri_jia:
     primary_text: "SRC-JJ-KR"   # 金鏡 卷一; SRC-TZ-IA for tongzong_dade
     justification: "adr/ADR-0014-two-day-counts.md"
-    lineage_profiles: ["jinjing_kaiyuan", "tongzong_dade"]
+    lineage_profiles: ["tongzong_dade", "jinjing_kaiyuan"]
 
 serialization:
   canonical_scheme: "RFC8785-JCS"
@@ -61,7 +61,7 @@ resolved_deviation_memos:
 
 waived_tolerances: []           # Only user-approved waivers live here
 
-exit_gate_metrics:               # as of RUN-0021
+exit_gate_metrics:               # as of RUN-0022
   output_affecting_provisional_or_blocked: 2     # R4.1 and R4.2, the phase of the day gate (GAP-019)
   open_high_severity_gaps: 0       # no CORE_STRUCTURAL gap open; GAP-019, 022 and 026 are LINEAGE_DISPUTED
   schemas_validated: true          # every vector's ChartState and trace validate
@@ -71,9 +71,9 @@ exit_gate_metrics:               # as of RUN-0021
   expected_origin_valid: true      # 1520 primary_text + 1245 hand_derivation expectations; 0 from code
   golden_vectors_passed: 257
   golden_vectors_total: 257
-  tests_passed: "429 of 429 on astronomy-engine 2.1.19"
+  tests_passed: "430 of 430 on astronomy-engine 2.1.19"
   oracle: "kintaiyi 0.2.3: annual 786/820, hourly 局 382/382, month 局 132/132, day 局 0/158 (its count is impossible); oracle-only vectors: 0"
   glossary_complete: true
 
 remaining_to_exit:
-  - "User's word on ADR-0012 (leap months) and ADR-0014 D5 (day charts default to 金鏡)"
+  - "User's word on ADR-0012 (leap months)"

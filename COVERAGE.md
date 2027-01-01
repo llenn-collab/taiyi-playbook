@@ -1,6 +1,6 @@
 # Coverage: what each part rests on
 
-As of RUN-0021 (2027-01-01). "Page image" means the rule was read on a photograph of the printed book. "Worked example"
+As of RUN-0022 (2027-01-01). Charts follow 統宗 unless 金鏡 is asked for (ADR-0015). "Page image" means the rule was read on a photograph of the printed book. "Worked example"
 means the book prints a finished chart that the calculator reproduces.
 
 | Part | Year | Month | Day | Hour |
@@ -17,6 +17,9 @@ means the book prints a finished chart that the calculator reproduces.
 | 門具 | Page image, no worked verdict (統宗); printed table (金鏡) | 統宗 rule | 統宗 rule | 統宗 rule; none under 金鏡 |
 | 將發 | Page image, printed examples | 統宗 rule | 統宗 rule, 2 worked examples | 統宗 rule |
 | 執提 | Page image | By extension | By extension, same doubt as the gate | Not output |
+
+**The default day chart.** It uses 統宗's count. The three dated days found in old books (504, 1569, 1729) use 金鏡's, and the
+calculator gives them under `--profile jinjing_kaiyuan`.
 
 ## The spirits outside the board
 

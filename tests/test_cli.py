@@ -1,7 +1,9 @@
 import json
+from datetime import datetime
 
 import pytest
 
+from taiyi import annual_request, cast, daily_request, hourly_request, monthly_request, named_sui_request
 from taiyi.cli import main
 
 
@@ -10,7 +12,7 @@ def parse(stdout):
 
 
 def test_named_year(capsys):
-    assert main(["annual", "724"]) == 0
+    assert main(["annual", "724", "--profile", "jinjing_kaiyuan"]) == 0
     out = parse(capsys.readouterr().out)
     assert out["ju"] == 49
     assert out["chart_id"] == "sha256:7ac8011125cda850999e3070308222e3ff632f3ebe75bfc52be6ecc27e764200"
@@ -42,11 +44,30 @@ def test_month_and_day(capsys):
     assert main(["daily", "2000-01-01T12:00+08:00", "--profile", "tongzong_dade", "--dun", "ping_qi"]) == 0
     out = parse(capsys.readouterr().out)
     assert (out["scale"], out["ri_gan_zhi"], out["dun"]) == ("ri_jia", 54, "yang_dun")
-    assert main(["daily", "2027-01-01T12:00+05:30"]) == 0
+    day = ["daily", "2027-01-01T12:00+05:30"]
+    assert main(day) == 0
     out = parse(capsys.readouterr().out)
-    assert (out["lineage_profile"], out["ju"]) == ("jinjing_kaiyuan", 65)
-    assert main(["daily", "2027-01-01T12:00+05:30", "--dun", "ping_qi"]) == 2
+    assert (out["lineage_profile"], out["ju"]) == ("tongzong_dade", 17)
+    assert main(day + ["--profile", "jinjing_kaiyuan"]) == 0
+    assert parse(capsys.readouterr().out)["ju"] == 65
+    assert main(day + ["--profile", "jinjing_kaiyuan", "--dun", "ping_qi"]) == 2
     assert "yang_only" in capsys.readouterr().err
+
+
+def test_tongzong_is_the_default_everywhere(capsys):
+    """ADR-0015: the command line and the library agree, and a named profile still wins."""
+    noon = "2027-01-15T12:00+08:00"
+    when = datetime.fromisoformat(noon)
+    library = {"annual": annual_request, "monthly": monthly_request, "daily": daily_request, "hourly": hourly_request}
+    for command, request in library.items():
+        assert main([command, noon]) == 0
+        out = parse(capsys.readouterr().out)
+        assert out["lineage_profile"] == "tongzong_dade", command
+        assert out == cast(request(when)).state, command
+    assert named_sui_request(2027)["lineage_profile"] == "tongzong_dade"
+    for command in ("annual", "daily", "hourly"):
+        assert main([command, noon, "--profile", "jinjing_kaiyuan"]) == 0
+        assert parse(capsys.readouterr().out)["lineage_profile"] == "jinjing_kaiyuan"
 
 
 def test_longitude(capsys):

@@ -268,7 +268,7 @@ def test_day_dun_options():
     assert cast(daily_request(june, "tongzong_dade", day_dun="ping_qi")).state["dun"] == "yin_dun"
     assert cast(daily_request(december, "tongzong_dade", day_dun="ping_qi")).state["dun"] == "yang_dun"
     with pytest.raises(ValueError, match="day_dun"):  # R2.3: 金鏡 has no 陰局 days
-        cast(daily_request(june, day_dun="ping_qi"))
+        cast(daily_request(june, "jinjing_kaiyuan", day_dun="ping_qi"))
     # 夏至 2026 falls at 16:25 on June 21 in China: the whole day takes the new half.
     halves = {facts(daily_request(at(f"2026-06-21T{h}:00+08:00"), day_dun="ding_qi"))["solar_half"] for h in ("00", "12", "23")}
     assert halves == {"after_xia_zhi"}

@@ -498,3 +498,12 @@ multiple of 360. The same copy's 求日計 rule gives 局54 for that day, as `to
 太乙數統宗大全 at SOAS was not opened: the site asks each reader to accept its terms first.
 **Checks:** 429 tests pass on astronomy-engine 2.1.19. The three new vectors passed on their first run; their values were typed from the sources.
 No existing `chart_id` changed.
+
+## RUN-0022 (2027-01-01) — 統宗 becomes the default
+
+**Trigger:** Tanish, 2027-01-01 10:24 UTC, asked whether 統宗 should be the default for all four charts: "Yes, use 統宗."
+**Change:** `tongzong_dade` is the default profile in the command line and the library; 金鏡 is `--profile jinjing_kaiyuan` (ADR-0015). The
+winter solstice year boundary stays. ADR-0014 D5 is superseded.
+**Trade-off:** the three dated day charts follow 金鏡's count, so the default day chart does not reproduce them.
+**Tests:** three assumed the old default and now name their profile; one new test holds the default in all four commands and in the library.
+430 pass on astronomy-engine 2.1.19. No existing `chart_id` changed.
