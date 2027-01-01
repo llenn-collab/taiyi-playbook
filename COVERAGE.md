@@ -1,6 +1,6 @@
 # Coverage: what each part rests on
 
-As of RUN-0023 (2027-01-01). Charts follow 統宗 unless 金鏡 is asked for (ADR-0015). "Page image" means the rule was read on a photograph of the printed book. "Worked example"
+As of RUN-0024 (2027-01-01). For each feature's state in plain words see [docs/STATUS.md](docs/STATUS.md). Charts follow 統宗 unless 金鏡 is asked for (ADR-0015). "Page image" means the rule was read on a photograph of the printed book. "Worked example"
 means the book prints a finished chart that the calculator reproduces.
 
 | Part | Year | Month | Day | Hour |
@@ -35,7 +35,7 @@ means the book prints a finished chart that the calculator reproduces.
 | 大運, 限元, 真運, 小運, 大遊真限, 飛祿, 飛馬 | Rule only; starting points checked on the 1688 birth where it gives them |
 | Where the birth year turns | **No source**: 立春 by default, 正月朔 as an option (GAP-027) |
 
-The book gives two methods that do not agree with each other. `xing_pan` is the default (ADR-0017, still to be confirmed).
+The book gives two methods that do not agree with each other. `xing_pan` is the default (ADR-0017 D2), which is this project's choice and not a book's.
 
 ## The spirits outside the board
 
@@ -64,6 +64,7 @@ The book gives two methods that do not agree with each other. `xing_pan` is the 
 - Month charts under 金鏡: the book has rules for them (GAP-026).
 - Hourly 門具 under 金鏡: the book lays the gates but never prints the full test. The 統宗 profile has it.
 - The uses not built yet, each with its size: [DOMAINS.md](DOMAINS.md).
+- What results mean: in [docs/DICTIONARY.md](docs/DICTIONARY.md), which the calculator does not read (ADR-0018).
 - 飛行四殺: cast from the letters of a city's name, not from a date.
 
 ## The calendar, 2027 to 2100

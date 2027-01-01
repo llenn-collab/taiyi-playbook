@@ -1,9 +1,11 @@
 # Tai-Yi Playbook — Master Index
 
-Baseline justification, lineage map, and pointers to every project artifact.
+Baseline justification, lineage map, and pointers to every project artifact. To use the calculator, start at [README.md](README.md).
 
 ## Contents
 
+- [docs/STATUS.md](docs/STATUS.md) — the state of every feature, in plain words
+- [docs/DICTIONARY.md](docs/DICTIONARY.md) — what each output means in the books' own words; a document, not part of the engine (ADR-0018)
 - [COVERAGE.md](COVERAGE.md) — what each part of each chart rests on
 - [RUN_STATE.yaml](RUN_STATE.yaml) — lockfile state machine (read first every run)
 - [GAP_REGISTER.md](GAP_REGISTER.md) — tracked gaps, ambiguities, severities & statuses
@@ -18,7 +20,7 @@ Baseline justification, lineage map, and pointers to every project artifact.
 ## Calculator
 
 - [src/taiyi/](src/taiyi/) — Python library (`cast`, Calendrical Port, `taiyi` CLI)
-- [adr/ADR-0010-calculator-port.md](adr/ADR-0010-calculator-port.md) — open Port decisions
+- [adr/ADR-0010-calculator-port.md](adr/ADR-0010-calculator-port.md) — Port decisions
 
 ## Specs
 
@@ -28,7 +30,6 @@ Baseline justification, lineage map, and pointers to every project artifact.
 - [specs/adapters/yue_jia.md](specs/adapters/yue_jia.md) — month count, Ju, leap months (統宗)
 - [specs/adapters/ri_jia.md](specs/adapters/ri_jia.md) — the two day counts, Ju, polarity
 - [specs/adapters/ming_fa.md](specs/adapters/ming_fa.md) — birth charts: numbers, palaces, stars, limits, hexagrams (統宗)
-- [specs/meanings.md](specs/meanings.md) — what the books say a result means; quotations, outside the chart
 - [DOMAINS.md](DOMAINS.md) — every use the books teach, against the output
 - [specs/annex_tongzong.md](specs/annex_tongzong.md) — retired; its clauses are back in the contract (ADR-0011)
 
@@ -45,9 +46,9 @@ Baseline justification, lineage map, and pointers to every project artifact.
   - [tables/sixteen_spirits.yaml](tables/sixteen_spirits.yaml) — 十六神 ring order, positions, palace numbers — `core_kernel`
   - [tables/palaces.yaml](tables/palaces.yaml) — 九宮 geometry, travel orders, palace classes — `core_kernel`
   - [tables/kernel_cycles.yaml](tables/kernel_cycles.yaml) — 太乙 travel order, 18-step 天目 cycles, 計神 starts, branch and gate orders — `core_kernel`, `nian_jia`
+  - [tables/men_ju_jinjing.yaml](tables/men_ju_jinjing.yaml) — 金鏡's printed 門具將發 table — `core_kernel` K12
   - [tables/spirit_cycles.yaml](tables/spirit_cycles.yaml) — courses and epochs of the spirits outside the board — `nian_jia` N7, `core_kernel` K14
   - [tables/ming_fa.yaml](tables/ming_fa.yaml) — courses, lodgings, element numbers and 六十四卦 — `ming_fa`
-  - [tables/meanings.yaml](tables/meanings.yaml) — quoted meanings with sources — `meanings`
   - [tables/apparatus_criticus.yaml](tables/apparatus_criticus.yaml) — every witness disagreement, never blended
 
 ## Baseline Justification & Lineage Map
@@ -74,6 +75,7 @@ Locked in RUN-0001 (see `adr/`):
 | Day charts (GAP-019, ADR-0012, ADR-0014) | `specs/adapters/ri_jia.md`, APP-020/021/026, `sources/transcriptions/tongzong_ia_passages.md`, `sources/transcriptions/jinjing_kanripo_day_rules.md` |
 | Spirits outside the board (GAP-024, 025, ADR-0013) | `specs/adapters/nian_jia.md` N7, `specs/core_kernel.md` K14, `tables/spirit_cycles.yaml`, APP-022 to 025, `tests/test_spirits.py` |
 | Birth charts (GAP-027, 028, 031, ADR-0017) | `specs/adapters/ming_fa.md`, `tables/ming_fa.yaml`, APP-027 to 029, `sources/transcriptions/ming_fa_passages.md`, `tests/test_ming_fa.py` |
+| Meanings | `docs/DICTIONARY.md`, ADR-0018, `tests/test_docs.py` |
 | Uses not built (GAP-029, 030) | `DOMAINS.md`, 統宗 卷八–十, 卷十三–十六 |
 | Flags (GAP-009) | `specs/core_kernel.md` K8 (K8.6 提挾), transcriptions §卷三 flag definitions, §三門五將立成勝敗鈐, 統宗 §卷四, `sources/transcriptions/taiyi_mishu_wikisource_excerpts.md`, APP-008/009/011 |
 | Year boundary (N0.2, N0.4, ADR-0006) | `specs/adapters/nian_jia.md` N0, `tests/port_rollover_cases.json` |

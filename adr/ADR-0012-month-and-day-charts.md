@@ -1,6 +1,6 @@
 # ADR-0012: Month and day charts
 
-- Status: PROPOSED (RUN-0019, 2027-01-01). D1–D5 are the implementer's defaults and wait for Tanish's word.
+- Status: IN FORCE (RUN-0019, 2027-01-01). Merged at Tanish's request, 2027-01-01 13:20 UTC. D1 and D2 are replaced by ADR-0014. D3 (leap months) rests on no book and Tanish has not ruled on it, so it stays open to change.
 - Asked for by: Tanish, 2027-01-01 08:26 UTC ("build the day and month and hour charts").
 - Gaps: opens GAP-019, GAP-020, GAP-021.
 - Amended by ADR-0014 (RUN-0021): D1 was wrong about 金鏡, whose 卷一 forms both counts. Day charts now exist under both

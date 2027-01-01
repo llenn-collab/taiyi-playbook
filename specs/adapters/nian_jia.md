@@ -2,7 +2,7 @@
 
 Turns the Calendrical Port's resolved 歲 into `ju`, `dun` and the annual-only fields, then calls the kernel.
 
-- Spec status: RUN-0020. Clauses are NORMATIVE unless tagged INFORMATIVE; confidences are `PROVISIONAL`
+- Spec status: RUN-0023. Clauses are NORMATIVE unless tagged INFORMATIVE; confidences are `PROVISIONAL`
   until scan-checked (GAP-014). Identifiers in backticks resolve in `glossary.yaml`.
 
 ## N0. Port contract (inputs)

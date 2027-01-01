@@ -25,6 +25,10 @@ Append-only audit trail of every run and deviation memo.
 | RUN-0018 | 2026-12-31 | PAUSED_NEEDS_SOURCE → COMPLETE | BLK-003 cleared by your decision ("Move them to an annex", ADR-0009): the 8 統宗-only clauses moved to specs/annex_tongzong.md (INFORMATIVE) and their fields left ChartState. 40 normative clauses, 33 VERIFIED_PRIMARY + 7 structural; all 5 tables VERIFIED_PRIMARY. Exit gate 9/9. 220/220 vectors, 21/21 invariants. |
 | RUN-0019 | 2027-01-01 | COMPLETE → ACTIVE | 統宗 page images found (SRC-TZ-IA). The 8 annex clauses read there and restored with their 265 expectations (ADR-0011); 三才 and positional 和 added. Month and day charts written (ADR-0012, proposed); hourly 合神, 門具, 定算 and a solar-time option added. 20 new vectors: 2 worked day charts, 3 worked hour charts, 11 dated annual charts. 240/240 vectors. kintaiyi: month 局 132/132, day 局 0/158 (its count is impossible). GAP-019 to 023 opened. Rerun on the real astronomy library: a month-chart fault found and fixed. |
 | RUN-0020 | 2027-01-01 | ACTIVE | Six sets of spirits added (ADR-0013): the ten 太乙, 九宮貴神, 三旗, 九星直符, 文昌九宮, 十精. GAP-011 closed; GAP-024, 025 opened; a dated day example in the manuscript conflicts with the day count (GAP-019). 14 new vectors, 254/254. |
+| RUN-0021 | 2027-01-01 | ACTIVE | The day charts settled (ADR-0014): each book keeps its own day count, 陽局 all year. GAP-020 closed; GAP-026 opened. |
+| RUN-0022 | 2027-01-01 | ACTIVE | 統宗 becomes the default for all four charts (ADR-0015). |
+| RUN-0023 | 2027-01-01 | ACTIVE | Birth charts (ADR-0017), 長短 and 多少, 陽九 百六 九厄, the modern day count as an option (ADR-0016), DOMAINS.md. 264/264 vectors. |
+| RUN-0024 | 2027-01-01 | ACTIVE | Meanings move out of the engine into docs/DICTIONARY.md (ADR-0018 rewritten). docs/STATUS.md added. All documents brought up to date. 264/264 vectors. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -521,3 +525,15 @@ published tables (Y0.4). Charts of 正月-based years and months near those date
 **Checks:** every figure of the worked births and of the 25 legible rows of the star table was typed before the code ran on it. 531 tests pass on
 astronomy-engine 2.1.19. No vector's `chart_id` changed.
 **Not built:** 大遊, 小遊 and 統運 hexagrams, reign lengths, 分野, 命法's second layer. DOMAINS.md gives the size of each.
+
+## RUN-0024 (2027-01-01) — the dictionary, the status document, and the documentation
+
+**Trigger:** Tanish, 2027-01-01 13:20 UTC: a dictionary as "a seperate document", not in the engine; all documentation to match the repo; a document on the state
+of each feature; then merge the open pull requests in order.
+**Dictionary:** docs/DICTIONARY.md, 175 entries, tables for the twelve birth houses, and an index by output name. 449 quotations with their pages. Read for it:
+統宗 卷二, 卷五–七, 卷十 and 卷十一 on page images; the handwritten copy pp. 1–8, 18–23 and 33–36; 金鏡 卷二–六 and 卷八–十 and 圖書集成 卷698–702 as text.
+**Engine:** `taiyi.meanings`, `--meanings`, `tables/meanings.yaml`, `specs/meanings.md` and their tests are removed. The 25 quotations they held are in the dictionary.
+No rule, table of rules, vector or `chart_id` changed.
+**Status:** docs/STATUS.md lists every feature as working, working with a caveat, optional or not built, and the four defaults that no book settles.
+**Tests added:** every output name is in the dictionary, its index resolves, every quotation names a page, and every relative link in every document resolves.
+**Open:** GAP-032, the 圖書集成 quotations have not been checked against the printed page.

@@ -16,8 +16,8 @@ sources:
       juan_05: "https://zh.wikisource.org/wiki/%E5%A4%AA%E4%B9%99%E9%87%91%E9%8F%A1%E5%BC%8F%E7%B6%93_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B705"
       juan_07: "https://zh.wikisource.org/wiki/%E5%A4%AA%E4%B9%99%E9%87%91%E9%8F%A1%E5%BC%8F%E7%B6%93_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B707"
       scan_index: "https://zh.wikisource.org/wiki/Index:%E6%96%87%E6%B7%B5%E9%96%A3%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8_0810%E5%86%8A.djvu"
-    juan_read: [1, 2, 3, 4, 5, 7]
-    juan_not_read: [6, 8, 9, 10, 序, 提要]
+    juan_read: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]   # 6, 8, 9 and 10 in RUN-0024, as text, for docs/DICTIONARY.md only
+    juan_not_read: [序, 提要]
     ocr_collation:
       proofread_status: "Wikisource reports 0 proofread pages for every juan read (未校對)"
       high_risk_glyphs_observed: ["戊/戌 (卷三 陽局41 計神)", "己/已/巳 (卷一 六紀月建: '己已巳亥', '已夘已酉')", "二/三 numerals (卷三 主算/客算, see APP-001, APP-004)", "武/威 (卷三 陰局37 客目)", "千/十 ('四十九百五十' in 卷七)"]
@@ -122,6 +122,7 @@ sources:
     in_scope_findings_run20: "pp. 1-17: rules for the 十精 and a worked day, 1569-12-07 (K14, V-RJ-0005). Its day 局 conflicts with R0.3 (GAP-019)."
     in_scope_findings_run21: "p. 57: a second worked day, 1729-12-19 (雍正 written beside it). Both days use 金鏡's count (ADR-0014). pp. 46-50: by the copy's own 求日計 the 1569 day is 局54. p. 9: only 時計 turns to 陰局. pp. 19-134 hold no other dated chart."
     in_scope_findings_run23: "pp. 23-34 and 53-56, and pp. 61-72: two methods of 命法 (ADR-0017), with two births and one life worked. pp. 34-36: what an empty palace means."
+    in_scope_findings_run24: "pp. 1-8, 18-23, 33-36: meanings quoted in docs/DICTIONARY.md."
     in_scope_findings: "None for Tier 1: no dated 時計 worked example and no 陰局 立成 in palace-number form. The juan numbering of this copy does not follow the 二十卷 目錄 of SRC-TZ-SDG-A (there, 卷十八 = 七十二局立成 and 卷十九 holds 時計)."
     confidence: PROVISIONAL
     status: OPEN_ACCESSED
@@ -135,10 +136,21 @@ sources:
     licence: "the print is in the public domain; the site's images are cited, not copied"
     limits: "the site lacks the images of 局 8–52, 71 and 72 of the star table, and the drawings of 卷697"
     transcription_file: sources/transcriptions/ming_fa_passages.md
-    transcription_sha256: 6e8cd8a9b00d63b467698e5ff5b3ed66f18a058a60998bc04acd75e9efdf101e
-    transcription_bytes: 2697
-    confidence: VERIFIED_PRIMARY   # rules and worked birth; `transcription` entries of tables/meanings.yaml are text only
+    transcription_sha256: 41df3ec877b3c16fb38ae20f8012555eb86fcb2f0b8ef88f3dd07562afae2d30
+    transcription_bytes: 2693
+    confidence: VERIFIED_PRIMARY   # rules and worked birth; what docs/DICTIONARY.md quotes from 卷698 was read as text only
     status: OPEN_ACCESSED
+  - id: SRC-TSJC-699-702
+    title: "古今圖書集成 (1726) 博物彙編 藝術典 卷699–702, 太乙部: the stars of 命法 and what they mean"
+    role: meanings_only
+    scales: [ming_fa]
+    evidence_tier: 2
+    access_route: "Tier 2 (headless browser render) of the transcription at Chinese Wikisource"
+    licence: "the print is in the public domain. The transcription's punctuation is modern and CC BY-SA, so docs/DICTIONARY.md leaves it out and uses spaces"
+    limits: "not checked against the printed page; 小游 under 相貌宮 is blank in the text. No rule or figure of the calculator rests on it"
+    quoted_in: docs/DICTIONARY.md
+    confidence: PROVISIONAL
+    status: OPEN_ACCESSED   # RUN-0024
   - id: SRC-HKO-CAL
     title: "Hong Kong Observatory, Gregorian-Lunar Calendar Conversion Table, 1901–2100"
     role: published_calendar

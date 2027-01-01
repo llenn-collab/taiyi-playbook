@@ -15,7 +15,7 @@ taiyi daily 2027-01-15T12:00+08:00 [--rollover zi_zheng|zi_chu] [--dun yang_only
                                          [--count modern_29277]                                        # a modern count; rests on no book
 taiyi hourly 2026-08-14T04:00+08:00 [--basis ping_qi|ding_qi] [--longitude DEGREES_EAST]
 taiyi birth 2031-03-03T03:03+08:00 --sex nan|nv [--sui YEAR_OF_LIFE] [--method xing_pan|ming_shu] [--pillars jie_qi|shuo] [--longitude DEGREES_EAST]
-     all take [--trace] [--meanings]; annual, daily and hourly take [--profile tongzong_dade|jinjing_kaiyuan]
+     all take [--trace]; annual, daily and hourly take [--profile tongzong_dade|jinjing_kaiyuan]
 ```
 
 Every chart follows **統宗** (太乙統宗寶鑑, `tongzong_dade`) unless you ask for **金鏡** (太乙金鏡式經) with
@@ -36,6 +36,14 @@ Warnings:
 
 - **Birth charts** have two methods in the old books, and they disagree; `xing_pan` is the default (ADR-0017). A birth time is personal: the
   command stores nothing and sends nothing, but its output repeats the pillars.
-- `--meanings` adds what the books say a result means, as quotations with their source. It is never this project's own reading.
 
-What Tai-Yi is used for, and how much of each use is covered, is in [DOMAINS.md](DOMAINS.md). What each part rests on is in [COVERAGE.md](COVERAGE.md); what is left out is in [DELTA_FROM_TRADITION.md](DELTA_FROM_TRADITION.md).
+## Documents
+
+| To find out | Read |
+|---|---|
+| Whether a feature works, and its limits | [docs/STATUS.md](docs/STATUS.md) |
+| What a result means, in the books' own words | [docs/DICTIONARY.md](docs/DICTIONARY.md). It stands alone: the calculator gives no meanings |
+| What Tai-Yi is used for, and how much of each use is covered | [DOMAINS.md](DOMAINS.md) |
+| What each part rests on | [COVERAGE.md](COVERAGE.md) |
+| What is left out against a reading from the books | [DELTA_FROM_TRADITION.md](DELTA_FROM_TRADITION.md) |
+| Everything else | [PLAYBOOK.md](PLAYBOOK.md), the index |

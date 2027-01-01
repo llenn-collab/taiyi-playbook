@@ -4,7 +4,7 @@ Shared Tai-Yi mechanics for all four scales: the 16-position ring, palace geomet
 (`ju`, `dun`) pair determines. Scale adapters (`specs/adapters/`) produce `ju` and `dun`; the kernel never
 reads a date.
 
-- Spec status: RUN-0019. Clauses below are NORMATIVE unless tagged INFORMATIVE.
+- Spec status: RUN-0023. Clauses below are NORMATIVE unless tagged INFORMATIVE.
 - Keywords: MUST / SHOULD as in RFC 2119. An INFORMATIVE note never changes an output.
 - Every clause carries `source_id`, `juan_passage`, `evidence_tier`, `confidence`. A clause is
   `VERIFIED_PRIMARY` once its passage has been read on a page image, and `PROVISIONAL` until then.

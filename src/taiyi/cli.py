@@ -8,7 +8,6 @@ from datetime import datetime
 from typing import NoReturn
 
 from .chart import cast
-from .meanings import meanings
 from .port import (
     DEFAULT_PROFILE,
     annual_request,
@@ -75,7 +74,6 @@ def _parser() -> argparse.ArgumentParser:
                 help="degrees east; read the double-hour on local apparent solar time",
             )
         sub.add_argument("--trace", action="store_true", help="include the derivation trace")
-        sub.add_argument("--meanings", action="store_true", help="include what the books say the results mean, quoted")
     return parser
 
 
@@ -107,12 +105,8 @@ def main(argv: list[str] | None = None) -> int:
             )
         chart = cast(request)
         payload = chart.state
-        if args.trace or args.meanings:
-            payload = {"chart_state": chart.state}
-            if args.trace:
-                payload["derivation_trace"] = chart.trace
-            if args.meanings:
-                payload["meanings"] = meanings(chart.state)
+        if args.trace:
+            payload = {"chart_state": chart.state, "derivation_trace": chart.trace}
     except ValueError as exc:
         print("taiyi:", " ".join(str(exc).split()), file=sys.stderr)
         return 2
