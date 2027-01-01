@@ -11,6 +11,6 @@
 - **D4. It is kept complete by a test.** `tests/test_docs.py` fails when an output name is missing from the dictionary. The test reads the document; the engine does not.
 
 ## Consequences
-- `taiyi.meanings()` and `--meanings` no longer exist. They were never in a release or on `main`.
+- `taiyi.meanings()` and `--meanings` no longer exist. They existed only between pull request 4 and the one after it, and were never in a release.
 - Charts, `chart_id` and traces are unchanged.
 - RUN_STATE's exclusion of `prose_interpretation` stands.
