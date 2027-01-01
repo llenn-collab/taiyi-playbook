@@ -47,6 +47,18 @@ def _xia_zhi(year: int) -> astronomy.Time:
     return astronomy.SearchSunLongitude(90, astronomy.Time.Make(year, 6, 1, 0, 0, 0), 40)
 
 
+def _terms_after(term: astronomy.Time, longitude: int, count: int) -> list[astronomy.Time]:
+    """The next `count` solar terms, 30 degrees apart, after the one at `longitude`.
+
+    Terms fall 29 to 32 days apart, and SearchSunLongitude needs a short window, so step term by term.
+    """
+    found = []
+    for k in range(1, count + 1):
+        term = astronomy.SearchSunLongitude((longitude + 30 * k) % 360, term.AddDays(27), 10)
+        found.append(term)
+    return found
+
+
 def _sui_months(sui: int) -> list[tuple[date, int]]:
     """(first day, month_index) of each lunar month of 歲 sui, from its 天正十一月 (Y0.2).
 
@@ -74,9 +86,7 @@ def _sui_months(sui: int) -> list[tuple[date, int]]:
     starts = [day(t) for t in months]
     leap = None
     if len(starts) == 13:  # the first month without a 中氣 repeats the month before it
-        terms = [
-            day(astronomy.SearchSunLongitude((270 + 30 * k) % 360, months[0], 400)) for k in range(1, 12)
-        ]
+        terms = [day(t) for t in _terms_after(_dong_zhi(sui - 1), 270, 11)]
         ends = starts[1:] + [end]
         leap = next(i for i in range(1, 13) if not any(starts[i] <= t < ends[i] for t in terms))
     return [(start, i - (leap is not None and i >= leap)) for i, start in enumerate(starts)]
@@ -105,13 +115,7 @@ def _solar_month(when: datetime) -> tuple[int, int]:
         return astronomy.SearchSunLongitude(255, astronomy.Time.Make(y, 11, 20, 0, 0, 0), 40)
 
     sui = year + 1 if u.ut >= da_xue(year).ut else year
-    opening = da_xue(sui - 1)
-    month = 0
-    for k in range(1, 12):
-        if u.ut < astronomy.SearchSunLongitude((255 + 30 * k) % 360, opening, 400).ut:
-            break
-        month = k
-    return sui, month
+    return sui, sum(u.ut >= t.ut for t in _terms_after(da_xue(sui - 1), 255, 11))
 
 
 def _solar_half(when: datetime, basis: str) -> str:

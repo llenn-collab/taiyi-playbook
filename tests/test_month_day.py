@@ -5,7 +5,7 @@ from datetime import date, datetime, timedelta
 import pytest
 
 from conftest import annual, assert_trace_accounts_for_state, hourly
-from taiyi import daily_request, hourly_request, monthly_request
+from taiyi import daily_request, hourly_request, monthly_request, port
 from taiyi.chart import cast
 from taiyi.tables import CYCLES, SPIRITS
 
@@ -266,3 +266,43 @@ def test_range_ends(text):
         cast(monthly_request(when, rollover))
     for dun in ("yang_only", "ping_qi", "ding_qi"):
         cast(daily_request(when, day_dun=dun))
+
+
+# Every leap month of 1900-2100 as (lunar year, month repeated), from the sxtwl 2.0.7 calendar tables (an oracle,
+# independent of the library the Port uses).
+LEAP_MONTHS = {
+    (1900, 8), (1903, 5), (1906, 4), (1909, 2), (1911, 6), (1914, 5), (1917, 2), (1919, 7),
+    (1922, 5), (1925, 4), (1928, 2), (1930, 6), (1933, 5), (1936, 3), (1938, 7), (1941, 6),
+    (1944, 4), (1947, 2), (1949, 7), (1952, 5), (1955, 3), (1957, 8), (1960, 6), (1963, 4),
+    (1966, 3), (1968, 7), (1971, 5), (1974, 4), (1976, 8), (1979, 6), (1982, 4), (1984, 10),
+    (1987, 6), (1990, 5), (1993, 3), (1995, 8), (1998, 5), (2001, 4), (2004, 2), (2006, 7),
+    (2009, 5), (2012, 4), (2014, 9), (2017, 6), (2020, 4), (2023, 2), (2025, 6), (2028, 5),
+    (2031, 3), (2033, 11), (2036, 6), (2039, 5), (2042, 2), (2044, 7), (2047, 5), (2050, 3),
+    (2052, 8), (2055, 6), (2058, 4), (2061, 3), (2063, 7), (2066, 5), (2069, 4), (2071, 8),
+    (2074, 6), (2077, 4), (2080, 3), (2082, 7), (2085, 5), (2088, 4), (2090, 8), (2093, 6),
+    (2096, 4), (2099, 2),
+}
+
+
+def test_every_lunar_month_of_the_range():
+    """Each 歲 holds months 0-11 in order, 29 or 30 days long, and repeats exactly the oracle's leap months."""
+    leaps, previous = set(), None
+    for sui in range(1900, 2102):
+        months = port._sui_months(sui)
+        indices = [index for _, index in months]
+        assert sorted(set(indices)) == list(range(12)) and indices == sorted(indices), sui
+        for start, index in months:
+            if previous:
+                assert (start - previous[0]).days in (29, 30), start
+                if index == previous[1]:
+                    leaps.add((sui - (index < 2), (index + 10) % 12 + 1))
+            previous = (start, index)
+    assert {(y, m) for y, m in leaps if 1900 <= y <= 2100} == LEAP_MONTHS
+
+
+def test_every_solar_month_of_the_range():
+    """The 20th of each civil month lies well inside its solar month: January in 丑 … December in 子."""
+    for year in range(1900, 2101):
+        for month in range(1, 13):
+            got = facts(monthly_request(datetime.fromisoformat(f"{year}-{month:02}-20T12:00+08:00"), "jie_qi"))
+            assert (got["sui_year_astronomical"], got["month_index"]) == (year + month // 12, month % 12)

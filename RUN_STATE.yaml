@@ -71,10 +71,9 @@ exit_gate_metrics:               # as of RUN-0019
   expected_origin_valid: true      # 1483 primary_text + 1237 hand_derivation expectations; 0 from code
   golden_vectors_passed: 240
   golden_vectors_total: 240
-  tests_passed: "389 of 389 on a stand-in for the astronomy library; not yet run on the real one"
+  tests_passed: "391 of 391 on astronomy-engine 2.1.19"
   oracle: "kintaiyi 0.2.3: annual 786/820, hourly 局 382/382, month 局 132/132, day 局 0/158 (its count is impossible); oracle-only vectors: 0"
   glossary_complete: true
 
 remaining_to_exit:
-  - "Run the suite on the real astronomy library (needs the user's yes to install it)"
   - "User's word on ADR-0012: day polarity default and leap months"
