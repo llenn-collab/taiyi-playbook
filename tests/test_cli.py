@@ -35,6 +35,21 @@ def test_hourly(capsys):
     assert out["dun"] == "yin_dun"
 
 
+def test_month_and_day(capsys):
+    assert main(["monthly", "2026-02-17T12:00+08:00"]) == 0
+    out = parse(capsys.readouterr().out)
+    assert (out["scale"], out["yue_gan_zhi"], out["lineage_profile"]) == ("yue_jia", 26, "tongzong_dade")
+    assert main(["daily", "2000-01-01T12:00+08:00", "--dun", "ping_qi"]) == 0
+    out = parse(capsys.readouterr().out)
+    assert (out["scale"], out["ri_gan_zhi"], out["dun"]) == ("ri_jia", 54, "yang_dun")
+
+
+def test_longitude(capsys):
+    argv = ["hourly", "2026-02-11T13:10+08:00", "--longitude", "116.4"]
+    assert main(argv) == 0
+    assert parse(capsys.readouterr().out)["boundary_params"]["time_basis"] == "local_apparent"
+
+
 def test_basis(capsys):
     assert main(["hourly", "2026-06-21T20:00+08:00"]) == 0
     assert parse(capsys.readouterr().out)["dun"] == "yang_dun"
@@ -65,7 +80,7 @@ def test_errors(capsys):
         assert len(lines) == 1 and lines[0].startswith("taiyi: "), (argv, captured.err)
 
 
-@pytest.mark.parametrize("argv", [["--help"], ["annual", "--help"], ["hourly", "--help"]])
+@pytest.mark.parametrize("argv", [["--help"], ["annual", "--help"], ["hourly", "--help"], ["monthly", "--help"], ["daily", "--help"]])
 def test_help(argv, capsys):
     with pytest.raises(SystemExit) as exit_info:
         main(argv)
@@ -100,6 +115,11 @@ def test_bce_year_with_options(argv, capsys):
     [
         [],
         ["monthly", "724"],
+        ["daily", "724"],
+        ["monthly", "2026-02-17T12:00+08:00", "--profile", "jinjing_kaiyuan"],
+        ["hourly", "2026-08-14T04:00+08:00", "--longitude", "200"],
+        ["hourly", "2026-08-14T04:00+08:00", "--longitude", "east"],
+        ["yearly", "724"],
         ["annual"],
         ["hourly"],
         ["annual", "724", "725"],

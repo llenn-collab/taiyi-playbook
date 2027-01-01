@@ -1,4 +1,4 @@
-"""Core kernel: K-clauses shared by both scales. No dates, no astronomy, no I/O."""
+"""Core kernel: K-clauses shared by all four scales. No dates, no astronomy, no I/O."""
 
 from typing import Any
 
@@ -14,6 +14,25 @@ GATE_ORDER = CYCLES["gate_order"]["sequence"]
 
 GENERALS = ("zhu_da_jiang", "zhu_can_jiang", "ke_da_jiang", "ke_can_jiang")
 ACTORS = ("tianmu", "shiji") + GENERALS
+
+# K9.1: every class is a fixed list of counts; the units digit 5 and counts under 10 are tested first.
+SUAN_CLASSES = {
+    "dan_yang": (10, 30),
+    "gu_yin": (20, 40),
+    "shang_he": (14, 18),
+    "ci_he": (23, 29, 32, 36),
+    "xia_he": (12, 16, 21, 27, 34, 38),
+    "chun_yang": (33, 39),
+    "chun_yin": (22, 26),
+    "yin_zhong_chong_yang": (11, 17),
+    "za_chong_yang": (13, 19, 31, 37),
+    "za_chong_yin": (24, 28),
+}
+CLASS_OF_COUNT = {c: name for name, counts in SUAN_CLASSES.items() for c in counts}
+HE_CLASSES = ("shang_he", "ci_he", "xia_he")
+YANG_PALACES = (8, 3, 4, 9)
+# K13.1: palaces in ring order, from 坎; the gate-laying steps along this tuple.
+PALACES_FORWARD = tuple(row["palace"] for row in SPIRITS if row["palace"] is not None)
 
 
 def _count(eye: int, target: int) -> int:
@@ -32,6 +51,33 @@ def _da_jiang(c: int) -> int:
     """K7.1."""
     u = c % 10
     return u if u != 0 else c // 10
+
+
+def he_branch(branch_index: int) -> str:
+    """The 六合 partner of a branch: 子丑, 寅亥, 卯戌, 辰酉, 巳申, 午未."""
+    return BRANCH_ORDER[(1 - branch_index) % 12]
+
+
+def _suan_class(c: int) -> str:
+    """K9.1."""
+    if c % 10 == 5:
+        return "men_du"
+    return "wu_tian" if c <= 9 else CLASS_OF_COUNT[c]
+
+
+def _san_cai(c: int) -> list[str]:
+    """K9.3, sorted by code point."""
+    tens, units = divmod(c, 10)
+    tokens = []
+    if tens == 0:
+        tokens.append("wu_tian")
+    if 1 <= units <= 4:
+        tokens.append("wu_di")
+    if units == 0:
+        tokens.append("wu_ren")
+    if tens > 0 and units >= 6:
+        tokens.append("san_cai_ju")
+    return sorted(tokens)
 
 
 def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
@@ -112,6 +158,38 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
             {"eye_ring_index": e, "taiyi_ring_index": t, "count_type": rule},
         )
         result[count_name] = count
+
+    # K9 count classes, 和/不和 and 三才
+    counts = {"zhu_suan": result["zhu_suan"], "ke_suan": result["ke_suan"]}
+    classes = {f"{name}_class": _suan_class(c) for name, c in counts.items()}
+    trace.step(
+        "K9.1",
+        "suan_class(c): men_du if c mod 10 = 5, else wu_tian if c <= 9, else the printed class list holding c",
+        counts,
+        classes,
+    )
+    he = {f"{name}_he": classes[f"{name}_class"] in HE_CLASSES for name in counts}
+    trace.step("K9.2", "suan_he = suan_class in {shang_he, ci_he, xia_he}", classes, he)
+    san_cai = {f"{name}_san_cai": _san_cai(c) for name, c in counts.items()}
+    trace.step(
+        "K9.3",
+        "wu_tian if c <= 9; wu_di if c mod 10 in 1..4; wu_ren if c mod 10 = 0; "
+        "san_cai_ju if c > 9 and c mod 10 in 6..9",
+        counts,
+        san_cai,
+    )
+    yang_palace = taiyi_palace in YANG_PALACES
+    he_gong = {f"{name}_he_gong": (c % 2 == 0) is yang_palace for name, c in counts.items()}
+    trace.step(
+        "K9.4",
+        "suan_he_gong = count parity differs from the Tai-Yi palace: "
+        "even in a yang palace (8, 3, 4, 9) or odd in a yin palace (2, 7, 6, 1)",
+        {**counts, "taiyi_palace": taiyi_palace},
+        he_gong,
+        {"yang_palace": yang_palace},
+    )
+    for fields in (classes, he, san_cai, he_gong):
+        result.update(fields)
 
     # K7.1 great generals
     zhu_da = _da_jiang(result["zhu_suan"])
@@ -327,5 +405,86 @@ def host_gates(tianmu: str, taiyi_palace: int, trace: Trace) -> bool:
         "keyed by (tianmu, taiyi_palace)",
         {"tianmu": tianmu, "taiyi_palace": taiyi_palace},
         {"zhu_men_ju_jiang_fa": value},
+    )
+    return value
+
+
+def fixed_reckoning(
+    board: dict[str, Any], ji_branch: str, ji_heshen: str, trace: Trace
+) -> dict[str, Any]:
+    """K11.1, K11.2: 定計目 and 定算 from the reckoning's own branch (tongzong_dade only)."""
+    shift = BRANCH_RING_INDEX[ji_branch] - BRANCH_RING_INDEX[ji_heshen]
+    index = (RING_INDEX[board["tianmu"]] + shift) % 16
+    eye = SPIRITS[index]["spirit"]
+    trace.step(
+        "K11.1",
+        "place ji_heshen on ji_branch: ding_ji_mu = spirit_at((ring_index(tianmu) "
+        "+ branch_ring_index[ji_branch] - branch_ring_index[ji_heshen]) mod 16)",
+        {"tianmu": board["tianmu"], "ji_branch": ji_branch, "ji_heshen": ji_heshen},
+        {"ding_ji_mu": eye},
+        {"shift": shift, "ring_index": index},
+    )
+    suan = _count(index, RING_OF_PALACE[board["taiyi_palace"]])
+    da = _da_jiang(suan)
+    counted = {"ding_suan": suan, "ding_da_jiang": da, "ding_can_jiang": (3 * da) % 10}
+    trace.step(
+        "K11.2",
+        "ding_suan = count(ding_ji_mu, taiyi_palace) as K6.1/K6.2; generals as K7.1 and K7.2",
+        {"ding_ji_mu": eye, "taiyi_palace": board["taiyi_palace"]},
+        counted,
+    )
+    return {"ding_ji_mu": eye, **counted}
+
+
+def _san_men(palace: int) -> set[int]:
+    """K13.1: 開門 laid on a palace, 休門 and 生門 on the next two palaces forward."""
+    i = PALACES_FORWARD.index(palace)
+    return {PALACES_FORWARD[(i + k) % 8] for k in range(3)}
+
+
+def tongzong_gates(board: dict[str, Any], trace: Trace) -> dict[str, Any]:
+    """K13.1, K13.2: 門具 and 將發 by the 統宗 rule (tongzong_dade only)."""
+    taiyi = board["taiyi_palace"]
+    tianmu = PALACE_AT[RING_INDEX[board["tianmu"]]]
+    shiji = PALACE_AT[RING_INDEX[board["shiji"]]]
+
+    def ready(general: int, eye: int | None) -> bool:
+        return general != 5 and not {taiyi, eye} & _san_men(general)
+
+    gates = {
+        "tai_yi_men_ju": tianmu not in _san_men(taiyi),
+        "zhu_men_ju": ready(board["zhu_da_jiang"], tianmu),
+        "ke_men_ju": ready(board["ke_da_jiang"], shiji),
+    }
+    trace.step(
+        "K13.1",
+        "san_men(P) = P and the next two palaces forward; each 門具 holds when the tested "
+        "spirits stand outside san_men of Tai-Yi, the host or the guest great general; 中五 fails",
+        {k: board[k] for k in ("taiyi_palace", "tianmu", "shiji", "zhu_da_jiang", "ke_da_jiang")},
+        gates,
+    )
+    jiang_fa = sorted(
+        actor
+        for actor in GENERALS
+        if board[actor] != 5 and all(t.startswith("guan_") for t in board["flags"][actor])
+    )
+    trace.step(
+        "K13.2",
+        "jiang_fa = generals off 中五 whose flags hold nothing but guan_* tokens",
+        {**{a: board[a] for a in GENERALS}, "flags": {a: board["flags"][a] for a in GENERALS}},
+        {"jiang_fa": jiang_fa},
+    )
+    return {**gates, "jiang_fa": jiang_fa}
+
+
+def zhi_ti_on_taiyi(rule_ref: str, gate_field: str, gate: str, trace: Trace) -> bool:
+    """執提 by the 統宗 rule: the duty gate laid on Tai-Yi puts 開門 or 生門 opposite it."""
+    value = gate in ("du_men", "si_men")
+    trace.step(
+        rule_ref,
+        f"lay {gate_field} on the Tai-Yi palace; zhi_ti when kai_men or sheng_men falls "
+        f"opposite, i.e. {gate_field} in {{du_men, si_men}}",
+        {gate_field: gate},
+        {"zhi_ti": value},
     )
     return value

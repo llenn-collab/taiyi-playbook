@@ -32,7 +32,7 @@ def mutated(level, key, value):
         ("facts", "extra", 1),
         ("boundary_params", "xia_zhi_basis", "true"),
         ("boundary_params", "year_rollover", "dong_zhi"),
-        ("inputs", "scale", "ri_jia"),
+        ("inputs", "scale", "fen_jia"),
         ("request", "lineage_profile", "other"),
         ("request", "note", "x"),
     ],

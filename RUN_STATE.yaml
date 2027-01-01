@@ -1,13 +1,13 @@
 schema_version: "1.0"
 project: "taiyi-tier1-playbook"
 scope:
-  included_scales: ["nian_jia", "shi_jia"]
-  excluded: ["yue_jia", "ri_jia", "ming_fa", "fen_jia", "fu_zhou_ritual", "prose_interpretation", "ui"]
+  included_scales: ["nian_jia", "yue_jia", "ri_jia", "shi_jia"]
+  excluded: ["ming_fa", "fen_jia", "fu_zhou_ritual", "prose_interpretation", "ui"]
 
-status: "COMPLETE"   # ACTIVE | PAUSED_NEEDS_SOURCE | PAUSED_NEEDS_WAIVER | COMPLETE
-last_run_id: "RUN-0018"
-next_run_number: 19
-updated_at: "2026-12-31"   # RUN-0018
+status: "ACTIVE"   # ACTIVE | PAUSED_NEEDS_SOURCE | PAUSED_NEEDS_WAIVER | COMPLETE
+last_run_id: "RUN-0019"
+next_run_number: 20
+updated_at: "2027-01-01"   # RUN-0019
 
 locked_baselines:
   nian_jia:
@@ -18,6 +18,14 @@ locked_baselines:
     primary_text: "SRC-JJ-WS"   # 太乙金鏡式經 卷一 時計 rules + 卷三 陽/陰局 tables
     justification: "adr/ADR-0002-base-witness-shi-jia.md"
     lineage_profiles: ["jinjing_kaiyuan", "tongzong_dade"]
+  yue_jia:
+    primary_text: "SRC-TZ-IA"   # 太乙統宗寶鑑 卷一, 卷二, page images
+    justification: "adr/ADR-0012-month-and-day-charts.md"
+    lineage_profiles: ["tongzong_dade"]
+  ri_jia:
+    primary_text: "SRC-TZ-IA"
+    justification: "adr/ADR-0012-month-and-day-charts.md"
+    lineage_profiles: ["tongzong_dade"]
 
 serialization:
   canonical_scheme: "RFC8785-JCS"
@@ -53,21 +61,20 @@ resolved_deviation_memos:
 
 waived_tolerances: []           # Only user-approved waivers live here
 
-exit_gate_metrics:               # as of RUN-0018: all 9 exit-gate items met
-  tier1_formulas_cited_pct: 100    # 40 of 40 NORMATIVE clauses cite a source (33) or carry a structural provenance line (7); the 9 統宗-only clauses are INFORMATIVE in specs/annex_tongzong.md
-  output_affecting_provisional_or_blocked: 0     # 33 sourced NORMATIVE clauses and all 5 lookup tables VERIFIED_PRIMARY on the 金鏡 page images (RUN-0015/0016/0017); 7 structural
-  open_high_severity_gaps: 0       # GAP-014 closed by ADR-0009 in RUN-0018
-  schemas_validated: true          # both schemas pass the 2020-12 meta-schema; 220 ChartStates (151 shi_jia) and a sample trace validate; zero trace keys in ChartState
-  jcs_chart_id_verified: true      # 220 of 220 fixture chart_ids recomputed
-  table_and_branch_coverage_pct: 100  # 26 of 26 normative rule branches and all 5 tables exercised; 144 of 144 局 rows asserted in full (INV-24)
-  primary_vectors_nian_jia: 69     # vectors with at least one primary_text expectation (floor 8)
-  primary_vectors_shi_jia: 151    # vectors with at least one primary_text expectation (floor 0): 13 book charts (no year), 134 table-row charts, V-SJ-0002–0005
-  expected_origin_valid: true      # 1298 primary_text + 933 hand_derivation expectations; 0 from code (265 annex-field expectations removed in RUN-0018)
-  golden_vectors_passed: 220
-  golden_vectors_total: 220
-  invariants_passed: 21
-  invariants_total: 21    # INV-12, INV-14, INV-21 moved to annex checks in RUN-0018
-  oracle_agreement_book_anchored: "786/820 (96%), kintaiyi 0.2.3, RUN-0012; hourly 局 382/382 in 統宗 mode (RUN-0013); oracle-only vectors: 0"
-  glossary_complete: true          # closed-symbol lint: 0 unresolved identifiers across tables, schemas, specs and vectors
+exit_gate_metrics:               # as of RUN-0019
+  output_affecting_provisional_or_blocked: 2     # R4.1 and R4.2, the phase of the day gate (GAP-019)
+  open_high_severity_gaps: 0       # no CORE_STRUCTURAL gap open; GAP-019, 020 and 022 are LINEAGE_DISPUTED
+  schemas_validated: true          # every vector's ChartState and trace validate
+  jcs_chart_id_verified: true      # 240 of 240
+  primary_vectors: {nian_jia: 80, yue_jia: 1, ri_jia: 4, shi_jia: 154}   # vectors with at least one primary_text expectation
+  worked_examples_outstanding: "no worked month chart and no worked 定算 is printed in either book"
+  expected_origin_valid: true      # 1483 primary_text + 1237 hand_derivation expectations; 0 from code
+  golden_vectors_passed: 240
+  golden_vectors_total: 240
+  tests_passed: "389 of 389 on a stand-in for the astronomy library; not yet run on the real one"
+  oracle: "kintaiyi 0.2.3: annual 786/820, hourly 局 382/382, month 局 132/132, day 局 0/158 (its count is impossible); oracle-only vectors: 0"
+  glossary_complete: true
 
-remaining_to_exit: null          # RUN-0018: exit gate met; status COMPLETE
+remaining_to_exit:
+  - "Run the suite on the real astronomy library (needs the user's yes to install it)"
+  - "User's word on ADR-0012: day polarity default and leap months"

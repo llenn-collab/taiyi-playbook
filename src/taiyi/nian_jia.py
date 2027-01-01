@@ -113,6 +113,12 @@ def derive(facts: dict[str, Any], lineage_profile: str, trace: Trace) -> dict[st
             {"ba_men_year": ba_men_year, "taiyi_palace": board["taiyi_palace"]},
             {"zhi_ti": zhi_ti},
         )
+    else:
+        board.update(
+            kernel.fixed_reckoning(board, kernel.BRANCH_ORDER[taisui % 12], heshen, trace)
+        )
+        board.update(kernel.tongzong_gates(board, trace))
+        zhi_ti = kernel.zhi_ti_on_taiyi("N4.3", "ba_men_year", ba_men_year, trace)
 
     return {
         "ji_nian_native": native,
@@ -125,5 +131,5 @@ def derive(facts: dict[str, Any], lineage_profile: str, trace: Trace) -> dict[st
         "ju": ju,
         "dun": dun,
         "board": board,
-        **({"zhi_ti": zhi_ti} if lineage_profile == "jinjing_kaiyuan" else {}),
+        "zhi_ti": zhi_ti,
     }

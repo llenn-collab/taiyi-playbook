@@ -2,8 +2,16 @@
 
 from typing import Any
 
-CYCLE_RULES = {"K2.1", "K3.1", "K4.1", "N2.2", "N4.1"}
-SPIRIT_RULES = {"K5.1", "K6.1", "K6.2"}
+CYCLE_RULES = {"K2.1", "K3.1", "K4.1", "N2.2", "N4.1", "Y2.1", "Y4.1", "R3.1", "R4.1", "S6.1", "S6.2"}
+SPIRIT_RULES = {"K5.1", "K6.1", "K6.2", "K11.1", "K11.2", "K13.1"}
+# Clauses whose source_id is the 統宗 page scan; K7.2 keeps its transcription reference.
+TONGZONG_RULES = {"K9.1", "K9.2", "K9.3", "K9.4", "K11.1", "K11.2", "K13.1", "K13.2", "N4.3", "S6.2"}
+
+
+def _provenance(rule_ref: str) -> str:
+    if rule_ref in TONGZONG_RULES or rule_ref[0] in "YR":
+        return "SRC-TZ-IA"
+    return "SRC-TZ-SDG-B" if rule_ref == "K7.2" else "SRC-JJ-WS"
 
 
 class Trace:
@@ -21,7 +29,7 @@ class Trace:
         step: dict[str, Any] = {
             "step_id": len(self.steps) + 1,
             "rule_ref": rule_ref,
-            "provenance_ref": "SRC-TZ-SDG-B" if rule_ref == "K7.2" else "SRC-JJ-WS",
+            "provenance_ref": _provenance(rule_ref),
             "formula": formula,
             "inputs": inputs,
             "output": output,

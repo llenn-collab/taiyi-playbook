@@ -327,3 +327,35 @@ terms:
   - {id: resolution_run14, zh: 十四輪結論, pinyin: shí sì lún jié lùn, en: "apparatus field: how RUN-0014 settled the entry", kind: apparatus}
   - {id: cross_check_run15, zh: 十五輪互校, pinyin: shí wǔ lún hù jiào, en: "apparatus field: same-eye, same-palace cross-check of the printed tables (RUN-0015)", kind: apparatus}
   - {id: resolution_run15, zh: 十五輪結論, pinyin: shí wǔ lún jié lùn, en: "apparatus field: how RUN-0015 settled the entry", kind: apparatus}
+  # --- RUN-0019: month and day charts, 三才, positional 和 ---
+  - {id: yue_jia, zh: 月家, pinyin: yuè jiā, en: "monthly reckoning (月計)", kind: scale}
+  - {id: ri_jia, zh: 日家, pinyin: rì jiā, en: "daily reckoning (日計)", kind: scale}
+  - {id: ji_yue_360, zh: 積月, pinyin: jī yuè, en: "accumulated months mod 360 (yue_jia Y1.1)", kind: field}
+  - {id: ji_ri_360, zh: 積日, pinyin: jī rì, en: "accumulated days mod 360, 0-based (ri_jia R1.1)", kind: field}
+  - {id: yue_gan_zhi, zh: 月干支, pinyin: yuè gān zhī, en: "month pillar, sexagenary index 0-59", kind: field}
+  - {id: ri_gan_zhi, zh: 日干支, pinyin: rì gān zhī, en: "day pillar, sexagenary index 0-59", kind: field}
+  - {id: ba_men_yue, zh: 月計八門直事, pinyin: yuè jì bā mén zhí shì, en: "duty gate of the month (Y4.1)", kind: field}
+  - {id: ba_men_ri, zh: 日計八門直事, pinyin: rì jì bā mén zhí shì, en: "duty gate of the day (R4.1; phase disputed, GAP-019)", kind: field}
+  - {id: zhu_suan_he_gong, zh: 主算和（張良）, pinyin: zhǔ suàn hé, en: "host count 和 by the positional test (K9.4)", kind: field}
+  - {id: ke_suan_he_gong, zh: 客算和（張良）, pinyin: kè suàn hé, en: "guest count 和 by the positional test (K9.4)", kind: field}
+  - {id: zhu_suan_san_cai, zh: 主算三才, pinyin: zhǔ suàn sān cái, en: "三才 tokens of the host count (K9.3)", kind: field}
+  - {id: ke_suan_san_cai, zh: 客算三才, pinyin: kè suàn sān cái, en: "三才 tokens of the guest count (K9.3)", kind: field}
+  - {id: san_cai, zh: 三才, pinyin: sān cái, en: "the Three Powers (heaven, earth, human) in a count", kind: count_class}
+  - {id: san_cai_ju, zh: 三才具足, pinyin: sān cái jù zú, en: "all three powers present (K9.3)", kind: count_class}
+  - {id: wu_di, zh: 無地, pinyin: wú dì, en: "earth missing: units digit 1-4 (K9.3)", kind: count_class}
+  - {id: wu_ren, zh: 無人, pinyin: wú rén, en: "human missing: units digit 0 (K9.3)", kind: count_class}
+  - {id: month_rollover, zh: 月界, pinyin: yuè jiè, en: "boundary parameter: where a month begins (Y0.2)", kind: field}
+  - {id: shuo, zh: 定朔, pinyin: dìng shuò, en: "month begins on the day of the true new moon", kind: enum_value}
+  - {id: jie_qi, zh: 節氣, pinyin: jié qì, en: "month begins at its 節", kind: enum_value}
+  - {id: named_month, zh: 指名之月, pinyin: zhǐ míng zhī yuè, en: "the caller names the month", kind: enum_value}
+  - {id: day_rollover, zh: 日界, pinyin: rì jiè, en: "boundary parameter: where a day begins (R0.2)", kind: field}
+  - {id: zi_zheng, zh: 子正, pinyin: zǐ zhèng, en: "day begins at midnight", kind: enum_value}
+  - {id: zi_chu, zh: 子初, pinyin: zǐ chū, en: "day begins at 23:00", kind: enum_value}
+  - {id: named_day, zh: 指名之日, pinyin: zhǐ míng zhī rì, en: "the caller names the day", kind: enum_value}
+  - {id: day_dun, zh: 日計陰陽局, pinyin: rì jì yīn yáng jú, en: "boundary parameter: how a day chart takes its polarity (R2)", kind: field}
+  - {id: yang_only, zh: 唯用陽局, pinyin: wéi yòng yáng jú, en: "every day chart is 陽局 (統宗 卷一)", kind: enum_value}
+  - {id: time_basis, zh: 時刻所據, pinyin: shí kè suǒ jù, en: "boundary parameter: clock the double-hour is read on (S0.3)", kind: field}
+  - {id: local_apparent, zh: 真太陽時, pinyin: zhēn tài yáng shí, en: "local apparent solar time (S0.3)", kind: enum_value}
+  - {id: month_index, zh: 月序, pinyin: yuè xù, en: "Port fact: 0 = 子月 (11th month) … 11 = 亥月", kind: calendrical}
+  - {id: month_sexagenary_index, zh: 月建干支, pinyin: yuè jiàn gān zhī, en: "Port fact: month pillar 0-59", kind: calendrical}
+  - {id: day_count_720, zh: 積日, pinyin: jī rì, en: "Port fact: accumulated days less one, mod 720 (R0.3)", kind: calendrical}

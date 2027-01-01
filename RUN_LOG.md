@@ -23,6 +23,7 @@ Append-only audit trail of every run and deviation memo.
 | RUN-0016 | 2026-12-31 | ACTIVE → ACTIVE | Every 金鏡 passage behind a clause read on the page images (18 pages) and matched; 27 clauses VERIFIED_PRIMARY (was 2), 9 rest on 統宗 OCR alone. V-SJ-0019–0151 assert all 144 局 rows; GAP-016 closed; INV-24. 220/220 vectors, 24/24 invariants. |
 | RUN-0017 | 2026-12-31 | ACTIVE → PAUSED_NEEDS_SOURCE | Your three scope decisions recorded (ADR-0008); GAP-001, 006, 011 closed. 6 more clauses and 3 tables verified on the 金鏡 page images (Page 908 added): 33 of 49 clauses and all 5 tables VERIFIED_PRIMARY. Exit gate fails only on the 8 統宗-only clauses kept at transcription grade (items 2, 3), so BLK-003. 220/220 vectors, 24/24 invariants. |
 | RUN-0018 | 2026-12-31 | PAUSED_NEEDS_SOURCE → COMPLETE | BLK-003 cleared by your decision ("Move them to an annex", ADR-0009): the 8 統宗-only clauses moved to specs/annex_tongzong.md (INFORMATIVE) and their fields left ChartState. 40 normative clauses, 33 VERIFIED_PRIMARY + 7 structural; all 5 tables VERIFIED_PRIMARY. Exit gate 9/9. 220/220 vectors, 21/21 invariants. |
+| RUN-0019 | 2027-01-01 | COMPLETE → ACTIVE | 統宗 page images found (SRC-TZ-IA). The 8 annex clauses read there and restored with their 265 expectations (ADR-0011); 三才 and positional 和 added. Month and day charts written (ADR-0012, proposed); hourly 合神, 門具, 定算 and a solar-time option added. 20 new vectors: 2 worked day charts, 3 worked hour charts, 11 dated annual charts. 240/240 vectors. kintaiyi: month 局 132/132, day 局 0/158 (its count is impossible). GAP-019 to 023 opened. Tests ran on a stand-in for the astronomy library. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -441,3 +442,23 @@ rows); 3 pass (0 open CORE_STRUCTURAL gaps; GAP-014 closed by ADR-0009); 4 pass 
 5 pass (26/26 normative branches, all 5 tables, 144/144 局 rows); 6 pass (nian_jia 69 ≥ 8, shi_jia 151 ≥ 0); 7 pass
 (1298 primary_text + 933 hand_derivation, 0 from code); 8 pass (220/220 vectors, 21/21 invariants); 9 pass (lint 0).
 Status COMPLETE.
+
+## RUN-0019 (2027-01-01) — 統宗 on page images; month and day charts
+
+**Trigger:** Tanish, 2027-01-01 08:26 UTC, asking what it takes to build day, month and hour charts, 和/不和 and 定算 to 100%.
+
+**Source:** ten volumes of a Peking University Library copy of 太乙統宗寶鑑 on the Internet Archive (SRC-TZ-IA), read by eye.
+Passages are listed in `sources/transcriptions/tongzong_ia_passages.md`. The scans are not committed; no licence is stated.
+
+**Restored (ADR-0011):** K9.1, K9.2, K11.0–K11.2, K13.1, K13.2, N4.3, N5.2, and the 265 expectations of RUN-0018, unchanged.
+**New:** K9.3, K9.4, S0.3, S3.2, S6.1, S6.2, yue_jia.md, ri_jia.md (ADR-0012, proposed).
+
+**Vectors:** V-NJ-0323–0333, V-YJ-0001–0002, V-RJ-0001–0004, V-SJ-0152–0154. Expected values come from the printed page or
+from arithmetic written in `origin_ref`, never from the code. The first draft of V-YJ-0001 had a slip in that arithmetic
+(121862628 mod 360 taken as 348; it is 108). The test caught it, and the value was worked again by hand.
+
+**Conflicts found:** day polarity (GAP-020), day gate phase (GAP-019), 和 by list or by position (GAP-022).
+
+**Checks:** 389 tests pass. The project's astronomy library was not installed, because installing it waits on the user's yes. The
+tests ran on a scratch stand-in (Meeus series, outside the repository) that lands every boundary case the suite holds.
+The suite MUST be run once on the real library before this run is called complete.

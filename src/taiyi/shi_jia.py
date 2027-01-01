@@ -1,4 +1,4 @@
-"""Shi Jia adapter (shi_jia.md S1, S2, S5). No dates, no astronomy."""
+"""Shi Jia adapter (shi_jia.md S1, S2, S5, S6). No dates, no astronomy."""
 
 from typing import Any
 
@@ -9,7 +9,7 @@ YANG_GATES = ("kai_men", "sheng_men", "jing1_men", "xiu_men")
 YIN_GATES = ("du_men", "si_men", "shang_men", "jing3_men")
 
 
-def derive(facts: dict[str, Any], trace: Trace) -> dict[str, Any]:
+def derive(facts: dict[str, Any], lineage_profile: str, trace: Trace) -> dict[str, Any]:
     """Every ChartState field except chart_id, lineage_profile, boundary_params, scale."""
     day = facts["day_sexagenary_index"]
     branch = facts["shi_branch_index"]
@@ -56,7 +56,28 @@ def derive(facts: dict[str, Any], trace: Trace) -> dict[str, Any]:
         {"k": k},
     )
 
+    # S6 combining spirit: the 金鏡 example pairs the day branch, 統宗 the double-hour's own branch.
+    if lineage_profile == "jinjing_kaiyuan":
+        heshen = kernel.he_branch(day % 12)
+        trace.step(
+            "S6.1",
+            "heshen = branch_order[(1 - (day_sexagenary_index mod 12)) mod 12]",
+            {"day_sexagenary_index": day},
+            {"heshen": heshen},
+        )
+    else:
+        heshen = kernel.he_branch(branch)
+        trace.step(
+            "S6.2",
+            "heshen = branch_order[(1 - shi_branch_index) mod 12]",
+            {"shi_branch_index": branch},
+            {"heshen": heshen},
+        )
+
     board = kernel.board(ju, dun, trace)
+    if lineage_profile == "tongzong_dade":
+        board.update(kernel.fixed_reckoning(board, kernel.BRANCH_ORDER[branch], heshen, trace))
+        board.update(kernel.tongzong_gates(board, trace))
     return {
         "ji_shi_360": ji_shi_360,
         "ji_sixty": ji_sixty,
@@ -64,5 +85,6 @@ def derive(facts: dict[str, Any], trace: Trace) -> dict[str, Any]:
         "ju": ju,
         "dun": dun,
         "ba_men_shi": ba_men_shi,
+        "heshen": heshen,
         "board": board,
     }

@@ -80,7 +80,7 @@ entries:
     oracle_run12: "kintaiyi 0.2.3 puts the general on 中五 for every multiple of ten; the books contradict it (統宗 卷之二 第八 以九去之; 統宗 卷四 太元十年 30 → 三宮). Oracle defect, tests/oracle/README.md §3.1."
     severity: BOUNDARY_PRECISION
     gap_id: GAP-010
-    resolution: "RUN-0004: tens digit (K7.1). The variant contradicts the 30 → 3 example."
+    resolution: "RUN-0004: tens digit (K7.1). The variant contradicts the 30 → 3 example. RUN-0019: closed; SRC-TZ-IA 卷二 n75 states 20 → 2 and 40 → 4, and 卷十九 n111–n112 prints 客算四十 with 客大將四宮."
     selected_profile: null
   - id: APP-008
     locus: "SRC-TZ-SDG-A 卷四 dated examples: internal slips"
@@ -116,6 +116,7 @@ entries:
     sourcing_run6: "RUN-0006 (AUTHORIZE_SOURCING on DEV-001): 統宗 卷三 read. It states the same 張良 positional test and gives complete class lists, with the digit reasoning (明太乙陰陽相資爲用術): 上和 14, 18; 次和 23, 29, 32, 36; 下和 12, 16, 21, 27, 34, 38; 純陽 33, 39; 純陰 22, 26; 陰中重陽 11, 17; 雜重陽 13, 19, 31, 37; 雜重陰 24, 28; 單陽 10, 30; 孤陰 20, 40; 無天 1–9; 八門杜 5, 15, 25, 35 (秘書 identical). 金鏡 卷二 page image (Page 880) prints 上和 十四 十八 三十三 and omits 21 and 36; its own earlier line lists 三十三 as 重陽, so 三十三 in 上和 reads as a slip for 三十六. One more dated verdict: 統宗 卷三 唐武德二年 (局16) 主筭得單一，筭和."
     rule_check_run6: "Class lists (統宗 version) as the verdict: 10 of 13 verdicts in 金鏡 and 統宗 (misses: 金鏡 陰37 主一和; 統宗 甘露五年 客二七不和; 統宗 武德二年 單一筭和), 13 of 25 overall (秘書 often calls single counts 和). Class lists for two-digit counts plus the positional test for single counts: 8 of 13. The stated positional test alone: 12 of 24."
     resolution: "RUN-0007: Tanish chose 'Adopt the count lists' (DEV-002, SWITCH_LINEAGE, 2026-12-31 09:32 UTC). ADR-0004: the 統宗 卷三 class lists are normative for both profiles (core_kernel.md K9.1); 和 = 上和, 次和 or 下和 (K9.2). Recorded, not followed: 金鏡 卷三 陰局 37 主一和; 統宗 卷四 甘露五年 客二七不和; 統宗 卷三 武德二年 主單一筭和; 秘書's single-count 和 verdicts; the positional parity test as a rule. 金鏡's 上和 三十三 read as 三十六."
+    resolution_run19: "The positional test is now its own output (K9.4) beside the lists (K9.2). Two worked day charts (SRC-TZ-IA 卷十七) print 客算 19 and 33 as 長和: K9.4 agrees, K9.2 does not. A worked hour chart (卷十九 n110) prints 客單七 as 和: neither agrees. GAP-022."
     selected_profile: both
   - id: APP-011
     locus: "board.flags 提挾 (K8.6)"
@@ -206,4 +207,38 @@ entries:
     severity: BOUNDARY_PRECISION
     gap_id: GAP-009
     resolution: "RUN-0014: K13 as written; every printed 發 and 杜 in 統宗 卷四 is reproduced (V-NJ-0304, 0306, 0307, 0308, 0318, 0319, 0322). No printed 門具 verdict exists to test the geometry."
+    selected_profile: tongzong_dade
+  - id: APP-019
+    locus: "Slips of the print in SRC-TZ-IA"
+    base_witness: "the kernel rules, each confirmed by other cells or by the same passage"
+    variant_witness:
+      - "卷三 n19-n25, 貞觀八年 局31: 主算 printed 三十; the rule gives 33, and the page's own verdict 無地 fits 33 only"
+      - "卷十九 n114, 陽局8: 客算 printed 三十二; the rule gives 22"
+      - "卷十八 陽局立成: 局9 主算 二 for 三; 局27 客參將 三 for 四; 局34 主算 三十六 for 二十六; 局71 主算 三十九 for 二十九"
+      - "卷十八 陰局立成: 局4 客算 三 for 三十三; 局8 始擊 大威 for 大武; 局10 客算 二十四 for 三十四; 局21 主算; 局39 主算 二十七 for 三十七; 局42 客算 二十四 for 三十四; 局43 天目 大武 for 大威; 局54 merged by hand into 局53; 局58 and 局72 inserted by hand"
+      - "卷三 n5 prints 三十二 once for 二十二; n11 prints 二十六 once for 十六; the other lists on n7 and n11 are right"
+    rule_impact: "none; the rule value is kept and the vectors name the slip"
+    severity: INFORMATIVE
+    gap_id: GAP-003
+    resolution: "RUN-0019: all 144 立成 rows compared by eye with the kernel; what differs reads as a slip of the print."
+    selected_profile: tongzong_dade
+  - id: APP-020
+    locus: "Day polarity (ri_jia.md R2.1, R2.2)"
+    base_witness: "SRC-TZ-IA 卷一 n55, n57: 唯時計夏至後用陰局"
+    variant_witness:
+      - "SRC-TZ-IA 卷十九 n103: 冬至用以陽局夏至用以陰局, said of days"
+    rule_impact: "the whole day board from 夏至 to 冬至"
+    severity: LINEAGE_DISPUTED
+    gap_id: GAP-020
+    resolution: "RUN-0019: both implemented; default yang_only (ADR-0012 D2, proposed)."
+    selected_profile: tongzong_dade
+  - id: APP-021
+    locus: "Day count mod 720 (ri_jia.md R0.3, R4.1)"
+    base_witness: "SRC-TZ-IA 卷一 n33: the 積日 rule gives 170 mod 720 for 1302-12-14"
+    variant_witness:
+      - "SRC-TZ-MS-CNTS pp. 47-48: day figures of 1444, 1504 and 1564 (545.3450, 139.8950, 454.4450) give the same count plus 360"
+    rule_impact: "ba_men_ri and the day zhi_ti only; ju agrees"
+    severity: LINEAGE_DISPUTED
+    gap_id: GAP-019
+    resolution: "RUN-0019: the printed book is followed; R4.1 and R4.2 stay PROVISIONAL."
     selected_profile: tongzong_dade

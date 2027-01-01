@@ -64,19 +64,33 @@ sources:
     transcription_bytes: 2186
     confidence: PROVISIONAL
     status: OPEN_ACCESSED
+  - id: SRC-TZ-IA
+    title: "太乙統宗寶鑑 二十卷 (元 曉山老人 撰), page images of ten volumes, Peking University Library copy, on the Internet Archive"
+    role: corroborating_witness_same_lineage
+    scales: [nian_jia, yue_jia, ri_jia, shi_jia]
+    evidence_tier: 2
+    access_route: "Tier 2 (page images read by eye in the site's viewer; nothing downloaded or committed)"
+    items: ["02094393.cn (卷一, 卷二)", "02094394.cn (卷三, 卷四)", "02094395.cn (卷五 …)", "02094396.cn to 02094401.cn (not read)", "02094402.cn (… 卷十七 to 卷二十)"]
+    licence: "none stated on the item pages; the scans are cited, not copied"
+    relation: "the printed book behind SRC-TZ-SDG-B, whose transcription matches it wherever both were read"
+    transcription_file: sources/transcriptions/tongzong_ia_passages.md
+    transcription_sha256: 58df3725bd3d075bf385a5affca04861040e8e810cab5e54bd6f2d542c84ff91
+    transcription_bytes: 2833
+    confidence: VERIFIED_PRIMARY
+    status: OPEN_ACCESSED
   - id: SRC-TZ-J18-19
     title: "太乙統宗寶鑑 卷十八 (明太乙七十二局陽/陰立成術) and 卷十九 (… 明時計以占諸事術)"
     role: corroborating_witness_same_lineage
     scales: [shi_jia, nian_jia]
     evidence_tier: 2
-    status: BLOCKED_EXTERNAL
+    status: RESOLVED   # RUN-0019: both 卷 read on page images, SRC-TZ-IA 02094402.cn
     output_affecting: true
     reason: "Not carried by either 識典古籍 edition (A stops at 卷十三, B at 卷十六). ctext.org holds scanned volumes but forbids automated access (anti-scraping interstitial, terms of service); not attempted further. RUN-0002: the user-supplied manuscript (SRC-TZ-MS-CNTS) is labelled 卷十八-十九 but holds 十精 and 命法 material instead."
     blocker_id: BLK-002
   - id: SRC-TZ-MS-CNTS
     title: "太乙統宗寶鑑, handwritten manuscript volume headed 卷之十八 … 卷之十九下 (and a following juan), scan supplied by the user"
     role: corroborating_witness_same_lineage
-    scales: []            # no in-scope nian_jia / shi_jia content found (see content_survey)
+    scales: [ri_jia]      # RUN-0019: pp. 45-49 hold a 求日計 rule
     evidence_tier: 2
     file: sources/drop_in/BLK-001_shi_jia_worked_examples.pdf
     provenance_claim: "Wikimedia Commons scan CNTS-00076808056 of 太乙統宗寶鑑 juan 18-20, per the upload conversation; not independently verified in RUN-0002"
@@ -88,6 +102,7 @@ sources:
       pages_61_97: "卷之十九下: 五福星盤 and 太乙命法 tables (地數下天盤 局 tables 1-72 in branch positions, marked 新增, for 祿主/大運/小運), ends '太乙統宗寶鑑卷之十九下終' (p.97)"
       pages_98_134: "太乙命法 (流年, 身命 by 五福/君基/臣基/民基/計神/始擊 …)"
       pages_135_136: "back cover"
+    in_scope_findings_run19: "pp. 45-49: a 求日計 rule with the day figures of 1444, 1504 and 1564. They match 統宗 卷一 mod 360 and differ by 360 mod 720 (APP-021)."
     in_scope_findings: "None for Tier 1: no dated 時計 worked example and no 陰局 立成 in palace-number form. The juan numbering of this copy does not follow the 二十卷 目錄 of SRC-TZ-SDG-A (there, 卷十八 = 七十二局立成 and 卷十九 holds 時計)."
     confidence: PROVISIONAL
     status: OPEN_ACCESSED
@@ -120,7 +135,7 @@ sources:
     role: reference_oracle
     evidence_tier: 4
     urls: {pypi: "https://pypi.org/project/kintaiyi"}
-    status: NOT_YET_CONSULTED
+    status: CONSULTED   # RUN-0012, 0013, 0014, 0019; tests/oracle/README.md
     notes: "Differential anomaly detector only; never overrides tiers 1-3; never a runtime dependency."
 drop_in_files:   # SHA-256 + byte size recorded here when a human drops a file under sources/drop_in/
   - path: sources/drop_in/BLK-001_shi_jia_worked_examples.pdf

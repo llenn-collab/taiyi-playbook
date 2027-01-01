@@ -1,13 +1,13 @@
 # Core Kernel
 
-Shared Tai-Yi mechanics for both scales: the 16-position ring, palace geometry, and the board that a
+Shared Tai-Yi mechanics for all four scales: the 16-position ring, palace geometry, and the board that a
 (`ju`, `dun`) pair determines. Scale adapters (`specs/adapters/`) produce `ju` and `dun`; the kernel never
 reads a date.
 
-- Spec status: RUN-0003 draft. Clauses below are NORMATIVE unless tagged INFORMATIVE.
+- Spec status: RUN-0019. Clauses below are NORMATIVE unless tagged INFORMATIVE.
 - Keywords: MUST / SHOULD as in RFC 2119. An INFORMATIVE note never changes an output.
-- Every clause carries `source_id`, `juan_passage`, `evidence_tier`, `confidence`. All confidences are
-  `PROVISIONAL` until the witness text is scan-checked (GAP-014).
+- Every clause carries `source_id`, `juan_passage`, `evidence_tier`, `confidence`. A clause is
+  `VERIFIED_PRIMARY` once its passage has been read on a page image, and `PROVISIONAL` until then.
 - Identifiers in backticks resolve in `glossary.yaml`.
 
 ## K0. Inputs and outputs
@@ -16,9 +16,8 @@ reads a date.
 The kernel output is the `board` object of `ChartState`: `taiyi_palace`, `tianmu`, `jishen`, `shiji`,
 `zhu_suan`, `ke_suan`, `zhu_da_jiang`, `zhu_can_jiang`, `ke_da_jiang`, `ke_can_jiang` (K7, RUN-0004)
 and `flags` (K8, RUN-0005); under `jinjing_kaiyuan` only `zhu_men_ju_jiang_fa` (K12, RUN-0010); `si_guo_gu` (K8.7,
-RUN-0011); `si_guo_du` (K8.8, RUN-0012). Under `scale` = `shi_jia` K12 is not emitted (shi_jia.md S3.1). The count
-classes, 定算 and the 統宗 門具/將發 (former K9, K11, K13) are not outputs: RUN-0018 moved them to the informative
-annex `specs/annex_tongzong.md` (ADR-0009).
+RUN-0011); `si_guo_du` (K8.8, RUN-0012); the count classes (K9); and under `tongzong_dade` only, 定算 (K11) and the gate
+verdicts (K13). Under `scale` = `shi_jia` K12 is not emitted (shi_jia.md S3.1).
 - provenance: structural decision; see ADR-0001/0002.
 
 ## K1. Ring and palaces
@@ -114,7 +113,7 @@ ke_da_jiang  = da_jiang(ke_suan)
 ```
 - source_id: SRC-JJ-WS · juan_passage: 卷二 推太乙運式法 第七–第八 (第七詳置筭之數以定主客大將之宫 第八論主客置筭若得十置一若得二十四棄二十置四餘皆以例而推之) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY
 - corroboration: SRC-JJ-WS 卷一 推太公考時法 (主筭得二十九主大將在九宫 … 客筭得單四客大將在四宫); 卷三 陽局立成 row 1 (主筭七 → 七坤; 客筭十三 → 三艮) and 隂局立成 row 1 (主筭五 → 五); SRC-TZ-SDG-A 卷四, 21 dated 歲計 examples (e.g. 晋太元十年乙酉 主筭得三十 主大將三宫; 後梁龍德二年 客筭得單十 客參將三宫, i.e. 客大將一宫).
-- NOTE (INFORMATIVE): attested values of the zero-units branch are 10 → 1 (卷二 rule text; 統宗 龍德二年) and 30 → 3 (統宗 太元十年). 20 → 2 and 40 → 4 follow from 餘皆以例而推之 only (APP-007). A units digit of 5 places the general in 中五 (隂局 row 1 prints 五五五); the board then has no gate for that general (統宗 卷四 records 主筭得二十五 together with 八門杜).
+- NOTE (INFORMATIVE): attested values of the zero-units branch are 10 → 1 (卷二 rule text; 統宗 龍德二年) and 30 → 3 (統宗 太元十年). 20 → 2 and 40 → 4 are stated outright in 統宗 卷二 (SRC-TZ-IA 02094393.cn n75, 以九去之), and a worked hour chart prints 客算 四十 with 大將 四宮 (卷十九 n111–n112), closing APP-007. A units digit of 5 places the general in 中五 (隂局 row 1 prints 五五五); the board then has no gate for that general (統宗 卷四 records 主筭得二十五 together with 八門杜).
 
 **K7.2 NORMATIVE.** The deputy general (參將) is three times the great general's palace number, reduced to its units digit:
 ```
@@ -208,19 +207,75 @@ cannot meet a general; generals on 中五 never count.
 draft does not emit: 掩 of 天目 (秘書 陰局 67), 關 between an eye and a general (統宗 卷四 quoting 宋琨), 二目關
 (文昌 with 始擊, 統宗 卷六), and 擊 used loosely for 掩 (統宗 卷四 晋太和五年).
 
-## K9. Count classes — moved to the informative annex
+## K9. Count classes, 和 and 三才 (ADR-0004, restored by ADR-0011)
 
-**K9.0 INFORMATIVE.** RUN-0018 moved the count classes (former K9.1, K9.2) to `specs/annex_tongzong.md` A1 (ADR-0009). ChartState carries no class or 和 field.
+**K9.1 NORMATIVE.** Each count `c` (1–40) has exactly one class, checked in this order:
+```
+function suan_class(c):
+    if c mod 10 == 5:              return men_du                  # 八門杜塞
+    if c <= 9:                     return wu_tian                 # 無天
+    if c in {10, 30}:              return dan_yang                # 單陽
+    if c in {20, 40}:              return gu_yin                  # 孤陰
+    if c in {14, 18}:              return shang_he                # 上和
+    if c in {23, 29, 32, 36}:      return ci_he                   # 次和
+    if c in {12, 16, 21, 27, 34, 38}: return xia_he               # 下和
+    if c in {33, 39}:              return chun_yang               # 純陽 (重陽)
+    if c in {22, 26}:              return chun_yin                # 純陰 (重陰)
+    if c in {11, 17}:              return yin_zhong_chong_yang    # 陰中重陽
+    if c in {13, 19, 31, 37}:      return za_chong_yang           # 雜重陽
+    if c in {24, 28}:              return za_chong_yin            # 雜重陰
+zhu_suan_class = suan_class(zhu_suan)
+ke_suan_class  = suan_class(ke_suan)
+```
+- source_id: SRC-TZ-IA · juan_passage: 卷三 明太乙主客陰陽不和之數術 and 明太乙陰陽相資爲用術 (上和 十四 十八; 次和 二十三 二十九 三十二 三十六; 下和 十二 十六 二十一 二十七 三十四 三十八; 重陽 三十三 三十九; 重陰 二十二 二十六; 陰中重陽 十一 十七; 雜重陽 十三 十九 三十一 三十七; 雜重陰 二十四 二十八; 筭中無十者爲無天 … 一二三四五六七八九) · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0019 02094394.cn n5, n7, n11
+- corroboration: SRC-JJ-WS 卷二 推隂陽和不和 (王希明 lists; page image Page 880 prints 三十三 in 上和 and omits 21 and 36, read as slips, ADR-0004); SRC-TYMS-WS 主客算 (identical lists, adding 一十 三十 單陽; 二十 四十 孤陰; 五 十五 二十五 三十五 八門杜塞); SRC-JJ-WS 卷三 立成 and SRC-TZ-SDG-A 卷四 (主筭得二十五 八門杜).
+- decision: ADR-0004 (user resolution of DEV-002, SWITCH_LINEAGE).
+- NOTE (INFORMATIVE): the order puts 八門杜 before 無天, so 5 is `men_du`. The classes cover 1–40 with no gaps or overlaps (INV-12).
 
-## K11. 定計目 and 定算 — moved to the informative annex
+**K9.2 NORMATIVE.** A count is 和 exactly when its class is `shang_he`, `ci_he` or `xia_he`:
+`zhu_suan_he = zhu_suan_class in {shang_he, ci_he, xia_he}`, and likewise `ke_suan_he`.
+- source_id: SRC-TZ-IA · juan_passage: 卷三 (二目筭得十四十八爲上和之筭 … 爲次和之筭 … 爲下和之筭) · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0019 02094394.cn n5, n7, n11
+- decision: ADR-0004.
+- corroboration: the 和, 重陽 and 重陰 labels printed in the 144 立成 rows of 卷十八 (02094402.cn n65–n101) follow these lists, apart from 陰局31 客算二十八 (printed 和) and a few rows at 二十六.
+- NOTE (INFORMATIVE): the positional test is K9.4, a separate field (APP-010). Printed verdicts that disagree with
+  K9.2 are listed in ADR-0004 and APP-010.
 
-**K11.3 INFORMATIVE.** RUN-0018 moved 定算 (former K11.0–K11.2) to `specs/annex_tongzong.md` A2 (ADR-0009). ChartState carries no `ding_*` field under either profile.
+**K9.3 NORMATIVE.** 三才. `zhu_suan_san_cai` and `ke_suan_san_cai` are arrays sorted by code point: `wu_tian` when `c <= 9`;
+`wu_di` when the units digit is 1–4; `wu_ren` when it is 0; `san_cai_ju` when `c > 9` and the units digit is 6–9. A count
+of 15, 25 or 35 carries none.
+- source_id: SRC-TZ-IA · juan_passage: 卷三 (02094394.cn n19 無天, n21 無地 and 無人, n25 三才具足) · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0019
+- corroboration: three dated charts there (唐景福二年 無天, 貞觀八年 無地, 天祐二年 無人); V-NJ-0332 and V-NJ-0328 assert the first two.
+
+**K9.4 NORMATIVE.** 張良's positional 和. `zhu_suan_he_gong` and `ke_suan_he_gong` are true when the count is even and Tai-Yi is
+in a yang palace (8, 3, 4, 9), or odd and Tai-Yi is in a yin palace (2, 7, 6, 1).
+- source_id: SRC-TZ-IA · juan_passage: 卷三 明太乙主客陰陽不和之數術 (02094394.cn n3) · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0019
+- corroboration: the two worked day charts (卷十七) print 客算 19 and 33 as 長和, which K9.4 gives and K9.2 does not.
+- NOTE (INFORMATIVE): neither K9.2 nor K9.4 reproduces every printed 和. The first of those day charts also prints 主算 18 as 和,
+  which only K9.2 gives; a worked hour chart (卷十九 n110) calls 客單七 和,
+  which both reject. An implementation MUST output both and MUST NOT merge them.
+
+## K11. 定計目 and 定算 (ADR-0005, restored by ADR-0011)
+
+**K11.0 NORMATIVE.** K11 applies only when `lineage_profile = tongzong_dade` (ADR-0005). Under
+`jinjing_kaiyuan` the four fields below are absent. K11 takes two inputs from the scale adapter besides the board:
+`ji_branch`, the branch of the reckoning (the year branch for nian_jia, N5.2; the month, day or hour branch for the other scales), and `ji_heshen`, its combining branch.
+- provenance: scope decision by the user, ADR-0005 (統宗 卷六: 客定計目大將，本經元無).
+
+**K11.1 NORMATIVE.** Place `ji_heshen` on `ji_branch` and read the spirit under 文昌, as K5 does for 始擊 with 計神 on
+和德: `ding_ji_mu = ring[(index(tianmu) + branch_ring_index[ji_branch] - branch_ring_index[ji_heshen]) mod 16]`.
+- source_id: SRC-TZ-IA · juan_passage: 卷之二 明太乙運式之法 第九 詳定計目大小將所在 (所用之計合神，命加歲月日時之辰，視天上文昌所臨何宮，其下即為定計目也) · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0019 02094393.cn n75–n77
+- corroboration: SRC-TZ-SDG-B 卷之二 第一 (合神者，太歲在子，合神在丑之類 … 在寅則與亥合); 卷之二 第五 (計神命加和德宮 … 視天上文昌所臨之下而為始擊), the same placement that K5 encodes; 卷六 明客大將客參將所主之術 (客定計目大將，本經元無，起自太乙 … 附於客計之後).
+- NOTE (INFORMATIVE): no worked example in either book prints a 定計目 or 定算. The rule text is verified; its results are checked by hand derivation and agree with kintaiyi (39/39 annual charts).
+
+**K11.2 NORMATIVE.** `ding_suan` = count(`ding_ji_mu` → Tai-Yi) by K6.1/K6.2; `ding_da_jiang` and `ding_can_jiang`
+follow from `ding_suan` by K7.1 and K7.2.
+- source_id: SRC-TZ-IA · juan_passage: 卷之二 第九 (與二目取算相同，依宮間之神算至太乙前，視得幾何，仍去十用零，命為定計大將之宮，三因取參將) · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0019 02094393.cn n75–n77
 
 ## K12. Host gates and generals ready (`zhu_men_ju_jiang_fa`, 門具將發), `jinjing_kaiyuan` only
 
 **K12.1 NORMATIVE.** Under `jinjing_kaiyuan`, `zhu_men_ju_jiang_fa` is the `men_ju_jiang_fa` value of the row of
 `tables/men_ju_jinjing.yaml` keyed by (`tianmu`, `taiyi_palace`). Under `tongzong_dade` the field MUST be absent (統宗
-defines 門具 by gates instead, specs/annex_tongzong.md A3; GAP-009, APP-012).
+defines 門具 by gates instead, K13; GAP-009, APP-012).
 - source_id: SRC-JJ-WS · juan_passage: 卷三 太乙三門五將立成勝敗鈐 (16 天目 rows by Tai-Yi palaces 1–4 and 6–9; cell text 門具將發 or a warning such as 大將囚, 天目外迫, 八門杜) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0016 Page 884–886 (all 128 cells read at full size in RUN-0009/0010)
 - NOTE (INFORMATIVE): the table is printed, not derived; 125 of 128 cells print a status and are copied as printed,
   including 13 that disagree with K12.2 (several look like cells shifted by one in the print). The 3 cells that print no
@@ -230,13 +285,33 @@ defines 門具 by gates instead, specs/annex_tongzong.md A3; GAP-009, APP-012).
 `tianmu` carries no 囚, 迫 or 對, `zhu_da_jiang` no 囚, 迫 or 格, and `zhu_can_jiang` no 囚 (將發). It agrees with 112
 of the 125 printed cells.
 
-## K13. 統宗 門具/將發 — moved to the informative annex
+## K13. 門具 and 將發 by gates, `tongzong_dade` only
 
-**K13.3 INFORMATIVE.** RUN-0018 moved the 統宗 gate rule (former K13.1, K13.2) to `specs/annex_tongzong.md` A3 (ADR-0009). Under `tongzong_dade` ChartState carries no 門具 or 將發 field; under `jinjing_kaiyuan` K12 still applies.
+**K13.1 NORMATIVE.** Under `tongzong_dade` (all four scales), place 開門 on a palace P; 休門 and 生門 then fall on the
+next two palaces forward (increasing `ring_index`), following 開乾 休坎 生艮 … ("三門" of P = P and the next two palaces
+in ring order 8, 3, 4, 9, 2, 7, 6, 1). A spirit is under a gate only when it stands on a `zheng_gong`.
+```
+tai_yi_men_ju = palace(tianmu) not in san_men(taiyi_palace)
+zhu_men_ju    = zhu_da_jiang != 5 and taiyi_palace not in san_men(zhu_da_jiang) and palace(tianmu) not in san_men(zhu_da_jiang)
+ke_men_ju     = ke_da_jiang  != 5 and taiyi_palace not in san_men(ke_da_jiang)  and palace(shiji)  not in san_men(ke_da_jiang)
+```
+- source_id: SRC-TZ-IA · juan_passage: 卷之二 明太乙八門所主術 (常以開門加太乙宮，視天目不在開休生三門之下，為太乙開門具也。又以開門加主大將之宮，視太乙、文昌不在開休生三門之下，為主之門具也。又以開門加客大將之宮，視太乙、始擊不在開休生三門之下，為客之門具也; 開門直乾 … 休門直坎 … 生門直艮) · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0019 02094393.cn n109; 02094395.cn n9 (歲月日時計同)
+- corroboration (RUN-0016, read on the page images): SRC-JJ-WS 卷一 李淳風 on 推八門占嵗計法 (常以開門加太乙即太乙之八門也又以開門加主大將即主大將之八門也又以開門加客大將即客大將之八門也 … 主客八門與太乙八門開休生合者大利 … 主客三門下者閉塞不通), Page 875; 卷四 推三門具不具 (古法曰三門者謂開休生三門也若太乙天目在開生二門下為兩門不具若在休門下為三門不具), Page 891. The base witness thus has the same gate-laying and the same 開休生 test, but not which eye is tested for which side; that comes from 統宗 alone.
+- corroboration: SRC-TZ-SDG-A 卷之二 (same wording, 不在 in all three sentences); SRC-JJ-WS 卷一 推八門占嵗計法 (李淳風: 常以開門加太乙 … 加主大將 … 加客大將 … 太乙天目在主客三門下者閉塞不通) and 推太公考時法 (吉道謂開休生三門是也，清虗謂門無凶惡之神也，則三門具), both of which read 門具 as the three gates being clear, so 不在 is not a slip.
+- corroboration: SRC-TZ-SDG-B 卷四: every dated chart whose 大將 sits on 中五 is printed 門杜 (大中十二年 主大小將門杜閉塞; 天福五年 客大小將杜塞無門; 元始五年 and 同光元年 八門杜), which K13.1 reproduces (no palace to place 開門).
+- NOTE (INFORMATIVE): "forward" follows 李淳風's 命起開門以次休生門左行 (金鏡 卷一); no dated example prints a 門具 verdict
+  that tests the gate geometry itself (APP-018).
+
+**K13.2 NORMATIVE.** Under `tongzong_dade`, `jiang_fa` lists, sorted by code point, every general (`zhu_da_jiang`, `zhu_can_jiang`, `ke_da_jiang`,
+`ke_can_jiang`) that is not on 中五 and whose `flags` carry no token other than `guan_*`.
+- source_id: SRC-TZ-IA · juan_passage: 卷四 dated charts printing 發 beside a general (寧康十年 主大將三宮發; 乾符四年 主大將在二宮發 … 客參將在八宮發; 建安二十年甲申 主大將在六宮發, its 主大將 sharing a palace with 客參將, i.e. 關) and 杜 beside generals on 中五 · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0019 02094395.cn n11
+- corroboration: SRC-JJ-WS 卷一 推太公考時法 (上下無掩擊迫囚 … 格對 … 則三門具五將發); SRC-TZ-SDG-B 卷四 quoting 王希明 on 關 (關之為義，但將相自相忌之事，不忌於人君也).
+- NOTE (INFORMATIVE): the books print 發 only now and then; the four printed cases all satisfy K13.2, but no example shows
+  a general without flags that the books call not 發.
 
 ## K10. Pending (not yet normative)
 
 | Topic | Gap |
 |---|---|
-| 門具 under `shi_jia` (直使門 placed on Tai-Yi and the generals, 金鏡 卷一 推八門用法) | GAP-009 |
-| 無地 / 無人 (三才) classes | GAP-017 |
+| Hourly 門具 under `jinjing_kaiyuan` (gate-laying printed, test not) | GAP-009 |
+| 長/短 and 多/少 readings of a count (統宗 卷五 n13) | GAP-017 |

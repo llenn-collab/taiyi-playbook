@@ -8,7 +8,13 @@ from datetime import datetime
 from typing import NoReturn
 
 from .chart import cast
-from .port import annual_request, hourly_request, named_sui_request
+from .port import (
+    annual_request,
+    daily_request,
+    hourly_request,
+    monthly_request,
+    named_sui_request,
+)
 
 NAMED_YEAR = re.compile(r"-?\d{1,4}\Z")
 
@@ -21,20 +27,38 @@ class _Parser(argparse.ArgumentParser):
 
 def _parser() -> argparse.ArgumentParser:
     parser = _Parser(prog="taiyi", description="Tai-Yi chart calculator.", allow_abbrev=False)
-    commands = parser.add_subparsers(dest="command", metavar="{annual,hourly}", required=True)
+    commands = parser.add_subparsers(
+        dest="command", metavar="{annual,monthly,daily,hourly}", required=True
+    )
+    instant = "an ISO 8601 instant with UTC offset"
     for name, help_, when in (
-        ("annual", "cast an annual chart", "a named year or an ISO 8601 instant with UTC offset"),
-        ("hourly", "cast an hourly chart", "an ISO 8601 instant with UTC offset"),
+        ("annual", "cast an annual chart", "a named year or " + instant),
+        ("monthly", "cast a month chart (tongzong_dade)", instant),
+        ("daily", "cast a day chart (tongzong_dade)", instant),
+        ("hourly", "cast an hourly chart", instant),
     ):
         sub = commands.add_parser(name, help=help_, description=help_, allow_abbrev=False)
         sub.add_argument("when", metavar="WHEN", help=when)
-        sub.add_argument(
-            "--profile", choices=("jinjing_kaiyuan", "tongzong_dade"), default="jinjing_kaiyuan"
-        )
+        if name in ("annual", "hourly"):
+            sub.add_argument(
+                "--profile", choices=("jinjing_kaiyuan", "tongzong_dade"), default="jinjing_kaiyuan"
+            )
         if name == "annual":
             sub.add_argument("--rollover", choices=("dong_zhi", "li_chun", "lunar_new_year"))
+        elif name == "monthly":
+            sub.add_argument("--rollover", choices=("shuo", "jie_qi"), default="shuo")
+        elif name == "daily":
+            sub.add_argument("--rollover", choices=("zi_zheng", "zi_chu"), default="zi_zheng")
+            sub.add_argument(
+                "--dun", choices=("yang_only", "ping_qi", "ding_qi"), default="yang_only"
+            )
         else:
             sub.add_argument("--basis", choices=("ping_qi", "ding_qi"), default="ping_qi")
+            sub.add_argument(
+                "--longitude",
+                type=float,
+                help="degrees east; read the double-hour on local apparent solar time",
+            )
         sub.add_argument("--trace", action="store_true", help="include the derivation trace")
     return parser
 
@@ -51,8 +75,14 @@ def main(argv: list[str] | None = None) -> int:
                 request = annual_request(
                     datetime.fromisoformat(args.when), args.profile, args.rollover or "dong_zhi"
                 )
+        elif args.command == "monthly":
+            request = monthly_request(datetime.fromisoformat(args.when), args.rollover)
+        elif args.command == "daily":
+            request = daily_request(datetime.fromisoformat(args.when), args.rollover, args.dun)
         else:
-            request = hourly_request(datetime.fromisoformat(args.when), args.profile, args.basis)
+            request = hourly_request(
+                datetime.fromisoformat(args.when), args.profile, args.basis, args.longitude
+            )
         chart = cast(request)
         payload = (
             {"chart_state": chart.state, "derivation_trace": chart.trace}
