@@ -18817,7 +18817,7 @@
           "day_sexagenary_index": 5
         }
       },
-      "inputs_note": "隆慶三年十月二十九日己巳 (1569-12-07 Julian). The witness counts 418,566 days from a 甲子 day in 423, and its remainder 246 names 紀, 元 and 局; that fixes the count mod 360 at 245. The Port's own count for that date is 485 (局 54): see GAP-019.",
+      "inputs_note": "隆慶三年十月二十九日己巳 (1569-12-07 Julian). The witness counts 418,566 days from a 甲子 day in 423, and its remainder 246 names 紀, 元 and 局; that fixes the count mod 360 at 245. This is 金鏡's day count, not the one 統宗 prints (ADR-0014), so for that date the Port gives this 局 only under jinjing_kaiyuan (V-RJ-0007). The vector tests what 統宗 places from a given count.",
       "chart_id": "sha256:735a532f10accef6b14ca6f8f7e79270035850140b5b0201fd3aab35b8dd32a3",
       "expected": {
         "/ji_sixty": {
@@ -18879,6 +18879,159 @@
           "value": 3,
           "expected_origin": "hand_derivation",
           "origin_ref": "K14.1: 飛鳥, 餘三日陽起一順行 (p. 13) is 三宮"
+        }
+      }
+    },
+    {
+      "vector_id": "V-RJ-0006",
+      "scale": "ri_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "day_rollover": "named_day",
+        "day_dun": "yang_only"
+      },
+      "inputs": {
+        "scale": "ri_jia",
+        "calendrical_port": {
+          "day_count_720": 260,
+          "day_sexagenary_index": 20
+        }
+      },
+      "inputs_note": "梁天監三年六月八日 (504-07-06 Julian, JDN 1905331), 16 days after 夏至. The count is the printed 707,501,061 less one, mod 720. The year 504 leaves the same remainder (1,937,061 mod 360 = 261), so the sky the passage quotes could be the year's; the count is stated as the day's.",
+      "chart_id": "sha256:faf3a44ee48c0c63d3c5544bdfe874432ba397a4bf334672193325bc8bec9815",
+      "expected": {
+        "/ji_sixty": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-KR 卷一 001-8a to 8b: 臣以日計太乙求之積至梁天監三年甲申嵗六月八日凡得七億七百五十萬一千六十一日 … 不盡以二百六十一 … 得四不盡二十一為入第五紀也"
+        },
+        "/ri_gan_zhi": {
+          "value": 20,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-KR 卷一 001-8a to 8b: 臣以日計太乙求之積至梁天監三年甲申嵗六月八日凡得七億七百五十萬一千六十一日 … 不盡以二百六十一 … 得四不盡二十一為入第五紀也"
+        },
+        "/board/taiyi_palace": {
+          "value": 8,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-KR 卷一 001-8a: 今日太乙在八宫和徳為天目文昌將外宫迫"
+        },
+        "/board/tianmu": {
+          "value": "he_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-KR 卷一 001-8a: 今日太乙在八宫和徳為天目文昌將外宫迫"
+        },
+        "/board/flags/tianmu": {
+          "value": [
+            "po_gong_wai"
+          ],
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-KR 卷一 001-8a: 今日太乙在八宫和徳為天目文昌將外宫迫",
+          "match": "contains"
+        },
+        "/ju": {
+          "value": 45,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "R1.1: 260 mod 72 = 44, so 局 45; floor(260 / 72) = 3. R2.3: 陽局; 陰局45 would put Tai-Yi in 二宫."
+        },
+        "/wu_zi_yuan": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "R1.1: 260 mod 72 = 44, so 局 45; floor(260 / 72) = 3. R2.3: 陽局; 陰局45 would put Tai-Yi in 二宫."
+        },
+        "/dun": {
+          "value": "yang_dun",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "R1.1: 260 mod 72 = 44, so 局 45; floor(260 / 72) = 3. R2.3: 陽局; 陰局45 would put Tai-Yi in 二宫."
+        }
+      }
+    },
+    {
+      "vector_id": "V-RJ-0007",
+      "scale": "ri_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "day_rollover": "named_day",
+        "day_dun": "yang_only"
+      },
+      "inputs": {
+        "scale": "ri_jia",
+        "calendrical_port": {
+          "day_count_720": 605,
+          "day_sexagenary_index": 5
+        }
+      },
+      "inputs_note": "隆慶三年十月二十九日己巳 (1569-12-07 Julian, JDN 2294476), five days before 冬至. (2294476 + 49) mod 720 = 605, by R0.5.",
+      "chart_id": "sha256:7a86c870433dc70fc113caa43bf0d1e50c47557466429f4688de338600d93dda",
+      "expected": {
+        "/ji_sixty": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 9-10: 餘六日則見己巳 … 係五紀甲子太乙入庚子元第三十局離宮也"
+        },
+        "/wu_zi_yuan": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 9-10: 餘六日則見己巳 … 係五紀甲子太乙入庚子元第三十局離宮也"
+        },
+        "/ju": {
+          "value": 30,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 9-10: 餘六日則見己巳 … 係五紀甲子太乙入庚子元第三十局離宮也"
+        },
+        "/ri_gan_zhi": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 9-10: 餘六日則見己巳 … 係五紀甲子太乙入庚子元第三十局離宮也"
+        },
+        "/board/taiyi_palace": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 9-10: 餘六日則見己巳 … 係五紀甲子太乙入庚子元第三十局離宮也"
+        },
+        "/dun": {
+          "value": "yang_dun",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "局30 is 離 (二宮) only as 陽局; 陰局30 is 八宮."
+        }
+      }
+    },
+    {
+      "vector_id": "V-RJ-0008",
+      "scale": "ri_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "day_rollover": "named_day",
+        "day_dun": "yang_only"
+      },
+      "inputs": {
+        "scale": "ri_jia",
+        "calendrical_port": {
+          "day_count_720": 6,
+          "day_sexagenary_index": 6
+        }
+      },
+      "inputs_note": "雍正七年己酉十月晦日庚午 (1729-12-19 Gregorian, JDN 2352917). (2352917 + 49) mod 720 = 6, by R0.5.",
+      "chart_id": "sha256:d6d2c44cb2763a68b30610986fc4bca1c83afc87431072b0ff1b841b0776dae2",
+      "expected": {
+        "/ri_gan_zhi": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS manuscript p. 57: 日計四十七萬七千〇〇七日則己酉年十月晦日乃庚午也"
+        },
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "477,007 mod 360 = 7: the seventh day of 甲子元, 局 7"
+        },
+        "/wu_zi_yuan": {
+          "value": 0,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "477,007 mod 360 = 7: the seventh day of 甲子元, 局 7"
+        },
+        "/ju": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "477,007 mod 360 = 7: the seventh day of 甲子元, 局 7"
         }
       }
     }

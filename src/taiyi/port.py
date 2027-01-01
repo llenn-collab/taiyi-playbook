@@ -15,7 +15,8 @@ MONTH_ROLLOVERS = ("shuo", "jie_qi")
 DAY_ROLLOVERS = ("zi_zheng", "zi_chu")
 DAY_DUNS = ("yang_only",) + BASES
 JDN_OF_ORDINAL = 1721425  # Julian day number of a civil date = toordinal() + this
-DAY_COUNT_OF_JDN = 649  # R0.3: 統宗's 積日 less one, mod 720, = (JDN + this) mod 720
+# R0.3, R0.5: each book's 積日 less one, mod 720, = (JDN + this) mod 720
+DAY_COUNT_OF_JDN = {"jinjing_kaiyuan": 49, "tongzong_dade": 649}
 YEAR_MIN = 1900
 YEAR_MAX = 2100
 
@@ -205,21 +206,25 @@ def monthly_request(when: datetime, month_rollover: str = "shuo") -> dict[str, A
 
 
 def daily_request(
-    when: datetime, day_rollover: str = "zi_zheng", day_dun: str = "yang_only"
+    when: datetime,
+    lineage_profile: str = "jinjing_kaiyuan",
+    day_rollover: str = "zi_zheng",
+    day_dun: str = "yang_only",
 ) -> dict[str, Any]:
-    """Resolve the day of a dated instant into a day Request (tongzong_dade)."""
+    """Resolve the day of a dated instant into a day Request. The two books count days apart (ADR-0014)."""
     _check_clock(when)
+    _choice(lineage_profile, "lineage_profile", tuple(DAY_COUNT_OF_JDN))
     _choice(day_rollover, "day_rollover", DAY_ROLLOVERS)
     _choice(day_dun, "day_dun", DAY_DUNS)
     early = timedelta(hours=1) if day_rollover == "zi_chu" else timedelta(0)
     day = (when + early).date()
-    count = (day.toordinal() + JDN_OF_ORDINAL + DAY_COUNT_OF_JDN) % 720
+    count = (day.toordinal() + JDN_OF_ORDINAL + DAY_COUNT_OF_JDN[lineage_profile]) % 720
     facts: dict[str, Any] = {"day_count_720": count, "day_sexagenary_index": count % 60}
     if day_dun != "yang_only":  # R0.4: the whole day takes the half in force when it ends
         last = datetime.combine(day, time(23, 59, 59), tzinfo=when.tzinfo) - early
         facts["solar_half"] = _solar_half(last, day_dun)
     return {
-        "lineage_profile": "tongzong_dade",
+        "lineage_profile": lineage_profile,
         "boundary_params": {"day_rollover": day_rollover, "day_dun": day_dun},
         "inputs": {"scale": "ri_jia", "calendrical_port": facts},
     }

@@ -10,7 +10,7 @@ from .trace import Trace
 
 PROFILES = ("jinjing_kaiyuan", "tongzong_dade")
 SCALES = ("nian_jia", "yue_jia", "ri_jia", "shi_jia")
-TONGZONG_SCALES = ("yue_jia", "ri_jia")  # 金鏡 states no month or day count of its own
+TONGZONG_SCALES = ("yue_jia",)  # 金鏡's month rules are not built yet (GAP-026)
 ROLLOVERS = ("li_chun", "dong_zhi", "lunar_new_year", "named_sui")
 BASES = ("ping_qi", "ding_qi", "named")
 MONTH_ROLLOVERS = ("shuo", "jie_qi", "named_month")
@@ -114,6 +114,8 @@ def _validate_day(params: Any, facts: Any, profile: str) -> None:
     _keys(params, {"day_rollover", "day_dun"}, "boundary_params")
     _enum(params["day_rollover"], "boundary_params.day_rollover", DAY_ROLLOVERS)
     day_dun = _enum(params["day_dun"], "boundary_params.day_dun", DAY_DUNS)
+    if profile == "jinjing_kaiyuan" and day_dun != "yang_only":
+        raise ValueError("boundary_params.day_dun: 金鏡 casts every day chart as 陽局; use yang_only (R2.3)")
     expected = {"day_count_720", "day_sexagenary_index"}
     if day_dun != "yang_only":
         expected |= {"solar_half"}
@@ -164,7 +166,7 @@ def cast(request: dict[str, Any]) -> Chart:
     if scale == "shi_jia":
         derived = shi_jia.derive(facts, profile, trace)
     elif scale == "ri_jia":
-        derived = ri_jia.derive(facts, request["boundary_params"]["day_dun"], trace)
+        derived = ri_jia.derive(facts, profile, request["boundary_params"]["day_dun"], trace)
     elif scale == "yue_jia":
         derived = yue_jia.derive(facts, EPOCH_OFFSETS[profile], trace)
     else:

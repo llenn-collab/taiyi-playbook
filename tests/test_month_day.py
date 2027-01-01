@@ -26,12 +26,12 @@ def month(year, index, **changes):
     }
 
 
-def day(count, dun="yang_only", half=None):
+def day(count, dun="yang_only", half=None, profile="tongzong_dade"):
     facts = {"day_count_720": count, "day_sexagenary_index": count % 60}
     if half:
         facts["solar_half"] = half
     return {
-        "lineage_profile": "tongzong_dade",
+        "lineage_profile": profile,
         "boundary_params": {"day_rollover": "named_day", "day_dun": dun},
         "inputs": {"scale": "ri_jia", "calendrical_port": facts},
     }
@@ -97,6 +97,53 @@ def test_day_epoch_against_the_manuscript_anchors(year, anchor):
     assert abs((manuscript - tongzong) % 720 - 360) < 0.05
 
 
+@pytest.mark.parametrize(
+    "jdn,total,ju",
+    [
+        (1905331, 707501061, 45),  # 504-07-06, 梁天監三年六月八日, 金鏡 卷一
+        (2294476, 418566, 30),  # 1569-12-07, 隆慶三年十月二十九日, manuscript pp. 9-10
+        (2352917, 477007, 7),  # 1729-12-19, 雍正七年十月晦, manuscript p. 57
+    ],
+)
+def test_dated_days_share_the_jinjing_count(jdn, total, ju):
+    """R0.5: three printed day totals, twelve centuries apart, are one count mod 360."""
+    count = (jdn + port.DAY_COUNT_OF_JDN["jinjing_kaiyuan"]) % 360
+    assert count == (total - 1) % 360
+    assert count % 72 + 1 == ju
+
+
+def test_jinjing_count_from_its_own_constants():
+    """R0.5: 金鏡's months (8,126 in 657 years, 1,447/49 days each) make the 天正朔 of 424 day 0 of a 360-day
+    round, and put the day it dates in 504 (the 8th of the 6th month) seven months and a week after that year's."""
+
+    def first_day(year):
+        months = (1936556 + year) * 8126 // 657
+        return months * 1447 // 49
+
+    assert first_day(424) % 360 == 0
+    assert 707501061 - first_day(504) in range(214, 218)
+
+
+def test_the_two_books_count_days_apart():
+    """ADR-0014: 統宗's count runs 240 days ahead of 金鏡's mod 360, so the 局 always differs and the pillar never."""
+    for n in range(0, 720, 7):
+        when = at("2026-01-01T12:00+08:00") + timedelta(days=n)
+        jinjing, tongzong = (cast(daily_request(when, p)).state for p in ("jinjing_kaiyuan", "tongzong_dade"))
+        assert (tongzong["ji_ri_360"] - jinjing["ji_ri_360"]) % 360 == 240
+        assert (tongzong["ju"] - jinjing["ju"]) % 72 == 24
+        assert tongzong["ri_gan_zhi"] == jinjing["ri_gan_zhi"]
+
+
+def test_jinjing_day_holds_only_what_the_book_states():
+    """R4.3: no day gate under 金鏡; for the same count the two profiles draw the same board."""
+    for count in range(0, 720, 11):
+        jinjing = cast(day(count, profile="jinjing_kaiyuan")).state
+        tongzong = cast(day(count)).state
+        assert not {"ba_men_ri", "zhi_ti", "shi_jing"} & set(jinjing)
+        assert all(tongzong["board"][k] == v for k, v in jinjing["board"].items() if k != "flags")
+        assert jinjing["heshen"] == tongzong["heshen"]
+
+
 # --- restored rules -----------------------------------------------------------------------
 
 
@@ -158,6 +205,7 @@ def test_traces_account_for_state():
     for req in (
         month(2027, 1),
         day(400),
+        day(400, profile="jinjing_kaiyuan"),
         day(400, "ping_qi", "after_xia_zhi"),
         hourly(40, "yin", "tongzong_dade"),
         annual(2027, "tongzong_dade"),
@@ -209,15 +257,18 @@ def test_day_pillars_and_rollover():
     assert facts(daily_request(at("2000-01-01T12:00+08:00")))["day_sexagenary_index"] == 54  # 戊午
     late = at("2000-01-01T23:30+08:00")
     assert facts(daily_request(late))["day_sexagenary_index"] == 54
-    assert facts(daily_request(late, "zi_chu"))["day_sexagenary_index"] == 55
+    assert facts(daily_request(late, day_rollover="zi_chu"))["day_sexagenary_index"] == 55
     assert facts(hourly_request(late))["day_sexagenary_index"] == 55
 
 
 def test_day_dun_options():
     june, december = at("2026-08-01T12:00+08:00"), at("2026-12-25T12:00+08:00")
-    assert cast(daily_request(june)).state["dun"] == "yang_dun"
-    assert cast(daily_request(june, day_dun="ping_qi")).state["dun"] == "yin_dun"
-    assert cast(daily_request(december, day_dun="ping_qi")).state["dun"] == "yang_dun"
+    for profile in ("jinjing_kaiyuan", "tongzong_dade"):
+        assert cast(daily_request(june, profile)).state["dun"] == "yang_dun"
+    assert cast(daily_request(june, "tongzong_dade", day_dun="ping_qi")).state["dun"] == "yin_dun"
+    assert cast(daily_request(december, "tongzong_dade", day_dun="ping_qi")).state["dun"] == "yang_dun"
+    with pytest.raises(ValueError, match="day_dun"):  # R2.3: 金鏡 has no 陰局 days
+        cast(daily_request(june, day_dun="ping_qi"))
     # 夏至 2026 falls at 16:25 on June 21 in China: the whole day takes the new half.
     halves = {facts(daily_request(at(f"2026-06-21T{h}:00+08:00"), day_dun="ding_qi"))["solar_half"] for h in ("00", "12", "23")}
     assert halves == {"after_xia_zhi"}
@@ -264,8 +315,9 @@ def test_range_ends(text):
     when = at(text)
     for rollover in ("shuo", "jie_qi"):
         cast(monthly_request(when, rollover))
+    cast(daily_request(when))
     for dun in ("yang_only", "ping_qi", "ding_qi"):
-        cast(daily_request(when, day_dun=dun))
+        cast(daily_request(when, "tongzong_dade", day_dun=dun))
 
 
 # Every leap month of 1900-2100 as (lunar year, month repeated), from the sxtwl 2.0.7 calendar tables (an oracle,

@@ -26,7 +26,7 @@ Baseline justification, lineage map, and pointers to every project artifact.
 - [specs/adapters/nian_jia.md](specs/adapters/nian_jia.md) — annual epoch, Ju, polarity & defaults
 - [specs/adapters/shi_jia.md](specs/adapters/shi_jia.md) — hourly epoch, Ju, polarity & defaults
 - [specs/adapters/yue_jia.md](specs/adapters/yue_jia.md) — month count, Ju, leap months (統宗)
-- [specs/adapters/ri_jia.md](specs/adapters/ri_jia.md) — day count, Ju, polarity options (統宗)
+- [specs/adapters/ri_jia.md](specs/adapters/ri_jia.md) — the two day counts, Ju, polarity
 - [specs/annex_tongzong.md](specs/annex_tongzong.md) — retired; its clauses are back in the contract (ADR-0011)
 
 ## Contracts
@@ -66,7 +66,7 @@ Locked in RUN-0001 (see `adr/`):
 | 積年 / epoch / boundary (GAP-005, 013; GAP-002 closed) | `specs/adapters/nian_jia.md`, `tables/apparatus_criticus.yaml` APP-002/005, transcriptions §卷一/卷五/卷七, 統宗 §卷一 |
 | 時計 adapter (GAP-001, 006; ADR-0007) | `specs/adapters/shi_jia.md`, `tests/port_shi_cases.json`, transcriptions §卷一 時計 and 推太公考時法, 統宗 §卷一 求時計…, APP-017 |
 | Month charts (GAP-021, 023, ADR-0012) | `specs/adapters/yue_jia.md`, `sources/transcriptions/tongzong_ia_passages.md` |
-| Day charts (GAP-019, 020, ADR-0012) | `specs/adapters/ri_jia.md`, APP-020/021, `sources/transcriptions/tongzong_ia_passages.md` |
+| Day charts (GAP-019, ADR-0012, ADR-0014) | `specs/adapters/ri_jia.md`, APP-020/021/026, `sources/transcriptions/tongzong_ia_passages.md`, `sources/transcriptions/jinjing_kanripo_day_rules.md` |
 | Spirits outside the board (GAP-024, 025, ADR-0013) | `specs/adapters/nian_jia.md` N7, `specs/core_kernel.md` K14, `tables/spirit_cycles.yaml`, APP-022 to 025, `tests/test_spirits.py` |
 | Flags (GAP-009) | `specs/core_kernel.md` K8 (K8.6 提挾), transcriptions §卷三 flag definitions, §三門五將立成勝敗鈐, 統宗 §卷四, `sources/transcriptions/taiyi_mishu_wikisource_excerpts.md`, APP-008/009/011 |
 | Year boundary (N0.2, N0.4, ADR-0006) | `specs/adapters/nian_jia.md` N0, `tests/port_rollover_cases.json` |

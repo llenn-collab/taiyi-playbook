@@ -3,6 +3,8 @@
 - Status: PROPOSED (RUN-0019, 2027-01-01). D1–D5 are the implementer's defaults and wait for Tanish's word.
 - Asked for by: Tanish, 2027-01-01 08:26 UTC ("build the day and month and hour charts").
 - Gaps: opens GAP-019, GAP-020, GAP-021.
+- Amended by ADR-0014 (RUN-0021): D1 was wrong about 金鏡, whose 卷一 forms both counts. Day charts now exist under both
+  profiles; month charts are still 統宗 only (GAP-026). D2 is settled there on evidence.
 
 ## Decisions
 - **D1. 統宗 only.** Month and day charts exist only under `tongzong_dade`. 金鏡 never says how to form the two counts.

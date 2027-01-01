@@ -34,12 +34,12 @@ def _parser() -> argparse.ArgumentParser:
     for name, help_, when in (
         ("annual", "cast an annual chart", "a named year or " + instant),
         ("monthly", "cast a month chart (tongzong_dade)", instant),
-        ("daily", "cast a day chart (tongzong_dade)", instant),
+        ("daily", "cast a day chart", instant),
         ("hourly", "cast an hourly chart", instant),
     ):
         sub = commands.add_parser(name, help=help_, description=help_, allow_abbrev=False)
         sub.add_argument("when", metavar="WHEN", help=when)
-        if name in ("annual", "hourly"):
+        if name != "monthly":
             sub.add_argument(
                 "--profile", choices=("jinjing_kaiyuan", "tongzong_dade"), default="jinjing_kaiyuan"
             )
@@ -78,7 +78,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "monthly":
             request = monthly_request(datetime.fromisoformat(args.when), args.rollover)
         elif args.command == "daily":
-            request = daily_request(datetime.fromisoformat(args.when), args.rollover, args.dun)
+            request = daily_request(
+                datetime.fromisoformat(args.when), args.profile, args.rollover, args.dun
+            )
         else:
             request = hourly_request(
                 datetime.fromisoformat(args.when), args.profile, args.basis, args.longitude

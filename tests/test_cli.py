@@ -39,9 +39,14 @@ def test_month_and_day(capsys):
     assert main(["monthly", "2026-02-17T12:00+08:00"]) == 0
     out = parse(capsys.readouterr().out)
     assert (out["scale"], out["yue_gan_zhi"], out["lineage_profile"]) == ("yue_jia", 26, "tongzong_dade")
-    assert main(["daily", "2000-01-01T12:00+08:00", "--dun", "ping_qi"]) == 0
+    assert main(["daily", "2000-01-01T12:00+08:00", "--profile", "tongzong_dade", "--dun", "ping_qi"]) == 0
     out = parse(capsys.readouterr().out)
     assert (out["scale"], out["ri_gan_zhi"], out["dun"]) == ("ri_jia", 54, "yang_dun")
+    assert main(["daily", "2027-01-01T12:00+05:30"]) == 0
+    out = parse(capsys.readouterr().out)
+    assert (out["lineage_profile"], out["ju"]) == ("jinjing_kaiyuan", 65)
+    assert main(["daily", "2027-01-01T12:00+05:30", "--dun", "ping_qi"]) == 2
+    assert "yang_only" in capsys.readouterr().err
 
 
 def test_longitude(capsys):

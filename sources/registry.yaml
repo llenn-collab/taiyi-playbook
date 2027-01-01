@@ -29,6 +29,22 @@ sources:
     confidence: PROVISIONAL
     status: OPEN_ACCESSED
     notes: "四庫提要 says the received text adds 積年 down to 宋景祐元年 (later interpolation, see 卷七)."
+  - id: SRC-JJ-KR
+    title: "太乙金鏡式經 (唐 王希明), 文淵閣四庫全書本, Kanseki Repository text KR3g0047, 卷一"
+    role: same_edition_second_transcription
+    scales: [ri_jia, yue_jia]
+    evidence_tier: 2
+    access_route: "Tier 2 (read in the browser)"
+    urls:
+      juan_01: "https://www.kanripo.org/text/KR3g0047/001"
+    licence: "CC BY-SA 4.0 for the repository's own content; the text itself is public domain"
+    juan_read: [1]
+    relation: "the same print as SRC-JJ-WS; cited for the day rules, which the RUN-0001 excerpts left out"
+    transcription_file: sources/transcriptions/jinjing_kanripo_day_rules.md
+    transcription_sha256: d81d2ee591863102d54df20ec8c1e949389a2f621443e4c8f6515d30d10fa7eb
+    transcription_bytes: 2781
+    confidence: PROVISIONAL
+    status: OPEN_ACCESSED
   - id: SRC-TZ-SDG-A
     title: "太乙統宗寶鑑 二十卷 (元 曉山老人 撰), 識典古籍 book CADAL02055529 ('AI整理')"
     role: corroborating_witness_same_lineage
@@ -70,12 +86,12 @@ sources:
     scales: [nian_jia, yue_jia, ri_jia, shi_jia]
     evidence_tier: 2
     access_route: "Tier 2 (page images read by eye in the site's viewer; nothing downloaded or committed)"
-    items: ["02094393.cn (卷一, 卷二)", "02094394.cn (卷三, 卷四)", "02094395.cn (卷五, 卷六)", "02094396.cn (卷七 …)", "02094397.cn (… 卷十一)", "02094398.cn (卷十二, 卷十三)", "02094399.cn to 02094401.cn (not read)", "02094402.cn (… 卷十七 to 卷二十)"]
+    items: ["02094393.cn (卷一, 卷二)", "02094394.cn (卷三, 卷四)", "02094395.cn (卷五, 卷六)", "02094396.cn (卷七 …)", "02094397.cn (… 卷十一)", "02094398.cn (卷十二, 卷十三)", "02094399.cn (卷十四), 02094400.cn (卷十五), 02094401.cn (卷十六): looked through, RUN-0021", "02094402.cn (… 卷十七 to 卷二十)"]
     licence: "none stated on the item pages; the scans are cited, not copied"
     relation: "the printed book behind SRC-TZ-SDG-B, whose transcription matches it wherever both were read"
     transcription_file: sources/transcriptions/tongzong_ia_passages.md
-    transcription_sha256: 07e760bdefc6429f2693708d7b2cc658013e988b50ed99c0fbf719fea80d1e62
-    transcription_bytes: 3621
+    transcription_sha256: 26367c191368c65677dc87d49dcb8643c981e977e653568161fb8dd740a12a78
+    transcription_bytes: 4119
     confidence: VERIFIED_PRIMARY
     status: OPEN_ACCESSED
   - id: SRC-TZ-J18-19
@@ -104,6 +120,7 @@ sources:
       pages_135_136: "back cover"
     in_scope_findings_run19: "pp. 45-49: a 求日計 rule with the day figures of 1444, 1504 and 1564. They match 統宗 卷一 mod 360 and differ by 360 mod 720 (APP-021)."
     in_scope_findings_run20: "pp. 1-17: rules for the 十精 and a worked day, 1569-12-07 (K14, V-RJ-0005). Its day 局 conflicts with R0.3 (GAP-019)."
+    in_scope_findings_run21: "p. 57: a second worked day, 1729-12-19 (雍正 written beside it). Both days use 金鏡's count (ADR-0014). pp. 46-50: by the copy's own 求日計 the 1569 day is 局54. p. 9: only 時計 turns to 陰局. pp. 19-134 hold no other dated chart."
     in_scope_findings: "None for Tier 1: no dated 時計 worked example and no 陰局 立成 in palace-number form. The juan numbering of this copy does not follow the 二十卷 目錄 of SRC-TZ-SDG-A (there, 卷十八 = 七十二局立成 and 卷十九 holds 時計)."
     confidence: PROVISIONAL
     status: OPEN_ACCESSED

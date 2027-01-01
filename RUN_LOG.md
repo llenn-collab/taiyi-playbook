@@ -484,3 +484,17 @@ differ by one day (yue_jia.md Y0.2). Of the 節 of 201 years, 2 differ by one da
 other 33 are one misprinted column (APP-022).
 **Conflict found:** the manuscript dates a day chart (1569-12-07 Julian, 局30) that the calculator gives as 局54. See GAP-019.
 **kintaiyi:** six spirits agree on all 201 years, 君基 on 194; the rest of its formulas contradict the books (tests/oracle/README.md §8).
+
+## RUN-0021 (2027-01-01) — the day charts settled
+
+**Trigger:** Tanish, 2027-01-01 09:40 UTC: "Settle the day charts."
+**Found:** two more dated days. 金鏡 卷一 counts 707,501,061 days to 梁天監三年六月八日 (504-07-06); the manuscript's p. 57 counts
+477,007 to 雍正七年十月晦 (1729-12-19). With the 1569 day they are one count, 金鏡's. 統宗 prints another (ADR-0014).
+**Correction:** ADR-0012 D1 said 金鏡 never forms a month or day count. It does, in 卷一. RUN-0001's excerpts had left those rules out.
+**The 1569 example, reworked:** its sums are right. It starts at the new moon of 423-12-19, a 甲子 day that 金鏡's own constants make a
+multiple of 360. The same copy's 求日計 rule gives 局54 for that day, as `tongzong_dade` does.
+**New:** R0.5, R2.3, R4.3; day charts under `jinjing_kaiyuan`, now the default for `taiyi daily`; V-RJ-0006 to 0008; GAP-026. GAP-020 closed.
+**Looked through for dated days:** manuscript pp. 19–134; 統宗 卷十四–十六 and 卷十八–十九; 金鏡 卷一, and by search 卷七, 八 and 十. 李自明's
+太乙數統宗大全 at SOAS was not opened: the site asks each reader to accept its terms first.
+**Checks:** 429 tests pass on astronomy-engine 2.1.19. The three new vectors passed on their first run; their values were typed from the sources.
+No existing `chart_id` changed.

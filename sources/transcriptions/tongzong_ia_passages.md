@@ -30,10 +30,16 @@ The scans themselves are not copied here, because the item pages state no licenc
 ## 卷十七 to 卷十九 (02094402.cn)
 - n50–n51: 陽遁上元第一紀甲子元第十三局 丙子日 (V-RJ-0001). n55–n57: 第十六局 己卯日 (V-RJ-0002).
 - n65–n83: 陽局立成. n83–n101: 陰局立成. All 144 rows compared with the kernel; the differences are in APP-019.
-- n103, 用日之術: 冬至用以陽局夏至用以陰局. n104: 用時之術.
+- n96, the close of 卷十八: 時計太乙者各有陰陽七十二局之用也 (only hours have both sets).
+- n103, 用日之術: 冬至用以陽局夏至用以陰局; n104: 用時之術. Both are advice on when to send out troops.
+- n108–n119: no dated chart.
 - n110: 陰局52 乙卯時. n111–n112: 陽局25 戊子時. n114–n115: 陽局8 辛未時 (V-SJ-0152 to 0154).
 
 No worked month chart, and no worked 定計目 or 定算, was found in the passages read.
+
+## 卷十四 to 卷十六 (02094399.cn to 02094401.cn, looked through in RUN-0021)
+- 卷十四 and 卷十五: hexagram lore. 卷十六: a chronicle from 大業 on, with a year chart for many events (n2–n23 seen). Events carry day names,
+  but every chart seen is a year chart. A source of further year vectors.
 
 ## The spirits (read in RUN-0020)
 - 卷六 (02094395.cn): n55–n64 九星, n64–n66 文昌九宮, n78–n92 君基, 臣基, 民基, 五福. Dated: 714 君基入午, 642 臣基入午, 627 民基入未, 624 五福入中宮.

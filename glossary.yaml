@@ -335,7 +335,7 @@ terms:
   - {id: yue_gan_zhi, zh: 月干支, pinyin: yuè gān zhī, en: "month pillar, sexagenary index 0-59", kind: field}
   - {id: ri_gan_zhi, zh: 日干支, pinyin: rì gān zhī, en: "day pillar, sexagenary index 0-59", kind: field}
   - {id: ba_men_yue, zh: 月計八門直事, pinyin: yuè jì bā mén zhí shì, en: "duty gate of the month (Y4.1)", kind: field}
-  - {id: ba_men_ri, zh: 日計八門直事, pinyin: rì jì bā mén zhí shì, en: "duty gate of the day (R4.1; phase disputed, GAP-019)", kind: field}
+  - {id: ba_men_ri, zh: 日計八門直事, pinyin: rì jì bā mén zhí shì, en: "duty gate of the day, tongzong_dade only (R4.1; phase disputed, GAP-019)", kind: field}
   - {id: zhu_suan_he_gong, zh: 主算和（張良）, pinyin: zhǔ suàn hé, en: "host count 和 by the positional test (K9.4)", kind: field}
   - {id: ke_suan_he_gong, zh: 客算和（張良）, pinyin: kè suàn hé, en: "guest count 和 by the positional test (K9.4)", kind: field}
   - {id: zhu_suan_san_cai, zh: 主算三才, pinyin: zhǔ suàn sān cái, en: "三才 tokens of the host count (K9.3)", kind: field}
@@ -358,7 +358,7 @@ terms:
   - {id: local_apparent, zh: 真太陽時, pinyin: zhēn tài yáng shí, en: "local apparent solar time (S0.3)", kind: enum_value}
   - {id: month_index, zh: 月序, pinyin: yuè xù, en: "Port fact: 0 = 子月 (11th month) … 11 = 亥月", kind: calendrical}
   - {id: month_sexagenary_index, zh: 月建干支, pinyin: yuè jiàn gān zhī, en: "Port fact: month pillar 0-59", kind: calendrical}
-  - {id: day_count_720, zh: 積日, pinyin: jī rì, en: "Port fact: accumulated days less one, mod 720 (R0.3)", kind: calendrical}
+  - {id: day_count_720, zh: 積日, pinyin: jī rì, en: "Port fact: accumulated days less one, mod 720, by the profile's own count (R0.3, R0.5)", kind: calendrical}
   # --- RUN-0020: the spirits outside the board (ADR-0013) ---
   - {id: san_ji, zh: 三基太乙, pinyin: sān jī tài yǐ, en: "the three 基: ruler, minister, people (N7.1)", kind: field}
   - {id: jun_ji, zh: 君基, pinyin: jūn jī, en: "ruler base, 30 years a branch", kind: body}

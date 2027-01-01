@@ -230,7 +230,7 @@ entries:
     rule_impact: "the whole day board from 夏至 to 冬至"
     severity: LINEAGE_DISPUTED
     gap_id: GAP-020
-    resolution: "RUN-0019: both implemented; default yang_only (ADR-0012 D2, proposed)."
+    resolution: "RUN-0019: both implemented. RUN-0021: yang_only on the evidence of both books, the copy and a dated day (ADR-0014 D2); the other stays an option."
     selected_profile: tongzong_dade
   - id: APP-021
     locus: "Day count mod 720 (ri_jia.md R0.3, R4.1)"
@@ -240,7 +240,7 @@ entries:
     rule_impact: "ba_men_ri and the day zhi_ti only; ju agrees"
     severity: LINEAGE_DISPUTED
     gap_id: GAP-019
-    resolution: "RUN-0019: the printed book is followed; R4.1 and R4.2 stay PROVISIONAL."
+    resolution: "RUN-0019: the printed book is followed; R4.1 and R4.2 stay PROVISIONAL. RUN-0021: the copy's figures are one chain and look reduced by 360 too early (ADR-0014 D3)."
     selected_profile: tongzong_dade
   - id: APP-022
     locus: "直符 中元 in 金鏡's 60-year table (nian_jia.md N7.4)"
@@ -282,3 +282,13 @@ entries:
     gap_id: GAP-024
     resolution: "RUN-0020: the opposite seat, as the body text says three times (ADR-0013 D4, proposed)."
     selected_profile: tongzong_dade
+  - id: APP-026
+    locus: "Day count mod 360 (ri_jia.md R0.3, R0.5)"
+    base_witness: "SRC-JJ-KR 卷一 001-8a to 8b: 707,501,061 days to 梁天監三年六月八日 (504-07-06); SRC-TZ-MS-CNTS pp. 9-10 (1569-12-07, 418,566) and p. 57 (1729-12-19, 477,007) agree mod 360"
+    variant_witness:
+      - "SRC-TZ-IA 卷一 n33 and SRC-TZ-MS-CNTS pp. 46-48: 統宗's own 積日, 240 days ahead mod 360"
+    rule_impact: "the day 局, by 24; 太乙, 計神 and 合神 agree, the two eyes, counts and generals do not"
+    severity: LINEAGE_DISPUTED
+    gap_id: null
+    resolution: "RUN-0021: two schools; each profile keeps its own count (ADR-0014 D1)."
+    selected_profile: jinjing_kaiyuan

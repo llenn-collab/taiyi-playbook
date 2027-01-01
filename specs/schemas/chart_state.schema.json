@@ -338,9 +338,7 @@
           "ji_sixty",
           "wu_zi_yuan",
           "ji_ri_360",
-          "ri_gan_zhi",
-          "ba_men_ri",
-          "zhi_ti"
+          "ri_gan_zhi"
         ],
         "not": {
           "anyOf": [
@@ -486,9 +484,6 @@
                 }
               ]
             }
-          },
-          "lineage_profile": {
-            "const": "tongzong_dade"
           },
           "board": {
             "not": {
@@ -857,6 +852,72 @@
           "jiu_xing",
           "wen_chang_jiu_gong"
         ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "scale",
+          "lineage_profile"
+        ],
+        "properties": {
+          "scale": {
+            "const": "ri_jia"
+          },
+          "lineage_profile": {
+            "const": "tongzong_dade"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "ba_men_ri",
+          "zhi_ti"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "scale",
+          "lineage_profile"
+        ],
+        "properties": {
+          "scale": {
+            "const": "ri_jia"
+          },
+          "lineage_profile": {
+            "const": "jinjing_kaiyuan"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "ba_men_ri"
+              ]
+            },
+            {
+              "required": [
+                "zhi_ti"
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "boundary_params": {
+            "properties": {
+              "day_dun": {
+                "const": "yang_only"
+              }
+            }
+          },
+          "dun": {
+            "const": "yang_dun"
+          }
+        }
       }
     }
   ],
