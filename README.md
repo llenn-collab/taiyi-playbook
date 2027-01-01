@@ -43,7 +43,7 @@ Warnings:
 |---|---|
 | Whether a feature works, and its limits | [docs/STATUS.md](docs/STATUS.md) |
 | What a result means, in the books' own words | [docs/DICTIONARY.md](docs/DICTIONARY.md). It stands alone: the calculator gives no meanings |
-| What Tai-Yi is used for, and how much of each use is covered | [DOMAINS.md](DOMAINS.md) |
-| What each part rests on | [COVERAGE.md](COVERAGE.md) |
-| What is left out against a reading from the books | [DELTA_FROM_TRADITION.md](DELTA_FROM_TRADITION.md) |
-| Everything else | [PLAYBOOK.md](PLAYBOOK.md), the index |
+| What Tai-Yi is used for, and how much of each use is covered | [DOMAINS.md](docs/DOMAINS.md) |
+| What each part rests on | [COVERAGE.md](docs/COVERAGE.md) |
+| What is left out against a reading from the books | [DELTA_FROM_TRADITION.md](docs/DELTA_FROM_TRADITION.md) |
+| Everything else | [AGENTS.md](AGENTS.md), the map of the repo |

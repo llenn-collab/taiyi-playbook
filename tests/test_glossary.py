@@ -1,4 +1,4 @@
-"""Every key and value of the output contract, and every field of the newer tables, resolves in glossary.yaml."""
+"""Every key and value of the output contract, and every field of the newer tables, resolves in specs/glossary.yaml."""
 
 import json
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).parents[1]
-TERMS = yaml.safe_load((ROOT / "glossary.yaml").read_text(encoding="utf-8"))["terms"]
+TERMS = yaml.safe_load((ROOT / "specs/glossary.yaml").read_text(encoding="utf-8"))["terms"]
 KNOWN = {t["id"] for t in TERMS} | {a for t in TERMS for a in t.get("aliases", [])}
 
 

@@ -125,4 +125,4 @@ branches count only 陽 lines upward, 陰 branches only 陰 lines downward, 子 
 
 ## Not built
 - 日卦 and 時卦: the copy gives them in passing; 飛祿飛馬 under `ming_shu` (p. 34) move ten years at a time by another rule.
-- 化曜, 廟旺, 科名 and 祿庫 tables, 格 and the 賦: the next layer, listed in [../../DOMAINS.md](../../DOMAINS.md).
+- 化曜, 廟旺, 科名 and 祿庫 tables, 格 and the 賦: the next layer, listed in [../../DOMAINS.md](../../docs/DOMAINS.md).

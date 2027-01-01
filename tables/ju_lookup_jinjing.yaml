@@ -1,7 +1,7 @@
 # 72-局 lookup tables (陽局 / 陰局) transcribed from the base witness.
 # Values are the WITNESS TEXT as transcribed (expected_origin-eligible: primary_text).
 # rule_consistency is a scratch-audit annotation only (re-derivation from the same witness's stated rules);
-# it NEVER replaces a transcribed value. Mismatches are tracked in GAP_REGISTER.md and tables/apparatus_criticus.yaml.
+# it NEVER replaces a transcribed value. Mismatches are tracked in state/GAP_REGISTER.md and tables/apparatus_criticus.yaml.
 table_id: TBL-JU-JINJING
 source_id: SRC-JJ-WS
 juan_passage: "卷三 陽局天目地目計神主客大小將立成 / 隂局天目地目計神主客大小將立成 (文淵閣四庫全書 冊0810, Page 886-890, 葉3524a-3532b)"
@@ -9,7 +9,7 @@ evidence_tier: 1
 confidence: VERIFIED_PRIMARY   # RUN-0016: upgraded because every row carries scan_checked. Transcription first from unproofread Wikisource OCR; RUN-0015 read all 144 rows on the 文淵閣 page images and found no OCR error in these six columns beyond the 陽41 戊/戌 slip fixed in RUN-0004 (GAP-014)
 columns: [ju, taiyi_palace, tianmu, zhu_suan, ke_mu, ke_suan, jishen]
 column_notes:
-  tianmu: "16-spirit id (glossary.yaml) of 天目 (= 文昌, host eye)"
+  tianmu: "16-spirit id (specs/glossary.yaml) of 天目 (= 文昌, host eye)"
   ke_mu: "16-spirit id of 客目 (= 始擊, guest eye)"
   jishen: "earthly-branch id of 計神"
   omitted: "大將/參將 columns are printed only for 局1 of each table in this witness; computed by kernel rule K7 (RUN-0004)"
