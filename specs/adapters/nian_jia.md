@@ -2,7 +2,7 @@
 
 Turns the Calendrical Port's resolved 歲 into `ju`, `dun` and the annual-only fields, then calls the kernel.
 
-- Spec status: RUN-0019. Clauses are NORMATIVE unless tagged INFORMATIVE; confidences are `PROVISIONAL`
+- Spec status: RUN-0020. Clauses are NORMATIVE unless tagged INFORMATIVE; confidences are `PROVISIONAL`
   until scan-checked (GAP-014). Identifiers in backticks resolve in `glossary.yaml`.
 
 ## N0. Port contract (inputs)
@@ -113,9 +113,63 @@ in gate order; 執提 is true when 開門 or 生門 then stands opposite the Tai
 **N5.4 NORMATIVE.** Under `tongzong_dade` `board` also carries the K11 and K13 fields.
 - provenance: ADR-0011.
 
+## N7. The spirits outside the board (ADR-0013)
+
+Courses and epochs are in `tables/spirit_cycles.yaml`. `n` is the year plus the epoch of the book the profile follows; the figure
+each book prints is inclusive in 金鏡 (less one here) and elapsed in 統宗. "Forward" is the order of `branch_order`.
+
+**N7.1 NORMATIVE.** 三基 (`san_ji`): `jun_ji` moves one branch every 30 years, `chen_ji` every 3, `min_ji` every year, all forward.
+```
+n(jinjing_kaiyuan) = Y + 284286   君基 臣基 民基 start at 戌
+n(tongzong_dade)   = Y + 10154166 君基 臣基 start at 午, 民基 at 戌
+```
+- source_id: SRC-JJ-WS · juan_passage: 卷五 推君基/臣基/民基太乙法 (以三十除之為邦數 … 命起戍邦順行十二邦; 開元十二年 二十八萬五千一十一筭) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0020 Page 896–897
+- source_id: SRC-TZ-IA · juan_passage: 卷六 (盈差二百五十, 行邦率三十) · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0020 02094395.cn n78–n92
+- dated examples: 714 君基入午, 642 臣基入午, 627 民基入未 (V-NJ-0334–0336).
+
+**N7.2 NORMATIVE.** `wu_fu` = [乾, 艮, 巽, 坤, 中][`floor((n mod 225) / 45)`]; n = Y + 12606 (金鏡), Y + 10154031 (統宗).
+- source_id: SRC-JJ-WS · juan_passage: 卷五 推五福太乙法 (命起乾艮巽坤中宫筭外 … 今開元十二年甲子在遼東十一年也) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0020 Page 897
+- source_id: SRC-TZ-IA · juan_passage: 卷六 (盈差一百一十五) · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0020 02094395.cn n78–n92
+- outside check: SRC-SONGSHI-103 dates three moves, 984 巽, 1029 坤 and 1074 中; all three are met to the year (V-NJ-0344–0346).
+
+**N7.3 NORMATIVE.** `da_you` = [7, 8, 9, 1, 2, 3, 4, 6][`floor((n mod 288) / 36)`]; `da_you_tian_mu` = an 18-step course from 天道,
+大武 and 陰德 counted twice. n = Y + 12606 (金鏡); Y + 10153950 and Y + 10154130 (統宗).
+- source_id: SRC-JJ-WS · juan_passage: 卷五 推大遊太乙所在, 推大遊天目所在法 (命起七宫順行八宫不遊中五; 命起天道順行十六神遇大武隂徳重留一筭) · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0020 Page 898
+- source_id: SRC-TZ-IA · juan_passage: 卷七 (盈差三十四, 二百一十四) · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0020 02094396.cn n24–n28
+- NOTE (INFORMATIVE): 統宗 adds a second way to place the 天目, from 大遊's own palace (GAP-025, APP-023).
+
+**N7.4 NORMATIVE.** `xiao_you` = [1, 2, 3, 4, 6, 7, 8, 9][`floor((n mod 24) / 3)`], which is `taiyi_palace`. `si_shen`, `tian_yi`,
+`di_yi`, `zhi_fu` stand `floor((n mod 36) / 3)` stations forward from 1, 6, 9 and 5, the stations being palaces 1–9, then 絳宮,
+明堂, 玉堂. n = Y + 2636 (金鏡), Y + 10153916 (統宗).
+- source_id: SRC-JJ-WS · juan_passage: 卷五 推四神/天乙/直符太乙法 (順行盡九宫又以絳宫明堂玉堂接之) and its 60-year table · evidence_tier: 1 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0020 Page 898–903
+- source_id: SRC-TZ-IA · juan_passage: 卷七 天乙, 地乙, 直符, 四神 and the 60-year table · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0020 02094396.cn n2–n23
+- NOTE (INFORMATIVE): 金鏡 lists 推地乙太乙法 in its contents but this copy prints no such paragraph; its table gives the course.
+- NOTE (INFORMATIVE): 687 of the table's 720 year-cells follow the rule. The other 33 are one column misprinted (APP-022).
+
+**N7.5 NORMATIVE.** 九宮貴神 (`jiu_gong_gui_shen`), `tongzong_dade` only. With the gods numbered 太乙 1, 攝提 2, 軒轅 3, 招搖 4, 天符 5,
+青龍 6, 咸池 7, 太陰 8, 天乙 9, the duty god is `(E + 3) mod 9` steps backward from 太乙. It takes the centre, and the next gods
+take 乾, 兌, 艮, 離, 坎, 坤, 震, 巽.
+- source_id: SRC-TZ-IA · juan_passage: 卷十一 求九宮太乙貴神所在術, 求太乙貴神釣宮飛行所臨宮分術 (加宮盈差三 … 命起一宮逆行九宮; 假令小周餘三即得太陰) · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0020 02094397.cn n60–n66
+- outside check: SRC-SONGSHI-103 (自天聖己巳入曆，太一在一宮，歲進一位): 太乙 on 坎 in 1029, one 洛書 place a year.
+- NOTE (INFORMATIVE): the example names the third god for a remainder of 3, so its 積年 counts the year itself; that equals 算外 on `E`.
+
+**N7.6 NORMATIVE.** 三旗 (`san_qi`), `tongzong_dade` only: `qing_long_qi` = the branch of the year; `hei_qi` =
+`floor(((E + 25) mod 36) / 3)` branches back from 亥; `chi_qi` = `3 * ((E + 1) mod 4)` branches back from 亥 (亥, 申, 巳, 寅).
+- source_id: SRC-TZ-IA · juan_passage: 卷十一 求太歲青龍旗術, 求太陰黑旗所在術, 求害氣赤旗所在術 · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0020 02094397.cn n108–n120
+- corroboration: 三年有一二之合 九年有一三之會, 三合會於孟辰之歲: the rule gives exactly those years.
+
+**N7.7 NORMATIVE.** 九星直符 (`jiu_xing`), `tongzong_dade` only: the duty star is number `floor((E mod 90) / 10) + 1` of 天蓬, 天內, 天衝, 天輔,
+天禽, 天心, 天柱, 天任, 天英. It stands on the palace of the year's stem (戊 1, 己 2, 庚 3, 辛 4, 壬 5, 癸 6, 丁 7, 丙 8, 乙 9; in a 甲 year its own
+palace), and the others follow in number order.
+- source_id: SRC-TZ-IA · juan_passage: 卷六 明九星行支干造化所主術 (其星命起天蓬順行九星算外; 假令六丙年 …) · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0020 02094395.cn n55–n64
+
+**N7.8 NORMATIVE.** 文昌九宮 (`wen_chang_jiu_gong`), `tongzong_dade` only: `palace` = `floor((E mod 270) / 30) + 1`; `star` = its 文昌.
+- source_id: SRC-TZ-IA · juan_passage: 卷六 明文昌九宮所主分野術 (以文昌大周法二千七百除之 … 命起一宮文昌順行九宮算外) · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0020 02094395.cn n64–n66
+- NOTE (INFORMATIVE): rule text only; the book prints no example.
+
 ## N6. Pending
 
 | Topic | Gap |
 |---|---|
 | Years-in-palace (入宫以來年數) notation | GAP-018 |
-| Annual variant 太乙 (五福, 君基 …) | GAP-011 |
+| A second course for 大遊天目 | GAP-025 |

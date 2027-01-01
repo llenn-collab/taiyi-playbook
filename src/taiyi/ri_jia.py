@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from . import kernel
+from . import kernel, spirits
 from .trace import Trace
 
 
@@ -75,4 +75,5 @@ def derive(facts: dict[str, Any], day_dun: str, trace: Trace) -> dict[str, Any]:
         "dun": dun,
         "board": board,
         "zhi_ti": zhi_ti,
+        **spirits.shi_jing(ji_ri, dun, trace),
     }

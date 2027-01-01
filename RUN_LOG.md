@@ -24,6 +24,7 @@ Append-only audit trail of every run and deviation memo.
 | RUN-0017 | 2026-12-31 | ACTIVE → PAUSED_NEEDS_SOURCE | Your three scope decisions recorded (ADR-0008); GAP-001, 006, 011 closed. 6 more clauses and 3 tables verified on the 金鏡 page images (Page 908 added): 33 of 49 clauses and all 5 tables VERIFIED_PRIMARY. Exit gate fails only on the 8 統宗-only clauses kept at transcription grade (items 2, 3), so BLK-003. 220/220 vectors, 24/24 invariants. |
 | RUN-0018 | 2026-12-31 | PAUSED_NEEDS_SOURCE → COMPLETE | BLK-003 cleared by your decision ("Move them to an annex", ADR-0009): the 8 統宗-only clauses moved to specs/annex_tongzong.md (INFORMATIVE) and their fields left ChartState. 40 normative clauses, 33 VERIFIED_PRIMARY + 7 structural; all 5 tables VERIFIED_PRIMARY. Exit gate 9/9. 220/220 vectors, 21/21 invariants. |
 | RUN-0019 | 2027-01-01 | COMPLETE → ACTIVE | 統宗 page images found (SRC-TZ-IA). The 8 annex clauses read there and restored with their 265 expectations (ADR-0011); 三才 and positional 和 added. Month and day charts written (ADR-0012, proposed); hourly 合神, 門具, 定算 and a solar-time option added. 20 new vectors: 2 worked day charts, 3 worked hour charts, 11 dated annual charts. 240/240 vectors. kintaiyi: month 局 132/132, day 局 0/158 (its count is impossible). GAP-019 to 023 opened. Rerun on the real astronomy library: a month-chart fault found and fixed. |
+| RUN-0020 | 2027-01-01 | ACTIVE | Six sets of spirits added (ADR-0013): the ten 太乙, 九宮貴神, 三旗, 九星直符, 文昌九宮, 十精. GAP-011 closed; GAP-024, 025 opened; a dated day example in the manuscript conflicts with the day count (GAP-019). 14 new vectors, 254/254. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -473,3 +474,13 @@ seconds. 1 立春 and 1 大雪 of 203, and 2 new moons of 2,511, fall on differe
 
 **Port against sxtwl 2.0.7, every day of 1900–2100:** 73,414 day pillars, 0 differences. All leap months agree. 3 month starts
 differ by one day (yue_jia.md Y0.2). Of the 節 of 201 years, 2 differ by one day (1917-12-07, 1927-09-08).
+
+## RUN-0020 (2027-01-01) — the spirits outside the board
+
+**Trigger:** Tanish, 2027-01-01 09:18 UTC: "open a PR, and add the other spirits, and update the PR."
+**Read on page images:** 金鏡 卷五 (Pages 896–903); 統宗 卷六, 卷七, 卷十一, 卷十二; manuscript pp. 1–18. 宋史 卷103 as text, for three dated checks.
+**New:** N7.1–N7.8, K14.1, K14.2, `tables/spirit_cycles.yaml`, `src/taiyi/spirits.py`, `tests/test_spirits.py`; V-NJ-0334–0346, V-RJ-0005.
+**Tests:** expected values were typed from the pages before the code was run on them. 金鏡's 60-year table matches in 687 of 720 year-cells; the
+other 33 are one misprinted column (APP-022).
+**Conflict found:** the manuscript dates a day chart (1569-12-07 Julian, 局30) that the calculator gives as 局54. See GAP-019.
+**kintaiyi:** six spirits agree on all 201 years, 君基 on 194; the rest of its formulas contradict the books (tests/oracle/README.md §8).

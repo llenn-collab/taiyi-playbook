@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "chart_state.schema.json",
   "title": "ChartState",
-  "description": "Pure read-model projection of one Tai-Yi chart. Linked to its DerivationTrace only by chart_id. Contains no derivation prose and no trace or debug keys. RUN-0019: month (yue_jia) and day (ri_jia) scales added under tongzong_dade; count classes, 和 and 三才 (K9) on every board; 定算 (K11), 統宗 門具/將發 (K13) on every tongzong_dade board; 統宗 執提 (N4.3, Y4.2, R4.2); hourly 合神 (S6) (ADR-0011, ADR-0012). 門具將發 (K12) stays jinjing_kaiyuan, nian_jia only.",
+  "description": "Pure read-model projection of one Tai-Yi chart. Linked to its DerivationTrace only by chart_id. Contains no derivation prose and no trace or debug keys. RUN-0019: month (yue_jia) and day (ri_jia) scales added under tongzong_dade; count classes, 和 and 三才 (K9) on every board; 定算 (K11), 統宗 門具/將發 (K13) on every tongzong_dade board; 統宗 執提 (N4.3, Y4.2, R4.2); hourly 合神 (S6) (ADR-0011, ADR-0012). 門具將發 (K12) stays jinjing_kaiyuan, nian_jia only. RUN-0020: the spirits outside the board: N7 on nian_jia, K14 十精 on every tongzong_dade chart (ADR-0013).",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -35,7 +35,16 @@
           "ji_nian_notation",
           "taisui",
           "ba_men_year",
-          "zhi_ti"
+          "zhi_ti",
+          "san_ji",
+          "wu_fu",
+          "da_you",
+          "da_you_tian_mu",
+          "xiao_you",
+          "si_shen",
+          "tian_yi",
+          "di_yi",
+          "zhi_fu"
         ],
         "not": {
           "anyOf": [
@@ -189,6 +198,71 @@
               "required": [
                 "taisui"
               ]
+            },
+            {
+              "required": [
+                "san_ji"
+              ]
+            },
+            {
+              "required": [
+                "wu_fu"
+              ]
+            },
+            {
+              "required": [
+                "da_you"
+              ]
+            },
+            {
+              "required": [
+                "da_you_tian_mu"
+              ]
+            },
+            {
+              "required": [
+                "xiao_you"
+              ]
+            },
+            {
+              "required": [
+                "si_shen"
+              ]
+            },
+            {
+              "required": [
+                "tian_yi"
+              ]
+            },
+            {
+              "required": [
+                "di_yi"
+              ]
+            },
+            {
+              "required": [
+                "zhi_fu"
+              ]
+            },
+            {
+              "required": [
+                "jiu_gong_gui_shen"
+              ]
+            },
+            {
+              "required": [
+                "san_qi"
+              ]
+            },
+            {
+              "required": [
+                "jiu_xing"
+              ]
+            },
+            {
+              "required": [
+                "wen_chang_jiu_gong"
+              ]
             }
           ]
         },
@@ -313,6 +387,71 @@
             {
               "required": [
                 "yue_gan_zhi"
+              ]
+            },
+            {
+              "required": [
+                "san_ji"
+              ]
+            },
+            {
+              "required": [
+                "wu_fu"
+              ]
+            },
+            {
+              "required": [
+                "da_you"
+              ]
+            },
+            {
+              "required": [
+                "da_you_tian_mu"
+              ]
+            },
+            {
+              "required": [
+                "xiao_you"
+              ]
+            },
+            {
+              "required": [
+                "si_shen"
+              ]
+            },
+            {
+              "required": [
+                "tian_yi"
+              ]
+            },
+            {
+              "required": [
+                "di_yi"
+              ]
+            },
+            {
+              "required": [
+                "zhi_fu"
+              ]
+            },
+            {
+              "required": [
+                "jiu_gong_gui_shen"
+              ]
+            },
+            {
+              "required": [
+                "san_qi"
+              ]
+            },
+            {
+              "required": [
+                "jiu_xing"
+              ]
+            },
+            {
+              "required": [
+                "wen_chang_jiu_gong"
               ]
             }
           ]
@@ -440,6 +579,71 @@
               "required": [
                 "zhi_ti"
               ]
+            },
+            {
+              "required": [
+                "san_ji"
+              ]
+            },
+            {
+              "required": [
+                "wu_fu"
+              ]
+            },
+            {
+              "required": [
+                "da_you"
+              ]
+            },
+            {
+              "required": [
+                "da_you_tian_mu"
+              ]
+            },
+            {
+              "required": [
+                "xiao_you"
+              ]
+            },
+            {
+              "required": [
+                "si_shen"
+              ]
+            },
+            {
+              "required": [
+                "tian_yi"
+              ]
+            },
+            {
+              "required": [
+                "di_yi"
+              ]
+            },
+            {
+              "required": [
+                "zhi_fu"
+              ]
+            },
+            {
+              "required": [
+                "jiu_gong_gui_shen"
+              ]
+            },
+            {
+              "required": [
+                "san_qi"
+              ]
+            },
+            {
+              "required": [
+                "jiu_xing"
+              ]
+            },
+            {
+              "required": [
+                "wen_chang_jiu_gong"
+              ]
             }
           ]
         },
@@ -521,7 +725,10 @@
               ]
             }
           }
-        }
+        },
+        "required": [
+          "shi_jing"
+        ]
       },
       "else": {
         "properties": {
@@ -571,6 +778,35 @@
               ]
             }
           }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "jiu_gong_gui_shen"
+              ]
+            },
+            {
+              "required": [
+                "san_qi"
+              ]
+            },
+            {
+              "required": [
+                "jiu_xing"
+              ]
+            },
+            {
+              "required": [
+                "wen_chang_jiu_gong"
+              ]
+            },
+            {
+              "required": [
+                "shi_jing"
+              ]
+            }
+          ]
         }
       }
     },
@@ -597,6 +833,30 @@
             ]
           }
         }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "scale",
+          "lineage_profile"
+        ],
+        "properties": {
+          "scale": {
+            "const": "nian_jia"
+          },
+          "lineage_profile": {
+            "const": "tongzong_dade"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "jiu_gong_gui_shen",
+          "san_qi",
+          "jiu_xing",
+          "wen_chang_jiu_gong"
+        ]
       }
     }
   ],
@@ -704,6 +964,289 @@
         "yang_dun",
         "yin_dun"
       ]
+    },
+    "san_ji": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "jun_ji",
+        "chen_ji",
+        "min_ji"
+      ],
+      "properties": {
+        "jun_ji": {
+          "$ref": "#/$defs/branch"
+        },
+        "chen_ji": {
+          "$ref": "#/$defs/branch"
+        },
+        "min_ji": {
+          "$ref": "#/$defs/branch"
+        }
+      },
+      "description": "N7.1 (nian_jia only)."
+    },
+    "wu_fu": {
+      "enum": [
+        "qian",
+        "gen",
+        "xun",
+        "kun",
+        "zhong"
+      ],
+      "description": "N7.2 (nian_jia only)."
+    },
+    "da_you": {
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "N7.3 (nian_jia only)."
+    },
+    "da_you_tian_mu": {
+      "$ref": "#/$defs/spirit",
+      "description": "N7.3 (nian_jia only)."
+    },
+    "xiao_you": {
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "N7.4 (nian_jia only); equals board.taiyi_palace."
+    },
+    "si_shen": {
+      "$ref": "#/$defs/station",
+      "description": "N7.4 (nian_jia only)."
+    },
+    "tian_yi": {
+      "$ref": "#/$defs/station",
+      "description": "N7.4 (nian_jia only)."
+    },
+    "di_yi": {
+      "$ref": "#/$defs/station",
+      "description": "N7.4 (nian_jia only)."
+    },
+    "zhi_fu": {
+      "$ref": "#/$defs/station",
+      "description": "N7.4 (nian_jia only)."
+    },
+    "jiu_gong_gui_shen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tai_yi",
+        "she_ti",
+        "xuan_yuan",
+        "zhao_yao",
+        "tian_fu",
+        "qing_long",
+        "xian_chi",
+        "tai_yin",
+        "tian_yi"
+      ],
+      "properties": {
+        "tai_yi": {
+          "$ref": "#/$defs/direction"
+        },
+        "she_ti": {
+          "$ref": "#/$defs/direction"
+        },
+        "xuan_yuan": {
+          "$ref": "#/$defs/direction"
+        },
+        "zhao_yao": {
+          "$ref": "#/$defs/direction"
+        },
+        "tian_fu": {
+          "$ref": "#/$defs/direction"
+        },
+        "qing_long": {
+          "$ref": "#/$defs/direction"
+        },
+        "xian_chi": {
+          "$ref": "#/$defs/direction"
+        },
+        "tai_yin": {
+          "$ref": "#/$defs/direction"
+        },
+        "tian_yi": {
+          "$ref": "#/$defs/direction"
+        }
+      },
+      "description": "N7.5 (nian_jia, tongzong_dade only)."
+    },
+    "san_qi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "qing_long_qi",
+        "hei_qi",
+        "chi_qi"
+      ],
+      "properties": {
+        "qing_long_qi": {
+          "$ref": "#/$defs/branch"
+        },
+        "hei_qi": {
+          "$ref": "#/$defs/branch"
+        },
+        "chi_qi": {
+          "$ref": "#/$defs/branch"
+        }
+      },
+      "description": "N7.6 (nian_jia, tongzong_dade only)."
+    },
+    "jiu_xing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "zhi_fu_xing",
+        "palaces"
+      ],
+      "properties": {
+        "zhi_fu_xing": {
+          "enum": [
+            "tian_peng",
+            "tian_nei",
+            "tian_chong",
+            "tian_fu_star",
+            "tian_qin",
+            "tian_xin",
+            "tian_zhu",
+            "tian_ren",
+            "tian_ying"
+          ]
+        },
+        "palaces": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tian_peng",
+            "tian_nei",
+            "tian_chong",
+            "tian_fu_star",
+            "tian_qin",
+            "tian_xin",
+            "tian_zhu",
+            "tian_ren",
+            "tian_ying"
+          ],
+          "properties": {
+            "tian_peng": {
+              "$ref": "#/$defs/palace"
+            },
+            "tian_nei": {
+              "$ref": "#/$defs/palace"
+            },
+            "tian_chong": {
+              "$ref": "#/$defs/palace"
+            },
+            "tian_fu_star": {
+              "$ref": "#/$defs/palace"
+            },
+            "tian_qin": {
+              "$ref": "#/$defs/palace"
+            },
+            "tian_xin": {
+              "$ref": "#/$defs/palace"
+            },
+            "tian_zhu": {
+              "$ref": "#/$defs/palace"
+            },
+            "tian_ren": {
+              "$ref": "#/$defs/palace"
+            },
+            "tian_ying": {
+              "$ref": "#/$defs/palace"
+            }
+          }
+        }
+      },
+      "description": "N7.7 (nian_jia, tongzong_dade only)."
+    },
+    "wen_chang_jiu_gong": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "palace",
+        "star"
+      ],
+      "properties": {
+        "palace": {
+          "$ref": "#/$defs/palace"
+        },
+        "star": {
+          "enum": [
+            "wen_chang_star",
+            "xuan_feng",
+            "ming_xiong",
+            "yin_de_star",
+            "zhao_yao_star",
+            "hua_ming",
+            "xuan_wu",
+            "xuan_ming",
+            "xiong_ming"
+          ]
+        }
+      },
+      "description": "N7.8 (nian_jia, tongzong_dade only)."
+    },
+    "shi_jing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tian_huang",
+        "di_fu",
+        "tian_shi",
+        "tian_zun",
+        "fei_niao",
+        "wu_xing",
+        "ba_feng",
+        "wu_feng",
+        "san_feng"
+      ],
+      "properties": {
+        "tian_huang": {
+          "$ref": "#/$defs/spirit"
+        },
+        "di_fu": {
+          "$ref": "#/$defs/spirit"
+        },
+        "tian_shi": {
+          "$ref": "#/$defs/branch"
+        },
+        "tian_zun": {
+          "$ref": "#/$defs/palace"
+        },
+        "fei_niao": {
+          "$ref": "#/$defs/palace"
+        },
+        "wu_xing": {
+          "$ref": "#/$defs/palace"
+        },
+        "ba_feng": {
+          "$ref": "#/$defs/palace"
+        },
+        "wu_feng": {
+          "$ref": "#/$defs/palace"
+        },
+        "san_feng": {
+          "$ref": "#/$defs/palace"
+        }
+      },
+      "description": "K14 (tongzong_dade, all scales)."
     },
     "board": {
       "type": "object",
@@ -1071,6 +1614,42 @@
         ]
       },
       "description": "K9.3; sorted by code point."
+    },
+    "palace": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9
+    },
+    "station": {
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        "jiang_gong",
+        "ming_tang",
+        "yu_tang"
+      ],
+      "description": "The nine palaces, then 絳宮, 明堂, 玉堂 (N7.4)."
+    },
+    "direction": {
+      "enum": [
+        "qian",
+        "kan",
+        "gen",
+        "zhen",
+        "xun",
+        "li",
+        "kun",
+        "dui",
+        "zhong"
+      ],
+      "description": "A trigram seat or the centre, named rather than numbered: 統宗 numbers 九宮貴神 by the 洛書, not by Tai-Yi palaces."
     }
   }
 }

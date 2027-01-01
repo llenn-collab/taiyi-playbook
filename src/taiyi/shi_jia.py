@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from . import kernel
+from . import kernel, spirits
 from .trace import Trace
 
 YANG_GATES = ("kai_men", "sheng_men", "jing1_men", "xiu_men")
@@ -75,9 +75,11 @@ def derive(facts: dict[str, Any], lineage_profile: str, trace: Trace) -> dict[st
         )
 
     board = kernel.board(ju, dun, trace)
+    more = {}
     if lineage_profile == "tongzong_dade":
         board.update(kernel.fixed_reckoning(board, kernel.BRANCH_ORDER[branch], heshen, trace))
         board.update(kernel.tongzong_gates(board, trace))
+        more = spirits.shi_jing(double_hours, dun, trace)
     return {
         "ji_shi_360": ji_shi_360,
         "ji_sixty": ji_sixty,
@@ -87,4 +89,5 @@ def derive(facts: dict[str, Any], lineage_profile: str, trace: Trace) -> dict[st
         "ba_men_shi": ba_men_shi,
         "heshen": heshen,
         "board": board,
+        **more,
     }

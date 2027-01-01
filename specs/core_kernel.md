@@ -309,6 +309,25 @@ ke_men_ju     = ke_da_jiang  != 5 and taiyi_palace not in san_men(ke_da_jiang)  
 - NOTE (INFORMATIVE): the books print 發 only now and then; the four printed cases all satisfy K13.2, but no example shows
   a general without flags that the books call not 發.
 
+## K14. 十精 (`shi_jing`), `tongzong_dade` only, all four scales (ADR-0013)
+
+**K14.1 NORMATIVE.** In 陽局 each spirit stands at its course (`tables/spirit_cycles.yaml`) at `count mod length`, the count being the
+elapsed years, months, days or double-hours of the scale.
+```
+天皇 20: 十六神 from 武德, 乾 艮 巽 坤 counted twice      帝符 20: from 陰主, 子 卯 午 酉 counted twice
+天時 12: branches from 寅       天尊 4: 8 6 2 4       飛鳥 9: 1 to 9      五行 5: 1 8 3 9 7
+八風 9: 2 3 4 5 6 7 8 9 1      五風 9: 1 3 5 7 9 2 4 6 8      三風 9: 3 7 2 6 1 5 9 4 8
+```
+- source_id: SRC-TZ-MS-CNTS · juan_passage: 卷之十八 明十精太乙所主術, manuscript pp. 1–6, and the 新增 section pp. 8–16 · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0020 (天時's start: PROVISIONAL, APP-024)
+- scales: 太乙歲月日時之計同法求之 (p. 8).
+- worked example: pp. 9–16, 己巳日, 庚子元第三十局 (V-RJ-0005): seven of the nine spirits and the board. Margin notes work a count of 3,275; seven match, and 天時 and 五行 are covered there.
+- NOTE (INFORMATIVE): the tenth, 太乙數, is `ju`; 小遊 is `taiyi_palace`.
+
+**K14.2 NORMATIVE.** In 陰局 each stands opposite: palace p becomes 10 − p, a branch or 十六神 seat the one across.
+- source_id: SRC-TZ-MS-CNTS · juan_passage: p. 1 (夏至陰長當用陰局取陽局對冲而求之), p. 8 (惟夏至陰局十精以陽局所冲則各得諸神之所在也) · evidence_tier: 2 · confidence: PROVISIONAL · scan_check: RUN-0020
+- NOTE (INFORMATIVE): the 新增 section prints backward courses for 陰局. They equal K14.2 for the six palace spirits. For 天皇, 帝符 and 天時 they
+  start opposite but run the other way (GAP-024, APP-025).
+
 ## K10. Pending (not yet normative)
 
 | Topic | Gap |

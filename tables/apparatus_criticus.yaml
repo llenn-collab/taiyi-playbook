@@ -242,3 +242,43 @@ entries:
     gap_id: GAP-019
     resolution: "RUN-0019: the printed book is followed; R4.1 and R4.2 stay PROVISIONAL."
     selected_profile: tongzong_dade
+  - id: APP-022
+    locus: "直符 中元 in 金鏡's 60-year table (nian_jia.md N7.4)"
+    base_witness: "SRC-JJ-WS 卷五 rule, Page 899: 命起五宫順行盡九宫又以三宫接之"
+    variant_witness:
+      - "SRC-JJ-WS 卷五 table, Pages 901-903: from 辛卯 to 癸亥 the column prints 一 二 三 四 五 六 七 八 九 絳 明 where the rule gives 絳 明 玉 一 二 三 四 五 六 七 八 (33 years)"
+    rule_impact: "none; the rule is followed, and 統宗's table prints the rule's values there"
+    severity: INFORMATIVE
+    gap_id: null
+    resolution: "RUN-0020: a run-on slip of the print. 統宗's own table has a few single-cell slips (己酉 and 辛酉 地乙, 辛酉 天乙, 己卯 直符)."
+    selected_profile: jinjing_kaiyuan
+  - id: APP-023
+    locus: "大遊天目 (nian_jia.md N7.3)"
+    base_witness: "SRC-JJ-WS 卷五, Page 898 and SRC-TZ-IA 卷七: 命起天道順行十六神, 大武 and 陰德 twice"
+    variant_witness:
+      - "SRC-TZ-IA 卷七: 又太遊天目命起太遊所入宮之年，順行十六宮間之神，一年一移"
+    rule_impact: "da_you_tian_mu"
+    severity: LINEAGE_DISPUTED
+    gap_id: GAP-025
+    resolution: "RUN-0020: the course both books give is followed."
+    selected_profile: tongzong_dade
+  - id: APP-024
+    locus: "Start of 天時 (core_kernel.md K14.1)"
+    base_witness: "SRC-TZ-MS-CNTS p. 11: 命起呂申; the 行宮式 陽起寅"
+    variant_witness:
+      - "SRC-TZ-MS-CNTS p. 2: 命起酉宮一本呂申"
+    rule_impact: "shi_jing/tian_shi, five branches apart"
+    severity: LINEAGE_DISPUTED
+    gap_id: GAP-024
+    resolution: "RUN-0020: 寅, given by the later section, by p. 2 as a variant, and by a reader's worked count in the margin (ADR-0013 D5, proposed)."
+    selected_profile: tongzong_dade
+  - id: APP-025
+    locus: "天皇, 帝符 and 天時 in 陰局 (core_kernel.md K14.2)"
+    base_witness: "SRC-TZ-MS-CNTS pp. 1, 2, 8: 取陽局對冲"
+    variant_witness:
+      - "SRC-TZ-MS-CNTS pp. 10-11, 行宮式: 陰逆, from the opposite seat backward"
+    rule_impact: "three of the nine 十精 in 陰局"
+    severity: LINEAGE_DISPUTED
+    gap_id: GAP-024
+    resolution: "RUN-0020: the opposite seat, as the body text says three times (ADR-0013 D4, proposed)."
+    selected_profile: tongzong_dade

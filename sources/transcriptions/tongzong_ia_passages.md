@@ -34,3 +34,10 @@ The scans themselves are not copied here, because the item pages state no licenc
 - n110: 陰局52 乙卯時. n111–n112: 陽局25 戊子時. n114–n115: 陽局8 辛未時 (V-SJ-0152 to 0154).
 
 No worked month chart, and no worked 定計目 or 定算, was found in the passages read.
+
+## The spirits (read in RUN-0020)
+- 卷六 (02094395.cn): n55–n64 九星, n64–n66 文昌九宮, n78–n92 君基, 臣基, 民基, 五福. Dated: 714 君基入午, 642 臣基入午, 627 民基入未, 624 五福入中宮.
+- 卷七 (02094396.cn): n2–n12 天乙, 地乙, 直符, 四神; n12–n23 their 60-year table; n24–n28 大遊, its 天目 (two ways), 小遊. Dated: 622 天乙入玉堂,
+  934 地乙入明堂, 907 四神入六宮, 930 大遊入七宮, 904 小遊入六宮. No dated 直符.
+- 卷十一 (02094397.cn): n60–n66 九宮貴神 (盈差三, 逆行九宮; 小周餘三即得太陰 and the layout); n108–n120 三旗.
+- 卷十二 (02094398.cn): n18–n28 飛行四殺, by the name of a city. The rest of the volume is hexagram lore (太乙入卦), not computed here.

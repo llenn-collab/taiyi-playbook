@@ -25,6 +25,8 @@ that 冬至 day is 1302-12-14 (Julian), JDN 2196961;  170 - 2196961 = 649 (mod 7
 - source_id: SRC-TZ-IA · juan_passage: 卷一 求天正冬至積日術 (n33) and n29–n31 (constants) · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0019
 - corroboration: SRC-TZ-MS-CNTS pp. 47–48 gives the day figure of three 甲子 years (1444, 1504, 1564). All three match this
   count mod 360 to within 0.05 day, so the 局 is attested twice. They differ by exactly 360 mod 720 (GAP-019).
+- **Against (RUN-0020, GAP-019):** the same manuscript, pp. 9–10, works 1569-12-07 (Julian) from a 甲子 day in 423 and gets 局30 where this count
+  gives 局54. Its start keeps the 60-day cycle but not the 360-day one. The section is marked 新增 (later addition).
 - corroboration: 局 1 of 甲子元 must be a 甲子 day, so 局 and day branch must agree mod 12. Both worked charts do.
 
 **R0.4 NORMATIVE.** When `solar_half` is supplied, the whole day takes the half in force when the day ends.

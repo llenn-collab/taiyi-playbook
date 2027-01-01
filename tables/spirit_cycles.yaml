@@ -1,0 +1,46 @@
+# Courses of the spirits outside the 局 board (specs/adapters/nian_jia.md N7, specs/core_kernel.md K14).
+# Every figure is the one the named book prints; where two books count from different epochs, both are kept.
+table_id: TBL-SPIRIT-CYCLES
+confidence: VERIFIED_PRIMARY   # RUN-0020: every passage below read on a page image
+# For a 歲 Y (astronomical year), each annual course reads (Y + offset) mod cycle.
+epochs:
+  jinjing_kaiyuan:   # inclusive figures at 開元十二年甲子 (724), less one
+    san_ji: 284286      # 上元甲寅: 285,011 筭 (卷五 推積年法, Page 896)
+    wu_fu: 12606        # 13,331 (卷五 推五福太乙法, Page 897)
+    da_you: 12606       # 13,331 (卷五 推大遊太乙入紀年及天目法, Page 898)
+    da_you_tian_mu: 12606
+    xiao_you: 2636      # 上元甲子: 3,361, shared by 四神 天乙 地乙 直符 (Page 898)
+  tongzong_dade:     # 積年 offset 10153916 (N1.1) plus the 盈差 each rule adds
+    san_ji: 10154166    # 盈差 250 (卷六, 02094395.cn n78-n89)
+    wu_fu: 10154031     # 盈差 115 (卷六, 02094395.cn n78-n92)
+    da_you: 10153950    # 盈差 34 (卷七, 02094396.cn n24-n28)
+    da_you_tian_mu: 10154130  # 盈差 214 (卷七, same pages)
+    xiao_you: 10153916  # none
+san_ji_start: {jinjing_kaiyuan: {jun_ji: xu, chen_ji: xu, min_ji: xu}, tongzong_dade: {jun_ji: wu_branch, chen_ji: wu_branch, min_ji: xu}}
+wu_fu_sequence: [qian, gen, xun, kun, zhong]                 # 45 years each
+da_you_sequence: [7, 8, 9, 1, 2, 3, 4, 6]                    # 36 years each, 不遊中五
+da_you_tian_mu_sequence: [tian_dao, da_wu, da_wu, wu_de, tai_cu, yin_zhu, yin_de, yin_de, da_yi, di_zhu, yang_de, he_de, lu_shen, gao_cong, tai_yang, da_jiong, da_shen, da_wei]
+xiao_you_sequence: [1, 2, 3, 4, 6, 7, 8, 9]                  # 3 years each
+twelve_stations: [1, 2, 3, 4, 5, 6, 7, 8, 9, jiang_gong, ming_tang, yu_tang]   # 3 years each
+twelve_stations_start: {si_shen: 1, tian_yi: 6, di_yi: 9, zhi_fu: 5}
+# 統宗 only, nian_jia only
+jiu_gong_gui_shen:   # 卷十一, 02094397.cn n60-n66
+  gods: [tai_yi, she_ti, xuan_yuan, zhao_yao, tian_fu, qing_long, xian_chi, tai_yin, tian_yi]
+  ying_cha: 3
+  flight: [zhong, qian, dui, gen, li, kan, kun, zhen, xun]
+san_qi: {hei_qi_ying_cha: 25, chi_qi_ying_cha: 1}            # 卷十一, 02094397.cn n108-n120
+jiu_xing:            # 卷六, 02094395.cn n55-n64; palace_of_stem: 甲 stays with the duty star
+  stars: [tian_peng, tian_nei, tian_chong, tian_fu_star, tian_qin, tian_xin, tian_zhu, tian_ren, tian_ying]
+  palace_of_stem: [null, 9, 8, 7, 1, 2, 3, 4, 5, 6]
+wen_chang_jiu_gong: [wen_chang_star, xuan_feng, ming_xiong, yin_de_star, zhao_yao_star, hua_ming, xuan_wu, xuan_ming, xiong_ming]   # 卷六, n64-n66
+# 十精 under 陽局, all four scales: SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 1-16
+shi_jing:
+  tian_huang: [wu_de, tai_cu, yin_zhu, yin_de, yin_de, da_yi, di_zhu, yang_de, he_de, he_de, lu_shen, gao_cong, tai_yang, da_jiong, da_jiong, da_shen, da_wei, tian_dao, da_wu, da_wu]
+  di_fu: [yin_zhu, yin_de, da_yi, di_zhu, di_zhu, yang_de, he_de, lu_shen, gao_cong, gao_cong, tai_yang, da_jiong, da_shen, da_wei, da_wei, tian_dao, da_wu, wu_de, tai_cu, tai_cu]
+  tian_shi: [yin_branch, mao, chen, si, wu_branch, wei, shen, you, xu, hai, zi, chou]
+  tian_zun: [8, 6, 2, 4]
+  fei_niao: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  wu_xing: [1, 8, 3, 9, 7]
+  ba_feng: [2, 3, 4, 5, 6, 7, 8, 9, 1]
+  wu_feng: [1, 3, 5, 7, 9, 2, 4, 6, 8]
+  san_feng: [3, 7, 2, 6, 1, 5, 9, 4, 8]

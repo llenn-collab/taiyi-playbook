@@ -1,8 +1,8 @@
-"""Nian Jia adapter (nian_jia.md N1-N5). No dates, no astronomy."""
+"""Nian Jia adapter (nian_jia.md N1-N5, N7). No dates, no astronomy."""
 
 from typing import Any
 
-from . import kernel
+from . import kernel, spirits
 from .trace import Trace
 
 EPOCH_OFFSETS = {"jinjing_kaiyuan": 1936556, "tongzong_dade": 10153916}
@@ -120,6 +120,10 @@ def derive(facts: dict[str, Any], lineage_profile: str, trace: Trace) -> dict[st
         board.update(kernel.tongzong_gates(board, trace))
         zhi_ti = kernel.zhi_ti_on_taiyi("N4.3", "ba_men_year", ba_men_year, trace)
 
+    more = spirits.annual(year, lineage_profile, trace)
+    if not inclusive:
+        more |= spirits.annual_tongzong(e, trace) | spirits.shi_jing(e, dun, trace)
+
     return {
         "ji_nian_native": native,
         "ji_nian_notation": notation,
@@ -132,4 +136,5 @@ def derive(facts: dict[str, Any], lineage_profile: str, trace: Trace) -> dict[st
         "dun": dun,
         "board": board,
         "zhi_ti": zhi_ti,
+        **more,
     }

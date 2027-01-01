@@ -26,4 +26,7 @@ Warnings:
 - Month and day charts follow 統宗 only. 定算 and the gate verdicts need `--profile tongzong_dade` on the other two scales.
 - 和 comes in two fields, by number list and by position. The books use both tests (GAP-022).
 
+- The ten 太乙 (五福, 君基, 大遊 and the rest) are on year charts. `--profile tongzong_dade` adds 九宮貴神, 三旗, 九星直符 and 文昌九宮 there,
+  and the 十精 on every chart (ADR-0013).
+
 What each part rests on is in [COVERAGE.md](COVERAGE.md); what is left out is in [DELTA_FROM_TRADITION.md](DELTA_FROM_TRADITION.md).

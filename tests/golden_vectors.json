@@ -1,6 +1,6 @@
 {
   "description": "Conformance vectors and invariants for the Tai-Yi Tier-1 playbook. Expected values are tagged expected_origin in {primary_text, hand_derivation, oracle}; none comes from agent code. chart_id is a content address (sha256 of RFC 8785 JCS of {boundary_params, inputs, lineage_profile}), not a tradition-expected value.",
-  "spec_draft": "RUN-0019",
+  "spec_draft": "RUN-0020",
   "expected_path_syntax": "JSON Pointer (RFC 6901) into ChartState",
   "match_semantics": "Default: the value at the pointer equals value. match = contains: the array at the pointer contains every element of value (the witness names a subset of the flags).",
   "vectors": [
@@ -18479,6 +18479,408 @@
           "origin_ref": "S6.2: 未 pairs with 午; K11.1: shift 9 - 8 = +1, 陽德 (1) gives 和德 (2), on Tai-Yi, so 算 = 3; 大將 3, 參將 9"
         }
       }
+    },
+    {
+      "vector_id": "V-NJ-0334",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 714,
+          "sui_sexagenary_index": 50
+        }
+      },
+      "inputs_note": "開元二年甲寅 = 714 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:4079519d7ef88fcce17fc4924a2ab02c2495ff963301ca66ebad61a24205ea14",
+      "expected": {
+        "/san_ji/jun_ji": {
+          "value": "wu_branch",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷六, 02094395.cn n78-n89: 開元二年甲寅 君基 入午"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0335",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 642,
+          "sui_sexagenary_index": 38
+        }
+      },
+      "inputs_note": "貞觀十六年壬寅 = 642 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:37100a85dbccedf4942773d452135fb5f5123617bb5e68f485a4be4eb66c1ccf",
+      "expected": {
+        "/san_ji/chen_ji": {
+          "value": "wu_branch",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷六, 02094395.cn n78-n92: 貞觀十六年壬寅 臣基 入午"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0336",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 627,
+          "sui_sexagenary_index": 23
+        }
+      },
+      "inputs_note": "貞觀元年丁亥 = 627 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:da04b29d5b62c1b4f13af2e7eee69858b9e47cda03a986494d1726fd188dd97c",
+      "expected": {
+        "/san_ji/min_ji": {
+          "value": "wei",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷六, 02094395.cn n78-n92: 貞觀元年丁亥 民基 入未"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0337",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 624,
+          "sui_sexagenary_index": 20
+        }
+      },
+      "inputs_note": "武德七年甲申 = 624 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:51962c9a1832f2e528975a03973850f14e80508819c9ce857adad58f4e8b9872",
+      "expected": {
+        "/wu_fu": {
+          "value": "zhong",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷六, 02094395.cn n78-n92: 武德七年甲申 五福 入中宮"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0338",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 622,
+          "sui_sexagenary_index": 18
+        }
+      },
+      "inputs_note": "武德五年壬午 = 622 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:ab4d859c4a78743a8447a90ef680c6e31e7ffac64bfbb08cc12a36e3089e0218",
+      "expected": {
+        "/tian_yi": {
+          "value": "yu_tang",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷七, 02094396.cn n2-n12: 武德五年壬午 天乙 入玉堂"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0339",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 934,
+          "sui_sexagenary_index": 30
+        }
+      },
+      "inputs_note": "應順元年甲午 = 934 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:bacf25f5cc285709fea4c91e669531242d9d2a822176d1e0b46bf3918a9b874c",
+      "expected": {
+        "/di_yi": {
+          "value": "ming_tang",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷七, 02094396.cn n2-n12: 應順元年甲午 地乙 入明堂"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0340",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 907,
+          "sui_sexagenary_index": 3
+        }
+      },
+      "inputs_note": "天祐四年丁卯 = 907 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:d605d49fe26425f816a48f3408195ff384adca2278550deff68162a9ce5e5437",
+      "expected": {
+        "/si_shen": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷七, 02094396.cn n2-n12: 天祐四年丁卯 四神 入六宮"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0341",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 930,
+          "sui_sexagenary_index": 26
+        }
+      },
+      "inputs_note": "長興元年庚寅 = 930 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:1e00c21f2cff4e9257032994a7f331d86b6fa95ba072f41accd0afbf8c5775d8",
+      "expected": {
+        "/da_you": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷七, 02094396.cn n24-n28: 長興元年庚寅 大遊 入七宮"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0342",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 904,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "天祐元年甲子 = 904 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:446c67b127fc816ae39a85840d3a89dfc0fc4142337453163bd58cd7bc0509ff",
+      "expected": {
+        "/xiao_you": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷七, 02094396.cn n24-n28: 天祐元年甲子 小遊 入六宮"
+        },
+        "/board/taiyi_palace": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷七, 02094396.cn n24-n28: 天祐元年甲子 小遊 入六宮"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0343",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 724,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "開元十二年甲子 = 724 CE; witness names the 歲 directly.",
+      "chart_id": "sha256:7ac8011125cda850999e3070308222e3ff632f3ebe75bfc52be6ecc27e764200",
+      "expected": {
+        "/wu_fu": {
+          "value": "gen",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷五 推五福太乙法, Page 897: 今開元十二年甲子在遼東十一年也 (黄始宫在遼東之艮地)"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0344",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 984,
+          "sui_sexagenary_index": 20
+        }
+      },
+      "inputs_note": "雍熙元年甲申 = 984 CE (Julian); the history names the 歲 directly.",
+      "chart_id": "sha256:043a5b81e1f67863bec247f80e5ff745a4194a840c64fdce250dbb5a2dbbf298",
+      "expected": {
+        "/wu_fu": {
+          "value": "xun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-SONGSHI-103 (宋史 卷103 禮六, 九宮貴神 and 熙寧四年 周琮): 雍熙元年甲申 入東南巽宮"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0345",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1029,
+          "sui_sexagenary_index": 5
+        }
+      },
+      "inputs_note": "天聖七年己巳 = 1029 CE (Julian); the history names the 歲 directly.",
+      "chart_id": "sha256:30e40fa46cc9daa4d53c15605cac574baf5102b03318e49e345a681e6d7ebabb",
+      "expected": {
+        "/wu_fu": {
+          "value": "kun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-SONGSHI-103 (宋史 卷103 禮六, 九宮貴神 and 熙寧四年 周琮): 天聖七年己巳 入西南坤位; 自天聖己巳入曆，太一在一宮"
+        },
+        "/jiu_gong_gui_shen/tai_yi": {
+          "value": "kan",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-SONGSHI-103 (宋史 卷103 禮六, 九宮貴神 and 熙寧四年 周琮): 天聖七年己巳 入西南坤位; 自天聖己巳入曆，太一在一宮"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0346",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1074,
+          "sui_sexagenary_index": 50
+        }
+      },
+      "inputs_note": "熙寧七年甲寅 = 1074 CE (Julian); the history names the 歲 directly.",
+      "chart_id": "sha256:9ec85f9b0f629826559dff33e3b697fcd72ccf8814900ee4abfbc3a3baea994c",
+      "expected": {
+        "/wu_fu": {
+          "value": "zhong",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-SONGSHI-103 (宋史 卷103 禮六, 九宮貴神 and 熙寧四年 周琮): 熙寧七年甲寅 五福太一移入中都 (planned in 熙寧四年 for 甲寅歲)"
+        }
+      }
+    },
+    {
+      "vector_id": "V-RJ-0005",
+      "scale": "ri_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "day_rollover": "named_day",
+        "day_dun": "yang_only"
+      },
+      "inputs": {
+        "scale": "ri_jia",
+        "calendrical_port": {
+          "day_count_720": 245,
+          "day_sexagenary_index": 5
+        }
+      },
+      "inputs_note": "隆慶三年十月二十九日己巳 (1569-12-07 Julian). The witness counts 418,566 days from a 甲子 day in 423, and its remainder 246 names 紀, 元 and 局; that fixes the count mod 360 at 245. The Port's own count for that date is 485 (局 54): see GAP-019.",
+      "chart_id": "sha256:735a532f10accef6b14ca6f8f7e79270035850140b5b0201fd3aab35b8dd32a3",
+      "expected": {
+        "/ji_sixty": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 9-10: 餘六日則見己巳 … 係五紀甲子太乙入庚子元第三十局離宮也"
+        },
+        "/wu_zi_yuan": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 9-10: 餘六日則見己巳 … 係五紀甲子太乙入庚子元第三十局離宮也"
+        },
+        "/ju": {
+          "value": 30,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 9-10: 餘六日則見己巳 … 係五紀甲子太乙入庚子元第三十局離宮也"
+        },
+        "/ri_gan_zhi": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 9-10: 餘六日則見己巳 … 係五紀甲子太乙入庚子元第三十局離宮也"
+        },
+        "/board/taiyi_palace": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 9-10: 餘六日則見己巳 … 係五紀甲子太乙入庚子元第三十局離宮也"
+        },
+        "/shi_jing/tian_huang": {
+          "value": "da_yi",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 10-16: 天皇 申一酉二戌三乾四乾五亥六; 帝符 餘六日則至丑; 天尊 今己巳日在六宮酉; 八風 第三在四宮; 五風 第在中五; 三風 今所餘己巳日在離宮"
+        },
+        "/shi_jing/di_fu": {
+          "value": "yang_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 10-16: 天皇 申一酉二戌三乾四乾五亥六; 帝符 餘六日則至丑; 天尊 今己巳日在六宮酉; 八風 第三在四宮; 五風 第在中五; 三風 今所餘己巳日在離宮"
+        },
+        "/shi_jing/tian_zun": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 10-16: 天皇 申一酉二戌三乾四乾五亥六; 帝符 餘六日則至丑; 天尊 今己巳日在六宮酉; 八風 第三在四宮; 五風 第在中五; 三風 今所餘己巳日在離宮"
+        },
+        "/shi_jing/ba_feng": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 10-16: 天皇 申一酉二戌三乾四乾五亥六; 帝符 餘六日則至丑; 天尊 今己巳日在六宮酉; 八風 第三在四宮; 五風 第在中五; 三風 今所餘己巳日在離宮"
+        },
+        "/shi_jing/wu_feng": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 10-16: 天皇 申一酉二戌三乾四乾五亥六; 帝符 餘六日則至丑; 天尊 今己巳日在六宮酉; 八風 第三在四宮; 五風 第在中五; 三風 今所餘己巳日在離宮"
+        },
+        "/shi_jing/san_feng": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 10-16: 天皇 申一酉二戌三乾四乾五亥六; 帝符 餘六日則至丑; 天尊 今己巳日在六宮酉; 八風 第三在四宮; 五風 第在中五; 三風 今所餘己巳日在離宮"
+        },
+        "/shi_jing/fei_niao": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K14.1: 飛鳥, 餘三日陽起一順行 (p. 13) is 三宮"
+        }
+      }
     }
   ],
   "invariants": [
@@ -18669,6 +19071,43 @@
         "K5.1",
         "K6.1",
         "S1.1"
+      ]
+    },
+    {
+      "id": "INV-25",
+      "scope": "nian_jia",
+      "statement": "The ten 太乙 of N7.1-N7.4 are the same under both profiles for every year, though each profile counts from its own book's epoch.",
+      "rule_refs": [
+        "N7.1",
+        "N7.2",
+        "N7.3",
+        "N7.4"
+      ]
+    },
+    {
+      "id": "INV-26",
+      "scope": "nian_jia",
+      "statement": "xiao_you equals board.taiyi_palace.",
+      "rule_refs": [
+        "N7.4",
+        "K2.1"
+      ]
+    },
+    {
+      "id": "INV-27",
+      "scope": "nian_jia",
+      "statement": "Two of the three flags meet exactly every 3 years (E mod 3 = 2) and all three every 9 (E mod 9 = 2), on 寅, 巳, 申 or 亥.",
+      "rule_refs": [
+        "N7.6"
+      ]
+    },
+    {
+      "id": "INV-28",
+      "scope": "all",
+      "statement": "In 陰局 the six palace spirits of the 十精 stand at 10 minus their 陽局 palace, which is the course the manuscript prints for 陰局.",
+      "rule_refs": [
+        "K14.1",
+        "K14.2"
       ]
     }
   ]

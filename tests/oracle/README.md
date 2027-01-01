@@ -120,3 +120,18 @@ Count classes: for every count the two share, the oracle prints the class K9.1 g
 as 次和 and the oracle gives it no class.
 
 No value was taken from the oracle. Oracle-only vectors: 0.
+
+## 8. RUN-0020: the spirits outside the board
+
+`kintaiyi_0.2.3_spirits_run20.json`: the oracle's own functions for every year 1900–2100 (統宗 mode, 1 July), 201 years.
+
+| Spirit | Agree | Why the rest differ |
+|---|---|---|
+| 臣基, 民基, 四神, 天乙, 地乙, 直符 | 201 each | |
+| 君基 | 194 | It moves one year early at each change: inclusive count, 算外 rule. 統宗's 714 example fits the spec. |
+| 五福 | 0 | It adds 250 (the 君基 figure) where both 統宗 and the dated examples need 115. |
+| 大遊 | 45 | It divides by 388 where both books print 288, and inverts the palace order. |
+| 小遊 | 18 | It contradicts the oracle's own Tai-Yi, which 小遊 is. |
+| 帝符, 天尊, 飛鳥, 五行, 八風, 五風, 三風 | 0–90 | Its courses are not those of the manuscript, and each fails the manuscript's worked day. |
+
+The five sets 九宮貴神, 三旗, 九星直符, 文昌九宮 and 天皇/天時 were not compared. No value was taken from the oracle.

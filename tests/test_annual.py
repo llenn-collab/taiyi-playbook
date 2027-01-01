@@ -13,6 +13,7 @@ PROFILE_BOARD_FIELDS = {  # K12 under jinjing_kaiyuan; K11 and K13 under tongzon
     "ke_men_ju",
     "jiang_fa",
 }
+TONGZONG_ONLY = {"jiu_gong_gui_shen", "san_qi", "jiu_xing", "wen_chang_jiu_gong", "shi_jing"}  # N7.5-N7.8, K14
 GATES = CYCLES["gate_order"]["sequence"]
 
 
@@ -37,7 +38,7 @@ def test_year_gate_steps():
 
 def test_profiles_agree():
     """INV-06."""
-    dropped = {"chart_id", "lineage_profile", "ji_nian_native", "ji_nian_notation", "zhi_ti"}
+    dropped = {"chart_id", "lineage_profile", "ji_nian_native", "ji_nian_notation", "zhi_ti"} | TONGZONG_ONLY
     for year in range(1900, 2101):
         jk = dict(cast(annual(year, "jinjing_kaiyuan")).state)
         tz = dict(cast(annual(year, "tongzong_dade")).state)

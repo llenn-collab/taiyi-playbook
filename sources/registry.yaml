@@ -24,8 +24,8 @@ sources:
       scan_check_done: partial
       scan_check_log: "RUN-0004: 卷三 陽局 rows 39, 41, 50 and 陰局 rows 11, 15, 25, 26, 27, 37, 43, 44, 46, 70 compared with the page images (Page:…djvu/887 page view; 889 and 890 at 3840 px). All 12 disputed cells print as transcribed; 陽41 計神 reads 戌 (OCR 戊). RUN-0006: 卷二 Page 880 (推隂陽和不和) read at 3840 px: the OCR is faithful; the page itself prints 十四十八三十三為上和 and 二八巳丑為雜陽. RUN-0009: 卷三 三門五將立成鈐 Page 884 page image read for 武德, 太蔟, 陰主, 大義, 地主 and 陽德: cell order matches the OCR; 地主 3, 4, 6 and 7 print as the OCR has them. RUN-0010: Pages 885 and 886 read for 和德 to 大武; 大威 三宮 prints nothing, 大武 九宮 prints only a verdict. Everything else is still OCR-grade."
     transcription_file: sources/transcriptions/jinjing_wikisource_excerpts.md
-    transcription_sha256: a321fc60c88dd3ccd9359ba459ffe658398812cbb22626fcf9a80a33e21d7a61
-    transcription_bytes: 14786
+    transcription_sha256: 439d88e6df53b3408526857c9e7f9dd6a39e74c114865b30838d3df0f499f18c
+    transcription_bytes: 15774
     confidence: PROVISIONAL
     status: OPEN_ACCESSED
     notes: "四庫提要 says the received text adds 積年 down to 宋景祐元年 (later interpolation, see 卷七)."
@@ -70,12 +70,12 @@ sources:
     scales: [nian_jia, yue_jia, ri_jia, shi_jia]
     evidence_tier: 2
     access_route: "Tier 2 (page images read by eye in the site's viewer; nothing downloaded or committed)"
-    items: ["02094393.cn (卷一, 卷二)", "02094394.cn (卷三, 卷四)", "02094395.cn (卷五 …)", "02094396.cn to 02094401.cn (not read)", "02094402.cn (… 卷十七 to 卷二十)"]
+    items: ["02094393.cn (卷一, 卷二)", "02094394.cn (卷三, 卷四)", "02094395.cn (卷五, 卷六)", "02094396.cn (卷七 …)", "02094397.cn (… 卷十一)", "02094398.cn (卷十二, 卷十三)", "02094399.cn to 02094401.cn (not read)", "02094402.cn (… 卷十七 to 卷二十)"]
     licence: "none stated on the item pages; the scans are cited, not copied"
     relation: "the printed book behind SRC-TZ-SDG-B, whose transcription matches it wherever both were read"
     transcription_file: sources/transcriptions/tongzong_ia_passages.md
-    transcription_sha256: 58df3725bd3d075bf385a5affca04861040e8e810cab5e54bd6f2d542c84ff91
-    transcription_bytes: 2833
+    transcription_sha256: 07e760bdefc6429f2693708d7b2cc658013e988b50ed99c0fbf719fea80d1e62
+    transcription_bytes: 3621
     confidence: VERIFIED_PRIMARY
     status: OPEN_ACCESSED
   - id: SRC-TZ-J18-19
@@ -90,7 +90,7 @@ sources:
   - id: SRC-TZ-MS-CNTS
     title: "太乙統宗寶鑑, handwritten manuscript volume headed 卷之十八 … 卷之十九下 (and a following juan), scan supplied by the user"
     role: corroborating_witness_same_lineage
-    scales: [ri_jia]      # RUN-0019: pp. 45-49 hold a 求日計 rule
+    scales: [nian_jia, yue_jia, ri_jia, shi_jia]      # RUN-0019: pp. 45-49 hold a 求日計 rule; RUN-0020: pp. 1-17 the 十精
     evidence_tier: 2
     file: sources/drop_in/BLK-001_shi_jia_worked_examples.pdf
     provenance_claim: "Wikimedia Commons scan CNTS-00076808056 of 太乙統宗寶鑑 juan 18-20, per the upload conversation; not independently verified in RUN-0002"
@@ -103,7 +103,18 @@ sources:
       pages_98_134: "太乙命法 (流年, 身命 by 五福/君基/臣基/民基/計神/始擊 …)"
       pages_135_136: "back cover"
     in_scope_findings_run19: "pp. 45-49: a 求日計 rule with the day figures of 1444, 1504 and 1564. They match 統宗 卷一 mod 360 and differ by 360 mod 720 (APP-021)."
+    in_scope_findings_run20: "pp. 1-17: rules for the 十精 and a worked day, 1569-12-07 (K14, V-RJ-0005). Its day 局 conflicts with R0.3 (GAP-019)."
     in_scope_findings: "None for Tier 1: no dated 時計 worked example and no 陰局 立成 in palace-number form. The juan numbering of this copy does not follow the 二十卷 目錄 of SRC-TZ-SDG-A (there, 卷十八 = 七十二局立成 and 卷十九 holds 時計)."
+    confidence: PROVISIONAL
+    status: OPEN_ACCESSED
+  - id: SRC-SONGSHI-103
+    title: "宋史 卷一百三 志第五十六 禮六 (元 脫脫等), Wikisource text"
+    role: historical_record
+    scales: [nian_jia]
+    evidence_tier: 2
+    urls: {page: "https://zh.wikisource.org/wiki/宋史/卷103"}
+    passage: "仍自天聖己巳入曆，太一在一宮，歲進一位，飛棋巡行，周而復始; 五福太一，自國朝雍熙元年甲申歲，入東南巽宮時 … 天聖七年己巳歲，五福太一入西南坤位; 移入中都 (七年甲寅歲)"
+    use: "outside check on N7.2 and N7.5 only; no rule rests on it"
     confidence: PROVISIONAL
     status: OPEN_ACCESSED
   - id: SRC-SKZM-111
