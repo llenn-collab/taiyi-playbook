@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import subprocess
+import tokenize
 from pathlib import Path
 
 import jsonschema
@@ -11,6 +12,7 @@ import pytest
 import yaml
 
 ROOT = Path(__file__).parents[1]
+BASELINE = "tests/comment_baseline.json"
 TRACKED = [
     ROOT / p
     for p in subprocess.check_output(["git", "ls-files", "-co", "--exclude-standard", "-z"], cwd=ROOT, text=True).split("\0")
@@ -28,6 +30,7 @@ STATE = load("state/RUN_STATE.yaml")
 GAPS = load("state/gaps.yaml")["gaps"]
 REGISTRY = load("sources/registry.yaml")
 ADRS = sorted((ROOT / "adr").glob("ADR-*.md"))
+RETIRED = {"ADR-0003", "ADR-0008", "ADR-0009", "ADR-0018"}  # obvious or superseded; the text is in git history
 
 
 def rel(path):
@@ -51,7 +54,7 @@ def test_source_files_are_unchanged():
 
 
 def test_cited_ids_exist():
-    known = {s["id"] for s in REGISTRY["sources"]} | {g["id"] for g in GAPS} | {p.name[:8] for p in ADRS}
+    known = {s["id"] for s in REGISTRY["sources"]} | {g["id"] for g in GAPS} | {p.name[:8] for p in ADRS} | RETIRED
     known |= {e["id"] for e in load("tables/apparatus_criticus.yaml")["entries"]}
     for path in TEXT:
         cited = set(re.findall(r"\b(?:ADR-\d{4}|GAP-\d{3}(?!\d)|APP-\d{3}|(?:SRC|ORC)(?:-[A-Z0-9]+)+)\b", path.read_text(encoding="utf-8")))
@@ -67,7 +70,8 @@ def test_cited_clauses_exist():
 
 def test_decisions_are_numbered_and_never_rewritten():
     """A new ADR adds its line: shasum -a 256 ADR-NNNN-*.md >> LOCK (from adr/). Never edit a locked one; supersede it."""
-    assert [p.name[:8] for p in ADRS] == [f"ADR-{n:04}" for n in range(1, len(ADRS) + 1)]
+    ids = sorted([p.name[:8] for p in ADRS] + list(RETIRED))
+    assert ids == [f"ADR-{n:04}" for n in range(1, len(ids) + 1)], "numbers are never reused"
     locked = dict(reversed(line.split()) for line in (ROOT / "adr/LOCK").read_text().splitlines())
     assert locked == {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in ADRS}
     for p in ADRS:
@@ -101,6 +105,27 @@ def test_run_state_agrees_with_the_repo():
 
 
 def test_the_engine_reads_no_prose():
-    """ADR-0018: meanings stay in the documents."""
+    """Meanings stay in the documents."""
     for path in (ROOT / "src").rglob("*.py"):
         assert "docs/" not in path.read_text(encoding="utf-8"), rel(path)
+
+
+def comments(path):
+    """Comments that say something: tool directives (noqa, type, fmt) do not count."""
+    if path.suffix == ".py":
+        with path.open("rb") as f:
+            found = [t.string for t in tokenize.tokenize(f.readline) if t.type == tokenize.COMMENT]
+    else:
+        found = re.findall(r"(?:^|\s)(#(?:\s.*)?)$", path.read_text(encoding="utf-8"), re.M)
+    return sum(not re.match(r"#!|#\s*(noqa|type:|fmt:)", c) for c in found)
+
+
+def test_no_new_comments():
+    """Say it with a name or a test. The baseline only goes down: after deleting a comment, lower its number."""
+    baseline = json.loads((ROOT / BASELINE).read_text())
+    code = [p for p in TRACKED if p.suffix in {".py", ".yaml", ".yml", ".toml"} and p.relative_to(ROOT).parts[0] != ".serena"]
+    assert {rel(p): n for p in code if (n := comments(p))} == baseline
+    merged = subprocess.run(["git", "show", f"origin/main:{BASELINE}"], cwd=ROOT, capture_output=True, text=True)
+    if merged.returncode == 0:
+        before = json.loads(merged.stdout)
+        assert {f: n for f, n in baseline.items() if n > before.get(f, 0)} == {}, "the ratchet only turns one way"

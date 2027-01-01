@@ -99,7 +99,7 @@ Dates with a clock time work from 1900 to 2100. Named years (`taiyi annual 724`)
 | A second way to place 大遊's eye; 日卦 and 時卦 in birth charts | Read, not built |
 | Cities by name (飛行四殺) | Cast from the sound of a city's name, not from a date |
 | Minute charts (分計) | No book teaches them |
-| Meanings from the calculator | Left out on purpose: they are in the dictionary, which stands alone ([ADR-0018](../adr/ADR-0018-meanings-layer.md)) |
+| Meanings from the calculator | Left out on purpose: they are in the dictionary, which stands alone |
 
 ## Still your choice
 

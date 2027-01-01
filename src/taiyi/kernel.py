@@ -14,8 +14,6 @@ GATE_ORDER = CYCLES["gate_order"]["sequence"]
 
 GENERALS = ("zhu_da_jiang", "zhu_can_jiang", "ke_da_jiang", "ke_can_jiang")
 ACTORS = ("tianmu", "shiji") + GENERALS
-
-# K9.1: every class is a fixed list of counts; the units digit 5 and counts under 10 are tested first.
 SUAN_CLASSES = {
     "dan_yang": (10, 30),
     "gu_yin": (20, 40),
@@ -85,7 +83,6 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
 
     The `zhu_men_ju_jiang_fa` field (K12.1) is added by the annual adapter only.
     """
-    # K2.1 Tai-Yi palace
     k = (ju - 1) % 24
     taiyi_seq = CYCLES["taiyi_palace_sequence"][dun]["sequence"]
     taiyi_palace = taiyi_seq[k // 3]
@@ -96,8 +93,6 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
         {"taiyi_palace": taiyi_palace},
         {"k": k, "index": k // 3},
     )
-
-    # K3.1 Heavenly Eye (tianmu)
     idx18 = (ju - 1) % 18
     tianmu_cycle = CYCLES["tianmu_cycle"][dun]["sequence"]
     tianmu = tianmu_cycle[idx18]
@@ -108,8 +103,6 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
         {"tianmu": tianmu},
         {"index": idx18},
     )
-
-    # K4.1 Reckoning Spirit (jishen)
     start = BRANCH_ORDER.index(CYCLES["jishen_start"][dun]["start_branch"])
     idx12 = (start - (ju - 1)) % 12
     jishen = BRANCH_ORDER[idx12]
@@ -121,8 +114,6 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
         {"jishen": jishen},
         {"start": start, "index": idx12},
     )
-
-    # K5.1 Initial Strike (shiji)
     shift = RING_INDEX["he_de"] - BRANCH_RING_INDEX[jishen]
     shiji_index = (RING_INDEX[tianmu] + shift) % 16
     shiji = SPIRITS[shiji_index]["spirit"]
@@ -134,8 +125,6 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
         {"shiji": shiji},
         {"shift": shift, "ring_index": shiji_index},
     )
-
-    # K6.1 / K6.2 counts
     t = RING_OF_PALACE[taiyi_palace]
     result: dict[str, Any] = {
         "taiyi_palace": taiyi_palace,
@@ -158,8 +147,6 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
             {"eye_ring_index": e, "taiyi_ring_index": t, "count_type": rule},
         )
         result[count_name] = count
-
-    # K9 count classes, 和/不和 and 三才
     counts = {"zhu_suan": result["zhu_suan"], "ke_suan": result["ke_suan"]}
     classes = {f"{name}_class": _suan_class(c) for name, c in counts.items()}
     trace.step(
@@ -190,8 +177,6 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
     )
     for fields in (classes, he, san_cai, he_gong):
         result.update(fields)
-
-    # K7.1 great generals
     zhu_da = _da_jiang(result["zhu_suan"])
     ke_da = _da_jiang(result["ke_suan"])
     trace.step(
@@ -202,8 +187,6 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
     )
     result["zhu_da_jiang"] = zhu_da
     result["ke_da_jiang"] = ke_da
-
-    # K7.2 deputy generals
     zhu_can = (3 * zhu_da) % 10
     ke_can = (3 * ke_da) % 10
     trace.step(
@@ -214,8 +197,6 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
     )
     result["zhu_can_jiang"] = zhu_can
     result["ke_can_jiang"] = ke_can
-
-    # K8.0 positions
     R = RING_OF_PALACE[taiyi_palace]
     pos: dict[str, int | None] = {
         "tianmu": RING_INDEX[tianmu],
@@ -223,8 +204,6 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
     }
     for actor in GENERALS:
         pos[actor] = RING_OF_PALACE.get(result[actor])
-
-    # K8.2 shiji flags
     p = pos["shiji"]
     d = (p - R) % 16
     tokens: list[str] = []
@@ -252,8 +231,6 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
         shiji_flags,
         {"d": d},
     )
-
-    # K8.3 tianmu flags
     p = pos["tianmu"]
     d = (p - R) % 16
     tokens = []
@@ -277,8 +254,6 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
         tianmu_flags,
         {"d": d},
     )
-
-    # K8.4 general flags
     general_flags: dict[str, list[str]] = {}
     for actor in GENERALS:
         p = pos[actor]
@@ -306,8 +281,6 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
         {"taiyi_palace": taiyi_palace, **{a: result[a] for a in GENERALS}},
         general_flags,
     )
-
-    # K8.6 提挾 / 挾閉
     flankers: dict[str, set[int]] = {}
     flank_generals: dict[str, set[int]] = {}
     for side in ("zhu", "ke"):
@@ -345,15 +318,11 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
         xie_flags,
         {"R": R},
     )
-
-    # K8.0 final merge and sort (structural; no step)
     collected: dict[str, list[str]] = {actor: [] for actor in ACTORS}
     for flags in (shiji_flags, tianmu_flags, general_flags, xie_flags):
         for actor, tokens in flags.items():
             collected[actor].extend(tokens)
     result["flags"] = {actor: sorted(set(tokens)) for actor, tokens in collected.items()}
-
-    # K8.7 四郭固
     tianmu_qiu = (pos["tianmu"] - R) % 16 == 0
     shiji_yan = (pos["shiji"] - R) % 16 == 0
     host_palaces = {result[a] for a in ("zhu_da_jiang", "zhu_can_jiang")} - {5}
@@ -369,8 +338,6 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
         {"tianmu_qiu": tianmu_qiu, "guan": guan, "shiji_yan": shiji_yan, "ke_pair": ke_pair},
     )
     result["si_guo_gu"] = si_guo_gu
-
-    # K8.8 四郭杜
     tianmu_palace = PALACE_AT[RING_INDEX[tianmu]]
     all_generals = {result[a] for a in GENERALS} - {5}
     tianmu_with_general = (
