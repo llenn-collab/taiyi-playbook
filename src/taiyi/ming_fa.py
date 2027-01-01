@@ -11,7 +11,7 @@ from .trace import Trace
 COPY, PRINT = "SRC-TZ-MS-CNTS", "SRC-TSJC-698"
 PALACES = T["gong_wei_order"]
 LINES = [row["lines"] for row in T["gua"]]
-BRANCH_OF_POSITION = dict(zip("子丑寅卯辰巳午未申酉戌亥", BRANCH_ORDER))
+BRANCH_OF_POSITION = dict(zip("子丑寅卯辰巳午未申酉戌亥", BRANCH_ORDER, strict=True))
 GENERALS = ("zhu_da_jiang", "zhu_can_jiang", "ke_da_jiang", "ke_can_jiang")
 
 
@@ -135,7 +135,7 @@ def derive(facts: dict[str, Any], sex: str, method_id: str, age: int | None, tra
     source = PRINT if disc else COPY
     male = sex == "nan"
 
-    ming = {"xing_bie": sex}
+    ming: dict[str, Any] = {"xing_bie": sex}
     ming |= trace.step(
         "M1.1",
         "the four pillars as the Port gives them; check that hour = (12 * day + branch) mod 60",
@@ -235,7 +235,7 @@ def derive(facts: dict[str, Any], sex: str, method_id: str, age: int | None, tra
             "shun_ni": "shun" if runs_forward else "ni",
         }
 
-    limits = trace.step(
+    limits: dict[str, Any] = trace.step(
         "M5.1",
         "yang_jiu starts at 長生 of what the day's stem changes into, for its 生數 of years, then 10 years a palace; 男順女逆",
         {"day_sexagenary_index": day, "xing_bie": sex},
@@ -312,7 +312,7 @@ def derive(facts: dict[str, Any], sex: str, method_id: str, age: int | None, tra
 
 def _year_of_life(ming: dict[str, Any], limits: dict[str, Any], year: int, age: int, disc: bool, trace: Trace) -> dict[str, Any]:
     """M7: where the limits and 卦 stand in one year of life, counted from 1 at birth."""
-    out = {"sui": age}
+    out: dict[str, Any] = {"sui": age}
     courses = ["yang_jiu", "bai_liu", "bai_liu_xiao"] + (["da_yun", "xian_yuan", "zhen_yun"] if disc else [])
     out |= trace.step(
         "M7.1",

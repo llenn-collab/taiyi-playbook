@@ -3,8 +3,8 @@
 from datetime import date, datetime, timedelta
 
 import pytest
-
 from conftest import annual, assert_trace_accounts_for_state, hourly
+
 from taiyi import daily_request, hourly_request, kernel, monthly_request, port
 from taiyi.chart import cast
 from taiyi.tables import CYCLES, SPIRITS

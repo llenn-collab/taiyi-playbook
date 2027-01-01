@@ -1,7 +1,5 @@
 import pytest
 
-from taiyi.chart import cast
-
 
 def hourly(n: int, half: str, profile: str = "jinjing_kaiyuan") -> dict:
     """Request for double-hour n of a named 甲子-type day, in the yang or yin half.

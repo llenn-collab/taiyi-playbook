@@ -1,0 +1,99 @@
+routes:
+- topic: 局 table / kernel geometry (GAP-003, 007; GAP-004, 010 closed)
+  read:
+  - specs/core_kernel.md
+  - tables/kernel_cycles.yaml
+  - tables/ju_lookup_jinjing.yaml
+  - tables/sixteen_spirits.yaml
+  - tables/palaces.yaml
+  - sources/transcriptions/jinjing_wikisource_excerpts.md
+  see: §卷二–三
+- topic: 積年 / epoch / boundary (GAP-005, 013; GAP-002 closed)
+  read:
+  - specs/adapters/nian_jia.md
+  - tables/apparatus_criticus.yaml
+  see: APP-002/005, transcriptions §卷一/卷五/卷七, 統宗 §卷一
+- topic: 時計 adapter (GAP-001, 006; ADR-0007)
+  read:
+  - specs/adapters/shi_jia.md
+  - tests/port_shi_cases.json
+  see: transcriptions §卷一 時計 and 推太公考時法, 統宗 §卷一 求時計…, APP-017
+- topic: Month charts (GAP-021, 023, ADR-0012)
+  read:
+  - specs/adapters/yue_jia.md
+  - sources/transcriptions/tongzong_ia_passages.md
+  see: ''
+- topic: Day charts (GAP-019, ADR-0012, ADR-0014)
+  read:
+  - specs/adapters/ri_jia.md
+  - sources/transcriptions/tongzong_ia_passages.md
+  - sources/transcriptions/jinjing_kanripo_day_rules.md
+  see: APP-020/021/026
+- topic: Spirits outside the board (GAP-024, 025, ADR-0013)
+  read:
+  - specs/adapters/nian_jia.md
+  - specs/core_kernel.md
+  - tables/spirit_cycles.yaml
+  - tests/test_spirits.py
+  see: N7,  K14, APP-022 to 025
+- topic: Birth charts (GAP-027, 028, 031, ADR-0017)
+  read:
+  - specs/adapters/ming_fa.md
+  - tables/ming_fa.yaml
+  - sources/transcriptions/ming_fa_passages.md
+  - tests/test_ming_fa.py
+  see: APP-027 to 029
+- topic: Meanings
+  read:
+  - docs/DICTIONARY.md
+  - tests/test_docs.py
+  see: ADR-0018
+- topic: Uses not built (GAP-029, 030)
+  read:
+  - docs/DOMAINS.md
+  see: 統宗 卷八–十, 卷十三–十六
+- topic: Flags (GAP-009)
+  read:
+  - specs/core_kernel.md
+  - sources/transcriptions/taiyi_mishu_wikisource_excerpts.md
+  see: K8 (K8.6 提挾), transcriptions §卷三 flag definitions, §三門五將立成勝敗鈐, 統宗 §卷四, APP-008/009/011
+- topic: Year boundary (N0.2, N0.4, ADR-0006)
+  read:
+  - specs/adapters/nian_jia.md
+  - tests/port_rollover_cases.json
+  see: N0
+- topic: 四郭固 (K8.7), 四郭杜 (K8.8), 執提 (N4.2/N4.3)
+  read:
+  - specs/core_kernel.md
+  - specs/adapters/nian_jia.md
+  see: K8.7,  N4, APP-013/014
+- topic: 門具將發 (K12 jinjing_kaiyuan; K13 tongzong_dade)
+  read:
+  - specs/core_kernel.md
+  - tables/men_ju_jinjing.yaml
+  see: K12, K13, APP-012/018, 統宗 §卷之二 八門所主術 and §卷四
+- topic: What the draft gives up
+  read:
+  - docs/DELTA_FROM_TRADITION.md
+  see: ''
+- topic: Outside check (oracle)
+  read:
+  - tests/oracle/README.md
+  - tests/oracle/kintaiyi_0.2.3_runs.json
+  - tests/oracle/kintaiyi_0.2.3_hourly_run13.json
+  - tests/oracle/kintaiyi_0.2.3_month_day_run19.json
+  - tests/oracle/kintaiyi_0.2.3_spirits_run20.json
+  see: APP-015/016/017
+- topic: 定算 (K11, ADR-0005/0011)
+  read:
+  - specs/core_kernel.md
+  - sources/transcriptions/tongzong_b_shidianguji_excerpts.md
+  see: K11,  §卷之二 第九
+- topic: Count classes, 和/不和, 三才 (GAP-022, ADR-0004/0011)
+  read:
+  - specs/core_kernel.md
+  - adr/ADR-0004-count-classes-and-he.md
+  see: K9, ADR-0004, APP-010, 統宗 §卷三, 金鏡 §卷二 推隂陽和不和, 秘書 §主客算 and §七十二局賦
+- topic: Scope (GAP-011, 012)
+  read: []
+  see: ADR-0001 consequences, 統宗 §卷六

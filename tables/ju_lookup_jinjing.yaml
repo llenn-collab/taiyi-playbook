@@ -1,7 +1,7 @@
 # 72-局 lookup tables (陽局 / 陰局) transcribed from the base witness.
 # Values are the WITNESS TEXT as transcribed (expected_origin-eligible: primary_text).
 # rule_consistency is a scratch-audit annotation only (re-derivation from the same witness's stated rules);
-# it NEVER replaces a transcribed value. Mismatches are tracked in state/GAP_REGISTER.md and tables/apparatus_criticus.yaml.
+# it NEVER replaces a transcribed value. Mismatches are tracked in state/gaps.yaml and tables/apparatus_criticus.yaml.
 table_id: TBL-JU-JINJING
 source_id: SRC-JJ-WS
 juan_passage: "卷三 陽局天目地目計神主客大小將立成 / 隂局天目地目計神主客大小將立成 (文淵閣四庫全書 冊0810, Page 886-890, 葉3524a-3532b)"

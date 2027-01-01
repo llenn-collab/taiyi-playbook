@@ -149,7 +149,7 @@ def annual_tongzong(e: int, trace: Trace) -> dict[str, Any]:
         )
     n = (e + TABLE["e_hui"]["yang_jiu"]["ying_cha"]) % TABLE["e_hui"]["yang_jiu"]["da"]
     left = n
-    for li, (years, kind, length) in enumerate(TABLE["e_hui"]["jiu_e"], 1):
+    for li, (years, kind, length) in enumerate(TABLE["e_hui"]["jiu_e"], 1):  # noqa: B007 (read after the break)
         if left < years:
             break
         left -= years

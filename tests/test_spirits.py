@@ -3,17 +3,17 @@
 from math import lcm
 
 import pytest
-
 from conftest import annual, assert_trace_accounts_for_state, hourly
+from test_month_day import day, month
+
 from taiyi import spirits
 from taiyi.chart import cast
 from taiyi.tables import CYCLES
 from taiyi.trace import Trace
-from test_month_day import day, month
 
 BRANCHES = CYCLES["branch_order"]
 TEN = ("san_ji", "wu_fu", "da_you", "da_you_tian_mu", "xiao_you", "si_shen", "tian_yi", "di_yi", "zhi_fu")
-STATION = dict(zip("一二三四五六七八九絳明玉", [1, 2, 3, 4, 5, 6, 7, 8, 9, "jiang_gong", "ming_tang", "yu_tang"]))
+STATION = dict(zip("一二三四五六七八九絳明玉", [1, 2, 3, 4, 5, 6, 7, 8, 9, "jiang_gong", "ming_tang", "yu_tang"]))  # noqa: B905
 
 # 金鏡 卷五 四神三元五紀立成, Pages 899-903: one row per three years from 甲子; each cell group is
 # 四神, 天乙, 地乙, 直符, each for 上元, 中元, 下元.

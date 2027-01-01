@@ -9,7 +9,7 @@ from taiyi.ming_fa import LINES, _pillar_number
 
 STEMS, BRANCHES = "甲乙丙丁戊己庚辛壬癸", "子丑寅卯辰巳午未申酉戌亥"
 IDS = ["zi", "chou", "yin_branch", "mao", "chen", "si", "wu_branch", "wei", "shen", "you", "xu", "hai"]
-ID = dict(zip(BRANCHES, IDS))
+ID = dict(zip(BRANCHES, IDS))  # noqa: B905
 ZH = {v: k for k, v in ID.items()}
 PALACES = ["ming_gong", "xiong_di", "qi_qie", "nan_nv", "cai_bo", "tian_zhai", "guan_lu", "nu_pu", "ji_e", "fu_de", "xiang_mao", "fu_mu"]
 # 卷698, 七十二局十二神方位表: 游四天地飛昌, 主大 主小, 計 擊, 客大 客小

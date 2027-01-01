@@ -1,0 +1,291 @@
+gaps:
+- id: GAP-001
+  scale: shi_jia
+  summary: 'Primary-text worked-example floor: open witnesses give 0 fully date-anchored `shi_jia` examples (1 partial:
+    金鏡 卷一 陰遁二十七局, year not stated) against proposed N = 3.'
+  severity: CORE_STRUCTURAL
+  status: CLOSED_BY_ADR
+  notes: 'RUN-0002: BLK-001 drop-in (SRC-TZ-MS-CNTS) holds 十精/命法, adding 0. RUN-0003: user set `min_primary_vectors.shi_jia`
+    = 0 with CLEARED, so this no longer blocks; still wanted, because the `yin_dun` branches of K2-K4 and every
+    hourly rule stay unexercised until a dated hourly example exists. RUN-0013: the partial example is now V-SJ-0001
+    (day, hour and polarity named, no year); it exercises the 陰遁 branches of K2–K4. A year-dated hourly example
+    is still wanted. RUN-0014: 金鏡 卷一 直使法 adds 12 more day-anchored hourly charts (V-SJ-0006–0017), all reproduced;
+    still no year-dated one. RUN-0017: closed by ADR-0008 D2 (your decision): the 13 day-anchored 金鏡 hourly charts
+    are accepted as the hourly primary examples; `min_primary_vectors.shi_jia` stays 0. RUN-0019: three more worked
+    hour charts from 統宗 卷十九 (V-SJ-0152 to 0154), all reproduced; still none with a year.'
+- id: GAP-002
+  scale: both
+  summary: '上元積年 counting convention: 金鏡 開元 1,937,281 @724 (1-based) vs 統宗 10,155,219 @1303 and 景祐 10,154,950 @1034
+    (0-based, elapsed); meaning of 筭外.'
+  severity: LINEAGE_DISPUTED
+  status: CLOSED
+  notes: 'RUN-0003: closed by nian_jia.md N1.1-N1.3 (notation only), 47 passing vectors and INV-06. APP-002. Scratch
+    audit: same 太歲, 局 (724→49, 1034→71, 1303→52), 紀 and all 17 dated 八門 examples under the two notations. 卷三 五子元
+    line "積三萬一筭" is corrupt. Next: write one normative clause for elapsed count E and the 1-based/0-based mapping,
+    then vectors under both profiles.'
+- id: GAP-003
+  scale: both
+  summary: '局-table: 12 of 144 rows (陽39, 陽50; 陰11, 15, 25, 26, 27, 37, 43, 44, 46, 70) do not re-derive from the
+    witness''s own rules.'
+  severity: CORE_STRUCTURAL
+  status: CLOSED
+  notes: 'APP-001, APP-004. RUN-0004: all 12 print as transcribed on the 文淵閣 page images (witness errors). 陽39,
+    陽50, 陰27 settled. RUN-0005: 太乙秘書 (SRC-TYMS-WS) prints the rule reading for 陰11, 15, 25, 26, 43, 44, 46 and 陰37''s
+    客目, so those are settled too. Only 陰70 remains (table 22, rule 32; 秘書 does not decide). Outputs are rule-based
+    and unaffected. RUN-0012: the oracle (kintaiyi) has the rule values on all 12 rows, 陰70 included (主算 32); corroboration
+    only. RUN-0015: 陰70 settled at 32: 陽局 row 26 prints 三十二 for the same 天目 (陽德) and Tai-Yi palace (一), and the
+    rule agrees (APP-004 resolution_run15).'
+- id: GAP-004
+  scale: shi_jia
+  summary: '陰局27 主算: table 39 vs 卷一 worked example 29 (rule gives 29).'
+  severity: CORE_STRUCTURAL
+  status: CLOSED
+  notes: 'RUN-0004: page image prints 三十九, so the witness disagrees with itself; selected 29 (rule + worked example
+    in the same witness). APP-001.'
+- id: GAP-005
+  scale: nian_jia
+  summary: 'Year rollover for 歲計 (立春 / 冬至 / 正月朔): the base witness counts 歲 from 天正冬至 for 時計 and never states the
+    歲計 boundary.'
+  severity: CORE_STRUCTURAL
+  status: CLOSED_BY_ADR
+  notes: 'RUN-0011: N0.2 now defines all three boundaries for the Port, and N0.4 makes `dong_zhi` the default (ADR-0006),
+    from 王希明''s 積年 built on the 上元甲子冬至 and his 求冬至法. No example gives a month, so the examples cannot test it; tests/port_rollover_cases.json
+    and INV-16 fix the rule. The 統宗 profile shares the default until 統宗''s own 積年 statement is checked.'
+- id: GAP-006
+  scale: shi_jia
+  summary: '時計 epoch and constants: 金鏡 mean-冬至 constants are garbled in OCR (全數 / 闕 / 氣法); 統宗 uses 授時-type 歲實 3,835,046.25/10,500
+    and 半辰法 437.5. Whether the Port supplies true 冬至 instants or the kernel recomputes mean 冬至 is undecided.'
+  severity: CORE_STRUCTURAL
+  status: CLOSED_BY_ADR
+  notes: 'Needs ADR on Port boundary; likely two `boundary_params` options with one cited default. RUN-0002: SRC-TZ-MS-CNTS
+    pp. 47-49 carry 節氣立成 and a 60-year 冬至 table that may bear on this; not yet read closely. RUN-0012 oracle hypothesis:
+    積時 = (積日 − 1) × 12 + 時辰 + 1 from a fixed day number, dun switching at the true solstices (tests/oracle/README.md
+    §4). RUN-0013: count, 紀/元/局 and polarity written (shi_jia.md S0–S2, ADR-0007), matching the 金鏡 worked example;
+    the Port supplies true 冬至 instants. Still open: a mean-冬至 option from the witnesses'' constants, 時計 合神 and 八門.
+    RUN-0014: hourly duty gate written (S5.1, 金鏡 卷一 推八門用法). Still open: mean 冬至, 時計 合神 (one example), 時計 門具 (直使門
+    on Tai-Yi and the generals). RUN-0016: the page images print 闕 in 推時計差法''s constant (Page 868) and after 推夏至加時所直門法''s
+    門數 (Page 875), so those gaps are in the 四庫 print and no proofreading can fill them. RUN-0017: closed by ADR-0008
+    D3 (your decision): the Port''s true 冬至 stays; the mean-冬至 option, hourly 合神 and hourly 門具 are left out of Tier
+    1. RUN-0019: hourly 合神 (S6) and the 統宗 門具 (S3.2) added (ADR-0011); the mean-冬至 option stays out.'
+- id: GAP-007
+  scale: shi_jia
+  summary: 陰局 天目 start rule (命起吕申，大炅/和德 重留) is explicit only in 統宗 卷一 (tier 2); 金鏡 lists "推隂陽二遁時計天目法" in its 卷一
+    table of contents, but the body text was not found in the captured page.
+  severity: CORE_STRUCTURAL
+  status: CLOSED
+  notes: '陰局 table rows agree with the 統宗 rule (scratch audit). Look for the missing 金鏡 body passage on the scans.
+    RUN-0014: the base witness itself prints six 陰遁 天目 values (金鏡 卷一 求隂遁太乙直使之法: 巽一紀 吕申, 二紀 大威, 三紀 隂德, 四紀 吕申, 五紀
+    大威, 六紀 隂德), all matching the 統宗 rule and the kernel cycle (V-SJ-0012–0017). The rule body 推隂陽二遁時計天目法 is still
+    absent from the OCR page.'
+- id: GAP-008
+  scale: both
+  summary: 'Eye terminology: 卷二 calls 上目 = 始擊 (客) and 下目 = 文昌 (主); 卷三 table header says 天目/地目; a 卷四 example appears
+    to swap roles.'
+  severity: INFORMATIVE
+  status: OPEN
+  notes: Glossary fixes role-based ids (`tianmu`=文昌=host, `shiji`=客目=guest); confirm no rule depends on the 上/下
+    naming.
+- id: GAP-009
+  scale: both
+  summary: Configuration flags.
+  severity: CORE_STRUCTURAL
+  status: CLOSED
+  notes: 'RUN-0005: core_kernel.md K8 written for 掩, 擊, 迫, 囚, 關, 格, 對 (21 of 22 dated 統宗 卷四 examples; the 22nd swaps
+    内/外, APP-009). RUN-0008: K8.6 提挾/挾閉 from 金鏡 卷三 (李淳風), reproducing all 3 printed 挾 instances (APP-011). 門具將發:
+    金鏡 卷三''s 三門五將立成鈐 (16 天目 x 8 palaces) is transcribed; the OCR flattens the vertical page, and a reading that
+    ignores the 參將 matches the number of 門具將發 cells in 8 of 16 rows, so the page images (Page 884–886) need reading
+    before a rule is written. RUN-0009: the Page 884 image confirms the table order; a candidate 門具將發 rule fits
+    109 of 120 cells, and 統宗 卷之二 defines 門具 by gates instead (APP-012). RUN-0010: done for the 金鏡 profile (K12,
+    tables/men_ju_jinjing.yaml, 128 cells; Pages 884–886 read). RUN-0011: 四郭固 (K8.7, 2 dated examples reproduced)
+    and 執提 (N4.2/N4.3, one reading per profile, APP-014) written. RUN-0012: 四郭杜 written as K8.8 on a wider reading
+    that fits all three dated examples (APP-013). Still pending: 門具/將發 under the 統宗 profile. RUN-0014: 統宗 門具/將發
+    written as K13 (三門 clear of the eyes and Tai-Yi; 將發 = general off 中五 with no flag but 關); it reproduces all
+    4 printed 發 and all 4 printed 杜 charts (APP-018). Hourly 門具 (直使門 on Tai-Yi and the generals) moves to GAP-006.
+    RUN-0019: K13 back in the contract and extended to all four scales. Hourly 門具 under 金鏡 stays out: its full test
+    is not printed.'
+- id: GAP-010
+  scale: both
+  summary: '大將/參將 placement: "若得十置一 / 二十四棄二十置四", 算 = 10/20/30/40, 中五.'
+  severity: CORE_STRUCTURAL
+  status: CLOSED
+  notes: 'RUN-0004: core_kernel.md K7.1 (units digit, else tens digit) and K7.2 (參將 = 3 x 大將 mod 10), from 金鏡 卷二
+    + 統宗 卷六, checked against 21 dated examples in 統宗 卷四 (12 used as vectors). 20 and 40 rest on analogy only (APP-007).
+    Count classes moved to GAP-017. RUN-0019: 統宗 卷二 n75 states 20 → 2 and 40 → 4, and a worked hour chart prints
+    40 → 四宮.'
+- id: GAP-011
+  scale: nian_jia
+  summary: Scope of annual variant 太乙 (五福, 君基, 臣基, 民基, 大遊, 小遊, 四神, 天乙, 地乙, 直符, 十精…) in `ChartState`.
+  severity: INFORMATIVE
+  status: CLOSED_BY_ADR
+  notes: 'Mission names none of them; propose excluding from Tier 1 by ADR unless the user wants them. RUN-0017:
+    closed by ADR-0008 D3 (your decision): the annual variant 太乙 are left out of Tier 1. RUN-0020: reopened at Tanish''s
+    request and closed by ADR-0013: all ten, and five further sets, are output.'
+- id: GAP-012
+  scale: both
+  summary: '定算 / 定大將 / 定參將 are not in the base witness (統宗 卷六: 客定計目大將，本經元無).'
+  severity: CORE_STRUCTURAL
+  status: CLOSED_BY_ADR
+  notes: 'RUN-0009: you chose to specify 定算 for the 統宗 profile only (ADR-0005). K11 follows 統宗 卷之二 第九: the year''s
+    合神 placed on the year branch, the spirit under 文昌 is the 定計目, and its count and generals follow K6 and K7. No
+    dated example states a 定算, so it rests on the method text (PROVISIONAL); the shi_jia hour version waits on the
+    shi_jia rules. RUN-0018: 定算 moved to the informative annex (A2, ADR-0009); no longer an output. RUN-0019: restored
+    (ADR-0011); the rule is read on the page images and covers all four scales. No worked 定算 is printed anywhere.'
+- id: GAP-013
+  scale: both
+  summary: 'Historical calendar bridge: era-name errors in witness lists (龍朔 attributed to 高祖; 統宗 "中統元年甲子" = 1264
+    not 1260; "至元和年" = 至和元年; "豎正和" = 政和).'
+  severity: INFORMATIVE
+  status: OPEN
+  notes: APP-005. Affects vector inputs, not kernel rules. Bridge must map 年號+year → proleptic astronomical year
+    with apparatus refs.
+- id: GAP-014
+  scale: both
+  summary: 'OCR integrity: all captured text is unproofread OCR (Wikisource 未校對; 識典古籍 AI OCR). Observed glyph risks:
+    戊/戌, 己/已/巳, 二/三, 武/威, 千/十.'
+  severity: CORE_STRUCTURAL
+  status: CLOSED_BY_ADR
+  notes: 'RUN-0004: 13 table rows scan-checked on the 文淵閣 page images (12 disputed rows faithful; 陽41 reads 戌, so
+    戊 was OCR, APP-003). The other 131 rows and all rule prose are still OCR-grade. The 統宗 text has no page images
+    on 識典古籍. RUN-0015: all 144 局-table rows read on the page images (Pages 886–890); no OCR error in the six value
+    columns beyond 陽41. Rule prose behind the PROVISIONAL clauses is still OCR-grade. RUN-0016: every 金鏡 passage
+    behind a clause read on the page images (Pages 865, 868–870, 874–875, 877–879, 881–883, 891) and matched; 27
+    clauses VERIFIED_PRIMARY. Still OCR-grade: the 統宗 text behind K9.1, K9.2, K11, K13, N4.3, N5.2, S1.1 and the
+    統宗-only parts of K3.1 (陰遁 天目), N1.1 (統宗 offset) and N3.3 (annual `dun`); no page images of 統宗 are online. RUN-0017:
+    K3.1 (陰遁 天目), N1.1 (統宗 offset, now from 金鏡 卷七 Page 908), N2.1, N3.2, N3.3 and S1.1 now rest on 金鏡 passages read
+    on the page images; kernel_cycles, palaces and sixteen_spirits tables VERIFIED_PRIMARY. Left: K9.1, K9.2, K11.1,
+    K11.2, K13.1, K13.2, N4.3, N5.2, kept at transcription grade by your decision (ADR-0008 D1). BLK-003 asks for
+    a 統宗 scan. RUN-0018: closed by ADR-0009 (your decision): the 8 統宗-only clauses moved to the informative annex
+    specs/annex_tongzong.md; every normative clause and table now rests on 金鏡 passages read on the page images.
+    BLK-003 cleared by that decision. RUN-0019: page images of 統宗 found; the 8 clauses read there and restored (ADR-0011).'
+- id: GAP-015
+  scale: both
+  summary: Reference oracle not yet consulted (kintaiyi).
+  severity: INFORMATIVE
+  status: CLOSED
+  notes: 'RUN-0012: kintaiyi 0.2.3 run on all vector inputs, 160 hourly charts and boundary dates (tests/oracle/README.md).
+    96% agreement on book-anchored fields; every disagreement traced to an oracle defect or a recorded variant (APP-015,
+    APP-016).'
+- id: GAP-016
+  scale: nian_jia
+  summary: Board rows reached by conformance vectors.
+  severity: INFORMATIVE
+  status: CLOSED
+  notes: 'RUN-0005: 24 of 72 陽局 rows reached (1, 5, 9, 11, 14, 17, 21, 27, 29, 31, 32, 39, 42, 43, 44, 49, 50, 52,
+    55, 57, 58, 69, 70, 71). Remaining rows are covered only by the scratch audit. RUN-0016: closed. V-SJ-0019–0151
+    add one hourly vector for each 陽 and 陰 row that no vector yet checked in full; all 144 rows now have a vector
+    asserting the six printed values as primary_text (INV-24).'
+- id: GAP-017
+  scale: both
+  summary: 'Classes of a count: 和/不和 (陰陽和), 單, 長/短, 重陽/重陰, 上/次/下和 …'
+  severity: LINEAGE_DISPUTED
+  status: CLOSED_BY_ADR
+  notes: 'RUN-0007: you chose to adopt the shared class lists (DEV-002, ADR-0004). core_kernel.md K9.1 gives every
+    count 1-40 one class from 統宗 卷三 (秘書 identical, 金鏡 apart from its 33/36 slip); K9.2 makes 和 = 上和, 次和 or 下和. The
+    3 contrary verdicts in 金鏡 and 統宗 and 秘書''s single-count 和 are in APP-010. Left open and out of the spec: 無地/無人
+    (三才) and 長/短, whose 統宗 text is garbled or not yet read. RUN-0018: the count classes moved to the informative
+    annex (A1, ADR-0009); no longer an output. RUN-0019: classes restored, 三才 written (K9.3), 張良 test written as
+    its own field (K9.4). 長/短 stays out. RUN-0023: 長/短 and 多/少 are output (K9.5).'
+- id: GAP-018
+  scale: nian_jia
+  summary: Years-in-palace (入宫以來年數) notation (split from GAP-010).
+  severity: INFORMATIVE
+  status: OPEN
+  notes: Not an output field yet.
+- id: GAP-019
+  scale: ri_jia
+  summary: 'Phase of the day duty gate under 統宗: the printed book and the handwritten copy agree on the day count
+    mod 360 but differ by 360 mod 720, which moves `ba_men_ri` by four gates.'
+  severity: LINEAGE_DISPUTED
+  status: OPEN
+  notes: 'RUN-0019: the code follows the printed book (R4.1, PROVISIONAL). `ju`, the board and 定算 are unaffected.
+    RUN-0020: the copy dates one day chart (1569-12-07, 局30) that R0.3 makes 局54. RUN-0021: that second conflict
+    is settled: the dated day uses 金鏡''s count, which is now the `jinjing_kaiyuan` day count (R0.5, ADR-0014). On
+    the gate, the evidence leans to the printed book: its figure is given in full, and the copy''s three figures
+    are one chain that looks reduced by 360 too early. A worked day chart that names its gate would close it. RUN-0023:
+    births (命法) are counted on the copy''s phase in 圖書集成 too, 360 days from the printed 統宗; the gate itself is still
+    without a dated example.'
+- id: GAP-020
+  scale: ri_jia
+  summary: 'Day polarity: 統宗 卷一 says day charts are always 陽局; 卷十九 says 陰局 after 夏至.'
+  severity: LINEAGE_DISPUTED
+  status: CLOSED_BY_ADR
+  notes: 'RUN-0019: both are implemented (`day_dun`), default `yang_only`. RUN-0021: closed by ADR-0014 D2. 陽局 all
+    year: 金鏡 卷一, 統宗 卷一 and 卷十八, the copy''s p. 9, and the 1569 day, worked as 陽局 before 冬至. 卷十九''s reading stays
+    as an option under `tongzong_dade`.'
+- id: GAP-021
+  scale: yue_jia
+  summary: Which count a leap month takes.
+  severity: BOUNDARY_PRECISION
+  status: OPEN
+  notes: 'RUN-0019: no source in either book. The Port repeats the month before (ADR-0012 D3, a default); kintaiyi
+    does the same.'
+- id: GAP-022
+  scale: all
+  summary: 和 by number list (K9.2) against 和 by position (K9.4).
+  severity: LINEAGE_DISPUTED
+  status: OPEN
+  notes: 'RUN-0019: 統宗 teaches both and uses both. Both are output; no single rule reproduces every printed verdict
+    (APP-010).'
+- id: GAP-023
+  scale: yue_jia
+  summary: No worked month chart in either book.
+  severity: INFORMATIVE
+  status: OPEN
+  notes: 'RUN-0019: the month vectors are hand derivations from the verified rule.'
+- id: GAP-024
+  scale: all
+  summary: '天皇, 帝符 and 天時 in 陰局: opposite their 陽局 place, or counted backward from the opposite start.'
+  severity: LINEAGE_DISPUTED
+  status: OPEN
+  notes: 'RUN-0020: both are in the manuscript. K14.2 follows the body text (ADR-0013 D4, a default). Affects hour
+    charts after 夏至 and day charts cast as 陰局.'
+- id: GAP-025
+  scale: nian_jia
+  summary: 'A second course for 大遊天目 in 統宗 卷七: from 大遊''s own palace, one 神 a year.'
+  severity: LINEAGE_DISPUTED
+  status: OPEN
+  notes: 'RUN-0020: N7.3 follows the first course, which 金鏡 also gives. No dated example of either.'
+- id: GAP-026
+  scale: yue_jia
+  summary: Month charts under 金鏡. ADR-0012 said the book never forms a month count; its 卷一 does (推六紀月建法, 推月計太乙所在).
+  severity: LINEAGE_DISPUTED
+  status: OPEN
+  notes: 'RUN-0021: read, not built. The 紀 table looks like 統宗''s twelve months a year; the 章月 rule beside it counts
+    leap months too, so the two must be reconciled first.'
+- id: GAP-027
+  scale: ming_fa
+  summary: Where the birth year turns when 立春 and 正月朔 disagree.
+  severity: BOUNDARY_PRECISION
+  status: OPEN
+  notes: 'RUN-0023: no source says. `pillar_basis` gives both; the default is 立春 (ADR-0017 D3, a default).'
+- id: GAP-028
+  scale: ming_fa
+  summary: 直事爻 when the 卦 has no line of the branch's kind (乾 with a 陰 branch, 坤 with a 陽 one).
+  severity: INFORMATIVE
+  status: OPEN
+  notes: 'RUN-0023: no rule found; `yao` is null and the 卦限 of that life is not given.'
+- id: GAP-029
+  scale: nian_jia
+  summary: Whether the 57 calamity years of 九厄 fall inside the 曆 or follow it.
+  severity: INFORMATIVE
+  status: OPEN
+  notes: 'RUN-0023: 統宗 卷十 prints both 4560 and 4617. Only the place in the 曆 is output.'
+- id: GAP-030
+  scale: nian_jia
+  summary: 'Hexagrams of an age: 大遊 and 小遊 軌運卦, 統運卦 (統宗 卷九, 卷十三–十六).'
+  severity: INFORMATIVE
+  status: OPEN
+  notes: 'RUN-0023: listed in DOMAINS.md, not built.'
+- id: GAP-031
+  scale: ming_fa
+  summary: '命法''s second layer: 化曜, 廟旺, 科名, 祿庫, 格, and 飛祿飛馬 under `ming_shu`.'
+  severity: INFORMATIVE
+  status: OPEN
+  notes: 'RUN-0023: tables found in 圖書集成 卷698, not built. RUN-0024: where each star is strong or weak is quoted
+    in docs/DICTIONARY.md; still not an output.'
+- id: GAP-032
+  scale: ming_fa
+  summary: Meanings quoted from 圖書集成 卷698–702 were read in a transcription, not on the printed page.
+  severity: INFORMATIVE
+  status: OPEN
+  notes: 'RUN-0024: docs/DICTIONARY.md marks them. No output rests on them.'
