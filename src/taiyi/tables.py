@@ -16,7 +16,6 @@ CYCLES = _load("kernel_cycles.yaml")
 SPIRITS = _load("sixteen_spirits.yaml")["rows"]
 SPIRIT_CYCLES = _load("spirit_cycles.yaml")
 MING_FA = _load("ming_fa.yaml")
-MEANINGS = _load("meanings.yaml")
 MEN_JU_JINJING = _load("men_ju_jinjing.yaml")["rows"]
 HOST_GATES = {
     (row["tianmu"], row["taiyi_palace"]): row["men_ju_jiang_fa"]

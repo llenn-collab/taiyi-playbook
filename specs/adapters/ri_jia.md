@@ -3,7 +3,7 @@
 Day charts. Turns a day count into `ji_ri_360`, `ji_sixty`, `wu_zi_yuan`, `ju`, `dun`, `ba_men_ri` and `zhi_ti`, then
 calls the kernel with the 統宗 fields (K11, K13).
 
-- Spec status: RUN-0021. Sources: 太乙統宗寶鑑 read on page images (SRC-TZ-IA), 太乙金鏡式經 卷一 (SRC-JJ-KR).
+- Spec status: RUN-0023. Sources: 太乙統宗寶鑑 read on page images (SRC-TZ-IA), 太乙金鏡式經 卷一 (SRC-JJ-KR).
 - **The two books count days apart.** Each profile keeps its own count (R0.3, R0.5, ADR-0014).
 - Two worked day charts are printed in 統宗, without dates (V-RJ-0001, 0002). Three dated days are known, all on 金鏡's
   count (V-RJ-0006 to 0008). Every value they state is reproduced.

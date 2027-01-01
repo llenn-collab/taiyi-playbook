@@ -1,5 +1,7 @@
 # Tai-Yi Calculator Implementation Plan
 
+> History: the plan the first calculator was built from. It is not kept up to date; see [STATUS.md](../../STATUS.md) for what exists now.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Do not dispatch sub-agents (user instruction). Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** A Python library and command-line tool that turns a year or a dated instant into the annual (歲計) or hourly (時計) Tai-Yi chart this repo specifies, with its derivation trace.

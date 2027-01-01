@@ -3,7 +3,7 @@
 Month charts. Turns a 歲 and a month of it into `ji_yue_360`, `ji_sixty`, `wu_zi_yuan`, `ju`, `dun`, `ba_men_yue` and
 `zhi_ti`, then calls the kernel with the 統宗 fields (K11, K13).
 
-- Spec status: RUN-0019. Source: 太乙統宗寶鑑 read on page images (SRC-TZ-IA; `n` numbers are the reader's leaf numbers).
+- Spec status: RUN-0023. Source: 太乙統宗寶鑑 read on page images (SRC-TZ-IA; `n` numbers are the reader's leaf numbers).
 - `tongzong_dade` only (Y0.1). **No book prints a worked month chart**, so the rule text is verified and the vectors are
   hand derivations from it.
 

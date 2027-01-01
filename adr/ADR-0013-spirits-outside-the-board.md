@@ -1,6 +1,6 @@
 # ADR-0013: The spirits outside the 局 board
 
-- Status: ACCEPTED for scope (RUN-0020, 2027-01-01). D4 and D5 are the implementer's defaults and wait for Tanish's word.
+- Status: ACCEPTED for scope (RUN-0020, 2027-01-01). Merged at Tanish's request, 2027-01-01 13:20 UTC. D4 and D5 are defaults that Tanish has not ruled on, so they stay open to change.
 - Asked for by: Tanish, 2027-01-01 09:18 UTC ("add the other spirits"). Replaces the part of ADR-0008 D3 that left them out.
 - Gaps: closes GAP-011. Opens GAP-024 and GAP-025. Adds evidence to GAP-019.
 

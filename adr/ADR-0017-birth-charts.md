@@ -1,6 +1,6 @@
 # ADR-0017: Birth charts (命法), two methods
 
-- Status: PROPOSED (RUN-0023, 2027-01-01). D2 and D3 are defaults and wait for Tanish's word.
+- Status: IN FORCE (RUN-0023, 2027-01-01). Merged at Tanish's request, 2027-01-01 13:20 UTC. D2 and D3 are defaults that Tanish has not ruled on, so they stay open to change.
 - Asked for by: Tanish, 2027-01-01 10:20 UTC ("ability to use on any basis or domain which is under tai yi").
 
 ## Evidence

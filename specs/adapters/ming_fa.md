@@ -8,7 +8,7 @@ hexagrams, and, for a year of life, where each of those stands.
   **SRC-TZ-MS-CNTS** = the handwritten 統宗 copy, by page number.
 - **The copy teaches two methods**, and they do not mix (ADR-0017). `xing_pan` (五福星盤, pp. 61–72) is also the print's, and the default.
   `ming_shu` (太乙命書, pp. 23–34 and 53–56) is the other.
-- This is a calculation. What a book says a result means is in [../meanings.md](../meanings.md).
+- This is a calculation. What a book says a result means is in [../../docs/DICTIONARY.md](../../docs/DICTIONARY.md), which nothing here reads.
 
 ## M0. Inputs
 

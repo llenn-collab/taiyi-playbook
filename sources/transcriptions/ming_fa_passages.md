@@ -16,7 +16,7 @@ SRC-TZ-MS-CNTS is the handwritten copy, read by eye from the user's file, by its
 | 卷698 七十二局十二神方位表 (image) | 局 1–7 and 53–70 legible; typed into tests/test_ming_fa.py | M3.3, test |
 | 卷698 大游真限 (image) | 丑 酉 午 亥 寅 巳 子 卯 辰 未 申 戌, with 5 6 7 7 11 4 4 13 12 6 5 5 years | M5.4 |
 | 卷698 起大限小限式 | 辛未日 庚寅時 counted to 壬戌; not followed | APP-028 |
-| 卷698 失位加凶 | what each class of count and a missing 天, 地 or 人 means | tables/meanings.yaml |
+| 卷698 失位加凶 | what each class of count and a missing 天, 地 or 人 means | docs/DICTIONARY.md |
 
 ## The handwritten 統宗 copy
 | Pages | Content | Used for |
@@ -25,7 +25,7 @@ SRC-TZ-MS-CNTS is the handwritten copy, read by eye from the user's file, by its
 | 26–29 | 陽九, 百六, 受氣; 甲戌 辛未 甲子 丙寅, a man of thirty | M5.1–M5.3, test |
 | 29–33 | 出身卦, 直事爻, 立業卦, 流年卦, 月卦, 卦限 for the same life | M6, M7.3, test |
 | 33–34 | 日卦, 時卦, and a ten-year 飛祿飛馬; not built | GAP-031 |
-| 34–36 | 明身命諸宮位居空無星臨照所主術 | tables/meanings.yaml |
+| 34–36 | 明身命諸宮位居空無星臨照所主術 | docs/DICTIONARY.md |
 | 46–48 | 日計準 for 1444, 1504, 1564 | M0.3 |
 | 52–54 | numbers of the sixty pillars; the sixty-four 卦 in order | M5.2, M6.1 |
 | 53–56 | 命書 star places, 小限 direction | M3, M5.3 |

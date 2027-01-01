@@ -1,7 +1,7 @@
 # Delta from tradition (INFORMATIVE)
 
 What this draft gives up or leaves out compared with a reading done straight from the books, which chart fields each
-item touches, and how much it matters to a reading. Kept current by each run; as of RUN-0019 (2027-01-01). RUN-0012 also checked the spec against the kintaiyi program (tests/oracle/README.md): it agrees on 96% of book-anchored fields, and where it differs the books side with the spec, except the year boundary, where it follows the lunar new year.
+item touches, and how much it matters to a reading. Kept current by each run; as of RUN-0024 (2027-01-01). RUN-0012 also checked the spec against the kintaiyi program (tests/oracle/README.md): it agrees on 96% of book-anchored fields, and where it differs the books side with the spec, except the year boundary, where it follows the lunar new year.
 
 Importance: **High** = can change the chart itself or leave a whole scale unchecked; **Medium** = can change a judgment
 an interpreter would draw (who is favoured, an omen present or absent); **Low** = edge cases or labels.
@@ -17,9 +17,9 @@ an interpreter would draw (who is favoured, an omen present or absent); **Low** 
 | Year boundary defaults to the 天正冬至 | RUN-0011, ADR-0006 | every field of an annual chart for instants between the winter solstice and 立春 / 正月朔 | The default follows 王希明's solstice-based 積年. Someone used to the 立春 (四柱) or civil-year convention gets next year's chart for about six weeks unless they set `year_rollover`. No example can test it. | Medium |
 | 統宗 門具 and 將發 by the 卷之二 gate rule | RUN-0014, K13, APP-018 | `tai_yi_men_ju`, `zhu_men_ju`, `ke_men_ju`, `jiang_fa` (統宗 profile) | The rule text is explicit, and every printed 發 and 杜 fits, but no chart in the books prints a 門具 verdict, so the gate direction and the handling of an eye between palaces are the draft's reading. | Medium |
 | 門具將發 from the printed 金鏡 table | RUN-0010, K12 (plan the user approved) | `zhu_men_ju_jiang_fa` (金鏡 profile only) | 13 of 128 printed cells disagree with the simple reading of the table, and several look shifted by one cell in the print; they are kept as printed. 3 blank cells are filled by the reading. Under 統宗 the field is absent, because 統宗 defines 門具 by gate positions. | Low–Medium |
-| Day charts always 陽局 by default | RUN-0019, ADR-0012 D2 (proposed) | the whole day chart from 夏至 to 冬至 | 統宗 卷一 says so; its 卷十九 says 陰局 after 夏至. `day_dun` gives the other reading. | High |
-| A leap month repeats the month before | RUN-0019, ADR-0012 D3 (proposed) | the whole month chart in a leap month | No source. | Medium |
-| 十精 in 陰局 opposite their 陽局 place; 天時 from 寅 | RUN-0020, ADR-0013 D4, D5 (proposed) | `shi_jing` | The manuscript gives two ways for 天皇, 帝符 and 天時. | Low–Medium |
+| Day charts always 陽局 by default | RUN-0019, ADR-0012 D2; settled by ADR-0014 D2 | the whole day chart from 夏至 to 冬至 | Both books say so in 卷一, and a dated day agrees; 統宗 卷十九 says 陰局 after 夏至. `day_dun` gives the other reading. | High |
+| A leap month repeats the month before | RUN-0019, ADR-0012 D3 (default, open to change) | the whole month chart in a leap month | No source. | Medium |
+| 十精 in 陰局 opposite their 陽局 place; 天時 from 寅 | RUN-0020, ADR-0013 D4, D5 (defaults, open to change) | `shi_jing` | The manuscript gives two ways for 天皇, 帝符 and 天時. | Low–Medium |
 | Day-anchored hourly charts accepted as the hourly examples | RUN-0017, ADR-0008 D2 | the whole shi_jia chart | No book prints an hourly chart with its year, so the year-to-day link is checked only against published solstice instants (tests/port_shi_cases.json). | Low |
 | Mean 冬至 left out of Tier 1 | RUN-0017, ADR-0008 D3 | none emitted | 金鏡 prints 闕 where its own mean-冬至 constant should be. | Low |
 
@@ -55,7 +55,7 @@ an interpreter would draw (who is favoured, an omen present or absent); **Low** 
 | The guest side's 門具 under the 金鏡 profile | APP-012 | 金鏡's printed table covers the host only. | Low–Medium |
 | Hexagrams of an age: 大遊, 小遊 軌運卦, 統運卦 | GAP-030 | 統宗 gives five 卷 to them. | Medium |
 | 命法's second layer: 化曜, 廟旺, 科名, 祿庫, 格 | GAP-031 | A practitioner would weigh these beside the stars. | Medium |
-| A reign's length, 分野 | DOMAINS.md | Uses of 統宗 卷八 and 卷十 that the charts do not cover. | Low |
+| A reign's length, 分野 as an output | DOMAINS.md | Uses of 統宗 卷八 and 卷十 that the charts do not cover. | Low |
 | 飛行四殺 | ADR-0013 D6 | Cast from a city's name, not a date. | Low |
-| What each result foretells | ADR-0018 | 25 passages are quoted on request (`--meanings`); the books hold some 300 pages more. | Medium |
+| What each result foretells | ADR-0018 | The calculator gives none. [docs/DICTIONARY.md](docs/DICTIONARY.md) quotes the books for every output, and lists what was read and not copied. | Low |
 | Labels not emitted: 掩 of 天目, 關 between an eye and a general, 二目關 | K8.5 | Occasional labels in the books are missing. | Low |

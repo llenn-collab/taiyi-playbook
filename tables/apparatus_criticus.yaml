@@ -131,7 +131,7 @@ entries:
     resolution: "RUN-0008: base witness reading adopted (K8.6; PROVISIONAL then, VERIFIED_PRIMARY on the page image since RUN-0016)"
     selected_profile: both
   - id: APP-012
-    locus: "門具將發 (GAP-009; not yet emitted)"
+    locus: "門具將發 (GAP-009; emitted since RUN-0010)"
     base_witness: "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐 (Page 884–886): a printed label for each 天目 (16) and Tai-Yi palace (8); 門具將發 is the label where nothing is wrong"
     variant_witness:
       - "SRC-TZ-SDG-B 卷之二 明太乙八門所主術: 門具 by gates — 開門 placed on the Tai-Yi (or a 大將's) palace, with the eye(s) and Tai-Yi read against 開, 休, 生 (the received text says 不在, which may be a slip)"
@@ -270,7 +270,7 @@ entries:
     rule_impact: "shi_jing/tian_shi, five branches apart"
     severity: LINEAGE_DISPUTED
     gap_id: GAP-024
-    resolution: "RUN-0020: 寅, given by the later section, by p. 2 as a variant, and by a reader's worked count in the margin (ADR-0013 D5, proposed)."
+    resolution: "RUN-0020: 寅, given by the later section, by p. 2 as a variant, and by a reader's worked count in the margin (ADR-0013 D5, a default)."
     selected_profile: tongzong_dade
   - id: APP-025
     locus: "天皇, 帝符 and 天時 in 陰局 (core_kernel.md K14.2)"
@@ -280,7 +280,7 @@ entries:
     rule_impact: "three of the nine 十精 in 陰局"
     severity: LINEAGE_DISPUTED
     gap_id: GAP-024
-    resolution: "RUN-0020: the opposite seat, as the body text says three times (ADR-0013 D4, proposed)."
+    resolution: "RUN-0020: the opposite seat, as the body text says three times (ADR-0013 D4, a default)."
     selected_profile: tongzong_dade
   - id: APP-026
     locus: "Day count mod 360 (ri_jia.md R0.3, R0.5)"
@@ -327,6 +327,7 @@ entries:
     base_witness: "SRC-TZ-IA 卷五 n13: 十一以上為長 十一以下為短"
     variant_witness:
       - "SRC-TYMS-WS 陰局 第七十局: 主算十算長"
+      - "SRC-JJ-WS 卷六 p. 906: 十一以上為長 單九以下為短, which leaves 10 in neither (read as text, RUN-0024)"
     rule_impact: "the label of a count of 10"
     severity: LINEAGE_DISPUTED
     gap_id: GAP-017
