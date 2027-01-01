@@ -8,7 +8,7 @@ reads a date.
 - Keywords: MUST / SHOULD as in RFC 2119. An INFORMATIVE note never changes an output.
 - Every clause carries `source_id`, `juan_passage`, `evidence_tier`, `confidence`. A clause is
   `VERIFIED_PRIMARY` once its passage has been read on a page image, and `PROVISIONAL` until then.
-- Identifiers in backticks resolve in `glossary.yaml`.
+- Identifiers in backticks resolve in `specs/glossary.yaml`.
 
 ## K0. Inputs and outputs
 

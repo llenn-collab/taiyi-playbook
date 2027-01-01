@@ -1,7 +1,7 @@
 # What Tai-Yi is used for, and what the calculator gives
 
 Each use the books teach, against the output. Read from 統宗's full contents (卷一 n7–n28 of the scan), the chapters behind it, the handwritten copy
-金鏡 and 古今圖書集成. "Chart" means the numbers and places. What they foretell is in the [dictionary](docs/DICTIONARY.md), and the last column says
+金鏡 and 古今圖書集成. "Chart" means the numbers and places. What they foretell is in the [dictionary](DICTIONARY.md), and the last column says
 how much of it is there.
 
 | Use | Where taught | Chart | In the dictionary |

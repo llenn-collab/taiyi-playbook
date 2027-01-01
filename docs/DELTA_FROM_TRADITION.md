@@ -57,5 +57,5 @@ an interpreter would draw (who is favoured, an omen present or absent); **Low** 
 | 命法's second layer: 化曜, 廟旺, 科名, 祿庫, 格 | GAP-031 | A practitioner would weigh these beside the stars. | Medium |
 | A reign's length, 分野 as an output | DOMAINS.md | Uses of 統宗 卷八 and 卷十 that the charts do not cover. | Low |
 | 飛行四殺 | ADR-0013 D6 | Cast from a city's name, not a date. | Low |
-| What each result foretells | ADR-0018 | The calculator gives none. [docs/DICTIONARY.md](docs/DICTIONARY.md) quotes the books for every output, and lists what was read and not copied. | Low |
+| What each result foretells | ADR-0018 | The calculator gives none. [docs/DICTIONARY.md](DICTIONARY.md) quotes the books for every output, and lists what was read and not copied. | Low |
 | Labels not emitted: 掩 of 天目, 關 between an eye and a general, 二目關 | K8.5 | Occasional labels in the books are missing. | Low |

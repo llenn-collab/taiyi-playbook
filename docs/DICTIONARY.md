@@ -2626,7 +2626,7 @@ When a year's course reaches a star (圖書集成 藝術典 卷702, 流年諸飛
 
 ## What the charts were used for
 
-How the books put the pieces together for a question. The map of every use, and how much of each the calculator covers, is in [../DOMAINS.md](../DOMAINS.md).
+How the books put the pieces together for a question. The map of every use, and how much of each the calculator covers, is in [../DOMAINS.md](DOMAINS.md).
 
 **Choosing a day or an hour.** Look at `tai_yi_men_ju`, `jiang_fa`, `zhu_suan_he`, `ke_suan_he` and `flags`.
 

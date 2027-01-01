@@ -1,5 +1,5 @@
 # Candidate primary-text worked examples found in open witnesses (RUN-0001 survey).
-# Basis for the min_primary_vectors proposal in RUN_STATE.yaml. These are NOT yet conformance vectors:
+# Basis for the min_primary_vectors proposal in state/RUN_STATE.yaml. These are NOT yet conformance vectors:
 # each becomes a vector only once the kernel/adapters are specified and inputs.calendrical_port is pinned.
 # anchoring: FULL = absolute date/era+year recoverable (pending historical bridge, GAP-013);
 #            PARTIAL = some calendrical facts given but not enough to pin the Calendrical Port;
