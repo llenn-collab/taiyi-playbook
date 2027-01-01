@@ -1,6 +1,6 @@
 {
   "description": "Conformance vectors and invariants for the Tai-Yi Tier-1 playbook. Expected values are tagged expected_origin in {primary_text, hand_derivation, oracle}; none comes from agent code. chart_id is a content address (sha256 of RFC 8785 JCS of {boundary_params, inputs, lineage_profile}), not a tradition-expected value.",
-  "spec_draft": "RUN-0015",
+  "spec_draft": "RUN-0020",
   "expected_path_syntax": "JSON Pointer (RFC 6901) into ChartState",
   "match_semantics": "Default: the value at the pointer equals value. match = contains: the array at the pointer contains every element of value (the witness names a subset of the flags).",
   "vectors": [
@@ -100,6 +100,26 @@
           "value": false,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷三 太乙三門五將立成勝敗鈐, row da_jiong, 太乙一宫: 天目格 (Page 885)"
+        },
+        "/board/zhu_suan_class": {
+          "value": "za_chong_yin",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 24"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 24 (class za_chong_yin)"
+        },
+        "/board/ke_suan_class": {
+          "value": "men_du",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 25"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 25 (class men_du)"
         }
       }
     },
@@ -979,6 +999,26 @@
           "value": 10,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-JJ-WS 卷七 推太乙積年法: 景祐元年甲戌嵗"
+        },
+        "/board/ding_ji_mu": {
+          "value": "lu_shen",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 mao placed on year branch xu, spirit under 文昌 (da_wu) is lu_shen"
+        },
+        "/board/ding_suan": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from lu_shen to Tai-Yi palace 9 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 5"
+        },
+        "/board/ding_can_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 5 mod 10"
         }
       }
     },
@@ -1008,6 +1048,26 @@
           "value": 39,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求太乙積年術: 大德七年癸卯"
+        },
+        "/board/ding_ji_mu": {
+          "value": "di_zhu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 xu placed on year branch mao, spirit under 文昌 (tian_dao) is di_zhu"
+        },
+        "/board/ding_suan": {
+          "value": 24,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from di_zhu to Tai-Yi palace 2 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 24"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -1037,6 +1097,26 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 宋乾德二年甲子"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chou placed on year branch zi, spirit under 文昌 (wu_de) is da_wu"
+        },
+        "/board/ding_suan": {
+          "value": 13,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_wu to Tai-Yi palace 1 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 13"
+        },
+        "/board/ding_can_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 3 mod 10"
         }
       }
     },
@@ -1066,6 +1146,26 @@
           "value": 30,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 淳化五年甲午"
+        },
+        "/board/ding_ji_mu": {
+          "value": "tai_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wei placed on year branch wu_branch, spirit under 文昌 (da_jiong) is tai_yang"
+        },
+        "/board/ding_suan": {
+          "value": 34,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from tai_yang to Tai-Yi palace 3 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 34"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -1095,6 +1195,26 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 天聖二年甲子"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_yi",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chou placed on year branch zi, spirit under 文昌 (di_zhu) is da_yi"
+        },
+        "/board/ding_suan": {
+          "value": 34,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_yi to Tai-Yi palace 6 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 34"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -1124,6 +1244,26 @@
           "value": 30,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 至元和年甲午"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wei placed on year branch wu_branch, spirit under 文昌 (wu_de) is da_wu"
+        },
+        "/board/ding_suan": {
+          "value": 14,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_wu to Tai-Yi palace 8 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 14"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -1153,6 +1293,26 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 元豊七年甲子"
+        },
+        "/board/ding_ji_mu": {
+          "value": "tai_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chou placed on year branch zi, spirit under 文昌 (da_jiong) is tai_yang"
+        },
+        "/board/ding_suan": {
+          "value": 25,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from tai_yang to Tai-Yi palace 1 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 25"
+        },
+        "/board/ding_can_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 5 mod 10"
         }
       }
     },
@@ -1182,6 +1342,26 @@
           "value": 30,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 豎正和四年，甲午"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_yi",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wei placed on year branch wu_branch, spirit under 文昌 (di_zhu) is da_yi"
+        },
+        "/board/ding_suan": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_yi to Tai-Yi palace 3 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 9"
+        },
+        "/board/ding_can_jiang": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 9 mod 10"
         }
       }
     },
@@ -1211,6 +1391,26 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 紹興十四年甲子"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chou placed on year branch zi, spirit under 文昌 (wu_de) is da_wu"
+        },
+        "/board/ding_suan": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_wu to Tai-Yi palace 6 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 7"
+        },
+        "/board/ding_can_jiang": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 7 mod 10"
         }
       }
     },
@@ -1240,6 +1440,26 @@
           "value": 30,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 淳熙元年甲午"
+        },
+        "/board/ding_ji_mu": {
+          "value": "tai_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wei placed on year branch wu_branch, spirit under 文昌 (da_jiong) is tai_yang"
+        },
+        "/board/ding_suan": {
+          "value": 26,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from tai_yang to Tai-Yi palace 8 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 6,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 26"
+        },
+        "/board/ding_can_jiang": {
+          "value": 8,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 6 mod 10"
         }
       }
     },
@@ -1269,6 +1489,26 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 嘉泰四年甲子"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_yi",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chou placed on year branch zi, spirit under 文昌 (di_zhu) is da_yi"
+        },
+        "/board/ding_suan": {
+          "value": 40,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_yi to Tai-Yi palace 1 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 40"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -1298,6 +1538,26 @@
           "value": 30,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 端平元年甲午"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wei placed on year branch wu_branch, spirit under 文昌 (wu_de) is da_wu"
+        },
+        "/board/ding_suan": {
+          "value": 22,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_wu to Tai-Yi palace 3 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 22"
+        },
+        "/board/ding_can_jiang": {
+          "value": 6,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 2 mod 10"
         }
       }
     },
@@ -1327,6 +1587,26 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 中統元年甲子"
+        },
+        "/board/ding_ji_mu": {
+          "value": "tai_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chou placed on year branch zi, spirit under 文昌 (da_jiong) is tai_yang"
+        },
+        "/board/ding_suan": {
+          "value": 19,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from tai_yang to Tai-Yi palace 6 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 19"
+        },
+        "/board/ding_can_jiang": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 9 mod 10"
         }
       }
     },
@@ -1356,6 +1636,26 @@
           "value": 30,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 至元三十一年甲午"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_yi",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wei placed on year branch wu_branch, spirit under 文昌 (di_zhu) is da_yi"
+        },
+        "/board/ding_suan": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_yi to Tai-Yi palace 8 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 1"
+        },
+        "/board/ding_can_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 1 mod 10"
         }
       }
     },
@@ -1385,6 +1685,26 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 泰定元年甲子"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chou placed on year branch zi, spirit under 文昌 (wu_de) is da_wu"
+        },
+        "/board/ding_suan": {
+          "value": 13,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_wu to Tai-Yi palace 1 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 13"
+        },
+        "/board/ding_can_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 3 mod 10"
         }
       }
     },
@@ -1414,6 +1734,26 @@
           "value": 30,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 至正十四年甲午"
+        },
+        "/board/ding_ji_mu": {
+          "value": "tai_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wei placed on year branch wu_branch, spirit under 文昌 (da_jiong) is tai_yang"
+        },
+        "/board/ding_suan": {
+          "value": 34,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from tai_yang to Tai-Yi palace 3 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 34"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -1443,6 +1783,26 @@
           "value": 0,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷一 求歲計八門略例: 洪武十七年甲子"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_yi",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chou placed on year branch zi, spirit under 文昌 (di_zhu) is da_yi"
+        },
+        "/board/ding_suan": {
+          "value": 34,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_yi to Tai-Yi palace 6 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 34"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -1547,6 +1907,46 @@
           "value": 9,
           "expected_origin": "hand_derivation",
           "origin_ref": "K7.2: (3 x 3) mod 10 = 9"
+        },
+        "/board/zhu_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 7"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 7 (class wu_tian)"
+        },
+        "/board/ke_suan_class": {
+          "value": "za_chong_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 13"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 13 (class za_chong_yang)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chou placed on year branch zi, spirit under 文昌 (wu_de) is da_wu"
+        },
+        "/board/ding_suan": {
+          "value": 13,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_wu to Tai-Yi palace 1 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 13"
+        },
+        "/board/ding_can_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 3 mod 10"
         }
       }
     },
@@ -1651,6 +2051,46 @@
           "value": 7,
           "expected_origin": "hand_derivation",
           "origin_ref": "K7.2: (3 x 9) mod 10 = 7"
+        },
+        "/board/zhu_suan_class": {
+          "value": "za_chong_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 13"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 13 (class za_chong_yang)"
+        },
+        "/board/ke_suan_class": {
+          "value": "chun_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 39"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 39 (class chun_yang)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "yin_zhu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 you placed on year branch chen, spirit under 文昌 (gao_cong) is yin_zhu"
+        },
+        "/board/ding_suan": {
+          "value": 26,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from yin_zhu to Tai-Yi palace 2 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 6,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 26"
+        },
+        "/board/ding_can_jiang": {
+          "value": 8,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 6 mod 10"
         }
       }
     },
@@ -1755,6 +2195,46 @@
           "value": 5,
           "expected_origin": "hand_derivation",
           "origin_ref": "K7.2: (3 x 5) mod 10 = 5"
+        },
+        "/board/zhu_suan_class": {
+          "value": "dan_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 10"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 10 (class dan_yang)"
+        },
+        "/board/ke_suan_class": {
+          "value": "men_du",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 25"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 25 (class men_du)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "yang_de",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 si placed on year branch shen, spirit under 文昌 (yin_zhu) is yang_de"
+        },
+        "/board/ding_suan": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from yang_de to Tai-Yi palace 3 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 1"
+        },
+        "/board/ding_can_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 1 mod 10"
         }
       }
     },
@@ -1859,6 +2339,46 @@
           "value": 2,
           "expected_origin": "hand_derivation",
           "origin_ref": "K7.2: (3 x 4) mod 10 = 2"
+        },
+        "/board/zhu_suan_class": {
+          "value": "men_du",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 25"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 25 (class men_du)"
+        },
+        "/board/ke_suan_class": {
+          "value": "shang_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 14"
+        },
+        "/board/ke_suan_he": {
+          "value": true,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 14 (class shang_he)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_shen",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 you placed on year branch chen, spirit under 文昌 (yin_de) is da_shen"
+        },
+        "/board/ding_suan": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_shen to Tai-Yi palace 2 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 1"
+        },
+        "/board/ding_can_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 1 mod 10"
         }
       }
     },
@@ -1961,6 +2481,46 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋關: 主大將四宫 … 客大將在四宫 … 爲之關囚",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 4"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 4 (class wu_tian)"
+        },
+        "/board/ke_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 4"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 4 (class wu_tian)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "yin_zhu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 mao placed on year branch xu, spirit under 文昌 (gao_cong) is yin_zhu"
+        },
+        "/board/ding_suan": {
+          "value": 13,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from yin_zhu to Tai-Yi palace 4 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 13"
+        },
+        "/board/ding_can_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 3 mod 10"
         }
       }
     },
@@ -2041,6 +2601,36 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋擊: 主大將九宫囚，擊始在大神，爲擊",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "ci_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 29"
+        },
+        "/board/zhu_suan_he": {
+          "value": true,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 29 (class ci_he)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "lu_shen",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 mao placed on year branch xu, spirit under 文昌 (da_wu) is lu_shen"
+        },
+        "/board/ding_suan": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from lu_shen to Tai-Yi palace 9 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 5"
+        },
+        "/board/ding_can_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 5 mod 10"
         }
       }
     },
@@ -2134,6 +2724,46 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 主太將七宫，客狹囚; K8.6: 客大將二宫 and 客參將六宫 flank it",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "xia_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 27"
+        },
+        "/board/zhu_suan_he": {
+          "value": true,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 27 (class xia_he)"
+        },
+        "/board/ke_suan_class": {
+          "value": "xia_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 12"
+        },
+        "/board/ke_suan_he": {
+          "value": true,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 12 (class xia_he)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "wu_de",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 shen placed on year branch si, spirit under 文昌 (da_yi) is wu_de"
+        },
+        "/board/ding_suan": {
+          "value": 34,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from wu_de to Tai-Yi palace 7 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 34"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -2243,6 +2873,54 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾: 主𭆤捋在九宫，囚 … 客大將四宫，内迫 … 客參將二宫，外迫",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "dan_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 30"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 30 (class dan_yang)"
+        },
+        "/board/ke_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 4"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋提挾 (寧康十年): 客算得單四，算得短，不和"
+        },
+        "/board/ding_ji_mu": {
+          "value": "di_zhu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chen placed on year branch you, spirit under 文昌 (tian_dao) is di_zhu"
+        },
+        "/board/ding_suan": {
+          "value": 15,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from di_zhu to Tai-Yi palace 9 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 15"
+        },
+        "/board/ding_can_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 5 mod 10"
+        },
+        "/board/jiang_fa": {
+          "value": [
+            "zhu_da_jiang"
+          ],
+          "match": "contains",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-B 卷四 釋提挾: 晋孝武帝寧康十年乙酉 … 主大將三宫，發"
         }
       }
     },
@@ -2335,6 +3013,51 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋執提: 大將住二宫，格",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 2"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 2 (class wu_tian)"
+        },
+        "/board/ke_suan_class": {
+          "value": "yin_zhong_chong_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 17"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 17 (class yin_zhong_chong_yang)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "yang_de",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 si placed on year branch shen, spirit under 文昌 (yin_zhu) is yang_de"
+        },
+        "/board/ding_suan": {
+          "value": 33,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from yang_de to Tai-Yi palace 8 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 33"
+        },
+        "/board/ding_can_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 3 mod 10"
+        },
+        "/zhi_ti": {
+          "value": true,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋執提 (乾化二年): the example is given under 釋執提"
         }
       }
     },
@@ -2435,6 +3158,55 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固: 主(參)將在六 … 與客大將相關 … 大將在六宫，與主參將相關",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "xia_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 12"
+        },
+        "/board/zhu_suan_he": {
+          "value": true,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 12 (class xia_he)"
+        },
+        "/board/ke_suan_class": {
+          "value": "chun_yin",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 26"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 26 (class chun_yin)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "tai_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chen placed on year branch you, spirit under 文昌 (yin_de) is tai_yang"
+        },
+        "/board/ding_suan": {
+          "value": 37,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from tai_yang to Tai-Yi palace 4 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 37"
+        },
+        "/board/ding_can_jiang": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 7 mod 10"
+        },
+        "/board/jiang_fa": {
+          "value": [
+            "ke_can_jiang",
+            "zhu_da_jiang"
+          ],
+          "match": "contains",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-B 卷四 釋四郭固: 唐僖宗乾符四年丁酉 … 主大將在二宫，發 … 參將在八宫，發"
         }
       }
     },
@@ -2520,6 +3292,51 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 主大將在六宫，内宫迫，主參將八宫，外宫迫",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "xia_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 16"
+        },
+        "/board/zhu_suan_he": {
+          "value": true,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 16 (class xia_he)"
+        },
+        "/board/ke_suan_class": {
+          "value": "men_du",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫 (元始五年): 客筭得一十五，八門杜"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 15 (class men_du)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wei",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 zi placed on year branch chou, spirit under 文昌 (da_shen) is da_wei"
+        },
+        "/board/ding_suan": {
+          "value": 15,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_wei to Tai-Yi palace 1 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 15"
+        },
+        "/board/ding_can_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 5 mod 10"
+        },
+        "/board/ke_men_ju": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-B 卷四 釋迫: 漢平帝元始五年乙丑 … 客筭得一十五，八門杜"
         }
       }
     },
@@ -2597,6 +3414,51 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋格: 客大將四宫格",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "men_du",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋格 (大中十二年): 主筭得三十五，主大小將門杜閉塞"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 35 (class men_du)"
+        },
+        "/board/ke_suan_class": {
+          "value": "xia_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 34"
+        },
+        "/board/ke_suan_he": {
+          "value": true,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 34 (class xia_he)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "yang_de",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 hai placed on year branch yin_branch, spirit under 文昌 (yin_zhu) is yang_de"
+        },
+        "/board/ding_suan": {
+          "value": 26,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from yang_de to Tai-Yi palace 6 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 6,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 26"
+        },
+        "/board/ding_can_jiang": {
+          "value": 8,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 6 mod 10"
+        },
+        "/board/zhu_men_ju": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-B 卷四 釋格: 唐宣宗大中十二年戊寅 … 主筭得三十五，主大小將門杜閉塞"
         }
       }
     },
@@ -2672,6 +3534,36 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋囚: 文昌在和德 … 爲關囚，主大將三宫亦囚",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 3"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 3 (class wu_tian)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_jiong",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 si placed on year branch shen, spirit under 文昌 (he_de) is da_jiong"
+        },
+        "/board/ding_suan": {
+          "value": 33,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_jiong to Tai-Yi palace 3 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 33"
+        },
+        "/board/ding_can_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 3 mod 10"
         }
       }
     },
@@ -2752,6 +3644,36 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 文昌在天道外辰迫 … 主大將在九宫，内宫迫",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "chun_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 39"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 39 (class chun_yang)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "di_zhu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 xu placed on year branch mao, spirit under 文昌 (tian_dao) is di_zhu"
+        },
+        "/board/ding_suan": {
+          "value": 24,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from di_zhu to Tai-Yi palace 2 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 24"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -2819,6 +3741,36 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 客參將七宫，内官(宫)迫",
           "match": "contains"
+        },
+        "/board/ke_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 9"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 9 (class wu_tian)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wei",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 zi placed on year branch chou, spirit under 文昌 (da_shen) is da_wei"
+        },
+        "/board/ding_suan": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_wei to Tai-Yi palace 6 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 9"
+        },
+        "/board/ding_can_jiang": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 9 mod 10"
         }
       }
     },
@@ -2919,6 +3871,46 @@
           "value": true,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜 (貞明四年): 天目在和德 (三宮) … 主參將在三宫"
+        },
+        "/board/zhu_suan_class": {
+          "value": "za_chong_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 31"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 31 (class za_chong_yang)"
+        },
+        "/board/ke_suan_class": {
+          "value": "za_chong_yin",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 28"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 28 (class za_chong_yin)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_jiong",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 hai placed on year branch yin_branch, spirit under 文昌 (he_de) is da_jiong"
+        },
+        "/board/ding_suan": {
+          "value": 24,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_jiong to Tai-Yi palace 1 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 24"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -2966,6 +3958,26 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋掩: 秦二世二年甲午歲，太乙入第五絶(紀)，庚子元。第五十五局，太乙在三宫，始擊臨和德，犯太乙宫，爲掩",
           "match": "contains"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wei placed on year branch wu_branch, spirit under 文昌 (wu_de) is da_wu"
+        },
+        "/board/ding_suan": {
+          "value": 22,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_wu to Tai-Yi palace 3 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 22"
+        },
+        "/board/ding_can_jiang": {
+          "value": 6,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 2 mod 10"
         }
       }
     },
@@ -3031,6 +4043,36 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋掩: 唐昭宗天福二年壬戍歲 … 第十一局，太乙在四宫，文昌在高叢，犯太乙宫，日(曰)囚 … 客筭得四，客太捋犯太乙",
           "match": "contains"
+        },
+        "/board/ke_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 4"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 4 (class wu_tian)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "yin_zhu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 mao placed on year branch xu, spirit under 文昌 (gao_cong) is yin_zhu"
+        },
+        "/board/ding_suan": {
+          "value": 13,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from yin_zhu to Tai-Yi palace 4 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 13"
+        },
+        "/board/ding_can_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 3 mod 10"
         }
       }
     },
@@ -3101,6 +4143,26 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋迫: 漢昭帝元平元年丁未歲，太乙入第一紀，甲子元第四十四局，太乙在八宫，文昌在陽德，外辰迫，主大將三宫，外宫迫",
           "match": "contains"
+        },
+        "/board/ding_ji_mu": {
+          "value": "he_de",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wu_branch placed on year branch wei, spirit under 文昌 (yang_de) is he_de"
+        },
+        "/board/ding_suan": {
+          "value": 32,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from he_de to Tai-Yi palace 8 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 32"
+        },
+        "/board/ding_can_jiang": {
+          "value": 6,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 2 mod 10"
         }
       }
     },
@@ -3171,6 +4233,26 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋囚: 漢建安十九年甲子歲，太乙入第六紀壬子元第四十三局，太乙在八宫，文昌在帝主(地主) … 爲關囚，主大將八宫亦囚",
           "match": "contains"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_yi",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wei placed on year branch wu_branch, spirit under 文昌 (di_zhu) is da_yi"
+        },
+        "/board/ding_suan": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_yi to Tai-Yi palace 8 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 1"
+        },
+        "/board/ding_can_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 1 mod 10"
         }
       }
     },
@@ -3251,6 +4333,36 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋囚: 後鿄末帝龍德二年壬午歲，太乙入第六紀，壬子元第三十一局，太乙在三宫，文昌在大炅 … 主大將三宫囚 … 客筭得單十，客參將三宫亦囚",
           "match": "contains"
+        },
+        "/board/ke_suan_class": {
+          "value": "dan_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 10"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 10 (class dan_yang)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "tai_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wei placed on year branch wu_branch, spirit under 文昌 (da_jiong) is tai_yang"
+        },
+        "/board/ding_suan": {
+          "value": 34,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from tai_yang to Tai-Yi palace 3 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 34"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
         }
       }
     },
@@ -3318,6 +4430,41 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋擊: 後唐莊宗同光元年癸未歲，太乙入第六紀，壬子元第三十二局，太乙在三宫，文昌在大神，主筭得二十五 … 始擊在地主，内宫擊",
           "match": "contains"
+        },
+        "/board/zhu_suan_class": {
+          "value": "men_du",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋擊 (同光元年): 主筭得二十五，八門杜"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 主筭 25 (class men_du)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wei",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 wu_branch placed on year branch wei, spirit under 文昌 (da_shen) is da_wei"
+        },
+        "/board/ding_suan": {
+          "value": 24,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from da_wei to Tai-Yi palace 3 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 24"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 4 mod 10"
+        },
+        "/board/zhu_men_ju": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-B 卷四 釋擊: 後唐莊宗同光元年癸未 … 主筭得二十五，八門杜"
         }
       }
     },
@@ -3385,6 +4532,41 @@
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋對: 後唐閔帝天福五年庚子歲，太乙入第六紀，壬子元四十九局。太乙在一宫，文昌在大炅，與太乙相衝爲對。始擊在太陽，客筭得二十五",
           "match": "contains"
+        },
+        "/board/ke_suan_class": {
+          "value": "men_du",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋對 (天福五年): 客筭得二十五，客大小將杜塞無門"
+        },
+        "/board/ke_suan_he": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 25 (class men_du)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "tai_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 chou placed on year branch zi, spirit under 文昌 (da_jiong) is tai_yang"
+        },
+        "/board/ding_suan": {
+          "value": 25,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from tai_yang to Tai-Yi palace 1 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 25"
+        },
+        "/board/ding_can_jiang": {
+          "value": 5,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 5 mod 10"
+        },
+        "/board/ke_men_ju": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-B 卷四 釋對: 天福五年庚子 … 客筭得二十五，客大小將杜塞無門"
         }
       }
     },
@@ -3470,6 +4652,36 @@
           "value": true,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固 (嘉平六年): 文昌在(高)叢，囚於太乙宫 … 客大將在四宫，囚"
+        },
+        "/board/zhu_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 4"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固 (嘉平六年): 主算得單四不和"
+        },
+        "/board/ding_ji_mu": {
+          "value": "yin_zhu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 mao placed on year branch xu, spirit under 文昌 (gao_cong) is yin_zhu"
+        },
+        "/board/ding_suan": {
+          "value": 13,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from yin_zhu to Tai-Yi palace 4 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 13"
+        },
+        "/board/ding_can_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 3 mod 10"
         }
       }
     },
@@ -3550,6 +4762,36 @@
           "value": true,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固 (甘露五年): 文昌枉(在)大武因(囚)乙宫 … 主大將在七宫，囚 … 客大將七宫，囚"
+        },
+        "/board/zhu_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 7"
+        },
+        "/board/zhu_suan_he": {
+          "value": false,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭固 (甘露五年): 主美(筭)單七不和"
+        },
+        "/board/ding_ji_mu": {
+          "value": "lu_shen",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 you placed on year branch chen, spirit under 文昌 (da_wu) is lu_shen"
+        },
+        "/board/ding_suan": {
+          "value": 16,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from lu_shen to Tai-Yi palace 7 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 6,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 16"
+        },
+        "/board/ding_can_jiang": {
+          "value": 8,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 6 mod 10"
         }
       }
     },
@@ -3661,6 +4903,44 @@
           "value": true,
           "expected_origin": "primary_text",
           "origin_ref": "SRC-TZ-SDG-A 卷四 釋四郭杜 (太元九年): 文昌在大威 (二宮) … 客大將在二宫"
+        },
+        "/board/ke_suan_class": {
+          "value": "ci_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 32"
+        },
+        "/board/ke_suan_he": {
+          "value": true,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.2 applied to the printed 客筭 32 (class ci_he)"
+        },
+        "/board/ding_ji_mu": {
+          "value": "tai_cu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1/N5.2: 合神 si placed on year branch shen, spirit under 文昌 (da_wei) is tai_cu"
+        },
+        "/board/ding_suan": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2: count from tai_cu to Tai-Yi palace 8 by K6"
+        },
+        "/board/ding_da_jiang": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.1 on 定算 7"
+        },
+        "/board/ding_can_jiang": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.2 with K7.2: 3 x 7 mod 10"
+        },
+        "/board/jiang_fa": {
+          "value": [
+            "zhu_da_jiang"
+          ],
+          "match": "contains",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-SDG-B 卷四 釋四郭杜: 建安二十年甲申 … 主大將在六宫，發"
         }
       }
     },
@@ -3761,6 +5041,21 @@
           "value": "shang_men",
           "expected_origin": "hand_derivation",
           "origin_ref": "S5.1: (314 mod 120) / 30 = 2 -> 傷門"
+        },
+        "/board/zhu_suan_class": {
+          "value": "ci_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 29"
+        },
+        "/board/ke_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 4"
+        },
+        "/heshen": {
+          "value": "si",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷一 推太公考時法 (Page 873-874): 巳為合神"
         }
       }
     },
@@ -3861,6 +5156,16 @@
           "value": "kai_men",
           "expected_origin": "hand_derivation",
           "origin_ref": "S5.1: (240 mod 120) / 30 = 0 -> 開門"
+        },
+        "/board/zhu_suan_class": {
+          "value": "chun_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 39"
+        },
+        "/board/ke_suan_class": {
+          "value": "gu_yin",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 40"
         }
       }
     },
@@ -3961,6 +5266,16 @@
           "value": "sheng_men",
           "expected_origin": "hand_derivation",
           "origin_ref": "S5.1: (34 mod 120) / 30 = 1 -> 生門"
+        },
+        "/board/zhu_suan_class": {
+          "value": "men_du",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 25"
+        },
+        "/board/ke_suan_class": {
+          "value": "za_chong_yin",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 28"
         }
       }
     },
@@ -4061,6 +5376,16 @@
           "value": "si_men",
           "expected_origin": "hand_derivation",
           "origin_ref": "S5.1: (34 mod 120) / 30 = 1 -> 死門"
+        },
+        "/board/zhu_suan_class": {
+          "value": "men_du",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 25"
+        },
+        "/board/ke_suan_class": {
+          "value": "dan_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 10"
         }
       }
     },
@@ -4161,6 +5486,16 @@
           "value": "shang_men",
           "expected_origin": "hand_derivation",
           "origin_ref": "S5.1: (74 mod 120) / 30 = 2 -> 傷門"
+        },
+        "/board/zhu_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 主筭 1"
+        },
+        "/board/ke_suan_class": {
+          "value": "xia_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to the printed 客筭 16"
         }
       }
     },
@@ -4971,6 +6306,11 @@
           "value": 4,
           "expected_origin": "hand_derivation",
           "origin_ref": "K7.2: (3 x 8) mod 10 = 4"
+        },
+        "/board/zhu_suan_class": {
+          "value": "ci_he",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K9.1 applied to 主筭 32"
         }
       }
     },
@@ -15613,6 +16953,2087 @@
           "origin_ref": "K7.2: (3 x 2) mod 10 = 6"
         }
       }
+    },
+    {
+      "vector_id": "V-NJ-0323",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 196,
+          "sui_sexagenary_index": 12
+        }
+      },
+      "inputs_note": "建安元年丙子 = 196 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:df55fb18a24fdf199f237ee52700c8d009e723f601fa19b699d8ee5d228a5fd0",
+      "expected": {
+        "/ji_sixty": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 建安元年丙子"
+        },
+        "/wu_zi_yuan": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 建安元年丙子"
+        },
+        "/ju": {
+          "value": 25,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 建安元年丙子"
+        },
+        "/board/taiyi_palace": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 建安元年丙子"
+        },
+        "/board/tianmu": {
+          "value": "di_zhu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 建安元年丙子"
+        },
+        "/board/zhu_suan": {
+          "value": 39,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 建安元年丙子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0324",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 404,
+          "sui_sexagenary_index": 40
+        }
+      },
+      "inputs_note": "魏天賜元年甲辰 = 404 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:d17f61f3a0f28e16a435d90071e43cd7b5413b3f15e0f1d87b8e9897a87054ba",
+      "expected": {
+        "/ji_sixty": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 魏天賜元年甲辰"
+        },
+        "/wu_zi_yuan": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 魏天賜元年甲辰"
+        },
+        "/ju": {
+          "value": 17,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 魏天賜元年甲辰"
+        },
+        "/board/taiyi_palace": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 魏天賜元年甲辰"
+        },
+        "/board/tianmu": {
+          "value": "da_wu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 魏天賜元年甲辰"
+        },
+        "/board/zhu_suan": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 魏天賜元年甲辰"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0325",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 620,
+          "sui_sexagenary_index": 16
+        }
+      },
+      "inputs_note": "武德三年庚辰 = 620 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:ca26783ee9c497dbf69c45c851daf0e7105cbb76bafad47bce3afba678c011b5",
+      "expected": {
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 武德三年庚辰"
+        },
+        "/wu_zi_yuan": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 武德三年庚辰"
+        },
+        "/ju": {
+          "value": 17,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 武德三年庚辰"
+        },
+        "/board/taiyi_palace": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 武德三年庚辰"
+        },
+        "/board/zhu_suan": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 武德三年庚辰"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0326",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 626,
+          "sui_sexagenary_index": 22
+        }
+      },
+      "inputs_note": "武德九年丙戌 = 626 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:fdf39477bda84c0d61d4e87f9bb7d9a50faa038c5d84bb7d40acb0c66550a85d",
+      "expected": {
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 武德九年丙戌"
+        },
+        "/wu_zi_yuan": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 武德九年丙戌"
+        },
+        "/ju": {
+          "value": 23,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 武德九年丙戌"
+        },
+        "/board/taiyi_palace": {
+          "value": 9,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 武德九年丙戌"
+        },
+        "/board/tianmu": {
+          "value": "yin_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 武德九年丙戌"
+        },
+        "/board/zhu_suan": {
+          "value": 16,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 武德九年丙戌"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0327",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 630,
+          "sui_sexagenary_index": 26
+        }
+      },
+      "inputs_note": "貞觀四年庚寅 = 630 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:160bed93eecf5bd98d3e39a611e23d3875b6e2b0a27bc29ea8e0ff0f420ddf03",
+      "expected": {
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 貞觀四年庚寅"
+        },
+        "/wu_zi_yuan": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 貞觀四年庚寅"
+        },
+        "/ju": {
+          "value": 27,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 貞觀四年庚寅"
+        },
+        "/board/taiyi_palace": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 貞觀四年庚寅"
+        },
+        "/board/tianmu": {
+          "value": "he_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 貞觀四年庚寅"
+        },
+        "/board/zhu_suan": {
+          "value": 31,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 貞觀四年庚寅"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 貞觀四年庚寅"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 貞觀四年庚寅"
+        },
+        "/board/shiji": {
+          "value": "gao_cong",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 貞觀四年庚寅"
+        },
+        "/board/ke_suan": {
+          "value": 28,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 貞觀四年庚寅"
+        },
+        "/board/ke_da_jiang": {
+          "value": 8,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 貞觀四年庚寅"
+        },
+        "/board/ke_can_jiang": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 貞觀四年庚寅"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0328",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 634,
+          "sui_sexagenary_index": 30
+        }
+      },
+      "inputs_note": "貞觀八年甲午 = 634 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:e5580a3a2d417285c123cb0f0f2bf5a5dba1fc3a0d8c1cca2b84f478a909deea",
+      "expected": {
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n19-n25: 貞觀八年甲午"
+        },
+        "/wu_zi_yuan": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n19-n25: 貞觀八年甲午"
+        },
+        "/ju": {
+          "value": 31,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n19-n25: 貞觀八年甲午"
+        },
+        "/board/taiyi_palace": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n19-n25: 貞觀八年甲午"
+        },
+        "/board/tianmu": {
+          "value": "da_jiong",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n19-n25: 貞觀八年甲午"
+        },
+        "/board/zhu_suan": {
+          "value": 33,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K6.1 太炅 (9) to 艮三: 9+2+7+6+1+8 = 33; the page prints 主算單三十 and calls it 無地, which fits 33 (no 五) and not 30 (that is 無人): 三 dropped (APP-019)"
+        },
+        "/board/zhu_suan_san_cai": {
+          "value": [
+            "wu_di"
+          ],
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K6.1 太炅 (9) to 艮三: 9+2+7+6+1+8 = 33; the page prints 主算單三十 and calls it 無地, which fits 33 (no 五) and not 30 (that is 無人): 三 dropped (APP-019)"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0329",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 722,
+          "sui_sexagenary_index": 58
+        }
+      },
+      "inputs_note": "開元十年壬戌 = 722 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:4f030144059b8064d74eb4134a593d1b429765a242ee7bd8d2824e606360f16c",
+      "expected": {
+        "/ji_sixty": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 開元十年壬戌"
+        },
+        "/wu_zi_yuan": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 開元十年壬戌"
+        },
+        "/ju": {
+          "value": 47,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 開元十年壬戌"
+        },
+        "/board/taiyi_palace": {
+          "value": 9,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 開元十年壬戌"
+        },
+        "/board/tianmu": {
+          "value": "gao_cong",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 開元十年壬戌"
+        },
+        "/board/zhu_suan": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 開元十年壬戌"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0330",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 756,
+          "sui_sexagenary_index": 32
+        }
+      },
+      "inputs_note": "天寶十五年丙申 = 756 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:bbf06a89ebe316ff214d4ff12aa4e19227b6adca2df1818f69cd7ad32970d730",
+      "expected": {
+        "/ji_sixty": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 天寶十五年丙申"
+        },
+        "/wu_zi_yuan": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 天寶十五年丙申"
+        },
+        "/ju": {
+          "value": 9,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 天寶十五年丙申"
+        },
+        "/board/taiyi_palace": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 天寶十五年丙申"
+        },
+        "/board/tianmu": {
+          "value": "he_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 天寶十五年丙申"
+        },
+        "/board/zhu_suan": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 天寶十五年丙申"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 天寶十五年丙申"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 9,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 天寶十五年丙申"
+        },
+        "/board/shiji": {
+          "value": "tai_cu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 天寶十五年丙申"
+        },
+        "/board/ke_suan": {
+          "value": 15,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 天寶十五年丙申"
+        },
+        "/board/ke_suan_class": {
+          "value": "men_du",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 天寶十五年丙申"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0331",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 757,
+          "sui_sexagenary_index": 33
+        }
+      },
+      "inputs_note": "至德二年丁酉 = 757 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:46618258cc1855738e5cbf725154b7fad57e32dd1b24abf423705a90a2870ed7",
+      "expected": {
+        "/ji_sixty": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 至德二年丁酉"
+        },
+        "/wu_zi_yuan": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 至德二年丁酉"
+        },
+        "/ju": {
+          "value": 10,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 至德二年丁酉"
+        },
+        "/board/taiyi_palace": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 至德二年丁酉"
+        },
+        "/board/tianmu": {
+          "value": "lu_shen",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷五, 02094395.cn n3-n17: 至德二年丁酉"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0332",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 893,
+          "sui_sexagenary_index": 49
+        }
+      },
+      "inputs_note": "景福二年癸丑 = 893 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:7b858c648b160878f32815e3ba35b988681bde47bc10e9ea724e3d48c590fd1c",
+      "expected": {
+        "/ji_sixty": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 景福二年癸丑"
+        },
+        "/wu_zi_yuan": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 景福二年癸丑"
+        },
+        "/ju": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 景福二年癸丑"
+        },
+        "/board/taiyi_palace": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 景福二年癸丑"
+        },
+        "/board/tianmu": {
+          "value": "tai_cu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 景福二年癸丑"
+        },
+        "/board/zhu_suan": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 景福二年癸丑"
+        },
+        "/board/zhu_suan_san_cai": {
+          "value": [
+            "wu_tian"
+          ],
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n19: 景福二年癸丑 主算單六 … 無天"
+        },
+        "/board/zhu_suan_class": {
+          "value": "wu_tian",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n19: 景福二年癸丑 主算單六 … 無天"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0333",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 916,
+          "sui_sexagenary_index": 12
+        }
+      },
+      "inputs_note": "梁貞明二年丙子 = 916 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:fd2f14284b1e5bbf739dff240ac6da45004d2fa9819f90c3e6b4186ad51db3be",
+      "expected": {
+        "/ji_sixty": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 梁貞明二年丙子"
+        },
+        "/wu_zi_yuan": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 梁貞明二年丙子"
+        },
+        "/ju": {
+          "value": 25,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 梁貞明二年丙子"
+        },
+        "/board/zhu_suan": {
+          "value": 39,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷三, 02094394.cn n29-n35: 梁貞明二年丙子"
+        }
+      }
+    },
+    {
+      "vector_id": "V-RJ-0001",
+      "scale": "ri_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "day_rollover": "named_day",
+        "day_dun": "yang_only"
+      },
+      "inputs": {
+        "scale": "ri_jia",
+        "calendrical_port": {
+          "day_count_720": 12,
+          "day_sexagenary_index": 12
+        }
+      },
+      "inputs_note": "假令陽遁上元第一紀甲子元第十三局丙子日: the witness names 紀, 元, 局 and day, which fix the count mod 360 at 12; the 720-phase is not stated, so no duty gate is asserted.",
+      "chart_id": "sha256:fe6554a4c78a1a2d2abd5ea2863ede82a789a17f85b255ba389ff290fec979b8",
+      "expected": {
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七 明雲氣所起逆順術, 02094402.cn n50-n51: 上元第一紀甲子元第十三局丙子日"
+        },
+        "/wu_zi_yuan": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七 明雲氣所起逆順術, 02094402.cn n50-n51: 上元第一紀甲子元第十三局丙子日"
+        },
+        "/ju": {
+          "value": 13,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七 明雲氣所起逆順術, 02094402.cn n50-n51: 上元第一紀甲子元第十三局丙子日"
+        },
+        "/ri_gan_zhi": {
+          "value": 12,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七 明雲氣所起逆順術, 02094402.cn n50-n51: 上元第一紀甲子元第十三局丙子日"
+        },
+        "/dun": {
+          "value": "yang_dun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七 明雲氣所起逆順術, 02094402.cn n50-n51: 上元第一紀甲子元第十三局丙子日"
+        },
+        "/board/taiyi_palace": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七 明雲氣所起逆順術, 02094402.cn n50-n51: 太乙在六宮文昌在大炅主算得一十八 … 主大將在八宮發主參將在四宮格始擊在太陽客算得一十九 … 客大將在九宮發客參將在七宮計神在寅"
+        },
+        "/board/tianmu": {
+          "value": "da_jiong",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七 明雲氣所起逆順術, 02094402.cn n50-n51: 太乙在六宮文昌在大炅主算得一十八 … 主大將在八宮發主參將在四宮格始擊在太陽客算得一十九 … 客大將在九宮發客參將在七宮計神在寅"
+        },
+        "/board/zhu_suan": {
+          "value": 18,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七 明雲氣所起逆順術, 02094402.cn n50-n51: 太乙在六宮文昌在大炅主算得一十八 … 主大將在八宮發主參將在四宮格始擊在太陽客算得一十九 … 客大將在九宮發客參將在七宮計神在寅"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 8,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七 明雲氣所起逆順術, 02094402.cn n50-n51: 太乙在六宮文昌在大炅主算得一十八 … 主大將在八宮發主參將在四宮格始擊在太陽客算得一十九 … 客大將在九宮發客參將在七宮計神在寅"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七 明雲氣所起逆順術, 02094402.cn n50-n51: 太乙在六宮文昌在大炅主算得一十八 … 主大將在八宮發主參將在四宮格始擊在太陽客算得一十九 … 客大將在九宮發客參將在七宮計神在寅"
+        },
+        "/board/shiji": {
+          "value": "tai_yang",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七 明雲氣所起逆順術, 02094402.cn n50-n51: 太乙在六宮文昌在大炅主算得一十八 … 主大將在八宮發主參將在四宮格始擊在太陽客算得一十九 … 客大將在九宮發客參將在七宮計神在寅"
+        },
+        "/board/ke_suan": {
+          "value": 19,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七 明雲氣所起逆順術, 02094402.cn n50-n51: 太乙在六宮文昌在大炅主算得一十八 … 主大將在八宮發主參將在四宮格始擊在太陽客算得一十九 … 客大將在九宮發客參將在七宮計神在寅"
+        },
+        "/board/ke_da_jiang": {
+          "value": 9,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七 明雲氣所起逆順術, 02094402.cn n50-n51: 太乙在六宮文昌在大炅主算得一十八 … 主大將在八宮發主參將在四宮格始擊在太陽客算得一十九 … 客大將在九宮發客參將在七宮計神在寅"
+        },
+        "/board/ke_can_jiang": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七 明雲氣所起逆順術, 02094402.cn n50-n51: 太乙在六宮文昌在大炅主算得一十八 … 主大將在八宮發主參將在四宮格始擊在太陽客算得一十九 … 客大將在九宮發客參將在七宮計神在寅"
+        },
+        "/board/jishen": {
+          "value": "yin_branch",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七 明雲氣所起逆順術, 02094402.cn n50-n51: 太乙在六宮文昌在大炅主算得一十八 … 主大將在八宮發主參將在四宮格始擊在太陽客算得一十九 … 客大將在九宮發客參將在七宮計神在寅"
+        },
+        "/board/flags/zhu_can_jiang": {
+          "value": [
+            "ge"
+          ],
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七 明雲氣所起逆順術, 02094402.cn n50-n51: 太乙在六宮文昌在大炅主算得一十八 … 主大將在八宮發主參將在四宮格始擊在太陽客算得一十九 … 客大將在九宮發客參將在七宮計神在寅",
+          "match": "contains"
+        },
+        "/board/jiang_fa": {
+          "value": [
+            "ke_da_jiang",
+            "zhu_da_jiang"
+          ],
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七 明雲氣所起逆順術, 02094402.cn n50-n51: 太乙在六宮文昌在大炅主算得一十八 … 主大將在八宮發主參將在四宮格始擊在太陽客算得一十九 … 客大將在九宮發客參將在七宮計神在寅",
+          "match": "contains"
+        },
+        "/board/zhu_suan_he": {
+          "value": true,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七 明雲氣所起逆順術, 02094402.cn n50-n51: 主算 … 和 (by K9.2, 18 = 上和)"
+        },
+        "/board/ke_suan_he_gong": {
+          "value": true,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七 明雲氣所起逆順術, 02094402.cn n50-n51: 客算 … 長和 (by K9.4, odd in 六宮; K9.2 makes 19 雜重陽, APP-010)"
+        },
+        "/heshen": {
+          "value": "chou",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "R3.1: 子 pairs with 丑"
+        },
+        "/board/ding_ji_mu": {
+          "value": "tai_yang",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1: 丑 (ring 1) on 子 (ring 0) shifts -1, so 太炅 (6) gives 太陽 (5); K11.2: 1 + 9 + 2 + 7 = 19, 大將 9, 參將 27 mod 10 = 7"
+        },
+        "/board/ding_suan": {
+          "value": 19,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1: 丑 (ring 1) on 子 (ring 0) shifts -1, so 太炅 (6) gives 太陽 (5); K11.2: 1 + 9 + 2 + 7 = 19, 大將 9, 參將 27 mod 10 = 7"
+        },
+        "/board/ding_da_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1: 丑 (ring 1) on 子 (ring 0) shifts -1, so 太炅 (6) gives 太陽 (5); K11.2: 1 + 9 + 2 + 7 = 19, 大將 9, 參將 27 mod 10 = 7"
+        },
+        "/board/ding_can_jiang": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K11.1: 丑 (ring 1) on 子 (ring 0) shifts -1, so 太炅 (6) gives 太陽 (5); K11.2: 1 + 9 + 2 + 7 = 19, 大將 9, 參將 27 mod 10 = 7"
+        }
+      }
+    },
+    {
+      "vector_id": "V-RJ-0002",
+      "scale": "ri_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "day_rollover": "named_day",
+        "day_dun": "yang_only"
+      },
+      "inputs": {
+        "scale": "ri_jia",
+        "calendrical_port": {
+          "day_count_720": 15,
+          "day_sexagenary_index": 15
+        }
+      },
+      "inputs_note": "上元第一紀甲子元第十六局己卯日, worked as V-RJ-0001.",
+      "chart_id": "sha256:53b79fd385d4061dc712969487c53f771f81a9e2342b86b94124fd193bd83372",
+      "expected": {
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七, 02094402.cn n55-n57: 上元第一紀甲子元第十六局 … 其日己卯"
+        },
+        "/wu_zi_yuan": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七, 02094402.cn n55-n57: 上元第一紀甲子元第十六局 … 其日己卯"
+        },
+        "/ju": {
+          "value": 16,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七, 02094402.cn n55-n57: 上元第一紀甲子元第十六局 … 其日己卯"
+        },
+        "/ri_gan_zhi": {
+          "value": 15,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七, 02094402.cn n55-n57: 上元第一紀甲子元第十六局 … 其日己卯"
+        },
+        "/board/taiyi_palace": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七, 02094402.cn n55-n57: 太乙在七宮文昌在天道主算單一 … 主大將在一宮 … 始擊在太簇客算得三十三 … 客大將格客參將發"
+        },
+        "/board/tianmu": {
+          "value": "tian_dao",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七, 02094402.cn n55-n57: 太乙在七宮文昌在天道主算單一 … 主大將在一宮 … 始擊在太簇客算得三十三 … 客大將格客參將發"
+        },
+        "/board/zhu_suan": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七, 02094402.cn n55-n57: 太乙在七宮文昌在天道主算單一 … 主大將在一宮 … 始擊在太簇客算得三十三 … 客大將格客參將發"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七, 02094402.cn n55-n57: 太乙在七宮文昌在天道主算單一 … 主大將在一宮 … 始擊在太簇客算得三十三 … 客大將格客參將發"
+        },
+        "/board/shiji": {
+          "value": "tai_cu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七, 02094402.cn n55-n57: 太乙在七宮文昌在天道主算單一 … 主大將在一宮 … 始擊在太簇客算得三十三 … 客大將格客參將發"
+        },
+        "/board/ke_suan": {
+          "value": 33,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七, 02094402.cn n55-n57: 太乙在七宮文昌在天道主算單一 … 主大將在一宮 … 始擊在太簇客算得三十三 … 客大將格客參將發"
+        },
+        "/board/ke_da_jiang": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七, 02094402.cn n55-n57: 太乙在七宮文昌在天道主算單一 … 主大將在一宮 … 始擊在太簇客算得三十三 … 客大將格客參將發"
+        },
+        "/board/flags/ke_da_jiang": {
+          "value": [
+            "ge"
+          ],
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七, 02094402.cn n55-n57: 太乙在七宮文昌在天道主算單一 … 主大將在一宮 … 始擊在太簇客算得三十三 … 客大將格客參將發",
+          "match": "contains"
+        },
+        "/board/jiang_fa": {
+          "value": [
+            "ke_can_jiang"
+          ],
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七, 02094402.cn n55-n57: 太乙在七宮文昌在天道主算單一 … 主大將在一宮 … 始擊在太簇客算得三十三 … 客大將格客參將發",
+          "match": "contains"
+        },
+        "/board/ke_suan_he_gong": {
+          "value": true,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十七, 02094402.cn n55-n57: 客算長和 (by K9.4, odd in 七宮; K9.2 makes 33 純陽, APP-010)"
+        },
+        "/heshen": {
+          "value": "xu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "R3.1: 卯 pairs with 戌; K11.1: 戌 (ring 13) on 卯 (ring 4) shifts -9, so 天道 (9) gives 地主 (0); K11.2: 8+3+4+9+2 = 26, 大將 6, 參將 18 mod 10 = 8"
+        },
+        "/board/ding_ji_mu": {
+          "value": "di_zhu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "R3.1: 卯 pairs with 戌; K11.1: 戌 (ring 13) on 卯 (ring 4) shifts -9, so 天道 (9) gives 地主 (0); K11.2: 8+3+4+9+2 = 26, 大將 6, 參將 18 mod 10 = 8"
+        },
+        "/board/ding_suan": {
+          "value": 26,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "R3.1: 卯 pairs with 戌; K11.1: 戌 (ring 13) on 卯 (ring 4) shifts -9, so 天道 (9) gives 地主 (0); K11.2: 8+3+4+9+2 = 26, 大將 6, 參將 18 mod 10 = 8"
+        },
+        "/board/ding_da_jiang": {
+          "value": 6,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "R3.1: 卯 pairs with 戌; K11.1: 戌 (ring 13) on 卯 (ring 4) shifts -9, so 天道 (9) gives 地主 (0); K11.2: 8+3+4+9+2 = 26, 大將 6, 參將 18 mod 10 = 8"
+        },
+        "/board/ding_can_jiang": {
+          "value": 8,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "R3.1: 卯 pairs with 戌; K11.1: 戌 (ring 13) on 卯 (ring 4) shifts -9, so 天道 (9) gives 地主 (0); K11.2: 8+3+4+9+2 = 26, 大將 6, 參將 18 mod 10 = 8"
+        }
+      }
+    },
+    {
+      "vector_id": "V-RJ-0003",
+      "scale": "ri_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "day_rollover": "zi_zheng",
+        "day_dun": "yang_only"
+      },
+      "inputs": {
+        "scale": "ri_jia",
+        "calendrical_port": {
+          "day_count_720": 170,
+          "day_sexagenary_index": 50
+        }
+      },
+      "inputs_note": "大德六年十一月 冬至 day 甲寅 (1302-12-14 Julian), the day 統宗 卷一 computes for the 歲 of its own 積年 (大德七年).",
+      "chart_id": "sha256:b1704e8bbfc762971bdbdf942e36bd719d4a9f8275f849b7146b6cdf67e1aa3b",
+      "expected": {
+        "/ji_ri_360": {
+          "value": 170,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "R0.3 (SRC-TZ-IA 卷一 求天正冬至積日術, 02094393.cn n33): (3835046.25 x 10155219 + 375946.10) / 10500 = 3709117611.41; 積日 3709117611, less 1 = 3709117610; mod 360 = 170: 紀 2+1 = 3, 元 2, 局 26+1 = 27; mod 60 = 50"
+        },
+        "/ri_gan_zhi": {
+          "value": 50,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "R0.3 (SRC-TZ-IA 卷一 求天正冬至積日術, 02094393.cn n33): (3835046.25 x 10155219 + 375946.10) / 10500 = 3709117611.41; 積日 3709117611, less 1 = 3709117610; mod 360 = 170: 紀 2+1 = 3, 元 2, 局 26+1 = 27; mod 60 = 50"
+        },
+        "/ji_sixty": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "R0.3 (SRC-TZ-IA 卷一 求天正冬至積日術, 02094393.cn n33): (3835046.25 x 10155219 + 375946.10) / 10500 = 3709117611.41; 積日 3709117611, less 1 = 3709117610; mod 360 = 170: 紀 2+1 = 3, 元 2, 局 26+1 = 27; mod 60 = 50"
+        },
+        "/wu_zi_yuan": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "R0.3 (SRC-TZ-IA 卷一 求天正冬至積日術, 02094393.cn n33): (3835046.25 x 10155219 + 375946.10) / 10500 = 3709117611.41; 積日 3709117611, less 1 = 3709117610; mod 360 = 170: 紀 2+1 = 3, 元 2, 局 26+1 = 27; mod 60 = 50"
+        },
+        "/ju": {
+          "value": 27,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "R0.3 (SRC-TZ-IA 卷一 求天正冬至積日術, 02094393.cn n33): (3835046.25 x 10155219 + 375946.10) / 10500 = 3709117611.41; 積日 3709117611, less 1 = 3709117610; mod 360 = 170: 紀 2+1 = 3, 元 2, 局 26+1 = 27; mod 60 = 50"
+        },
+        "/ba_men_ri": {
+          "value": "jing3_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "R4.1: 3709117610 mod 240 = 170; 170 / 30 = 5 -> 景門"
+        },
+        "/zhi_ti": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "R4.1: 3709117610 mod 240 = 170; 170 / 30 = 5 -> 景門"
+        },
+        "/board/taiyi_palace": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陽局立成 row 27, 02094402.cn n65-n83 (row selected by the hand-derived ju; 客參將 printed 三 for 四, APP-019)"
+        },
+        "/board/tianmu": {
+          "value": "he_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陽局立成 row 27, 02094402.cn n65-n83 (row selected by the hand-derived ju; 客參將 printed 三 for 四, APP-019)"
+        },
+        "/board/zhu_suan": {
+          "value": 31,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陽局立成 row 27, 02094402.cn n65-n83 (row selected by the hand-derived ju; 客參將 printed 三 for 四, APP-019)"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陽局立成 row 27, 02094402.cn n65-n83 (row selected by the hand-derived ju; 客參將 printed 三 for 四, APP-019)"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陽局立成 row 27, 02094402.cn n65-n83 (row selected by the hand-derived ju; 客參將 printed 三 for 四, APP-019)"
+        },
+        "/board/jishen": {
+          "value": "zi",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陽局立成 row 27, 02094402.cn n65-n83 (row selected by the hand-derived ju; 客參將 printed 三 for 四, APP-019)"
+        },
+        "/board/shiji": {
+          "value": "gao_cong",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陽局立成 row 27, 02094402.cn n65-n83 (row selected by the hand-derived ju; 客參將 printed 三 for 四, APP-019)"
+        },
+        "/board/ke_suan": {
+          "value": 28,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陽局立成 row 27, 02094402.cn n65-n83 (row selected by the hand-derived ju; 客參將 printed 三 for 四, APP-019)"
+        },
+        "/board/ke_da_jiang": {
+          "value": 8,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陽局立成 row 27, 02094402.cn n65-n83 (row selected by the hand-derived ju; 客參將 printed 三 for 四, APP-019)"
+        }
+      }
+    },
+    {
+      "vector_id": "V-RJ-0004",
+      "scale": "ri_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "day_rollover": "named_day",
+        "day_dun": "named"
+      },
+      "inputs": {
+        "scale": "ri_jia",
+        "calendrical_port": {
+          "day_count_720": 51,
+          "day_sexagenary_index": 51,
+          "solar_half": "after_xia_zhi"
+        }
+      },
+      "inputs_note": "The 卷十九 reading (夏至用以陰局), applied to 第五十二局; board values from the 陰局 table.",
+      "chart_id": "sha256:034285fa8db10512c00f57fee6af23ae092db1e5a781a121384da97d0447887f",
+      "expected": {
+        "/dun": {
+          "value": "yin_dun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九 明太乙出兵舉事用日之術, 02094402.cn n103: 冬至用以陽局夏至用以陰局"
+        },
+        "/board/taiyi_palace": {
+          "value": 8,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陰局立成 row 52, 02094402.cn n83-n101"
+        },
+        "/board/tianmu": {
+          "value": "yang_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陰局立成 row 52, 02094402.cn n83-n101"
+        },
+        "/board/zhu_suan": {
+          "value": 33,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陰局立成 row 52, 02094402.cn n83-n101"
+        },
+        "/board/jishen": {
+          "value": "si",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陰局立成 row 52, 02094402.cn n83-n101"
+        },
+        "/board/shiji": {
+          "value": "tai_cu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陰局立成 row 52, 02094402.cn n83-n101"
+        },
+        "/board/ke_suan": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陰局立成 row 52, 02094402.cn n83-n101"
+        }
+      }
+    },
+    {
+      "vector_id": "V-YJ-0001",
+      "scale": "yue_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "month_rollover": "named_month"
+      },
+      "inputs": {
+        "scale": "yue_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1303,
+          "month_index": 0,
+          "month_sexagenary_index": 48
+        }
+      },
+      "inputs_note": "大德七年 天正十一月 (the 11th month of 1302), the month 統宗 卷一 reaches with its own 積年.",
+      "chart_id": "sha256:831bf793f24b0b16f8bf1900856206796201c6f7f87db15418ff4957a4a1d25a",
+      "expected": {
+        "/ji_yue_360": {
+          "value": 108,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "Y1.1 (SRC-TZ-IA 卷一 求天正積月術, 02094393.cn n31): 12 x 10155219 = 121862628; mod 360 = 108: 紀 1+1 = 2, 元 1, 局 36+1 = 37; mod 60 = 48 -> 壬子, the true month pillar"
+        },
+        "/yue_gan_zhi": {
+          "value": 48,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "Y1.1 (SRC-TZ-IA 卷一 求天正積月術, 02094393.cn n31): 12 x 10155219 = 121862628; mod 360 = 108: 紀 1+1 = 2, 元 1, 局 36+1 = 37; mod 60 = 48 -> 壬子, the true month pillar"
+        },
+        "/ji_sixty": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "Y1.1 (SRC-TZ-IA 卷一 求天正積月術, 02094393.cn n31): 12 x 10155219 = 121862628; mod 360 = 108: 紀 1+1 = 2, 元 1, 局 36+1 = 37; mod 60 = 48 -> 壬子, the true month pillar"
+        },
+        "/wu_zi_yuan": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "Y1.1 (SRC-TZ-IA 卷一 求天正積月術, 02094393.cn n31): 12 x 10155219 = 121862628; mod 360 = 108: 紀 1+1 = 2, 元 1, 局 36+1 = 37; mod 60 = 48 -> 壬子, the true month pillar"
+        },
+        "/ju": {
+          "value": 37,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "Y1.1 (SRC-TZ-IA 卷一 求天正積月術, 02094393.cn n31): 12 x 10155219 = 121862628; mod 360 = 108: 紀 1+1 = 2, 元 1, 局 36+1 = 37; mod 60 = 48 -> 壬子, the true month pillar"
+        },
+        "/ba_men_yue": {
+          "value": "jing1_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "Y4.1: 121862628 mod 240 = 228; 228 / 30 = 7 -> 驚門"
+        },
+        "/zhi_ti": {
+          "value": false,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "Y4.1: 121862628 mod 240 = 228; 228 / 30 = 7 -> 驚門"
+        },
+        "/dun": {
+          "value": "yang_dun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷一 求四計太乙, 02094393.cn n55: 歲月日時四計皆同唯時計夏至後用陰局"
+        },
+        "/board/taiyi_palace": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陽局立成 row 37, 02094402.cn n65-n83 (row selected by the hand-derived ju)"
+        },
+        "/board/tianmu": {
+          "value": "wu_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陽局立成 row 37, 02094402.cn n65-n83 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_suan": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陽局立成 row 37, 02094402.cn n65-n83 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_da_jiang": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陽局立成 row 37, 02094402.cn n65-n83 (row selected by the hand-derived ju)"
+        },
+        "/board/zhu_can_jiang": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陽局立成 row 37, 02094402.cn n65-n83 (row selected by the hand-derived ju)"
+        },
+        "/board/jishen": {
+          "value": "yin_branch",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陽局立成 row 37, 02094402.cn n65-n83 (row selected by the hand-derived ju)"
+        },
+        "/board/shiji": {
+          "value": "da_wu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陽局立成 row 37, 02094402.cn n65-n83 (row selected by the hand-derived ju)"
+        },
+        "/board/ke_suan": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陽局立成 row 37, 02094402.cn n65-n83 (row selected by the hand-derived ju)"
+        },
+        "/board/ke_da_jiang": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陽局立成 row 37, 02094402.cn n65-n83 (row selected by the hand-derived ju)"
+        },
+        "/board/ke_can_jiang": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十八 陽局立成 row 37, 02094402.cn n65-n83 (row selected by the hand-derived ju)"
+        },
+        "/heshen": {
+          "value": "chou",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "Y2.1: 子 pairs with 丑; K11.1: shift -1, 武德 (11) gives 大武 (10); K11.2: 7, 大將 7, 參將 1"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "Y2.1: 子 pairs with 丑; K11.1: shift -1, 武德 (11) gives 大武 (10); K11.2: 7, 大將 7, 參將 1"
+        },
+        "/board/ding_suan": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "Y2.1: 子 pairs with 丑; K11.1: shift -1, 武德 (11) gives 大武 (10); K11.2: 7, 大將 7, 參將 1"
+        },
+        "/board/ding_da_jiang": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "Y2.1: 子 pairs with 丑; K11.1: shift -1, 武德 (11) gives 大武 (10); K11.2: 7, 大將 7, 參將 1"
+        },
+        "/board/ding_can_jiang": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "Y2.1: 子 pairs with 丑; K11.1: shift -1, 武德 (11) gives 大武 (10); K11.2: 7, 大將 7, 參將 1"
+        }
+      }
+    },
+    {
+      "vector_id": "V-YJ-0002",
+      "scale": "yue_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "month_rollover": "named_month"
+      },
+      "inputs": {
+        "scale": "yue_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 4,
+          "month_index": 2,
+          "month_sexagenary_index": 2
+        }
+      },
+      "inputs_note": "元始四年甲子 正月 丙寅: a 甲子 year opens with 天正十一月 甲子.",
+      "chart_id": "sha256:22c7f384e132a03177e31b42ce24eda0629bcca8ac11dfba7a7c2c48fbef70fe",
+      "expected": {
+        "/ji_yue_360": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "Y1.1: E = 10153920; 12 x 10153920 + 2 = 121847042; mod 360 = 2: 紀 1, 元 0, 局 3; mod 60 = 2 -> 丙寅"
+        },
+        "/yue_gan_zhi": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "Y1.1: E = 10153920; 12 x 10153920 + 2 = 121847042; mod 360 = 2: 紀 1, 元 0, 局 3; mod 60 = 2 -> 丙寅"
+        },
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "Y1.1: E = 10153920; 12 x 10153920 + 2 = 121847042; mod 360 = 2: 紀 1, 元 0, 局 3; mod 60 = 2 -> 丙寅"
+        },
+        "/wu_zi_yuan": {
+          "value": 0,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "Y1.1: E = 10153920; 12 x 10153920 + 2 = 121847042; mod 360 = 2: 紀 1, 元 0, 局 3; mod 60 = 2 -> 丙寅"
+        },
+        "/ju": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "Y1.1: E = 10153920; 12 x 10153920 + 2 = 121847042; mod 360 = 2: 紀 1, 元 0, 局 3; mod 60 = 2 -> 丙寅"
+        },
+        "/ba_men_yue": {
+          "value": "kai_men",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "Y4.1: 121847042 mod 240 = 2 -> 開門"
+        },
+        "/heshen": {
+          "value": "hai",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "Y2.1: 寅 pairs with 亥"
+        }
+      }
+    },
+    {
+      "vector_id": "V-SJ-0152",
+      "scale": "shi_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "xia_zhi_basis": "named"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 4,
+          "shi_branch_index": 3,
+          "solar_half": "after_xia_zhi"
+        }
+      },
+      "inputs_note": "夏至陰局 第一紀甲子元第五十二局乙卯時: the witness names 紀, 元, 局, hour and polarity; the day (戊辰-type, index 4) follows from the hour pillar.",
+      "chart_id": "sha256:e2122c6c447582093d05a3a6a312b07949ccfd0669fcc4e787d9f2b3a641e487",
+      "expected": {
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九 明敵國動靜之術, 02094402.cn n110: 假令夏至使用陰局太乙入上元第一紀甲子元第五十二局乙卯時"
+        },
+        "/wu_zi_yuan": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九 明敵國動靜之術, 02094402.cn n110: 假令夏至使用陰局太乙入上元第一紀甲子元第五十二局乙卯時"
+        },
+        "/ju": {
+          "value": 52,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九 明敵國動靜之術, 02094402.cn n110: 假令夏至使用陰局太乙入上元第一紀甲子元第五十二局乙卯時"
+        },
+        "/dun": {
+          "value": "yin_dun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九 明敵國動靜之術, 02094402.cn n110: 假令夏至使用陰局太乙入上元第一紀甲子元第五十二局乙卯時"
+        },
+        "/board/taiyi_palace": {
+          "value": 8,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n110: 太乙在八宮主目在陽德主算得三十三巳為計神客目太簇客算皆單七 … 客大將七宮發客參將一宮"
+        },
+        "/board/tianmu": {
+          "value": "yang_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n110: 太乙在八宮主目在陽德主算得三十三巳為計神客目太簇客算皆單七 … 客大將七宮發客參將一宮"
+        },
+        "/board/zhu_suan": {
+          "value": 33,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n110: 太乙在八宮主目在陽德主算得三十三巳為計神客目太簇客算皆單七 … 客大將七宮發客參將一宮"
+        },
+        "/board/jishen": {
+          "value": "si",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n110: 太乙在八宮主目在陽德主算得三十三巳為計神客目太簇客算皆單七 … 客大將七宮發客參將一宮"
+        },
+        "/board/shiji": {
+          "value": "tai_cu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n110: 太乙在八宮主目在陽德主算得三十三巳為計神客目太簇客算皆單七 … 客大將七宮發客參將一宮"
+        },
+        "/board/ke_suan": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n110: 太乙在八宮主目在陽德主算得三十三巳為計神客目太簇客算皆單七 … 客大將七宮發客參將一宮"
+        },
+        "/board/ke_da_jiang": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n110: 太乙在八宮主目在陽德主算得三十三巳為計神客目太簇客算皆單七 … 客大將七宮發客參將一宮"
+        },
+        "/board/ke_can_jiang": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n110: 太乙在八宮主目在陽德主算得三十三巳為計神客目太簇客算皆單七 … 客大將七宮發客參將一宮"
+        },
+        "/heshen": {
+          "value": "xu",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S6.2: 卯 pairs with 戌; K11.1: shift 4 - 13 = -9, 陽德 (1) gives 大威 (8); K11.2: 2+7+6+1 = 16, 大將 6, 參將 8"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_wei",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S6.2: 卯 pairs with 戌; K11.1: shift 4 - 13 = -9, 陽德 (1) gives 大威 (8); K11.2: 2+7+6+1 = 16, 大將 6, 參將 8"
+        },
+        "/board/ding_suan": {
+          "value": 16,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S6.2: 卯 pairs with 戌; K11.1: shift 4 - 13 = -9, 陽德 (1) gives 大威 (8); K11.2: 2+7+6+1 = 16, 大將 6, 參將 8"
+        },
+        "/board/ding_da_jiang": {
+          "value": 6,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S6.2: 卯 pairs with 戌; K11.1: shift 4 - 13 = -9, 陽德 (1) gives 大威 (8); K11.2: 2+7+6+1 = 16, 大將 6, 參將 8"
+        },
+        "/board/ding_can_jiang": {
+          "value": 8,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S6.2: 卯 pairs with 戌; K11.1: shift 4 - 13 = -9, 陽德 (1) gives 大威 (8); K11.2: 2+7+6+1 = 16, 大將 6, 參將 8"
+        }
+      }
+    },
+    {
+      "vector_id": "V-SJ-0153",
+      "scale": "shi_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "xia_zhi_basis": "named"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 2,
+          "shi_branch_index": 0,
+          "solar_half": "after_dong_zhi"
+        }
+      },
+      "inputs_note": "冬至後陽局 第一紀甲子元第二十五局戊子時.",
+      "chart_id": "sha256:04b03aebf809a835912ef3ec1d53099a7491e653e1327fcc098f33a4f188e473",
+      "expected": {
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九 明敵使虛實之術, 02094402.cn n111: 假令冬至後用陽局太乙入上元第一紀甲子元第二十五局戊子時"
+        },
+        "/wu_zi_yuan": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九 明敵使虛實之術, 02094402.cn n111: 假令冬至後用陽局太乙入上元第一紀甲子元第二十五局戊子時"
+        },
+        "/ju": {
+          "value": 25,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九 明敵使虛實之術, 02094402.cn n111: 假令冬至後用陽局太乙入上元第一紀甲子元第二十五局戊子時"
+        },
+        "/dun": {
+          "value": "yang_dun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九 明敵使虛實之術, 02094402.cn n111: 假令冬至後用陽局太乙入上元第一紀甲子元第二十五局戊子時"
+        },
+        "/board/taiyi_palace": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n111-n112: 太乙在一宮文昌在地主計神在寅始擊在大義客算得四十為孤陰客大將四宮客參將二宮"
+        },
+        "/board/tianmu": {
+          "value": "di_zhu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n111-n112: 太乙在一宮文昌在地主計神在寅始擊在大義客算得四十為孤陰客大將四宮客參將二宮"
+        },
+        "/board/jishen": {
+          "value": "yin_branch",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n111-n112: 太乙在一宮文昌在地主計神在寅始擊在大義客算得四十為孤陰客大將四宮客參將二宮"
+        },
+        "/board/shiji": {
+          "value": "da_yi",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n111-n112: 太乙在一宮文昌在地主計神在寅始擊在大義客算得四十為孤陰客大將四宮客參將二宮"
+        },
+        "/board/ke_suan": {
+          "value": 40,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n111-n112: 太乙在一宮文昌在地主計神在寅始擊在大義客算得四十為孤陰客大將四宮客參將二宮"
+        },
+        "/board/ke_suan_class": {
+          "value": "gu_yin",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n111-n112: 太乙在一宮文昌在地主計神在寅始擊在大義客算得四十為孤陰客大將四宮客參將二宮"
+        },
+        "/board/ke_da_jiang": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n111-n112: 太乙在一宮文昌在地主計神在寅始擊在大義客算得四十為孤陰客大將四宮客參將二宮"
+        },
+        "/board/ke_can_jiang": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n111-n112: 太乙在一宮文昌在地主計神在寅始擊在大義客算得四十為孤陰客大將四宮客參將二宮"
+        },
+        "/heshen": {
+          "value": "chou",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S6.2: 子 pairs with 丑; K11.1: shift -1, 地主 (0) gives 大義 (15); K11.2: 1+8+3+4+9+2+7+6 = 40, 大將 4, 參將 2"
+        },
+        "/board/ding_ji_mu": {
+          "value": "da_yi",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S6.2: 子 pairs with 丑; K11.1: shift -1, 地主 (0) gives 大義 (15); K11.2: 1+8+3+4+9+2+7+6 = 40, 大將 4, 參將 2"
+        },
+        "/board/ding_suan": {
+          "value": 40,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S6.2: 子 pairs with 丑; K11.1: shift -1, 地主 (0) gives 大義 (15); K11.2: 1+8+3+4+9+2+7+6 = 40, 大將 4, 參將 2"
+        },
+        "/board/ding_da_jiang": {
+          "value": 4,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S6.2: 子 pairs with 丑; K11.1: shift -1, 地主 (0) gives 大義 (15); K11.2: 1+8+3+4+9+2+7+6 = 40, 大將 4, 參將 2"
+        },
+        "/board/ding_can_jiang": {
+          "value": 2,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S6.2: 子 pairs with 丑; K11.1: shift -1, 地主 (0) gives 大義 (15); K11.2: 1+8+3+4+9+2+7+6 = 40, 大將 4, 參將 2"
+        }
+      }
+    },
+    {
+      "vector_id": "V-SJ-0154",
+      "scale": "shi_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "xia_zhi_basis": "named"
+      },
+      "inputs": {
+        "scale": "shi_jia",
+        "calendrical_port": {
+          "day_sexagenary_index": 0,
+          "shi_branch_index": 7,
+          "solar_half": "after_dong_zhi"
+        }
+      },
+      "inputs_note": "冬至後陽局 第一紀甲子元第八局辛未時.",
+      "chart_id": "sha256:f2a5be82372006e3e9be6ebbde7375a2928d4d5d6104540418d3a9e238766501",
+      "expected": {
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n114: 假令冬至後用陽局太乙入上元第一紀甲子元第八局辛未時"
+        },
+        "/wu_zi_yuan": {
+          "value": 0,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n114: 假令冬至後用陽局太乙入上元第一紀甲子元第八局辛未時"
+        },
+        "/ju": {
+          "value": 8,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n114: 假令冬至後用陽局太乙入上元第一紀甲子元第八局辛未時"
+        },
+        "/dun": {
+          "value": "yang_dun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n114: 假令冬至後用陽局太乙入上元第一紀甲子元第八局辛未時"
+        },
+        "/board/taiyi_palace": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n114-n115: 太乙在三宮文昌在陽德主算得單一始擊在大武 … 客大將在二宮發客參將在六宮發"
+        },
+        "/board/tianmu": {
+          "value": "yang_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n114-n115: 太乙在三宮文昌在陽德主算得單一始擊在大武 … 客大將在二宮發客參將在六宮發"
+        },
+        "/board/zhu_suan": {
+          "value": 1,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n114-n115: 太乙在三宮文昌在陽德主算得單一始擊在大武 … 客大將在二宮發客參將在六宮發"
+        },
+        "/board/shiji": {
+          "value": "da_wu",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n114-n115: 太乙在三宮文昌在陽德主算得單一始擊在大武 … 客大將在二宮發客參將在六宮發"
+        },
+        "/board/ke_da_jiang": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n114-n115: 太乙在三宮文昌在陽德主算得單一始擊在大武 … 客大將在二宮發客參將在六宮發"
+        },
+        "/board/ke_can_jiang": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n114-n115: 太乙在三宮文昌在陽德主算得單一始擊在大武 … 客大將在二宮發客參將在六宮發"
+        },
+        "/board/jiang_fa": {
+          "value": [
+            "ke_can_jiang",
+            "ke_da_jiang"
+          ],
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷十九, 02094402.cn n114-n115: 太乙在三宮文昌在陽德主算得單一始擊在大武 … 客大將在二宮發客參將在六宮發",
+          "match": "contains"
+        },
+        "/board/ke_suan": {
+          "value": 22,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K6.1: 大武 (7) to 艮三: 7+6+1+8 = 22; the page prints 三十二 (APP-019)"
+        },
+        "/heshen": {
+          "value": "wu_branch",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S6.2: 未 pairs with 午; K11.1: shift 9 - 8 = +1, 陽德 (1) gives 和德 (2), on Tai-Yi, so 算 = 3; 大將 3, 參將 9"
+        },
+        "/board/ding_ji_mu": {
+          "value": "he_de",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S6.2: 未 pairs with 午; K11.1: shift 9 - 8 = +1, 陽德 (1) gives 和德 (2), on Tai-Yi, so 算 = 3; 大將 3, 參將 9"
+        },
+        "/board/ding_suan": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S6.2: 未 pairs with 午; K11.1: shift 9 - 8 = +1, 陽德 (1) gives 和德 (2), on Tai-Yi, so 算 = 3; 大將 3, 參將 9"
+        },
+        "/board/ding_da_jiang": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S6.2: 未 pairs with 午; K11.1: shift 9 - 8 = +1, 陽德 (1) gives 和德 (2), on Tai-Yi, so 算 = 3; 大將 3, 參將 9"
+        },
+        "/board/ding_can_jiang": {
+          "value": 9,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "S6.2: 未 pairs with 午; K11.1: shift 9 - 8 = +1, 陽德 (1) gives 和德 (2), on Tai-Yi, so 算 = 3; 大將 3, 參將 9"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0334",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 714,
+          "sui_sexagenary_index": 50
+        }
+      },
+      "inputs_note": "開元二年甲寅 = 714 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:4079519d7ef88fcce17fc4924a2ab02c2495ff963301ca66ebad61a24205ea14",
+      "expected": {
+        "/san_ji/jun_ji": {
+          "value": "wu_branch",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷六, 02094395.cn n78-n89: 開元二年甲寅 君基 入午"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0335",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 642,
+          "sui_sexagenary_index": 38
+        }
+      },
+      "inputs_note": "貞觀十六年壬寅 = 642 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:37100a85dbccedf4942773d452135fb5f5123617bb5e68f485a4be4eb66c1ccf",
+      "expected": {
+        "/san_ji/chen_ji": {
+          "value": "wu_branch",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷六, 02094395.cn n78-n92: 貞觀十六年壬寅 臣基 入午"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0336",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 627,
+          "sui_sexagenary_index": 23
+        }
+      },
+      "inputs_note": "貞觀元年丁亥 = 627 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:da04b29d5b62c1b4f13af2e7eee69858b9e47cda03a986494d1726fd188dd97c",
+      "expected": {
+        "/san_ji/min_ji": {
+          "value": "wei",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷六, 02094395.cn n78-n92: 貞觀元年丁亥 民基 入未"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0337",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 624,
+          "sui_sexagenary_index": 20
+        }
+      },
+      "inputs_note": "武德七年甲申 = 624 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:51962c9a1832f2e528975a03973850f14e80508819c9ce857adad58f4e8b9872",
+      "expected": {
+        "/wu_fu": {
+          "value": "zhong",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷六, 02094395.cn n78-n92: 武德七年甲申 五福 入中宮"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0338",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 622,
+          "sui_sexagenary_index": 18
+        }
+      },
+      "inputs_note": "武德五年壬午 = 622 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:ab4d859c4a78743a8447a90ef680c6e31e7ffac64bfbb08cc12a36e3089e0218",
+      "expected": {
+        "/tian_yi": {
+          "value": "yu_tang",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷七, 02094396.cn n2-n12: 武德五年壬午 天乙 入玉堂"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0339",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 934,
+          "sui_sexagenary_index": 30
+        }
+      },
+      "inputs_note": "應順元年甲午 = 934 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:bacf25f5cc285709fea4c91e669531242d9d2a822176d1e0b46bf3918a9b874c",
+      "expected": {
+        "/di_yi": {
+          "value": "ming_tang",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷七, 02094396.cn n2-n12: 應順元年甲午 地乙 入明堂"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0340",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 907,
+          "sui_sexagenary_index": 3
+        }
+      },
+      "inputs_note": "天祐四年丁卯 = 907 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:d605d49fe26425f816a48f3408195ff384adca2278550deff68162a9ce5e5437",
+      "expected": {
+        "/si_shen": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷七, 02094396.cn n2-n12: 天祐四年丁卯 四神 入六宮"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0341",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 930,
+          "sui_sexagenary_index": 26
+        }
+      },
+      "inputs_note": "長興元年庚寅 = 930 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:1e00c21f2cff4e9257032994a7f331d86b6fa95ba072f41accd0afbf8c5775d8",
+      "expected": {
+        "/da_you": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷七, 02094396.cn n24-n28: 長興元年庚寅 大遊 入七宮"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0342",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 904,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "天祐元年甲子 = 904 CE (Julian); witness names the 歲 directly.",
+      "chart_id": "sha256:446c67b127fc816ae39a85840d3a89dfc0fc4142337453163bd58cd7bc0509ff",
+      "expected": {
+        "/xiao_you": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷七, 02094396.cn n24-n28: 天祐元年甲子 小遊 入六宮"
+        },
+        "/board/taiyi_palace": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-IA 卷七, 02094396.cn n24-n28: 天祐元年甲子 小遊 入六宮"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0343",
+      "scale": "nian_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 724,
+          "sui_sexagenary_index": 0
+        }
+      },
+      "inputs_note": "開元十二年甲子 = 724 CE; witness names the 歲 directly.",
+      "chart_id": "sha256:7ac8011125cda850999e3070308222e3ff632f3ebe75bfc52be6ecc27e764200",
+      "expected": {
+        "/wu_fu": {
+          "value": "gen",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-WS 卷五 推五福太乙法, Page 897: 今開元十二年甲子在遼東十一年也 (黄始宫在遼東之艮地)"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0344",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 984,
+          "sui_sexagenary_index": 20
+        }
+      },
+      "inputs_note": "雍熙元年甲申 = 984 CE (Julian); the history names the 歲 directly.",
+      "chart_id": "sha256:043a5b81e1f67863bec247f80e5ff745a4194a840c64fdce250dbb5a2dbbf298",
+      "expected": {
+        "/wu_fu": {
+          "value": "xun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-SONGSHI-103 (宋史 卷103 禮六, 九宮貴神 and 熙寧四年 周琮): 雍熙元年甲申 入東南巽宮"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0345",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1029,
+          "sui_sexagenary_index": 5
+        }
+      },
+      "inputs_note": "天聖七年己巳 = 1029 CE (Julian); the history names the 歲 directly.",
+      "chart_id": "sha256:30e40fa46cc9daa4d53c15605cac574baf5102b03318e49e345a681e6d7ebabb",
+      "expected": {
+        "/wu_fu": {
+          "value": "kun",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-SONGSHI-103 (宋史 卷103 禮六, 九宮貴神 and 熙寧四年 周琮): 天聖七年己巳 入西南坤位; 自天聖己巳入曆，太一在一宮"
+        },
+        "/jiu_gong_gui_shen/tai_yi": {
+          "value": "kan",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-SONGSHI-103 (宋史 卷103 禮六, 九宮貴神 and 熙寧四年 周琮): 天聖七年己巳 入西南坤位; 自天聖己巳入曆，太一在一宮"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0346",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 1074,
+          "sui_sexagenary_index": 50
+        }
+      },
+      "inputs_note": "熙寧七年甲寅 = 1074 CE (Julian); the history names the 歲 directly.",
+      "chart_id": "sha256:9ec85f9b0f629826559dff33e3b697fcd72ccf8814900ee4abfbc3a3baea994c",
+      "expected": {
+        "/wu_fu": {
+          "value": "zhong",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-SONGSHI-103 (宋史 卷103 禮六, 九宮貴神 and 熙寧四年 周琮): 熙寧七年甲寅 五福太一移入中都 (planned in 熙寧四年 for 甲寅歲)"
+        }
+      }
+    },
+    {
+      "vector_id": "V-RJ-0005",
+      "scale": "ri_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "day_rollover": "named_day",
+        "day_dun": "yang_only"
+      },
+      "inputs": {
+        "scale": "ri_jia",
+        "calendrical_port": {
+          "day_count_720": 245,
+          "day_sexagenary_index": 5
+        }
+      },
+      "inputs_note": "隆慶三年十月二十九日己巳 (1569-12-07 Julian). The witness counts 418,566 days from a 甲子 day in 423, and its remainder 246 names 紀, 元 and 局; that fixes the count mod 360 at 245. This is 金鏡's day count, not the one 統宗 prints (ADR-0014), so for that date the Port gives this 局 only under jinjing_kaiyuan (V-RJ-0007). The vector tests what 統宗 places from a given count.",
+      "chart_id": "sha256:735a532f10accef6b14ca6f8f7e79270035850140b5b0201fd3aab35b8dd32a3",
+      "expected": {
+        "/ji_sixty": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 9-10: 餘六日則見己巳 … 係五紀甲子太乙入庚子元第三十局離宮也"
+        },
+        "/wu_zi_yuan": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 9-10: 餘六日則見己巳 … 係五紀甲子太乙入庚子元第三十局離宮也"
+        },
+        "/ju": {
+          "value": 30,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 9-10: 餘六日則見己巳 … 係五紀甲子太乙入庚子元第三十局離宮也"
+        },
+        "/ri_gan_zhi": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 9-10: 餘六日則見己巳 … 係五紀甲子太乙入庚子元第三十局離宮也"
+        },
+        "/board/taiyi_palace": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 9-10: 餘六日則見己巳 … 係五紀甲子太乙入庚子元第三十局離宮也"
+        },
+        "/shi_jing/tian_huang": {
+          "value": "da_yi",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 10-16: 天皇 申一酉二戌三乾四乾五亥六; 帝符 餘六日則至丑; 天尊 今己巳日在六宮酉; 八風 第三在四宮; 五風 第在中五; 三風 今所餘己巳日在離宮"
+        },
+        "/shi_jing/di_fu": {
+          "value": "yang_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 10-16: 天皇 申一酉二戌三乾四乾五亥六; 帝符 餘六日則至丑; 天尊 今己巳日在六宮酉; 八風 第三在四宮; 五風 第在中五; 三風 今所餘己巳日在離宮"
+        },
+        "/shi_jing/tian_zun": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 10-16: 天皇 申一酉二戌三乾四乾五亥六; 帝符 餘六日則至丑; 天尊 今己巳日在六宮酉; 八風 第三在四宮; 五風 第在中五; 三風 今所餘己巳日在離宮"
+        },
+        "/shi_jing/ba_feng": {
+          "value": 4,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 10-16: 天皇 申一酉二戌三乾四乾五亥六; 帝符 餘六日則至丑; 天尊 今己巳日在六宮酉; 八風 第三在四宮; 五風 第在中五; 三風 今所餘己巳日在離宮"
+        },
+        "/shi_jing/wu_feng": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 10-16: 天皇 申一酉二戌三乾四乾五亥六; 帝符 餘六日則至丑; 天尊 今己巳日在六宮酉; 八風 第三在四宮; 五風 第在中五; 三風 今所餘己巳日在離宮"
+        },
+        "/shi_jing/san_feng": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 10-16: 天皇 申一酉二戌三乾四乾五亥六; 帝符 餘六日則至丑; 天尊 今己巳日在六宮酉; 八風 第三在四宮; 五風 第在中五; 三風 今所餘己巳日在離宮"
+        },
+        "/shi_jing/fei_niao": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "K14.1: 飛鳥, 餘三日陽起一順行 (p. 13) is 三宮"
+        }
+      }
+    },
+    {
+      "vector_id": "V-RJ-0006",
+      "scale": "ri_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "day_rollover": "named_day",
+        "day_dun": "yang_only"
+      },
+      "inputs": {
+        "scale": "ri_jia",
+        "calendrical_port": {
+          "day_count_720": 260,
+          "day_sexagenary_index": 20
+        }
+      },
+      "inputs_note": "梁天監三年六月八日 (504-07-06 Julian, JDN 1905331), 16 days after 夏至. The count is the printed 707,501,061 less one, mod 720. The year 504 leaves the same remainder (1,937,061 mod 360 = 261), so the sky the passage quotes could be the year's; the count is stated as the day's.",
+      "chart_id": "sha256:faf3a44ee48c0c63d3c5544bdfe874432ba397a4bf334672193325bc8bec9815",
+      "expected": {
+        "/ji_sixty": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-KR 卷一 001-8a to 8b: 臣以日計太乙求之積至梁天監三年甲申嵗六月八日凡得七億七百五十萬一千六十一日 … 不盡以二百六十一 … 得四不盡二十一為入第五紀也"
+        },
+        "/ri_gan_zhi": {
+          "value": 20,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-KR 卷一 001-8a to 8b: 臣以日計太乙求之積至梁天監三年甲申嵗六月八日凡得七億七百五十萬一千六十一日 … 不盡以二百六十一 … 得四不盡二十一為入第五紀也"
+        },
+        "/board/taiyi_palace": {
+          "value": 8,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-KR 卷一 001-8a: 今日太乙在八宫和徳為天目文昌將外宫迫"
+        },
+        "/board/tianmu": {
+          "value": "he_de",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-KR 卷一 001-8a: 今日太乙在八宫和徳為天目文昌將外宫迫"
+        },
+        "/board/flags/tianmu": {
+          "value": [
+            "po_gong_wai"
+          ],
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-JJ-KR 卷一 001-8a: 今日太乙在八宫和徳為天目文昌將外宫迫",
+          "match": "contains"
+        },
+        "/ju": {
+          "value": 45,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "R1.1: 260 mod 72 = 44, so 局 45; floor(260 / 72) = 3. R2.3: 陽局; 陰局45 would put Tai-Yi in 二宫."
+        },
+        "/wu_zi_yuan": {
+          "value": 3,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "R1.1: 260 mod 72 = 44, so 局 45; floor(260 / 72) = 3. R2.3: 陽局; 陰局45 would put Tai-Yi in 二宫."
+        },
+        "/dun": {
+          "value": "yang_dun",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "R1.1: 260 mod 72 = 44, so 局 45; floor(260 / 72) = 3. R2.3: 陽局; 陰局45 would put Tai-Yi in 二宫."
+        }
+      }
+    },
+    {
+      "vector_id": "V-RJ-0007",
+      "scale": "ri_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "day_rollover": "named_day",
+        "day_dun": "yang_only"
+      },
+      "inputs": {
+        "scale": "ri_jia",
+        "calendrical_port": {
+          "day_count_720": 605,
+          "day_sexagenary_index": 5
+        }
+      },
+      "inputs_note": "隆慶三年十月二十九日己巳 (1569-12-07 Julian, JDN 2294476), five days before 冬至. (2294476 + 49) mod 720 = 605, by R0.5.",
+      "chart_id": "sha256:7a86c870433dc70fc113caa43bf0d1e50c47557466429f4688de338600d93dda",
+      "expected": {
+        "/ji_sixty": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 9-10: 餘六日則見己巳 … 係五紀甲子太乙入庚子元第三十局離宮也"
+        },
+        "/wu_zi_yuan": {
+          "value": 3,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 9-10: 餘六日則見己巳 … 係五紀甲子太乙入庚子元第三十局離宮也"
+        },
+        "/ju": {
+          "value": 30,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 9-10: 餘六日則見己巳 … 係五紀甲子太乙入庚子元第三十局離宮也"
+        },
+        "/ri_gan_zhi": {
+          "value": 5,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 9-10: 餘六日則見己巳 … 係五紀甲子太乙入庚子元第三十局離宮也"
+        },
+        "/board/taiyi_palace": {
+          "value": 2,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS 卷之十八, manuscript pp. 9-10: 餘六日則見己巳 … 係五紀甲子太乙入庚子元第三十局離宮也"
+        },
+        "/dun": {
+          "value": "yang_dun",
+          "expected_origin": "hand_derivation",
+          "origin_ref": "局30 is 離 (二宮) only as 陽局; 陰局30 is 八宮."
+        }
+      }
+    },
+    {
+      "vector_id": "V-RJ-0008",
+      "scale": "ri_jia",
+      "lineage_profile": "jinjing_kaiyuan",
+      "boundary_params": {
+        "day_rollover": "named_day",
+        "day_dun": "yang_only"
+      },
+      "inputs": {
+        "scale": "ri_jia",
+        "calendrical_port": {
+          "day_count_720": 6,
+          "day_sexagenary_index": 6
+        }
+      },
+      "inputs_note": "雍正七年己酉十月晦日庚午 (1729-12-19 Gregorian, JDN 2352917). (2352917 + 49) mod 720 = 6, by R0.5.",
+      "chart_id": "sha256:d6d2c44cb2763a68b30610986fc4bca1c83afc87431072b0ff1b841b0776dae2",
+      "expected": {
+        "/ri_gan_zhi": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS manuscript p. 57: 日計四十七萬七千〇〇七日則己酉年十月晦日乃庚午也"
+        },
+        "/ji_sixty": {
+          "value": 1,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "477,007 mod 360 = 7: the seventh day of 甲子元, 局 7"
+        },
+        "/wu_zi_yuan": {
+          "value": 0,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "477,007 mod 360 = 7: the seventh day of 甲子元, 局 7"
+        },
+        "/ju": {
+          "value": 7,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "477,007 mod 360 = 7: the seventh day of 甲子元, 局 7"
+        }
+      }
     }
   ],
   "invariants": [
@@ -15803,6 +19224,43 @@
         "K5.1",
         "K6.1",
         "S1.1"
+      ]
+    },
+    {
+      "id": "INV-25",
+      "scope": "nian_jia",
+      "statement": "The ten 太乙 of N7.1-N7.4 are the same under both profiles for every year, though each profile counts from its own book's epoch.",
+      "rule_refs": [
+        "N7.1",
+        "N7.2",
+        "N7.3",
+        "N7.4"
+      ]
+    },
+    {
+      "id": "INV-26",
+      "scope": "nian_jia",
+      "statement": "xiao_you equals board.taiyi_palace.",
+      "rule_refs": [
+        "N7.4",
+        "K2.1"
+      ]
+    },
+    {
+      "id": "INV-27",
+      "scope": "nian_jia",
+      "statement": "Two of the three flags meet exactly every 3 years (E mod 3 = 2) and all three every 9 (E mod 9 = 2), on 寅, 巳, 申 or 亥.",
+      "rule_refs": [
+        "N7.6"
+      ]
+    },
+    {
+      "id": "INV-28",
+      "scope": "all",
+      "statement": "In 陰局 the six palace spirits of the 十精 stand at 10 minus their 陽局 palace, which is the course the manuscript prints for 陰局.",
+      "rule_refs": [
+        "K14.1",
+        "K14.2"
       ]
     }
   ]

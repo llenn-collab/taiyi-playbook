@@ -136,7 +136,7 @@ terms:
   - {id: nianhao, zh: 年號, pinyin: nián hào, en: "era name", kind: calendrical}
   - {id: true_solar_time, zh: 真太陽時, pinyin: zhēn tài yáng shí, en: "apparent solar time", kind: calendrical}
   # --- lineage profiles ---
-  - {id: jinjing_kaiyuan, zh: 金鏡開元本, pinyin: jīn jìng kāi yuán běn, en: "profile: 太乙金鏡式經, 王希明 開元 layer (default)", kind: lineage_profile}
+  - {id: jinjing_kaiyuan, zh: 金鏡開元本, pinyin: jīn jìng kāi yuán běn, en: "profile: 太乙金鏡式經, 王希明 開元 layer", kind: lineage_profile}
   - {id: tongzong_dade, zh: 統宗大德本, pinyin: tǒng zōng dà dé běn, en: "profile: 太乙統宗寶鑑, 大德七年 epoch (alternative)", kind: lineage_profile}
   # --- table structure and provenance fields (non-Chinese metadata keys; registered so the lint is closed) ---
   - {id: table_id, zh: null, pinyin: null, en: "table identifier", kind: field}
@@ -327,3 +327,107 @@ terms:
   - {id: resolution_run14, zh: 十四輪結論, pinyin: shí sì lún jié lùn, en: "apparatus field: how RUN-0014 settled the entry", kind: apparatus}
   - {id: cross_check_run15, zh: 十五輪互校, pinyin: shí wǔ lún hù jiào, en: "apparatus field: same-eye, same-palace cross-check of the printed tables (RUN-0015)", kind: apparatus}
   - {id: resolution_run15, zh: 十五輪結論, pinyin: shí wǔ lún jié lùn, en: "apparatus field: how RUN-0015 settled the entry", kind: apparatus}
+  # --- RUN-0019: month and day charts, 三才, positional 和 ---
+  - {id: yue_jia, zh: 月家, pinyin: yuè jiā, en: "monthly reckoning (月計)", kind: scale}
+  - {id: ri_jia, zh: 日家, pinyin: rì jiā, en: "daily reckoning (日計)", kind: scale}
+  - {id: ji_yue_360, zh: 積月, pinyin: jī yuè, en: "accumulated months mod 360 (yue_jia Y1.1)", kind: field}
+  - {id: ji_ri_360, zh: 積日, pinyin: jī rì, en: "accumulated days mod 360, 0-based (ri_jia R1.1)", kind: field}
+  - {id: yue_gan_zhi, zh: 月干支, pinyin: yuè gān zhī, en: "month pillar, sexagenary index 0-59", kind: field}
+  - {id: ri_gan_zhi, zh: 日干支, pinyin: rì gān zhī, en: "day pillar, sexagenary index 0-59", kind: field}
+  - {id: ba_men_yue, zh: 月計八門直事, pinyin: yuè jì bā mén zhí shì, en: "duty gate of the month (Y4.1)", kind: field}
+  - {id: ba_men_ri, zh: 日計八門直事, pinyin: rì jì bā mén zhí shì, en: "duty gate of the day, tongzong_dade only (R4.1; phase disputed, GAP-019)", kind: field}
+  - {id: zhu_suan_he_gong, zh: 主算和（張良）, pinyin: zhǔ suàn hé, en: "host count 和 by the positional test (K9.4)", kind: field}
+  - {id: ke_suan_he_gong, zh: 客算和（張良）, pinyin: kè suàn hé, en: "guest count 和 by the positional test (K9.4)", kind: field}
+  - {id: zhu_suan_san_cai, zh: 主算三才, pinyin: zhǔ suàn sān cái, en: "三才 tokens of the host count (K9.3)", kind: field}
+  - {id: ke_suan_san_cai, zh: 客算三才, pinyin: kè suàn sān cái, en: "三才 tokens of the guest count (K9.3)", kind: field}
+  - {id: san_cai, zh: 三才, pinyin: sān cái, en: "the Three Powers (heaven, earth, human) in a count", kind: count_class}
+  - {id: san_cai_ju, zh: 三才具足, pinyin: sān cái jù zú, en: "all three powers present (K9.3)", kind: count_class}
+  - {id: wu_di, zh: 無地, pinyin: wú dì, en: "earth missing: units digit 1-4 (K9.3)", kind: count_class}
+  - {id: wu_ren, zh: 無人, pinyin: wú rén, en: "human missing: units digit 0 (K9.3)", kind: count_class}
+  - {id: month_rollover, zh: 月界, pinyin: yuè jiè, en: "boundary parameter: where a month begins (Y0.2)", kind: field}
+  - {id: shuo, zh: 定朔, pinyin: dìng shuò, en: "month begins on the day of the true new moon", kind: enum_value}
+  - {id: jie_qi, zh: 節氣, pinyin: jié qì, en: "month begins at its 節", kind: enum_value}
+  - {id: named_month, zh: 指名之月, pinyin: zhǐ míng zhī yuè, en: "the caller names the month", kind: enum_value}
+  - {id: day_rollover, zh: 日界, pinyin: rì jiè, en: "boundary parameter: where a day begins (R0.2)", kind: field}
+  - {id: zi_zheng, zh: 子正, pinyin: zǐ zhèng, en: "day begins at midnight", kind: enum_value}
+  - {id: zi_chu, zh: 子初, pinyin: zǐ chū, en: "day begins at 23:00", kind: enum_value}
+  - {id: named_day, zh: 指名之日, pinyin: zhǐ míng zhī rì, en: "the caller names the day", kind: enum_value}
+  - {id: day_dun, zh: 日計陰陽局, pinyin: rì jì yīn yáng jú, en: "boundary parameter: how a day chart takes its polarity (R2)", kind: field}
+  - {id: yang_only, zh: 唯用陽局, pinyin: wéi yòng yáng jú, en: "every day chart is 陽局 (統宗 卷一)", kind: enum_value}
+  - {id: time_basis, zh: 時刻所據, pinyin: shí kè suǒ jù, en: "boundary parameter: clock the double-hour is read on (S0.3)", kind: field}
+  - {id: local_apparent, zh: 真太陽時, pinyin: zhēn tài yáng shí, en: "local apparent solar time (S0.3)", kind: enum_value}
+  - {id: month_index, zh: 月序, pinyin: yuè xù, en: "Port fact: 0 = 子月 (11th month) … 11 = 亥月", kind: calendrical}
+  - {id: month_sexagenary_index, zh: 月建干支, pinyin: yuè jiàn gān zhī, en: "Port fact: month pillar 0-59", kind: calendrical}
+  - {id: day_count_720, zh: 積日, pinyin: jī rì, en: "Port fact: accumulated days less one, mod 720, by the profile's own count (R0.3, R0.5)", kind: calendrical}
+  # --- RUN-0020: the spirits outside the board (ADR-0013) ---
+  - {id: san_ji, zh: 三基太乙, pinyin: sān jī tài yǐ, en: "the three 基: ruler, minister, people (N7.1)", kind: field}
+  - {id: jun_ji, zh: 君基, pinyin: jūn jī, en: "ruler base, 30 years a branch", kind: body}
+  - {id: chen_ji, zh: 臣基, pinyin: chén jī, en: "minister base, 3 years a branch", kind: body}
+  - {id: min_ji, zh: 民基, pinyin: mín jī, en: "people base, 1 year a branch", kind: body}
+  - {id: wu_fu, zh: 五福太乙, pinyin: wǔ fú tài yǐ, en: "Five Blessings, 45 years a palace (N7.2)", kind: field}
+  - {id: da_you, zh: 大遊太乙, pinyin: dà yóu tài yǐ, en: "Great Wanderer, 36 years a palace (N7.3)", kind: field}
+  - {id: da_you_tian_mu, zh: 大遊天目, pinyin: dà yóu tiān mù, en: "the eye of the Great Wanderer (N7.3)", kind: field}
+  - {id: xiao_you, zh: 小遊太乙, pinyin: xiǎo yóu tài yǐ, en: "Lesser Wanderer: Tai-Yi itself (N7.4)", kind: field}
+  - {id: si_shen, zh: 四神太乙, pinyin: sì shén tài yǐ, en: "Four Spirits, a water spirit (N7.4)", kind: field}
+  - {id: tian_yi, zh: 天乙, pinyin: tiān yǐ, en: "Heavenly Yi: one of the ten 太乙 (N7.4), and the ninth of the 九宮貴神 (N7.5)", kind: field}
+  - {id: di_yi, zh: 地乙太乙, pinyin: dì yǐ tài yǐ, en: "Earthly Yi (N7.4)", kind: field}
+  - {id: zhi_fu, zh: 直符太乙, pinyin: zhí fú tài yǐ, en: "Duty Talisman, a fire spirit (N7.4)", kind: field}
+  - {id: jiang_gong, zh: 絳宮, pinyin: jiàng gōng, en: "Crimson Palace, station 10 (N7.4)", kind: enum_value}
+  - {id: ming_tang, zh: 明堂, pinyin: míng táng, en: "Bright Hall, station 11 (N7.4)", kind: enum_value}
+  - {id: yu_tang, zh: 玉堂, pinyin: yù táng, en: "Jade Hall, station 12 (N7.4)", kind: enum_value}
+  - {id: station, zh: 宮位, pinyin: gōng wèi, en: "one of the nine palaces or the three halls (N7.4)", kind: geometry}
+  - {id: jiu_gong_gui_shen, zh: 九宮貴神, pinyin: jiǔ gōng guì shén, en: "the Noble Gods of the Nine Palaces (N7.5)", kind: field}
+  - {id: tai_yi, zh: 太乙（貴神）, pinyin: tài yǐ, en: "first of the 九宮貴神; not the chart's Tai-Yi, which is `taiyi`", kind: body}
+  - {id: she_ti, zh: 攝提, pinyin: shè tí, en: "second of the 九宮貴神", kind: body}
+  - {id: xuan_yuan, zh: 軒轅, pinyin: xuān yuán, en: "third", kind: body}
+  - {id: zhao_yao, zh: 招搖, pinyin: zhāo yáo, en: "fourth", kind: body}
+  - {id: tian_fu, zh: 天符, pinyin: tiān fú, en: "fifth", kind: body}
+  - {id: qing_long, zh: 青龍, pinyin: qīng lóng, en: "sixth", kind: body}
+  - {id: xian_chi, zh: 咸池, pinyin: xián chí, en: "seventh", kind: body}
+  - {id: tai_yin, zh: 太陰, pinyin: tài yīn, en: "eighth", kind: body}
+  - {id: qian, zh: 乾, pinyin: qián, en: "northwest seat", kind: geometry}
+  - {id: kan, zh: 坎, pinyin: kǎn, en: "north seat", kind: geometry}
+  - {id: gen, zh: 艮, pinyin: gèn, en: "northeast seat", kind: geometry}
+  - {id: zhen, zh: 震, pinyin: zhèn, en: "east seat", kind: geometry}
+  - {id: xun, zh: 巽, pinyin: xùn, en: "southeast seat", kind: geometry}
+  - {id: li, zh: 離, pinyin: lí, en: "south seat", kind: geometry}
+  - {id: kun, zh: 坤, pinyin: kūn, en: "southwest seat", kind: geometry}
+  - {id: dui_seat, zh: 兌, pinyin: duì, en: "west seat; written `dui` in `direction` values", kind: geometry}
+  - {id: zhong, zh: 中, pinyin: zhōng, en: "the centre", kind: geometry}
+  - {id: san_qi, zh: 三旗, pinyin: sān qí, en: "the three flags (N7.6)", kind: field}
+  - {id: qing_long_qi, zh: 太歲青龍旗, pinyin: tài suì qīng lóng qí, en: "blue dragon flag of 太歲", kind: body}
+  - {id: hei_qi, zh: 太陰黑旗, pinyin: tài yīn hēi qí, en: "black flag of 太陰", kind: body}
+  - {id: chi_qi, zh: 害氣赤旗, pinyin: hài qì chì qí, en: "red flag of harmful qi", kind: body}
+  - {id: jiu_xing, zh: 九星, pinyin: jiǔ xīng, en: "the nine stars (N7.7)", kind: field}
+  - {id: zhi_fu_xing, zh: 九星直符, pinyin: jiǔ xīng zhí fú, en: "the duty star of a ten-year span (N7.7)", kind: field}
+  - {id: palaces, zh: 諸星所臨, pinyin: zhū xīng suǒ lín, en: "palace of each star (N7.7)", kind: field}
+  - {id: tian_peng, zh: 天蓬, pinyin: tiān péng, en: "star 1", kind: body}
+  - {id: tian_nei, zh: 天內, pinyin: tiān nèi, en: "star 2", kind: body}
+  - {id: tian_chong, zh: 天衝, pinyin: tiān chōng, en: "star 3", kind: body}
+  - {id: tian_fu_star, zh: 天輔, pinyin: tiān fǔ, en: "star 4", kind: body}
+  - {id: tian_qin, zh: 天禽, pinyin: tiān qín, en: "star 5", kind: body}
+  - {id: tian_xin, zh: 天心, pinyin: tiān xīn, en: "star 6", kind: body}
+  - {id: tian_zhu, zh: 天柱, pinyin: tiān zhù, en: "star 7", kind: body}
+  - {id: tian_ren, zh: 天任, pinyin: tiān rèn, en: "star 8", kind: body}
+  - {id: tian_ying, zh: 天英, pinyin: tiān yīng, en: "star 9", kind: body}
+  - {id: wen_chang_jiu_gong, zh: 文昌九宮, pinyin: wén chāng jiǔ gōng, en: "the nine 文昌, 30 years a palace (N7.8)", kind: field}
+  - {id: star, zh: 星, pinyin: xīng, en: "the 文昌 on duty (N7.8)", kind: field}
+  - {id: wen_chang_star, zh: 文昌（九宮）, pinyin: wén chāng, en: "first of the nine 文昌; not 天目", kind: body}
+  - {id: xuan_feng, zh: 玄鳳, pinyin: xuán fèng, en: "second", kind: body}
+  - {id: ming_xiong, zh: 明雄, pinyin: míng xióng, en: "third", kind: body}
+  - {id: yin_de_star, zh: 陰德（文昌）, pinyin: yīn dé, en: "fourth; not the 十六神 `yin_de`", kind: body}
+  - {id: zhao_yao_star, zh: 招搖（文昌）, pinyin: zhāo yáo, en: "fifth; not the 貴神 `zhao_yao`", kind: body}
+  - {id: hua_ming, zh: 華明, pinyin: huá míng, en: "sixth", kind: body}
+  - {id: xuan_wu, zh: 玄武, pinyin: xuán wǔ, en: "seventh", kind: body}
+  - {id: xuan_ming, zh: 玄冥, pinyin: xuán míng, en: "eighth", kind: body}
+  - {id: xiong_ming, zh: 雄明, pinyin: xióng míng, en: "ninth", kind: body}
+  - {id: shi_jing, zh: 十精, pinyin: shí jīng, en: "the ten essences, weather spirits (K14)", kind: field}
+  - {id: tian_huang, zh: 天皇, pinyin: tiān huáng, en: "Heavenly Sovereign", kind: body}
+  - {id: di_fu, zh: 帝符, pinyin: dì fú, en: "Emperor's Talisman", kind: body}
+  - {id: tian_shi, zh: 天時, pinyin: tiān shí, en: "Heavenly Time", kind: body}
+  - {id: tian_zun, zh: 天尊, pinyin: tiān zūn, en: "Heavenly Honoured One (also 太尊)", kind: body}
+  - {id: fei_niao, zh: 飛鳥, pinyin: fēi niǎo, en: "Flying Bird", kind: body}
+  - {id: wu_xing, zh: 五行, pinyin: wǔ xíng, en: "Five Phases spirit", kind: body}
+  - {id: ba_feng, zh: 八風, pinyin: bā fēng, en: "Eight Winds", kind: body}
+  - {id: wu_feng, zh: 五風, pinyin: wǔ fēng, en: "Five Winds", kind: body}
+  - {id: san_feng, zh: 三風, pinyin: sān fēng, en: "Three Winds", kind: body}

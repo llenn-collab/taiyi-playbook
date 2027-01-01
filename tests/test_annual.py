@@ -2,6 +2,18 @@ from conftest import annual, assert_trace_accounts_for_state
 from taiyi.chart import cast
 from taiyi.tables import CYCLES, HOST_GATES, SPIRITS
 
+PROFILE_BOARD_FIELDS = {  # K12 under jinjing_kaiyuan; K11 and K13 under tongzong_dade
+    "zhu_men_ju_jiang_fa",
+    "ding_ji_mu",
+    "ding_suan",
+    "ding_da_jiang",
+    "ding_can_jiang",
+    "tai_yi_men_ju",
+    "zhu_men_ju",
+    "ke_men_ju",
+    "jiang_fa",
+}
+TONGZONG_ONLY = {"jiu_gong_gui_shen", "san_qi", "jiu_xing", "wen_chang_jiu_gong", "shi_jing"}  # N7.5-N7.8, K14
 GATES = CYCLES["gate_order"]["sequence"]
 
 
@@ -26,14 +38,14 @@ def test_year_gate_steps():
 
 def test_profiles_agree():
     """INV-06."""
-    dropped = {"chart_id", "lineage_profile", "ji_nian_native", "ji_nian_notation", "zhi_ti"}
+    dropped = {"chart_id", "lineage_profile", "ji_nian_native", "ji_nian_notation", "zhi_ti"} | TONGZONG_ONLY
     for year in range(1900, 2101):
         jk = dict(cast(annual(year, "jinjing_kaiyuan")).state)
         tz = dict(cast(annual(year, "tongzong_dade")).state)
         for s in (jk, tz):
             for key in dropped:
                 s.pop(key, None)
-            s["board"] = {k: v for k, v in s["board"].items() if k != "zhu_men_ju_jiang_fa"}
+            s["board"] = {k: v for k, v in s["board"].items() if k not in PROFILE_BOARD_FIELDS}
         assert jk == tz, year
 
 
@@ -46,7 +58,9 @@ def test_zhi_ti():
             ("sheng_men", 7),
         )
         assert state["zhi_ti"] is want, year
-        assert "zhi_ti" not in cast(annual(year, "tongzong_dade")).state, year
+        # N4.3: the 統宗 reading lays the duty gate on Tai-Yi, so only the gate decides.
+        state = cast(annual(year, "tongzong_dade")).state
+        assert state["zhi_ti"] is (state["ba_men_year"] in ("du_men", "si_men")), year
 
 
 def test_host_gate_table():

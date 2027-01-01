@@ -24,5 +24,5 @@ hourly primary examples. No year-dated hourly example exists in the open witness
   on the page itself (Page 868), so the mean computation cannot be rebuilt from the base witness.
 - Hourly 合神 and hourly 門具 (直使門 laid on Tai-Yi and the generals): no rule text beyond one example; 金鏡 also prints 闕 in
   推夏至加時所直門法 (Page 875).
-- The annual variant 太乙 (五福, 君基, 臣基, 民基, 大遊, 小遊, 四神, 天乙, 地乙, 直符, 十精 …): not named by the mission.
+- (Superseded by ADR-0013, RUN-0020.) The annual variant 太乙 (五福, 君基, 臣基, 民基, 大遊, 小遊, 四神, 天乙, 地乙, 直符, 十精 …): not named by the mission.
 GAP-006 and GAP-011 close. These items are listed in DELTA_FROM_TRADITION.md as left out.

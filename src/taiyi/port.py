@@ -1,15 +1,23 @@
-"""Calendrical Port: turns a dated instant into a Request (S0.1, S2.2, N0.2).
+"""Calendrical Port: turns a dated instant into a Request (N0.2, Y0.2, R0.2, S0.1, S0.3, S2.2).
 
 This is the only module that knows dates or astronomy.
 """
 
-from datetime import date, datetime, timedelta, timezone
+import math
+from datetime import date, datetime, time, timedelta, timezone
 from typing import Any
 
 import astronomy
 
 ROLLOVERS = ("li_chun", "dong_zhi", "lunar_new_year")
 BASES = ("ping_qi", "ding_qi")
+MONTH_ROLLOVERS = ("shuo", "jie_qi")
+DAY_ROLLOVERS = ("zi_zheng", "zi_chu")
+DAY_DUNS = ("yang_only",) + BASES
+JDN_OF_ORDINAL = 1721425  # Julian day number of a civil date = toordinal() + this
+DEFAULT_PROFILE = "tongzong_dade"  # ADR-0015
+# R0.3, R0.5: each book's 積日 less one, mod 720, = (JDN + this) mod 720
+DAY_COUNT_OF_JDN = {"jinjing_kaiyuan": 49, "tongzong_dade": 649}
 YEAR_MIN = 1900
 YEAR_MAX = 2100
 
@@ -41,8 +49,24 @@ def _xia_zhi(year: int) -> astronomy.Time:
     return astronomy.SearchSunLongitude(90, astronomy.Time.Make(year, 6, 1, 0, 0, 0), 40)
 
 
-def _lunar_new_year(year: int) -> date:
-    offset = timedelta(hours=7, minutes=45, seconds=40) if year < 1929 else timedelta(hours=8)
+def _terms_after(term: astronomy.Time, longitude: int, count: int) -> list[astronomy.Time]:
+    """The next `count` solar terms, 30 degrees apart, after the one at `longitude`.
+
+    Terms fall 29 to 32 days apart, and SearchSunLongitude needs a short window, so step term by term.
+    """
+    found = []
+    for k in range(1, count + 1):
+        term = astronomy.SearchSunLongitude((longitude + 30 * k) % 360, term.AddDays(27), 10)
+        found.append(term)
+    return found
+
+
+def _sui_months(sui: int) -> list[tuple[date, int]]:
+    """(first day, month_index) of each lunar month of 歲 sui, from its 天正十一月 (Y0.2).
+
+    Dates are China standard time. A leap month carries the index of the month it follows.
+    """
+    offset = timedelta(hours=7, minutes=45, seconds=40) if sui < 1929 else timedelta(hours=8)
 
     def day(t: astronomy.Time) -> date:
         return (t.Utc() + offset).date()
@@ -57,14 +81,43 @@ def _lunar_new_year(year: int) -> date:
             t = following
         return t
 
-    months = [month_11(year - 1)]
-    for _ in range(3):
-        months.append(new_moon(months[-1].AddDays(1)))
-    if round((month_11(year).ut - months[0].ut) / 29.530588) == 13:  # leap year: is month 11 or 12 doubled?
-        terms = [day(astronomy.SearchSunLongitude(d, months[0], 100)) for d in (300, 330)]
-        if any(not any(day(months[i]) <= t < day(months[i + 1]) for t in terms) for i in (1, 2)):
-            return day(months[3])
-    return day(months[2])
+    months = [month_11(sui - 1)]
+    end = day(month_11(sui))
+    while day(following := new_moon(months[-1].AddDays(1))) < end:
+        months.append(following)
+    starts = [day(t) for t in months]
+    leap = None
+    if len(starts) == 13:  # the first month without a 中氣 repeats the month before it
+        terms = [day(t) for t in _terms_after(_dong_zhi(sui - 1), 270, 11)]
+        ends = starts[1:] + [end]
+        leap = next(i for i in range(1, 13) if not any(starts[i] <= t < ends[i] for t in terms))
+    return [(start, i - (leap is not None and i >= leap)) for i, start in enumerate(starts)]
+
+
+def _lunar_new_year(year: int) -> date:
+    return next(start for start, index in _sui_months(year) if index == 2)
+
+
+def _lunar_month(day: date) -> tuple[int, int]:
+    """(歲, month_index) of a civil date by new-moon months."""
+    months = _sui_months(day.year + 1)
+    sui = day.year + 1
+    if day < months[0][0]:
+        sui = day.year
+        months = _sui_months(sui)
+    return sui, [index for start, index in months if start <= day][-1]
+
+
+def _solar_month(when: datetime) -> tuple[int, int]:
+    """(歲, month_index) by the twelve 節: 子月 opens at 大雪 (255 deg), 丑月 at 小寒 (285 deg) …"""
+    u = _utc(when)
+    year = when.astimezone(timezone.utc).year
+
+    def da_xue(y: int) -> astronomy.Time:
+        return astronomy.SearchSunLongitude(255, astronomy.Time.Make(y, 11, 20, 0, 0, 0), 40)
+
+    sui = year + 1 if u.ut >= da_xue(year).ut else year
+    return sui, sum(u.ut >= t.ut for t in _terms_after(da_xue(sui - 1), 255, 11))
 
 
 def _solar_half(when: datetime, basis: str) -> str:
@@ -91,7 +144,7 @@ def _sui_year(when: datetime, rollover: str) -> int:
     return year if when.date() >= _lunar_new_year(year) else year - 1
 
 
-def named_sui_request(year: int, lineage_profile: str = "jinjing_kaiyuan") -> dict[str, Any]:
+def named_sui_request(year: int, lineage_profile: str = DEFAULT_PROFILE) -> dict[str, Any]:
     """Request for a named 歲 (no Port rollover)."""
     return {
         "lineage_profile": lineage_profile,
@@ -108,7 +161,7 @@ def named_sui_request(year: int, lineage_profile: str = "jinjing_kaiyuan") -> di
 
 def annual_request(
     when: datetime,
-    lineage_profile: str = "jinjing_kaiyuan",
+    lineage_profile: str = DEFAULT_PROFILE,
     year_rollover: str = "dong_zhi",
 ) -> dict[str, Any]:
     """Resolve the 歲 of a dated instant into an annual Request."""
@@ -129,20 +182,99 @@ def annual_request(
     }
 
 
+def _choice(value: str, field: str, allowed: tuple[str, ...]) -> None:
+    if value not in allowed:
+        raise ValueError(f"{field}: expected one of {', '.join(allowed)}, got {value!r}")
+
+
+def monthly_request(when: datetime, month_rollover: str = "shuo") -> dict[str, Any]:
+    """Resolve the month of a dated instant into a month Request (tongzong_dade)."""
+    _check_clock(when)
+    _choice(month_rollover, "month_rollover", MONTH_ROLLOVERS)
+    sui, month = _lunar_month(when.date()) if month_rollover == "shuo" else _solar_month(when)
+    return {
+        "lineage_profile": "tongzong_dade",
+        "boundary_params": {"month_rollover": month_rollover},
+        "inputs": {
+            "scale": "yue_jia",
+            "calendrical_port": {
+                "sui_year_astronomical": sui,
+                "month_index": month,
+                "month_sexagenary_index": (12 * (sui - 4) + month) % 60,
+            },
+        },
+    }
+
+
+def daily_request(
+    when: datetime,
+    lineage_profile: str = DEFAULT_PROFILE,
+    day_rollover: str = "zi_zheng",
+    day_dun: str = "yang_only",
+) -> dict[str, Any]:
+    """Resolve the day of a dated instant into a day Request. The two books count days apart (ADR-0014)."""
+    _check_clock(when)
+    _choice(lineage_profile, "lineage_profile", tuple(DAY_COUNT_OF_JDN))
+    _choice(day_rollover, "day_rollover", DAY_ROLLOVERS)
+    _choice(day_dun, "day_dun", DAY_DUNS)
+    early = timedelta(hours=1) if day_rollover == "zi_chu" else timedelta(0)
+    day = (when + early).date()
+    count = (day.toordinal() + JDN_OF_ORDINAL + DAY_COUNT_OF_JDN[lineage_profile]) % 720
+    facts: dict[str, Any] = {"day_count_720": count, "day_sexagenary_index": count % 60}
+    if day_dun != "yang_only":  # R0.4: the whole day takes the half in force when it ends
+        last = datetime.combine(day, time(23, 59, 59), tzinfo=when.tzinfo) - early
+        facts["solar_half"] = _solar_half(last, day_dun)
+    return {
+        "lineage_profile": lineage_profile,
+        "boundary_params": {"day_rollover": day_rollover, "day_dun": day_dun},
+        "inputs": {"scale": "ri_jia", "calendrical_port": facts},
+    }
+
+
+def _local_apparent(when: datetime, longitude: float) -> datetime:
+    """The sundial reading at an east longitude: mean solar time plus the equation of time (S0.3)."""
+    if isinstance(longitude, bool) or not isinstance(longitude, (int, float)) or not -180 <= longitude <= 180:
+        raise ValueError(f"longitude: expected degrees east in -180..180, got {longitude!r}")
+    utc = when.astimezone(timezone.utc)
+    # Smart's series (Meeus, Astronomical Algorithms, 28.3); good to a few seconds in 1900-2100.
+    t = (utc - datetime(2000, 1, 1, 12, tzinfo=timezone.utc)) / timedelta(days=36525)
+    mean = math.radians(280.46646 + 36000.76983 * t)
+    anomaly = math.radians(357.52911 + 35999.05029 * t)
+    e = 0.016708634 - 0.000042037 * t
+    y = math.tan(math.radians(23.439291 - 0.0130042 * t) / 2) ** 2
+    equation = (
+        y * math.sin(2 * mean)
+        - 2 * e * math.sin(anomaly)
+        + 4 * e * y * math.sin(anomaly) * math.cos(2 * mean)
+        - y * y / 2 * math.sin(4 * mean)
+        - 1.25 * e * e * math.sin(2 * anomaly)
+    )
+    return utc + timedelta(hours=longitude / 15 + math.degrees(equation) / 15)
+
+
 def hourly_request(
     when: datetime,
-    lineage_profile: str = "jinjing_kaiyuan",
+    lineage_profile: str = DEFAULT_PROFILE,
     xia_zhi_basis: str = "ping_qi",
+    longitude: float | None = None,
 ) -> dict[str, Any]:
-    """Resolve a dated instant into an hourly Request."""
+    """Resolve a dated instant into an hourly Request.
+
+    With a longitude (degrees east) the day and double-hour are read on local apparent solar time
+    instead of the caller's clock; the solstice comparison always uses the instant itself.
+    """
     _check_clock(when)
     if xia_zhi_basis not in BASES:
         raise ValueError(f"xia_zhi_basis: expected one of {', '.join(BASES)}, got {xia_zhi_basis!r}")
-    day = ((when + timedelta(hours=1)).date().toordinal() + 1721425 + 49) % 60
-    branch = (when.hour + 1) // 2 % 12
+    clock = when if longitude is None else _local_apparent(when, longitude)
+    day = ((clock + timedelta(hours=1)).date().toordinal() + JDN_OF_ORDINAL + 49) % 60
+    branch = (clock.hour + 1) // 2 % 12
+    params = {"xia_zhi_basis": xia_zhi_basis}
+    if longitude is not None:
+        params["time_basis"] = "local_apparent"
     return {
         "lineage_profile": lineage_profile,
-        "boundary_params": {"xia_zhi_basis": xia_zhi_basis},
+        "boundary_params": params,
         "inputs": {
             "scale": "shi_jia",
             "calendrical_port": {

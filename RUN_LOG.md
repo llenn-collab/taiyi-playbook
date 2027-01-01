@@ -23,6 +23,8 @@ Append-only audit trail of every run and deviation memo.
 | RUN-0016 | 2026-12-31 | ACTIVE → ACTIVE | Every 金鏡 passage behind a clause read on the page images (18 pages) and matched; 27 clauses VERIFIED_PRIMARY (was 2), 9 rest on 統宗 OCR alone. V-SJ-0019–0151 assert all 144 局 rows; GAP-016 closed; INV-24. 220/220 vectors, 24/24 invariants. |
 | RUN-0017 | 2026-12-31 | ACTIVE → PAUSED_NEEDS_SOURCE | Your three scope decisions recorded (ADR-0008); GAP-001, 006, 011 closed. 6 more clauses and 3 tables verified on the 金鏡 page images (Page 908 added): 33 of 49 clauses and all 5 tables VERIFIED_PRIMARY. Exit gate fails only on the 8 統宗-only clauses kept at transcription grade (items 2, 3), so BLK-003. 220/220 vectors, 24/24 invariants. |
 | RUN-0018 | 2026-12-31 | PAUSED_NEEDS_SOURCE → COMPLETE | BLK-003 cleared by your decision ("Move them to an annex", ADR-0009): the 8 統宗-only clauses moved to specs/annex_tongzong.md (INFORMATIVE) and their fields left ChartState. 40 normative clauses, 33 VERIFIED_PRIMARY + 7 structural; all 5 tables VERIFIED_PRIMARY. Exit gate 9/9. 220/220 vectors, 21/21 invariants. |
+| RUN-0019 | 2027-01-01 | COMPLETE → ACTIVE | 統宗 page images found (SRC-TZ-IA). The 8 annex clauses read there and restored with their 265 expectations (ADR-0011); 三才 and positional 和 added. Month and day charts written (ADR-0012, proposed); hourly 合神, 門具, 定算 and a solar-time option added. 20 new vectors: 2 worked day charts, 3 worked hour charts, 11 dated annual charts. 240/240 vectors. kintaiyi: month 局 132/132, day 局 0/158 (its count is impossible). GAP-019 to 023 opened. Rerun on the real astronomy library: a month-chart fault found and fixed. |
+| RUN-0020 | 2027-01-01 | ACTIVE | Six sets of spirits added (ADR-0013): the ten 太乙, 九宮貴神, 三旗, 九星直符, 文昌九宮, 十精. GAP-011 closed; GAP-024, 025 opened; a dated day example in the manuscript conflicts with the day count (GAP-019). 14 new vectors, 254/254. |
 
 ## RUN-0001 (2026-12-31) — bootstrap
 
@@ -441,3 +443,67 @@ rows); 3 pass (0 open CORE_STRUCTURAL gaps; GAP-014 closed by ADR-0009); 4 pass 
 5 pass (26/26 normative branches, all 5 tables, 144/144 局 rows); 6 pass (nian_jia 69 ≥ 8, shi_jia 151 ≥ 0); 7 pass
 (1298 primary_text + 933 hand_derivation, 0 from code); 8 pass (220/220 vectors, 21/21 invariants); 9 pass (lint 0).
 Status COMPLETE.
+
+## RUN-0019 (2027-01-01) — 統宗 on page images; month and day charts
+
+**Trigger:** Tanish, 2027-01-01 08:26 UTC, asking what it takes to build day, month and hour charts, 和/不和 and 定算 to 100%.
+
+**Source:** ten volumes of a Peking University Library copy of 太乙統宗寶鑑 on the Internet Archive (SRC-TZ-IA), read by eye.
+Passages are listed in `sources/transcriptions/tongzong_ia_passages.md`. The scans are not committed; no licence is stated.
+
+**Restored (ADR-0011):** K9.1, K9.2, K11.0–K11.2, K13.1, K13.2, N4.3, N5.2, and the 265 expectations of RUN-0018, unchanged.
+**New:** K9.3, K9.4, S0.3, S3.2, S6.1, S6.2, yue_jia.md, ri_jia.md (ADR-0012, proposed).
+
+**Vectors:** V-NJ-0323–0333, V-YJ-0001–0002, V-RJ-0001–0004, V-SJ-0152–0154. Expected values come from the printed page or
+from arithmetic written in `origin_ref`, never from the code. The first draft of V-YJ-0001 had a slip in that arithmetic
+(121862628 mod 360 taken as 348; it is 108). The test caught it, and the value was worked again by hand.
+
+**Conflicts found:** day polarity (GAP-020), day gate phase (GAP-019), 和 by list or by position (GAP-022).
+
+**Checks (first pass):** 389 tests pass. The project's astronomy library was not installed, because installing it waited on the user's yes. The
+tests ran on a scratch stand-in (Meeus series, outside the repository) that lands every boundary case the suite holds.
+The suite MUST be run once on the real library before this run is called complete.
+
+**Real library (same day, on Tanish's yes, 09:06 UTC):** astronomy-engine 2.1.19, the version in `uv.lock`, in an isolated
+environment. The first run failed 9 tests. `port.py` asked `SearchSunLongitude` for terms up to 400 days ahead, and the real
+library finds a term only in a short window; the stand-in had been more forgiving. The Port now steps from one term to
+the next (`_terms_after`). Affected: month charts only, new in this run; `main` never had the fault. After the fix every test passes.
+
+**Stand-in against the real library, 1899–2101:** no 冬至 or 夏至 falls on a different day in China, and both agree to 30
+seconds. 1 立春 and 1 大雪 of 203, and 2 new moons of 2,511, fall on different days, all within minutes of midnight.
+
+**Port against sxtwl 2.0.7, every day of 1900–2100:** 73,414 day pillars, 0 differences. All leap months agree. 3 month starts
+differ by one day (yue_jia.md Y0.2). Of the 節 of 201 years, 2 differ by one day (1917-12-07, 1927-09-08).
+
+## RUN-0020 (2027-01-01) — the spirits outside the board
+
+**Trigger:** Tanish, 2027-01-01 09:18 UTC: "open a PR, and add the other spirits, and update the PR."
+**Read on page images:** 金鏡 卷五 (Pages 896–903); 統宗 卷六, 卷七, 卷十一, 卷十二; manuscript pp. 1–18. 宋史 卷103 as text, for three dated checks.
+**New:** N7.1–N7.8, K14.1, K14.2, `tables/spirit_cycles.yaml`, `src/taiyi/spirits.py`, `tests/test_spirits.py`; V-NJ-0334–0346, V-RJ-0005.
+**Tests:** expected values were typed from the pages before the code was run on them. 金鏡's 60-year table matches in 687 of 720 year-cells; the
+other 33 are one misprinted column (APP-022).
+**Conflict found:** the manuscript dates a day chart (1569-12-07 Julian, 局30) that the calculator gives as 局54. See GAP-019.
+**kintaiyi:** six spirits agree on all 201 years, 君基 on 194; the rest of its formulas contradict the books (tests/oracle/README.md §8).
+
+## RUN-0021 (2027-01-01) — the day charts settled
+
+**Trigger:** Tanish, 2027-01-01 09:40 UTC: "Settle the day charts."
+**Found:** two more dated days. 金鏡 卷一 counts 707,501,061 days to 梁天監三年六月八日 (504-07-06); the manuscript's p. 57 counts
+477,007 to 雍正七年十月晦 (1729-12-19). With the 1569 day they are one count, 金鏡's. 統宗 prints another (ADR-0014).
+**Correction:** ADR-0012 D1 said 金鏡 never forms a month or day count. It does, in 卷一. RUN-0001's excerpts had left those rules out.
+**The 1569 example, reworked:** its sums are right. It starts at the new moon of 423-12-19, a 甲子 day that 金鏡's own constants make a
+multiple of 360. The same copy's 求日計 rule gives 局54 for that day, as `tongzong_dade` does.
+**New:** R0.5, R2.3, R4.3; day charts under `jinjing_kaiyuan`, now the default for `taiyi daily`; V-RJ-0006 to 0008; GAP-026. GAP-020 closed.
+**Looked through for dated days:** manuscript pp. 19–134; 統宗 卷十四–十六 and 卷十八–十九; 金鏡 卷一, and by search 卷七, 八 and 十. 李自明's
+太乙數統宗大全 at SOAS was not opened: the site asks each reader to accept its terms first.
+**Checks:** 429 tests pass on astronomy-engine 2.1.19. The three new vectors passed on their first run; their values were typed from the sources.
+No existing `chart_id` changed.
+
+## RUN-0022 (2027-01-01) — 統宗 becomes the default
+
+**Trigger:** Tanish, 2027-01-01 10:24 UTC, asked whether 統宗 should be the default for all four charts: "Yes, use 統宗."
+**Change:** `tongzong_dade` is the default profile in the command line and the library; 金鏡 is `--profile jinjing_kaiyuan` (ADR-0015). The
+winter solstice year boundary stays. ADR-0014 D5 is superseded.
+**Trade-off:** the three dated day charts follow 金鏡's count, so the default day chart does not reproduce them.
+**Tests:** three assumed the old default and now name their profile; one new test holds the default in all four commands and in the library.
+430 pass on astronomy-engine 2.1.19. No existing `chart_id` changed.

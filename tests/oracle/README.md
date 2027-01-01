@@ -90,3 +90,48 @@ draws once 局 and 遁 are fixed. Nothing in shi_jia.md was taken from it; 0 ora
   polarity (陽 開生驚休, 陰 杜死傷景), each for 30 double-hours, so the books side with the spec (CORE_STRUCTURAL, shi_jia).
 - **統宗 門具:** the oracle's 推三門具不具 (year gate on Tai-Yi's palace) is not 統宗 卷之二's rule, which places 開門 on
   Tai-Yi's and each 大將's palace (K13.1). Not compared field by field; recorded in APP-012.
+
+## 7. RUN-0019: month and day charts
+
+Inputs and outputs: `kintaiyi_0.2.3_month_day_run19.json` (132 months, 2020–2030, and 158 days, 1950–2090, 統宗 mode). Same
+files as before by hash. A numeral helper library was replaced by a few lines written for this run, which cannot change a
+chart. Our side used the default boundaries.
+
+| Field | Months | Days |
+|---|---|---|
+| 局 | 132/132 | **0/158** |
+| Pillar, 合神 | 125/132 | 158/158 |
+| Duty gate | 128/132 | 0/158 |
+| Tai-Yi, 文昌 (same 局) | 132/132 | not comparable |
+| 始擊 (same 局) | 129/132 | not comparable |
+| 主算 / 客算 (same 局) | 126/132, 125/132 | not comparable |
+
+| # | Mismatch | Likely right | Why |
+|---|---|---|---|
+| 7.1 | Every day 局 is 17 higher | Spec | 局 1 must fall on a 甲子 day, so 局 and day branch agree mod 12. An offset of 17 breaks that on every day, and the two worked day charts (局13 丙子日, 局16 己卯日) contradict it. |
+| 7.2 | 7 month pillars, with the 合神, 計神 and 定計目 that follow | Spec | The oracle counts 局 by the lunar month and takes the pillar from the solar term, so the two drift apart near a 節. |
+| 7.3 | 4 month gates | Spec | It changes gate one month early (§3.5). |
+| 7.4 | 始擊, counts and generals | Spec | The same defects as §3.1, §3.3 and §3.4. |
+
+The match on all 132 months includes dates in the leap months of 2020, 2025 and 2028: the oracle also gives a leap month the
+count of the month before it. That is its only weight on GAP-021; no book says so.
+
+Count classes: for every count the two share, the oracle prints the class K9.1 gives, except 36: 統宗 卷三 lists it
+as 次和 and the oracle gives it no class.
+
+No value was taken from the oracle. Oracle-only vectors: 0.
+
+## 8. RUN-0020: the spirits outside the board
+
+`kintaiyi_0.2.3_spirits_run20.json`: the oracle's own functions for every year 1900–2100 (統宗 mode, 1 July), 201 years.
+
+| Spirit | Agree | Why the rest differ |
+|---|---|---|
+| 臣基, 民基, 四神, 天乙, 地乙, 直符 | 201 each | |
+| 君基 | 194 | It moves one year early at each change: inclusive count, 算外 rule. 統宗's 714 example fits the spec. |
+| 五福 | 0 | It adds 250 (the 君基 figure) where both 統宗 and the dated examples need 115. |
+| 大遊 | 45 | It divides by 388 where both books print 288, and inverts the palace order. |
+| 小遊 | 18 | It contradicts the oracle's own Tai-Yi, which 小遊 is. |
+| 帝符, 天尊, 飛鳥, 五行, 八風, 五風, 三風 | 0–90 | Its courses are not those of the manuscript, and each fails the manuscript's worked day. |
+
+The five sets 九宮貴神, 三旗, 九星直符, 文昌九宮 and 天皇/天時 were not compared. No value was taken from the oracle.

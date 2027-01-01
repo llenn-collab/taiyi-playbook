@@ -24,11 +24,27 @@ sources:
       scan_check_done: partial
       scan_check_log: "RUN-0004: 卷三 陽局 rows 39, 41, 50 and 陰局 rows 11, 15, 25, 26, 27, 37, 43, 44, 46, 70 compared with the page images (Page:…djvu/887 page view; 889 and 890 at 3840 px). All 12 disputed cells print as transcribed; 陽41 計神 reads 戌 (OCR 戊). RUN-0006: 卷二 Page 880 (推隂陽和不和) read at 3840 px: the OCR is faithful; the page itself prints 十四十八三十三為上和 and 二八巳丑為雜陽. RUN-0009: 卷三 三門五將立成鈐 Page 884 page image read for 武德, 太蔟, 陰主, 大義, 地主 and 陽德: cell order matches the OCR; 地主 3, 4, 6 and 7 print as the OCR has them. RUN-0010: Pages 885 and 886 read for 和德 to 大武; 大威 三宮 prints nothing, 大武 九宮 prints only a verdict. Everything else is still OCR-grade."
     transcription_file: sources/transcriptions/jinjing_wikisource_excerpts.md
-    transcription_sha256: a321fc60c88dd3ccd9359ba459ffe658398812cbb22626fcf9a80a33e21d7a61
-    transcription_bytes: 14786
+    transcription_sha256: 439d88e6df53b3408526857c9e7f9dd6a39e74c114865b30838d3df0f499f18c
+    transcription_bytes: 15774
     confidence: PROVISIONAL
     status: OPEN_ACCESSED
     notes: "四庫提要 says the received text adds 積年 down to 宋景祐元年 (later interpolation, see 卷七)."
+  - id: SRC-JJ-KR
+    title: "太乙金鏡式經 (唐 王希明), 文淵閣四庫全書本, Kanseki Repository text KR3g0047, 卷一"
+    role: same_edition_second_transcription
+    scales: [ri_jia, yue_jia]
+    evidence_tier: 2
+    access_route: "Tier 2 (read in the browser)"
+    urls:
+      juan_01: "https://www.kanripo.org/text/KR3g0047/001"
+    licence: "CC BY-SA 4.0 for the repository's own content; the text itself is public domain"
+    juan_read: [1]
+    relation: "the same print as SRC-JJ-WS; cited for the day rules, which the RUN-0001 excerpts left out"
+    transcription_file: sources/transcriptions/jinjing_kanripo_day_rules.md
+    transcription_sha256: d81d2ee591863102d54df20ec8c1e949389a2f621443e4c8f6515d30d10fa7eb
+    transcription_bytes: 2781
+    confidence: PROVISIONAL
+    status: OPEN_ACCESSED
   - id: SRC-TZ-SDG-A
     title: "太乙統宗寶鑑 二十卷 (元 曉山老人 撰), 識典古籍 book CADAL02055529 ('AI整理')"
     role: corroborating_witness_same_lineage
@@ -64,19 +80,33 @@ sources:
     transcription_bytes: 2186
     confidence: PROVISIONAL
     status: OPEN_ACCESSED
+  - id: SRC-TZ-IA
+    title: "太乙統宗寶鑑 二十卷 (元 曉山老人 撰), page images of ten volumes, Peking University Library copy, on the Internet Archive"
+    role: corroborating_witness_same_lineage
+    scales: [nian_jia, yue_jia, ri_jia, shi_jia]
+    evidence_tier: 2
+    access_route: "Tier 2 (page images read by eye in the site's viewer; nothing downloaded or committed)"
+    items: ["02094393.cn (卷一, 卷二)", "02094394.cn (卷三, 卷四)", "02094395.cn (卷五, 卷六)", "02094396.cn (卷七 …)", "02094397.cn (… 卷十一)", "02094398.cn (卷十二, 卷十三)", "02094399.cn (卷十四), 02094400.cn (卷十五), 02094401.cn (卷十六): looked through, RUN-0021", "02094402.cn (… 卷十七 to 卷二十)"]
+    licence: "none stated on the item pages; the scans are cited, not copied"
+    relation: "the printed book behind SRC-TZ-SDG-B, whose transcription matches it wherever both were read"
+    transcription_file: sources/transcriptions/tongzong_ia_passages.md
+    transcription_sha256: 26367c191368c65677dc87d49dcb8643c981e977e653568161fb8dd740a12a78
+    transcription_bytes: 4119
+    confidence: VERIFIED_PRIMARY
+    status: OPEN_ACCESSED
   - id: SRC-TZ-J18-19
     title: "太乙統宗寶鑑 卷十八 (明太乙七十二局陽/陰立成術) and 卷十九 (… 明時計以占諸事術)"
     role: corroborating_witness_same_lineage
     scales: [shi_jia, nian_jia]
     evidence_tier: 2
-    status: BLOCKED_EXTERNAL
+    status: RESOLVED   # RUN-0019: both 卷 read on page images, SRC-TZ-IA 02094402.cn
     output_affecting: true
     reason: "Not carried by either 識典古籍 edition (A stops at 卷十三, B at 卷十六). ctext.org holds scanned volumes but forbids automated access (anti-scraping interstitial, terms of service); not attempted further. RUN-0002: the user-supplied manuscript (SRC-TZ-MS-CNTS) is labelled 卷十八-十九 but holds 十精 and 命法 material instead."
     blocker_id: BLK-002
   - id: SRC-TZ-MS-CNTS
     title: "太乙統宗寶鑑, handwritten manuscript volume headed 卷之十八 … 卷之十九下 (and a following juan), scan supplied by the user"
     role: corroborating_witness_same_lineage
-    scales: []            # no in-scope nian_jia / shi_jia content found (see content_survey)
+    scales: [nian_jia, yue_jia, ri_jia, shi_jia]      # RUN-0019: pp. 45-49 hold a 求日計 rule; RUN-0020: pp. 1-17 the 十精
     evidence_tier: 2
     file: sources/drop_in/BLK-001_shi_jia_worked_examples.pdf
     provenance_claim: "Wikimedia Commons scan CNTS-00076808056 of 太乙統宗寶鑑 juan 18-20, per the upload conversation; not independently verified in RUN-0002"
@@ -88,7 +118,20 @@ sources:
       pages_61_97: "卷之十九下: 五福星盤 and 太乙命法 tables (地數下天盤 局 tables 1-72 in branch positions, marked 新增, for 祿主/大運/小運), ends '太乙統宗寶鑑卷之十九下終' (p.97)"
       pages_98_134: "太乙命法 (流年, 身命 by 五福/君基/臣基/民基/計神/始擊 …)"
       pages_135_136: "back cover"
+    in_scope_findings_run19: "pp. 45-49: a 求日計 rule with the day figures of 1444, 1504 and 1564. They match 統宗 卷一 mod 360 and differ by 360 mod 720 (APP-021)."
+    in_scope_findings_run20: "pp. 1-17: rules for the 十精 and a worked day, 1569-12-07 (K14, V-RJ-0005). Its day 局 conflicts with R0.3 (GAP-019)."
+    in_scope_findings_run21: "p. 57: a second worked day, 1729-12-19 (雍正 written beside it). Both days use 金鏡's count (ADR-0014). pp. 46-50: by the copy's own 求日計 the 1569 day is 局54. p. 9: only 時計 turns to 陰局. pp. 19-134 hold no other dated chart."
     in_scope_findings: "None for Tier 1: no dated 時計 worked example and no 陰局 立成 in palace-number form. The juan numbering of this copy does not follow the 二十卷 目錄 of SRC-TZ-SDG-A (there, 卷十八 = 七十二局立成 and 卷十九 holds 時計)."
+    confidence: PROVISIONAL
+    status: OPEN_ACCESSED
+  - id: SRC-SONGSHI-103
+    title: "宋史 卷一百三 志第五十六 禮六 (元 脫脫等), Wikisource text"
+    role: historical_record
+    scales: [nian_jia]
+    evidence_tier: 2
+    urls: {page: "https://zh.wikisource.org/wiki/宋史/卷103"}
+    passage: "仍自天聖己巳入曆，太一在一宮，歲進一位，飛棋巡行，周而復始; 五福太一，自國朝雍熙元年甲申歲，入東南巽宮時 … 天聖七年己巳歲，五福太一入西南坤位; 移入中都 (七年甲寅歲)"
+    use: "outside check on N7.2 and N7.5 only; no rule rests on it"
     confidence: PROVISIONAL
     status: OPEN_ACCESSED
   - id: SRC-SKZM-111
@@ -120,7 +163,7 @@ sources:
     role: reference_oracle
     evidence_tier: 4
     urls: {pypi: "https://pypi.org/project/kintaiyi"}
-    status: NOT_YET_CONSULTED
+    status: CONSULTED   # RUN-0012, 0013, 0014, 0019; tests/oracle/README.md
     notes: "Differential anomaly detector only; never overrides tiers 1-3; never a runtime dependency."
 drop_in_files:   # SHA-256 + byte size recorded here when a human drops a file under sources/drop_in/
   - path: sources/drop_in/BLK-001_shi_jia_worked_examples.pdf
