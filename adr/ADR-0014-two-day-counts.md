@@ -2,6 +2,7 @@
 
 - Status: PROPOSED (RUN-0021, 2027-01-01). D1 to D4 follow the evidence. D5 is superseded by ADR-0015: the default is now `tongzong_dade`.
 - Asked for by: Tanish, 2027-01-01 09:40 UTC ("Settle the day charts").
+- Amended by ADR-0017 (RUN-0023): a dated day on 統宗's count is now known, 1688-05-28 in 古今圖書集成 卷698.
 - Supersedes: ADR-0012 D1 for day charts, and settles ADR-0012 D2. Gaps: closes GAP-020, narrows GAP-019, opens GAP-026.
 
 ## Evidence

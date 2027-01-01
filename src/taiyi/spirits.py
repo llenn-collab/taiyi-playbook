@@ -136,6 +136,31 @@ def annual_tongzong(e: int, trace: Trace) -> dict[str, Any]:
         {"wen_chang_jiu_gong": {"palace": stop + 1, "star": TABLE["wen_chang_jiu_gong"][stop]}},
         {"year_of_stay": into},
     )
+
+    for field, ref in (("yang_jiu", "N7.9"), ("bai_liu", "N7.10")):
+        row = TABLE["e_hui"][field]
+        grand = (e + row["ying_cha"]) % row["da"]
+        out |= trace.step(
+            ref,
+            f"n = (E + {row['ying_cha']}) mod {row['da']}; xiao_xian = floor(n / {row['xiao']}) + 1; nian = (n mod {row['xiao']}) + 1",
+            {"E": e},
+            {field + "_xian": {"xiao_xian": grand // row["xiao"] + 1, "nian": grand % row["xiao"] + 1}},
+            {"n": grand},
+        )
+    n = (e + TABLE["e_hui"]["yang_jiu"]["ying_cha"]) % TABLE["e_hui"]["yang_jiu"]["da"]
+    left = n
+    for li, (years, kind, length) in enumerate(TABLE["e_hui"]["jiu_e"], 1):
+        if left < years:
+            break
+        left -= years
+    out |= trace.step(
+        "N7.11",
+        "n as N7.9, counted through nine 曆 of 106, 374, 480, 720, 720, 600, 600, 480 and 480 years; "
+        "zai = the drought (han) or flood (shui) the book sets at the end of that 曆, and its years",
+        {"E": e},
+        {"jiu_e": {"li": li, "nian": left + 1, "li_nian": years, "zai": kind, "zai_nian": length}},
+        {"n": n},
+    )
     return out
 
 

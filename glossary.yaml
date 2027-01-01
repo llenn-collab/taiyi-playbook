@@ -431,3 +431,129 @@ terms:
   - {id: ba_feng, zh: 八風, pinyin: bā fēng, en: "Eight Winds", kind: body}
   - {id: wu_feng, zh: 五風, pinyin: wǔ fēng, en: "Five Winds", kind: body}
   - {id: san_feng, zh: 三風, pinyin: sān fēng, en: "Three Winds", kind: body}
+  # --- RUN-0023: birth charts, long and short counts, disaster cycles, the modern day count ---
+  - {id: ming_fa, zh: 命法, pinyin: mìng fǎ, en: "birth charts (ming_fa.md)", kind: scale}
+  - {id: ming, zh: 命, pinyin: mìng, en: "everything a birth chart adds to the day board", kind: field}
+  - {id: xing_bie, zh: 性別, pinyin: xìng bié, en: "sex of the person: nan or nv", kind: field}
+  - {id: nan, zh: 男, pinyin: nán, en: "male", kind: enum_value}
+  - {id: nv, zh: 女, pinyin: nǚ, en: "female", kind: enum_value}
+  - {id: ming_method, zh: 命法之式, pinyin: mìng fǎ zhī shì, en: "boundary parameter: which of the two methods (M0.1)", kind: field}
+  - {id: xing_pan, zh: 五福星盤, pinyin: wǔ fú xīng pán, en: "the method of 圖書集成 and the copy's pp. 61-72 (ADR-0017)", kind: enum_value}
+  - {id: ming_shu, zh: 太乙命書, pinyin: tài yǐ mìng shū, en: "the method of the copy's pp. 23-34 and 53-56 (ADR-0017)", kind: enum_value}
+  - {id: pillar_basis, zh: 四柱所據, pinyin: sì zhù suǒ jù, en: "boundary parameter: where the birth year and month turn (M0.2)", kind: field}
+  - {id: tian_shu, zh: 天數, pinyin: tiān shù, en: "day number 1-720 (M1.2)", kind: count}
+  - {id: di_shu, zh: 地數, pinyin: dì shù, en: "day number 1-72, the 局 (M1.2)", kind: count}
+  - {id: ren_shu, zh: 人數, pinyin: rén shù, en: "day number 1-12 (M1.2)", kind: count}
+  - {id: nian_gan_zhi, zh: 年干支, pinyin: nián gān zhī, en: "year pillar, sexagenary index 0-59", kind: field}
+  - {id: shi_gan_zhi, zh: 時干支, pinyin: shí gān zhī, en: "hour pillar, sexagenary index 0-59", kind: field}
+  - {id: shun_ni, zh: 順逆, pinyin: shùn nì, en: "the way a course runs (M2.1)", kind: field}
+  - {id: shun, zh: 順, pinyin: shùn, en: "forward through the branches", kind: enum_value}
+  - {id: ni, zh: 逆, pinyin: nì, en: "backward through the branches", kind: enum_value}
+  - {id: gong_wei, zh: 十二宮位, pinyin: shí èr gōng wèi, en: "the twelve palaces of a life and their branches (M2.2)", kind: field}
+  - {id: ming_gong, zh: 命宮, pinyin: mìng gōng, en: "palace of life", kind: body}
+  - {id: xiong_di, zh: 兄弟宮, pinyin: xiōng dì gōng, en: "palace of brothers and sisters", kind: body}
+  - {id: qi_qie, zh: 妻妾宮, pinyin: qī qiè gōng, en: "palace of marriage", kind: body}
+  - {id: nan_nv, zh: 男女宮, pinyin: nán nǚ gōng, en: "palace of children (子孫)", kind: body}
+  - {id: cai_bo, zh: 財帛宮, pinyin: cái bó gōng, en: "palace of goods and money", kind: body}
+  - {id: tian_zhai, zh: 田宅宮, pinyin: tián zhái gōng, en: "palace of land and house", kind: body}
+  - {id: guan_lu, zh: 官祿宮, pinyin: guān lù gōng, en: "palace of office", kind: body}
+  - {id: nu_pu, zh: 奴僕宮, pinyin: nú pú gōng, en: "palace of servants", kind: body}
+  - {id: ji_e, zh: 疾厄宮, pinyin: jí è gōng, en: "palace of illness and danger", kind: body}
+  - {id: fu_de, zh: 福德宮, pinyin: fú dé gōng, en: "palace of blessings", kind: body}
+  - {id: xiang_mao, zh: 相貌宮, pinyin: xiàng mào gōng, en: "palace of appearance", kind: body}
+  - {id: fu_mu, zh: 父母宮, pinyin: fù mǔ gōng, en: "palace of the parents", kind: body}
+  - {id: shen_gong, zh: 身宮, pinyin: shēn gōng, en: "palace of the body, a branch (M2.2)", kind: field}
+  - {id: tian_pan, zh: 天盤, pinyin: tiān pán, en: "sky plate: the branch over each ground branch (M2.3)", kind: field}
+  - {id: di_pan, zh: 地盤, pinyin: dì pán, en: "ground branch on which a star is read (M3.4)", kind: field}
+  - {id: xing, zh: 星, pinyin: xīng, en: "the sixteen stars of a birth chart (M3)", kind: field}
+  - {id: zhi, zh: 支, pinyin: zhī, en: "a branch", kind: field}
+  - {id: gong, zh: 宮, pinyin: gōng, en: "one of the twelve palaces of a life", kind: field}
+  - {id: lu_zhu, zh: 天元祿主, pinyin: tiān yuán lù zhǔ, en: "the star that rules by the day's stem (M4.1)", kind: field}
+  - {id: fei_lu, zh: 飛祿, pinyin: fēi lù, en: "a yearly course from the year's stem (M4.2)", kind: field}
+  - {id: fei_ma, zh: 飛馬, pinyin: fēi mǎ, en: "a yearly course from the hour's stem (M4.2)", kind: field}
+  - {id: hei_fu, zh: 黑符, pinyin: hēi fú, en: "a branch by the hour's stem (M4.3)", kind: field}
+  - {id: xian, zh: 限, pinyin: xiàn, en: "the limits: courses that run through a life (M5)", kind: field}
+  - {id: yang_jiu, zh: 陽九限, pinyin: yáng jiǔ xiàn, en: "a ten-year course from the day's stem (M5.1); in tables also the 陽九 of years (N7.9)", kind: field}
+  - {id: bai_liu, zh: 百六限, pinyin: bǎi liù xiàn, en: "a ten-year course from 受氣 (M5.3); in tables also the 百六 of years (N7.10)", kind: field}
+  - {id: bai_liu_xiao, zh: 百六小限, pinyin: bǎi liù xiǎo xiàn, en: "its yearly course (M5.3)", kind: field}
+  - {id: da_yun, zh: 大運, pinyin: dà yùn, en: "a ten-year course from the month's branch (M5.4)", kind: field}
+  - {id: da_you_zhen, zh: 大遊真限, pinyin: dà yóu zhēn xiàn, en: "a course of 85 years with unequal stays (M5.4)", kind: field}
+  - {id: xian_yuan, zh: 限元, pinyin: xiàn yuán, en: "a yearly course from 命宮 (M5.5)", kind: field}
+  - {id: zhen_yun, zh: 真運, pinyin: zhēn yùn, en: "a yearly course from the year's stem (M5.5)", kind: field}
+  - {id: xiao_yun, zh: 小運, pinyin: xiǎo yùn, en: "a pillar a year (M5.5)", kind: field}
+  - {id: qi_gong, zh: 起宮, pinyin: qǐ gōng, en: "branch where a course begins", kind: field}
+  - {id: zhu_nian, zh: 住年, pinyin: zhù nián, en: "years in the first palace", kind: field}
+  - {id: hou_nian, zh: 後年, pinyin: hòu nián, en: "years in each later palace", kind: field}
+  - {id: shou_qi, zh: 受氣, pinyin: shòu qì, en: "the pillar counted back from the day (M5.2)", kind: field}
+  - {id: chu_shen_gua, zh: 出身卦, pinyin: chū shēn guà, en: "hexagram of the birth (M6.1)", kind: field}
+  - {id: li_ye_gua, zh: 立業卦, pinyin: lì yè guà, en: "the same with its line in charge changed (M6.1)", kind: field}
+  - {id: gua, zh: 卦, pinyin: guà, en: "hexagram number in the copy's order, 1-64", kind: field}
+  - {id: yao, zh: 爻, pinyin: yáo, en: "line 1-6 from the bottom; the line in charge", kind: field}
+  - {id: sui, zh: 歲, pinyin: suì, en: "year of life, 1 at birth", kind: field}
+  - {id: liu_nian, zh: 流年, pinyin: liú nián, en: "where everything stands in one year of life (M7)", kind: field}
+  - {id: san_xian, zh: 三限, pinyin: sān xiàn, en: "the three parts of a life (M7.1)", kind: field}
+  - {id: chu, zh: 初限, pinyin: chū xiàn, en: "to the 25th year", kind: enum_value}
+  - {id: mo, zh: 末限, pinyin: mò xiàn, en: "from the 51st to the 75th year; the middle part is `zhong`", kind: enum_value}
+  - {id: liu_nian_gua, zh: 流年卦, pinyin: liú nián guà, en: "hexagram of the year of life (M7.3)", kind: field}
+  - {id: yue_gua, zh: 月卦, pinyin: yuè guà, en: "hexagrams of its twelve months, 正月 first (M7.3)", kind: field}
+  - {id: gua_xian, zh: 卦限, pinyin: guà xiàn, en: "the line of the birth hexagrams a life has reached (M7.3)", kind: field}
+  - {id: nian, zh: 年, pinyin: nián, en: "which year of a stay or round, from 1", kind: field}
+  - {id: day_count, zh: 日計所用積日, pinyin: rì jì suǒ yòng jī rì, en: "boundary parameter: a day count other than the profile's own (R0.6)", kind: field}
+  - {id: modern_29277, zh: 今人積日, pinyin: jīn rén jī rì, en: "the count of present-day tutorials; rests on no book (ADR-0016)", kind: enum_value}
+  - {id: zhu_suan_chang_duan, zh: 主算長短, pinyin: zhǔ suàn cháng duǎn, en: "host count long or short (K9.5)", kind: field}
+  - {id: ke_suan_chang_duan, zh: 客算長短, pinyin: kè suàn cháng duǎn, en: "guest count long or short (K9.5)", kind: field}
+  - {id: chang, zh: 長, pinyin: cháng, en: "a count of 11 or more", kind: count_class}
+  - {id: duan, zh: 短, pinyin: duǎn, en: "a count of 10 or less", kind: count_class}
+  - {id: duo_suan, zh: 多算, pinyin: duō suàn, en: "the side with the larger count (K9.5)", kind: field}
+  - {id: yang_jiu_xian, zh: 陽九大小限, pinyin: yáng jiǔ dà xiǎo xiàn, en: "round and year in the 陽九 cycle of 4560 years (N7.9)", kind: field}
+  - {id: bai_liu_xian, zh: 百六大小限, pinyin: bǎi liù dà xiǎo xiàn, en: "round and year in the 百六 cycle of 4320 years (N7.10)", kind: field}
+  - {id: xiao_xian, zh: 小限, pinyin: xiǎo xiàn, en: "number of the small round", kind: field}
+  - {id: jiu_e, zh: 九厄, pinyin: jiǔ è, en: "the nine droughts and floods of the 陽九 cycle (N7.11)", kind: field}
+  - {id: li_nian, zh: 曆年, pinyin: lì nián, en: "length of the 曆 in years; its number is `li`, which elsewhere is the trigram 離", kind: field}
+  - {id: zai, zh: 災, pinyin: zāi, en: "what closes the 曆", kind: field}
+  - {id: zai_nian, zh: 災年, pinyin: zāi nián, en: "for how many years", kind: field}
+  - {id: han, zh: 旱, pinyin: hàn, en: "drought", kind: enum_value}
+  - {id: shui, zh: 水, pinyin: shuǐ, en: "flood", kind: enum_value}
+  - {id: gong_wei_order, zh: 宮次, pinyin: gōng cì, en: "order of the twelve palaces", kind: table_field}
+  - {id: methods, zh: 二式, pinyin: èr shì, en: "what differs between the two methods", kind: table_field}
+  - {id: corner, zh: 四隅所寄, pinyin: sì yú suǒ jì, en: "branch in which each corner lodges", kind: table_field}
+  - {id: stations, zh: 十二宮神, pinyin: shí èr gōng shén, en: "the twelve stations as branches", kind: table_field}
+  - {id: stations_start, zh: 起宮, pinyin: qǐ gōng, en: "first station of each star", kind: table_field}
+  - {id: centre_zhu, zh: 主算中宮所寄, pinyin: zhǔ suàn zhōng gōng, en: "branch of the host generals when the count ends in 5", kind: table_field}
+  - {id: centre_ke, zh: 客算中宮所寄, pinyin: kè suàn zhōng gōng, en: "branch of the guest generals when the count ends in 5", kind: table_field}
+  - {id: deputy_opposite, zh: 參取對衝, pinyin: cān qǔ duì chōng, en: "whether the deputy then stands opposite", kind: table_field}
+  - {id: palace_branch, zh: 九宮所寄, pinyin: jiǔ gōng suǒ jì, en: "branch of each of the nine palaces", kind: table_field}
+  - {id: course_days, zh: 住日, pinyin: zhù rì, en: "days in each branch", kind: table_field}
+  - {id: course_start, zh: 起神, pinyin: qǐ shén, en: "first branch of a course", kind: table_field}
+  - {id: elements, zh: 五行之數, pinyin: wǔ xíng zhī shù, en: "numbers and birth branch of each element", kind: table_field}
+  - {id: water, zh: 水, pinyin: shuǐ, en: "element", kind: table_field}
+  - {id: fire, zh: 火, pinyin: huǒ, en: "element", kind: table_field}
+  - {id: wood, zh: 木, pinyin: mù, en: "element", kind: table_field}
+  - {id: metal, zh: 金, pinyin: jīn, en: "element", kind: table_field}
+  - {id: earth, zh: 土, pinyin: tǔ, en: "element", kind: table_field}
+  - {id: sheng, zh: 生數, pinyin: shēng shù, en: "the number an element is born with", kind: table_field}
+  - {id: he, zh: 生成併數, pinyin: shēng chéng bìng shù, en: "born and completed numbers together", kind: table_field}
+  - {id: chang_sheng, zh: 長生, pinyin: cháng shēng, en: "branch where an element is born", kind: table_field}
+  - {id: stem_element, zh: 天干五行, pinyin: tiān gān wǔ xíng, en: "element of each stem", kind: table_field}
+  - {id: branch_element, zh: 地支五行, pinyin: dì zhī wǔ xíng, en: "element of each branch", kind: table_field}
+  - {id: stem_hua, zh: 化氣, pinyin: huà qì, en: "element a stem changes into", kind: table_field}
+  - {id: na_yin, zh: 納音, pinyin: nà yīn, en: "element of each pair of pillars", kind: table_field}
+  - {id: lines, zh: 爻畫, pinyin: yáo huà, en: "the six lines of a hexagram, bottom first", kind: table_field}
+  - {id: e_hui, zh: 厄會, pinyin: è huì, en: "constants of the disaster cycles (N7.9-N7.11)", kind: table_field}
+  - {id: ying_cha, zh: 盈差, pinyin: yíng chā, en: "years added to the 積年 first", kind: table_field}
+  - {id: da, zh: 大限元數, pinyin: dà xiàn yuán shù, en: "length of the great round", kind: table_field}
+  - {id: xiao, zh: 小限元數, pinyin: xiǎo xiàn yuán shù, en: "length of a small round", kind: table_field}
+  - {id: epochs, zh: 起法, pinyin: qǐ fǎ, en: "constants of each course", kind: table_field}
+  - {id: stars, zh: 星名, pinyin: xīng míng, en: "names in number order", kind: table_field}
+  - {id: gods, zh: 神名, pinyin: shén míng, en: "names in order", kind: table_field}
+  - {id: flight, zh: 飛宮之次, pinyin: fēi gōng zhī cì, en: "order in which the gods take the seats", kind: table_field}
+  - {id: palace_of_stem, zh: 天干所臨, pinyin: tiān gān suǒ lín, en: "palace by the stem of the year", kind: table_field}
+  - {id: twelve_stations, zh: 十二宮, pinyin: shí èr gōng, en: "the nine palaces and three halls in order", kind: table_field}
+  - {id: twelve_stations_start, zh: 起宮, pinyin: qǐ gōng, en: "first station of each spirit", kind: table_field}
+  - {id: san_ji_start, zh: 三基起神, pinyin: sān jī qǐ shén, en: "first branch of each 基", kind: table_field}
+  - {id: wu_fu_sequence, zh: 五福行宮, pinyin: wǔ fú xíng gōng, en: "course of 五福", kind: table_field}
+  - {id: da_you_sequence, zh: 大遊行宮, pinyin: dà yóu xíng gōng, en: "course of 大遊", kind: table_field}
+  - {id: da_you_tian_mu_sequence, zh: 大遊天目行神, pinyin: dà yóu tiān mù xíng shén, en: "course of its eye", kind: table_field}
+  - {id: xiao_you_sequence, zh: 小遊行宮, pinyin: xiǎo yóu xíng gōng, en: "course of 小遊", kind: table_field}
+  - {id: hei_qi_ying_cha, zh: 黑旗盈差, pinyin: hēi qí yíng chā, en: "years added first", kind: table_field}
+  - {id: chi_qi_ying_cha, zh: 赤旗盈差, pinyin: chì qí yíng chā, en: "years added first", kind: table_field}

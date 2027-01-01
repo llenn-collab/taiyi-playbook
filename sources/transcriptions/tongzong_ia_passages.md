@@ -47,3 +47,10 @@ No worked month chart, and no worked 定計目 or 定算, was found in the passa
   934 地乙入明堂, 907 四神入六宮, 930 大遊入七宮, 904 小遊入六宮. No dated 直符.
 - 卷十一 (02094397.cn): n60–n66 九宮貴神 (盈差三, 逆行九宮; 小周餘三即得太陰 and the layout); n108–n120 三旗.
 - 卷十二 (02094398.cn): n18–n28 飛行四殺, by the name of a city. The rest of the volume is hexagram lore (太乙入卦), not computed here.
+
+## Read in RUN-0023
+- 卷一 (02094393.cn) n7–n28: the book's full table of contents, used for DOMAINS.md.
+- 卷五 (02094395.cn) n13–n14, 明長短之數以占緩急術: 數之十一以上為長 十一以下為短; 貞觀四年 (630) 主算三十一 長. n15–n16, 明多少之數占勝負術.
+- 卷十 (02094397.cn) n24–n26: an emperor's accession year set on 大義. n27–n28 陽九: 加陽盈差一百三十, 四千五百六十, 四百五十六. n29 百六: 加陰盈差二千單五十, 四千三百二十,
+  二百八十八. n30–n32 九厄 and its table. n33–n46: where the numbers come from; 4,560 + 57 = 4,617. n49–n50: 大遊 and the two cycles. n50–n55: a reign's
+  length, with 漢高祖 and 唐高祖 worked. n55: 國政革易.

@@ -409,6 +409,21 @@ def host_gates(tianmu: str, taiyi_palace: int, trace: Trace) -> bool:
     return value
 
 
+def count_length(board: dict[str, Any], trace: Trace) -> dict[str, Any]:
+    """K9.5: 長短 and 多少 of the two counts (tongzong_dade only)."""
+    host, guest = board["zhu_suan"], board["ke_suan"]
+    return trace.step(
+        "K9.5",
+        "chang when the count is 11 or more, else duan; duo_suan = the side with the larger count, null when equal",
+        {"zhu_suan": host, "ke_suan": guest},
+        {
+            "zhu_suan_chang_duan": "chang" if host >= 11 else "duan",
+            "ke_suan_chang_duan": "chang" if guest >= 11 else "duan",
+            "duo_suan": None if host == guest else "zhu" if host > guest else "ke",
+        },
+    )
+
+
 def fixed_reckoning(
     board: dict[str, Any], ji_branch: str, ji_heshen: str, trace: Trace
 ) -> dict[str, Any]:

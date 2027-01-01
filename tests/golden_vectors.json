@@ -1,6 +1,6 @@
 {
   "description": "Conformance vectors and invariants for the Tai-Yi Tier-1 playbook. Expected values are tagged expected_origin in {primary_text, hand_derivation, oracle}; none comes from agent code. chart_id is a content address (sha256 of RFC 8785 JCS of {boundary_params, inputs, lineage_profile}), not a tradition-expected value.",
-  "spec_draft": "RUN-0020",
+  "spec_draft": "RUN-0023",
   "expected_path_syntax": "JSON Pointer (RFC 6901) into ChartState",
   "match_semantics": "Default: the value at the pointer equals value. match = contains: the array at the pointer contains every element of value (the witness names a subset of the flags).",
   "vectors": [
@@ -19034,6 +19034,365 @@
           "origin_ref": "477,007 mod 360 = 7: the seventh day of 甲子元, 局 7"
         }
       }
+    },
+    {
+      "vector_id": "V-MF-0001",
+      "scale": "ming_fa",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "ming_method": "xing_pan",
+        "pillar_basis": "named"
+      },
+      "inputs": {
+        "scale": "ming_fa",
+        "calendrical_port": {
+          "day_count_720": 187,
+          "year_sexagenary_index": 4,
+          "month_sexagenary_index": 53,
+          "day_sexagenary_index": 7,
+          "hour_sexagenary_index": 26
+        },
+        "xing_bie": "nan"
+      },
+      "inputs_note": "The worked birth of 圖書集成 卷698 (1688-05-28, 陰男). 天數 188 as the print corrects it.",
+      "chart_id": "sha256:c9a183ee380cfa6a5d14747e05086ce7485836219fcc65cf13c07c76025bf641",
+      "expected": {
+        "/ming/tian_shu": {
+          "value": 188,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TSJC-698 卷698 worked birth: 天數一百八十八 地數四十四 人數八"
+        },
+        "/ming/di_shu": {
+          "value": 44,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TSJC-698 卷698 worked birth: 天數一百八十八 地數四十四 人數八"
+        },
+        "/ming/ren_shu": {
+          "value": 8,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TSJC-698 卷698 worked birth: 天數一百八十八 地數四十四 人數八"
+        },
+        "/ju": {
+          "value": 44,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TSJC-698 卷698 worked birth: 天數一百八十八 地數四十四 人數八"
+        },
+        "/board/zhu_suan": {
+          "value": 33,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TSJC-698 卷698 第四十四局: 主算三十三 客算一十四"
+        },
+        "/board/ke_suan": {
+          "value": 14,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TSJC-698 卷698 第四十四局: 主算三十三 客算一十四"
+        },
+        "/ming/gong_wei": {
+          "value": {
+            "ming_gong": "wei",
+            "xiong_di": "shen",
+            "qi_qie": "you",
+            "nan_nv": "xu",
+            "cai_bo": "hai",
+            "tian_zhai": "zi",
+            "guan_lu": "chou",
+            "nu_pu": "yin_branch",
+            "ji_e": "mao",
+            "fu_de": "chen",
+            "xiang_mao": "si",
+            "fu_mu": "wu_branch"
+          },
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TSJC-698 卷698 the drawn disc: 未命 申兄 酉妻 戌男 亥財 子田 丑官 寅僕 卯疾 辰福 巳相 午父, 身宮 on 辰"
+        },
+        "/ming/shen_gong": {
+          "value": "chen",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TSJC-698 卷698 the drawn disc: 未命 申兄 酉妻 戌男 亥財 子田 丑官 寅僕 卯疾 辰福 巳相 午父, 身宮 on 辰"
+        }
+      }
+    },
+    {
+      "vector_id": "V-MF-0002",
+      "scale": "ming_fa",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "ming_method": "ming_shu",
+        "pillar_basis": "named"
+      },
+      "inputs": {
+        "scale": "ming_fa",
+        "calendrical_port": {
+          "day_count_720": 4,
+          "year_sexagenary_index": 0,
+          "month_sexagenary_index": 2,
+          "day_sexagenary_index": 4,
+          "hour_sexagenary_index": 56
+        },
+        "xing_bie": "nan"
+      },
+      "inputs_note": "A worked birth of the handwritten copy (陽男); only its pillars are given, so the 720-day phase is not asserted.",
+      "chart_id": "sha256:1086d9033cb0dc3533646ac388c116eaefd24a7e75b9019f8cacc9a0f6862e6b",
+      "expected": {
+        "/ming/gong_wei": {
+          "value": {
+            "ming_gong": "wu_branch",
+            "xiong_di": "wei",
+            "qi_qie": "shen",
+            "nan_nv": "you",
+            "cai_bo": "xu",
+            "tian_zhai": "hai",
+            "guan_lu": "zi",
+            "nu_pu": "chou",
+            "ji_e": "yin_branch",
+            "fu_de": "mao",
+            "xiang_mao": "chen",
+            "fu_mu": "si"
+          },
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 23-24, 明命宮身宮所在術"
+        },
+        "/ming/shen_gong": {
+          "value": "yin_branch",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 23-24, 明命宮身宮所在術"
+        }
+      }
+    },
+    {
+      "vector_id": "V-MF-0003",
+      "scale": "ming_fa",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "ming_method": "ming_shu",
+        "pillar_basis": "named"
+      },
+      "inputs": {
+        "scale": "ming_fa",
+        "calendrical_port": {
+          "day_count_720": 42,
+          "year_sexagenary_index": 1,
+          "month_sexagenary_index": 14,
+          "day_sexagenary_index": 42,
+          "hour_sexagenary_index": 32
+        },
+        "xing_bie": "nan"
+      },
+      "inputs_note": "A worked birth of the handwritten copy (陰男); only its pillars are given, so the 720-day phase is not asserted.",
+      "chart_id": "sha256:538ea1ee1df45607b3e1422ac867b69c16ce047bc0e82bd34edf8a591cd5d523",
+      "expected": {
+        "/ming/gong_wei": {
+          "value": {
+            "ming_gong": "wei",
+            "xiong_di": "wu_branch",
+            "qi_qie": "si",
+            "nan_nv": "chen",
+            "cai_bo": "mao",
+            "tian_zhai": "yin_branch",
+            "guan_lu": "chou",
+            "nu_pu": "zi",
+            "ji_e": "hai",
+            "fu_de": "xu",
+            "xiang_mao": "you",
+            "fu_mu": "shen"
+          },
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 23-24, 明命宮身宮所在術"
+        },
+        "/ming/shen_gong": {
+          "value": "you",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 23-24, 明命宮身宮所在術"
+        }
+      }
+    },
+    {
+      "vector_id": "V-MF-0004",
+      "scale": "ming_fa",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "ming_method": "ming_shu",
+        "pillar_basis": "named"
+      },
+      "inputs": {
+        "scale": "ming_fa",
+        "calendrical_port": {
+          "day_count_720": 0,
+          "year_sexagenary_index": 10,
+          "month_sexagenary_index": 7,
+          "day_sexagenary_index": 0,
+          "hour_sexagenary_index": 2
+        },
+        "xing_bie": "nan",
+        "sui": 30
+      },
+      "inputs_note": "The copy's worked life, a man at thirty; the 720-day phase is not asserted.",
+      "chart_id": "sha256:cc3e81b07a07489603a21ece9354b2373934083b51fbe0a6bd47be104f3c9b33",
+      "expected": {
+        "/ming/shou_qi": {
+          "value": 6,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 27-29: 庚午; 已行至於申上乃六年矣; 三十歲百六小限在於卯"
+        },
+        "/ming/liu_nian/bai_liu": {
+          "value": {
+            "zhi": "shen",
+            "nian": 6
+          },
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 27-29: 庚午; 已行至於申上乃六年矣; 三十歲百六小限在於卯"
+        },
+        "/ming/liu_nian/bai_liu_xiao/zhi": {
+          "value": "mao",
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 27-29: 庚午; 已行至於申上乃六年矣; 三十歲百六小限在於卯"
+        },
+        "/ming/chu_shen_gua": {
+          "value": {
+            "gua": 1,
+            "yao": 1
+          },
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 29-33: 乾 初九 直事; 姤; 見在九四之爻已得三年; 咸 九五"
+        },
+        "/ming/li_ye_gua": {
+          "value": {
+            "gua": 44,
+            "yao": 1
+          },
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 29-33: 乾 初九 直事; 姤; 見在九四之爻已得三年; 咸 九五"
+        },
+        "/ming/liu_nian/gua_xian": {
+          "value": {
+            "gua": 1,
+            "yao": 4,
+            "nian": 3
+          },
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 29-33: 乾 初九 直事; 姤; 見在九四之爻已得三年; 咸 九五"
+        },
+        "/ming/liu_nian/liu_nian_gua": {
+          "value": {
+            "gua": 31,
+            "yao": 5
+          },
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TZ-MS-CNTS pp. 29-33: 乾 初九 直事; 姤; 見在九四之爻已得三年; 咸 九五"
+        }
+      }
+    },
+    {
+      "vector_id": "V-RJ-0009",
+      "scale": "ri_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "day_rollover": "named_day",
+        "day_dun": "yang_only"
+      },
+      "inputs": {
+        "scale": "ri_jia",
+        "calendrical_port": {
+          "day_count_720": 547,
+          "day_sexagenary_index": 7
+        }
+      },
+      "inputs_note": "康熙二十七年 (1688-05-28, JDN 2337738), the day of 圖書集成's worked birth. (2337738 + 649) mod 720 = 547, by R0.3.",
+      "chart_id": "sha256:10ba2baf322a7f378eb24f7a1ae054914b4debfa829332025ed0f5e29723c07d",
+      "expected": {
+        "/ju": {
+          "value": 44,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TSJC-698 卷698 第四十四局: 主算三十三 客算一十四, 辛未日"
+        },
+        "/ri_gan_zhi": {
+          "value": 7,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TSJC-698 卷698 第四十四局: 主算三十三 客算一十四, 辛未日"
+        },
+        "/board/zhu_suan": {
+          "value": 33,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TSJC-698 卷698 第四十四局: 主算三十三 客算一十四, 辛未日"
+        },
+        "/board/ke_suan": {
+          "value": 14,
+          "expected_origin": "primary_text",
+          "origin_ref": "SRC-TSJC-698 卷698 第四十四局: 主算三十三 客算一十四, 辛未日"
+        }
+      }
+    },
+    {
+      "vector_id": "V-RJ-0010",
+      "scale": "ri_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "day_count": "modern_29277",
+        "day_dun": "yang_only",
+        "day_rollover": "named_day"
+      },
+      "inputs": {
+        "scale": "ri_jia",
+        "calendrical_port": {
+          "day_count_720": 347,
+          "day_sexagenary_index": 47
+        }
+      },
+      "inputs_note": "2004-06-01 (JDN 2453158), the worked day of a present-day tutorial (SRC-MODERN-COUNT), on the count that rests on no book (ADR-0016).",
+      "chart_id": "sha256:22989e4c96a290066a9d30c7f7397e38e777205422d78094530e0ac1cb77d4c5",
+      "expected": {
+        "/ju": {
+          "value": 60,
+          "expected_origin": "hand_derivation",
+          "origin_ref": "2453158 + 229 = 2453387; mod 360 = 347; 347 mod 72 = 59, 局 60; the tutorial gives 局 60"
+        }
+      }
+    },
+    {
+      "vector_id": "V-NJ-0347",
+      "scale": "nian_jia",
+      "lineage_profile": "tongzong_dade",
+      "boundary_params": {
+        "year_rollover": "named_sui"
+      },
+      "inputs": {
+        "scale": "nian_jia",
+        "calendrical_port": {
+          "sui_year_astronomical": 2027,
+          "sui_sexagenary_index": 43
+        }
+      },
+      "inputs_note": "丁未. The three disaster cycles by hand from 統宗 卷十.",
+      "chart_id": "sha256:1fb9e5e52d0c9750344434d6489ea88d710c9707c2dd2806ebb35ca0ea436133",
+      "expected": {
+        "/yang_jiu_xian": {
+          "value": {
+            "xiao_xian": 3,
+            "nian": 42
+          },
+          "expected_origin": "hand_derivation",
+          "origin_ref": "E = 2027 + 10153916 = 10155943. N7.9: (E + 130) mod 4560 = 953 = 2 x 456 + 41"
+        },
+        "/bai_liu_xian": {
+          "value": {
+            "xiao_xian": 6,
+            "nian": 234
+          },
+          "expected_origin": "hand_derivation",
+          "origin_ref": "E = 2027 + 10153916 = 10155943. N7.10: (E + 2050) mod 4320 = 1673 = 5 x 288 + 233"
+        },
+        "/jiu_e": {
+          "value": {
+            "li": 3,
+            "nian": 474,
+            "li_nian": 480,
+            "zai": "han",
+            "zai_nian": 9
+          },
+          "expected_origin": "hand_derivation",
+          "origin_ref": "E = 2027 + 10153916 = 10155943. N7.11: 953 = 106 + 374 + 473, the 474th year of the third 曆; its close is 旱 for nine years"
+        }
+      }
     }
   ],
   "invariants": [
@@ -19083,7 +19442,7 @@
     {
       "id": "INV-06",
       "scope": "nian_jia",
-      "statement": "For every astronomical year Y in 1900..2100: all ChartState fields under jinjing_kaiyuan equal those under tongzong_dade except ji_nian_native, ji_nian_notation and the jinjing_kaiyuan-only zhu_men_ju_jiang_fa (K12) and zhi_ti (N4.2).",
+      "statement": "For every astronomical year Y in 1900..2100: every ChartState field that both profiles output is equal, except ji_nian_native, ji_nian_notation and zhi_ti, which each book defines its own way.",
       "rule_refs": [
         "N1.1",
         "N1.3",
@@ -19261,6 +19620,23 @@
       "rule_refs": [
         "K14.1",
         "K14.2"
+      ]
+    },
+    {
+      "id": "INV-29",
+      "scope": "ming_fa",
+      "statement": "For every birth the twelve palaces stand on twelve different branches, and under xing_pan the sky plate is its own inverse.",
+      "rule_refs": [
+        "M2.2",
+        "M2.3"
+      ]
+    },
+    {
+      "id": "INV-30",
+      "scope": "nian_jia",
+      "statement": "The nine 曆 of 九厄 add to 4560 and, with their calamity years, to 4617.",
+      "rule_refs": [
+        "N7.11"
       ]
     }
   ]

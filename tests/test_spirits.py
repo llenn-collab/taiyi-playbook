@@ -159,3 +159,35 @@ def test_where_each_set_appears():
 def test_traces_account_for_spirits():
     for req in (annual(2027, "tongzong_dade"), annual(2027), hourly(40, "yin", "tongzong_dade"), day(245)):
         assert_trace_accounts_for_state(cast(req))
+
+
+# --- 陽九, 百六 and the nine 厄 (統宗 卷十) ---------------------------------------------------------
+
+
+def test_disaster_limits_by_hand():
+    """N7.9-N7.11 worked by hand for 2027: E = 10,155,943.
+
+    陽九: 10,156,073 mod 4560 = 953 = 2 * 456 + 41. 百六: 10,157,993 mod 4320 = 1673 = 5 * 288 + 233.
+    九厄: 953 = 106 + 374 + 473, so the 474th year of the third 曆.
+    """
+    state = cast(annual(2027, "tongzong_dade")).state
+    assert state["yang_jiu_xian"] == {"xiao_xian": 3, "nian": 42}
+    assert state["bai_liu_xian"] == {"xiao_xian": 6, "nian": 234}
+    assert state["jiu_e"] == {"li": 3, "nian": 474, "li_nian": 480, "zai": "han", "zai_nian": 9}
+
+
+def test_disaster_limits_close_their_rounds():
+    rows = spirits.TABLE["e_hui"]
+    assert rows["yang_jiu"]["xiao"] * 10 == rows["yang_jiu"]["da"] == 4560
+    assert rows["bai_liu"]["xiao"] * 15 == rows["bai_liu"]["da"] == 4320  # 凡百六經十五小元之限
+    assert sum(r[0] for r in rows["jiu_e"]) == 4560
+    assert sum(r[0] + r[2] for r in rows["jiu_e"]) == 4617  # 總合一元起數四千六百一十七策
+
+
+def test_disaster_limits_against_the_other_epoch():
+    """金鏡's 上元甲寅 (13,331 at 724) gives the same years; so does kintaiyi 0.2.3 (year + 12607). An outside check."""
+    for year in range(1900, 2101):
+        state = cast(annual(year, "tongzong_dade")).state
+        n = year + 12607 - 1
+        assert state["yang_jiu_xian"]["nian"] == n % 4560 % 456 + 1
+        assert state["bai_liu_xian"]["nian"] == n % 4320 % 288 + 1

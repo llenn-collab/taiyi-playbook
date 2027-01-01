@@ -1,0 +1,44 @@
+# What the books say a result means (specs/meanings.md). Quotations only: nothing here is this project's own reading,
+# and nothing here changes a chart. `text` is the book's words, `en` a plain translation.
+# basis: page_image | transcription (read as text, page image not seen) | manuscript (handwriting read by eye, PROVISIONAL)
+table_id: TBL-MEANINGS
+sources:
+  p13: {source: SRC-TZ-IA, at: "卷五 明長短之數以占緩急術, 02094395.cn n13-n14", basis: page_image}
+  p15: {source: SRC-TZ-IA, at: "卷五 明多少之數占勝負術, 02094395.cn n15", basis: page_image}
+  p27: {source: SRC-TZ-IA, at: "卷十 明太乙陽九百六厄會附, 02094397.cn n27", basis: page_image}
+  p30: {source: SRC-TZ-IA, at: "卷十 求百六災變之期, 02094397.cn n29-n30", basis: page_image}
+  p44: {source: SRC-TZ-IA, at: "卷十, 02094397.cn n44", basis: page_image}
+  t698: {source: SRC-TSJC-698, at: "卷698 太乙諸神在各宮失位加凶之圖", basis: transcription}
+  c34: {source: SRC-TZ-MS-CNTS, at: "manuscript pp. 34-35, 明身命諸宮位居空無星臨照所主術", basis: manuscript}
+
+# asked: where the value stands in the chart; when: the value (or `in` a list); scales: where the passage applies
+entries:
+  # --- war and undertakings: counts (every 統宗 chart but 命法) ---
+  - {id: chang, asked: [/board/zhu_suan_chang_duan, /board/ke_suan_chang_duan], when: chang, topic: war, by: p13, text: "算長者可久遠而事之宜緩也", en: "With a long count one may go far and long; act without haste."}
+  - {id: duan, asked: [/board/zhu_suan_chang_duan, /board/ke_suan_chang_duan], when: duan, topic: war, by: p13, text: "算短者乃促逼而事之宜急也", en: "With a short count one is pressed; act quickly."}
+  - {id: ke_duo, asked: [/board/duo_suan], when: ke, topic: war, by: p15, text: "客以多算臨少算則主人敗", en: "The guest brings the larger count against the smaller: the host is beaten."}
+  - {id: zhu_duo, asked: [/board/duo_suan], when: zhu, topic: war, by: p15, text: "客以少算臨多算則主人勝", en: "The guest brings the smaller count against the larger: the host wins."}
+  # --- the state, over centuries (year charts) ---
+  - {id: han, asked: [/jiu_e/zai], when: han, topic: state, by: p44, text: "五陽主旱 … 旱為凶荒炎旱之年也", en: "The five 陽 crises are droughts: years of scorching and dearth. [Said of what closes the 曆, not of this year.]"}
+  - {id: shui, asked: [/jiu_e/zai], when: shui, topic: state, by: p44, text: "四陰主水 … 水為雨澇", en: "The four 陰 crises are floods: years of rain and standing water. [Said of what closes the 曆, not of this year.]"}
+  - {id: yang_jiu_zhong, asked: [/yang_jiu_xian/nian], when: 456, topic: state, by: p27, text: "極有大小 禍有淺深 … 小數之極大國弱小國強", en: "Endings are great or small and the harm deep or shallow; at the end of a small round great states weaken and small ones grow strong."}
+  - {id: bai_liu_zhong, asked: [/bai_liu_xian/nian], when: 288, topic: state, by: p30, text: "大數之終災深 小限之終災淺", en: "At the end of the great round the harm is deep; at the end of a small one, shallow."}
+  # --- birth charts: the class of a count ---
+  - {id: ming_shang_he, scale: ming_fa, asked: [/board/zhu_suan_class, /board/ke_suan_class], when: shang_he, topic: birth, by: t698, text: "上和之算天地慶會 陰陽交通 士人高第 宦者榮遷 庶人財帛豐盛 田疇廣盈", en: "Heaven and earth meet and 陰 and 陽 pass freely: scholars place high, officials rise, others have goods and land in plenty."}
+  - {id: ming_ci_he, scale: ming_fa, asked: [/board/zhu_suan_class, /board/ke_suan_class], when: ci_he, topic: birth, by: t698, text: "中和之算福祿遷崇 災咎不作", en: "Fortune and rank rise and no harm comes."}
+  - {id: ming_xia_he, scale: ming_fa, asked: [/board/zhu_suan_class, /board/ke_suan_class], when: xia_he, topic: birth, by: t698, text: "下和之算福平安吉 平生幽雅 財祿滋實", en: "A calm and quiet life with solid means."}
+  - {id: ming_za_yang, scale: ming_fa, asked: [/board/zhu_suan_class, /board/ke_suan_class], when: za_chong_yang, topic: birth, by: t698, text: "算得雜重陽之數為窮蹇駁雜之人", en: "A person hard pressed and of mixed fortune."}
+  - {id: ming_za_yin, scale: ming_fa, asked: [/board/zhu_suan_class, /board/ke_suan_class], when: za_chong_yin, topic: birth, by: t698, text: "算得雜重陰之數為飄流駁雜之人", en: "A drifting person of mixed fortune."}
+  - {id: ming_yin_yang, scale: ming_fa, asked: [/board/zhu_suan_class, /board/ke_suan_class], when: yin_zhong_chong_yang, topic: birth, by: t698, text: "算得陰中重陽之數 … 乃波浪駁雜之人 多經險阻", en: "A person tossed about, who meets many obstacles."}
+  - {id: ming_chun_yang, scale: ming_fa, asked: [/board/zhu_suan_class, /board/ke_suan_class], when: chun_yang, topic: birth, by: t698, text: "算得純陽之數為人太過剛暴 乃陽之過也", en: "Too hard and violent: an excess of 陽."}
+  - {id: ming_chun_yin, scale: ming_fa, asked: [/board/zhu_suan_class, /board/ke_suan_class], when: chun_yin, topic: birth, by: t698, text: "算得純陰之數為人不及柔狠 乃陰之過也", en: "Falling short, soft and hard-hearted: an excess of 陰."}
+  - {id: ming_wu_tian, scale: ming_fa, asked: [/board/zhu_suan_san_cai, /board/ke_suan_san_cai], has: wu_tian, topic: birth, by: t698, text: "無天數者 少而傷父 破產失業", en: "Without heaven: loses the father young, and property and trade with him."}
+  - {id: ming_wu_di, scale: ming_fa, asked: [/board/zhu_suan_san_cai, /board/ke_suan_san_cai], has: wu_di, topic: birth, by: t698, text: "無地數者 少而傷母 破廢田宅 而損妻也", en: "Without earth: loses the mother young, and land, house and wife suffer."}
+  - {id: ming_wu_ren, scale: ming_fa, asked: [/board/zhu_suan_san_cai, /board/ke_suan_san_cai], has: wu_ren, topic: birth, by: t698, text: "無人數者 有家不立 有官不守 失人之所", en: "Without man: a home that does not stand and an office not kept."}
+  # --- birth charts: a palace where none of the sixteen stars falls. The opening words of each line ---
+  - {id: kong_ming, scale: ming_fa, empty_palace: ming_gong, topic: birth, by: c34, text: "命宮空 虛華詐偽", en: "Empty show and pretence."}
+  - {id: kong_qi, scale: ming_fa, empty_palace: qi_qie, topic: birth, by: c34, text: "妻妾空 刑剋鰥寡休離", en: "Widowhood or separation."}
+  - {id: kong_zi, scale: ming_fa, empty_palace: nan_nv, topic: birth, by: c34, text: "子孫空 子孫傷夭", en: "Children harmed or lost early."}
+  - {id: kong_cai, scale: ming_fa, empty_palace: cai_bo, topic: birth, by: c34, text: "財帛空 家計蕭索 財帛失喪", en: "A thin household; goods lost."}
+  - {id: kong_guan, scale: ming_fa, empty_palace: guan_lu, topic: birth, by: c34, text: "官祿空 狐假虎威 羊質虎皮", en: "Borrowed authority: a sheep in a tiger's skin."}
+  - {id: kong_fu_mu, scale: ming_fa, empty_palace: fu_mu, topic: birth, by: c34, text: "父母空 父母相剋 不利六親", en: "At odds with the parents; hard on the family."}

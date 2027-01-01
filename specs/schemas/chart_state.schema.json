@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "chart_state.schema.json",
   "title": "ChartState",
-  "description": "Pure read-model projection of one Tai-Yi chart. Linked to its DerivationTrace only by chart_id. Contains no derivation prose and no trace or debug keys. RUN-0019: month (yue_jia) and day (ri_jia) scales added under tongzong_dade; count classes, 和 and 三才 (K9) on every board; 定算 (K11), 統宗 門具/將發 (K13) on every tongzong_dade board; 統宗 執提 (N4.3, Y4.2, R4.2); hourly 合神 (S6) (ADR-0011, ADR-0012). 門具將發 (K12) stays jinjing_kaiyuan, nian_jia only. RUN-0020: the spirits outside the board: N7 on nian_jia, K14 十精 on every tongzong_dade chart (ADR-0013).",
+  "description": "Pure read-model projection of one Tai-Yi chart. Linked to its DerivationTrace only by chart_id. Contains no derivation prose and no trace or debug keys. RUN-0019: month (yue_jia) and day (ri_jia) scales added under tongzong_dade; count classes, 和 and 三才 (K9) on every board; 定算 (K11), 統宗 門具/將發 (K13) on every tongzong_dade board; 統宗 執提 (N4.3, Y4.2, R4.2); hourly 合神 (S6) (ADR-0011, ADR-0012). 門具將發 (K12) stays jinjing_kaiyuan, nian_jia only. RUN-0020: the spirits outside the board: N7 on nian_jia, K14 十精 on every tongzong_dade chart (ADR-0013). RUN-0023: birth charts, 命法 (ming_fa, tongzong_dade only); 長短 and 多少 (K9.5) on every tongzong_dade board; the modern day count as an option (R0.6) (ADR-0016, ADR-0017).",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -87,6 +87,11 @@
               "required": [
                 "yue_gan_zhi"
               ]
+            },
+            {
+              "required": [
+                "ming"
+              ]
             }
           ]
         },
@@ -120,6 +125,21 @@
                 {
                   "required": [
                     "xia_zhi_basis"
+                  ]
+                },
+                {
+                  "required": [
+                    "day_count"
+                  ]
+                },
+                {
+                  "required": [
+                    "ming_method"
+                  ]
+                },
+                {
+                  "required": [
+                    "pillar_basis"
                   ]
                 }
               ]
@@ -263,6 +283,26 @@
               "required": [
                 "wen_chang_jiu_gong"
               ]
+            },
+            {
+              "required": [
+                "ming"
+              ]
+            },
+            {
+              "required": [
+                "yang_jiu_xian"
+              ]
+            },
+            {
+              "required": [
+                "bai_liu_xian"
+              ]
+            },
+            {
+              "required": [
+                "jiu_e"
+              ]
             }
           ]
         },
@@ -296,6 +336,21 @@
                 {
                   "required": [
                     "year_rollover"
+                  ]
+                },
+                {
+                  "required": [
+                    "day_count"
+                  ]
+                },
+                {
+                  "required": [
+                    "ming_method"
+                  ]
+                },
+                {
+                  "required": [
+                    "pillar_basis"
                   ]
                 }
               ]
@@ -451,6 +506,26 @@
               "required": [
                 "wen_chang_jiu_gong"
               ]
+            },
+            {
+              "required": [
+                "ming"
+              ]
+            },
+            {
+              "required": [
+                "yang_jiu_xian"
+              ]
+            },
+            {
+              "required": [
+                "bai_liu_xian"
+              ]
+            },
+            {
+              "required": [
+                "jiu_e"
+              ]
             }
           ]
         },
@@ -480,6 +555,16 @@
                 {
                   "required": [
                     "year_rollover"
+                  ]
+                },
+                {
+                  "required": [
+                    "ming_method"
+                  ]
+                },
+                {
+                  "required": [
+                    "pillar_basis"
                   ]
                 }
               ]
@@ -639,6 +724,26 @@
               "required": [
                 "wen_chang_jiu_gong"
               ]
+            },
+            {
+              "required": [
+                "ming"
+              ]
+            },
+            {
+              "required": [
+                "yang_jiu_xian"
+              ]
+            },
+            {
+              "required": [
+                "bai_liu_xian"
+              ]
+            },
+            {
+              "required": [
+                "jiu_e"
+              ]
             }
           ]
         },
@@ -668,6 +773,21 @@
                   "required": [
                     "year_rollover"
                   ]
+                },
+                {
+                  "required": [
+                    "day_count"
+                  ]
+                },
+                {
+                  "required": [
+                    "ming_method"
+                  ]
+                },
+                {
+                  "required": [
+                    "pillar_basis"
+                  ]
                 }
               ]
             }
@@ -689,11 +809,17 @@
     {
       "if": {
         "required": [
-          "lineage_profile"
+          "lineage_profile",
+          "scale"
         ],
         "properties": {
           "lineage_profile": {
             "const": "tongzong_dade"
+          },
+          "scale": {
+            "not": {
+              "const": "ming_fa"
+            }
           }
         }
       },
@@ -708,7 +834,10 @@
               "tai_yi_men_ju",
               "zhu_men_ju",
               "ke_men_ju",
-              "jiang_fa"
+              "jiang_fa",
+              "zhu_suan_chang_duan",
+              "ke_suan_chang_duan",
+              "duo_suan"
             ],
             "not": {
               "anyOf": [
@@ -726,82 +855,124 @@
         ]
       },
       "else": {
-        "properties": {
-          "board": {
-            "not": {
-              "anyOf": [
-                {
-                  "required": [
-                    "ding_ji_mu"
-                  ]
-                },
-                {
-                  "required": [
-                    "ding_suan"
-                  ]
-                },
-                {
-                  "required": [
-                    "ding_da_jiang"
-                  ]
-                },
-                {
-                  "required": [
-                    "ding_can_jiang"
-                  ]
-                },
-                {
-                  "required": [
-                    "tai_yi_men_ju"
-                  ]
-                },
-                {
-                  "required": [
-                    "zhu_men_ju"
-                  ]
-                },
-                {
-                  "required": [
-                    "ke_men_ju"
-                  ]
-                },
-                {
-                  "required": [
-                    "jiang_fa"
-                  ]
-                }
-              ]
+        "if": {
+          "required": [
+            "scale"
+          ],
+          "properties": {
+            "scale": {
+              "const": "ming_fa"
             }
           }
         },
-        "not": {
-          "anyOf": [
-            {
-              "required": [
-                "jiu_gong_gui_shen"
-              ]
-            },
-            {
-              "required": [
-                "san_qi"
-              ]
-            },
-            {
-              "required": [
-                "jiu_xing"
-              ]
-            },
-            {
-              "required": [
-                "wen_chang_jiu_gong"
-              ]
-            },
-            {
-              "required": [
-                "shi_jing"
-              ]
+        "else": {
+          "properties": {
+            "board": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "ding_ji_mu"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "ding_suan"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "ding_da_jiang"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "ding_can_jiang"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "tai_yi_men_ju"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "zhu_men_ju"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "ke_men_ju"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "jiang_fa"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "zhu_suan_chang_duan"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "ke_suan_chang_duan"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "duo_suan"
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "jiu_gong_gui_shen"
+                ]
+              },
+              {
+                "required": [
+                  "san_qi"
+                ]
+              },
+              {
+                "required": [
+                  "jiu_xing"
+                ]
+              },
+              {
+                "required": [
+                  "wen_chang_jiu_gong"
+                ]
+              },
+              {
+                "required": [
+                  "shi_jing"
+                ]
+              },
+              {
+                "required": [
+                  "yang_jiu_xian"
+                ]
+              },
+              {
+                "required": [
+                  "bai_liu_xian"
+                ]
+              },
+              {
+                "required": [
+                  "jiu_e"
+                ]
+              }
+            ]
+          }
         }
       }
     },
@@ -850,7 +1021,10 @@
           "jiu_gong_gui_shen",
           "san_qi",
           "jiu_xing",
-          "wen_chang_jiu_gong"
+          "wen_chang_jiu_gong",
+          "yang_jiu_xian",
+          "bai_liu_xian",
+          "jiu_e"
         ]
       }
     },
@@ -858,7 +1032,8 @@
       "if": {
         "required": [
           "scale",
-          "lineage_profile"
+          "lineage_profile",
+          "boundary_params"
         ],
         "properties": {
           "scale": {
@@ -866,6 +1041,13 @@
           },
           "lineage_profile": {
             "const": "tongzong_dade"
+          },
+          "boundary_params": {
+            "not": {
+              "required": [
+                "day_count"
+              ]
+            }
           }
         }
       },
@@ -919,6 +1101,509 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "required": [
+          "scale"
+        ],
+        "properties": {
+          "scale": {
+            "const": "ming_fa"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "ming"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "ji_nian_native"
+              ]
+            },
+            {
+              "required": [
+                "ji_nian_notation"
+              ]
+            },
+            {
+              "required": [
+                "taisui"
+              ]
+            },
+            {
+              "required": [
+                "heshen"
+              ]
+            },
+            {
+              "required": [
+                "ji_shi_360"
+              ]
+            },
+            {
+              "required": [
+                "ji_yue_360"
+              ]
+            },
+            {
+              "required": [
+                "yue_gan_zhi"
+              ]
+            },
+            {
+              "required": [
+                "ji_ri_360"
+              ]
+            },
+            {
+              "required": [
+                "ri_gan_zhi"
+              ]
+            },
+            {
+              "required": [
+                "ji_sixty"
+              ]
+            },
+            {
+              "required": [
+                "wu_zi_yuan"
+              ]
+            },
+            {
+              "required": [
+                "ba_men_year"
+              ]
+            },
+            {
+              "required": [
+                "ba_men_shi"
+              ]
+            },
+            {
+              "required": [
+                "ba_men_yue"
+              ]
+            },
+            {
+              "required": [
+                "ba_men_ri"
+              ]
+            },
+            {
+              "required": [
+                "zhi_ti"
+              ]
+            },
+            {
+              "required": [
+                "san_ji"
+              ]
+            },
+            {
+              "required": [
+                "wu_fu"
+              ]
+            },
+            {
+              "required": [
+                "da_you"
+              ]
+            },
+            {
+              "required": [
+                "da_you_tian_mu"
+              ]
+            },
+            {
+              "required": [
+                "xiao_you"
+              ]
+            },
+            {
+              "required": [
+                "si_shen"
+              ]
+            },
+            {
+              "required": [
+                "tian_yi"
+              ]
+            },
+            {
+              "required": [
+                "di_yi"
+              ]
+            },
+            {
+              "required": [
+                "zhi_fu"
+              ]
+            },
+            {
+              "required": [
+                "jiu_gong_gui_shen"
+              ]
+            },
+            {
+              "required": [
+                "san_qi"
+              ]
+            },
+            {
+              "required": [
+                "jiu_xing"
+              ]
+            },
+            {
+              "required": [
+                "wen_chang_jiu_gong"
+              ]
+            },
+            {
+              "required": [
+                "shi_jing"
+              ]
+            },
+            {
+              "required": [
+                "yang_jiu_xian"
+              ]
+            },
+            {
+              "required": [
+                "bai_liu_xian"
+              ]
+            },
+            {
+              "required": [
+                "jiu_e"
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "boundary_params": {
+            "required": [
+              "ming_method",
+              "pillar_basis"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "year_rollover"
+                  ]
+                },
+                {
+                  "required": [
+                    "xia_zhi_basis"
+                  ]
+                },
+                {
+                  "required": [
+                    "month_rollover"
+                  ]
+                },
+                {
+                  "required": [
+                    "day_rollover"
+                  ]
+                },
+                {
+                  "required": [
+                    "day_dun"
+                  ]
+                },
+                {
+                  "required": [
+                    "day_count"
+                  ]
+                }
+              ]
+            }
+          },
+          "lineage_profile": {
+            "const": "tongzong_dade"
+          },
+          "dun": {
+            "const": "yang_dun"
+          },
+          "board": {
+            "required": [
+              "zhu_suan_chang_duan",
+              "ke_suan_chang_duan",
+              "duo_suan"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "ding_ji_mu"
+                  ]
+                },
+                {
+                  "required": [
+                    "ding_suan"
+                  ]
+                },
+                {
+                  "required": [
+                    "ding_da_jiang"
+                  ]
+                },
+                {
+                  "required": [
+                    "ding_can_jiang"
+                  ]
+                },
+                {
+                  "required": [
+                    "tai_yi_men_ju"
+                  ]
+                },
+                {
+                  "required": [
+                    "zhu_men_ju"
+                  ]
+                },
+                {
+                  "required": [
+                    "ke_men_ju"
+                  ]
+                },
+                {
+                  "required": [
+                    "jiang_fa"
+                  ]
+                },
+                {
+                  "required": [
+                    "zhu_men_ju_jiang_fa"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "scale",
+          "boundary_params"
+        ],
+        "properties": {
+          "scale": {
+            "const": "ming_fa"
+          },
+          "boundary_params": {
+            "properties": {
+              "ming_method": {
+                "const": "xing_pan"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ming": {
+            "required": [
+              "tian_pan",
+              "fei_lu",
+              "fei_ma",
+              "hei_fu"
+            ],
+            "properties": {
+              "xian": {
+                "required": [
+                  "da_yun",
+                  "da_you_zhen",
+                  "xian_yuan",
+                  "zhen_yun",
+                  "xiao_yun"
+                ]
+              },
+              "liu_nian": {
+                "required": [
+                  "da_yun",
+                  "da_you_zhen",
+                  "xian_yuan",
+                  "zhen_yun",
+                  "xiao_yun",
+                  "fei_lu",
+                  "fei_ma"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "scale",
+          "boundary_params"
+        ],
+        "properties": {
+          "scale": {
+            "const": "ming_fa"
+          },
+          "boundary_params": {
+            "properties": {
+              "ming_method": {
+                "const": "ming_shu"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ming": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "tian_pan"
+                  ]
+                },
+                {
+                  "required": [
+                    "fei_lu"
+                  ]
+                },
+                {
+                  "required": [
+                    "fei_ma"
+                  ]
+                },
+                {
+                  "required": [
+                    "hei_fu"
+                  ]
+                }
+              ]
+            },
+            "properties": {
+              "xian": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "da_yun"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "da_you_zhen"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "xian_yuan"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "zhen_yun"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "xiao_yun"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "liu_nian": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "da_yun"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "da_you_zhen"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "xian_yuan"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "zhen_yun"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "xiao_yun"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fei_lu"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fei_ma"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "boundary_params"
+        ],
+        "properties": {
+          "boundary_params": {
+            "required": [
+              "day_count"
+            ]
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "ba_men_ri"
+              ]
+            },
+            {
+              "required": [
+                "zhi_ti"
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "lineage_profile": {
+            "const": "tongzong_dade"
+          }
+        }
+      }
     }
   ],
   "properties": {
@@ -940,7 +1625,8 @@
         "nian_jia",
         "yue_jia",
         "ri_jia",
-        "shi_jia"
+        "shi_jia",
+        "ming_fa"
       ]
     },
     "ji_nian_native": {
@@ -1264,6 +1950,88 @@
       },
       "description": "N7.8 (nian_jia, tongzong_dade only)."
     },
+    "yang_jiu_xian": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "xiao_xian",
+        "nian"
+      ],
+      "properties": {
+        "xiao_xian": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "nian": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 456
+        }
+      },
+      "description": "N7.9 (nian_jia, tongzong_dade only)."
+    },
+    "bai_liu_xian": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "xiao_xian",
+        "nian"
+      ],
+      "properties": {
+        "xiao_xian": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 15
+        },
+        "nian": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 288
+        }
+      },
+      "description": "N7.10 (nian_jia, tongzong_dade only)."
+    },
+    "jiu_e": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "li",
+        "nian",
+        "li_nian",
+        "zai",
+        "zai_nian"
+      ],
+      "properties": {
+        "li": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        },
+        "nian": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 720
+        },
+        "li_nian": {
+          "type": "integer",
+          "minimum": 106,
+          "maximum": 720
+        },
+        "zai": {
+          "enum": [
+            "han",
+            "shui"
+          ]
+        },
+        "zai_nian": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 9
+        }
+      },
+      "description": "N7.11 (nian_jia, tongzong_dade only)."
+    },
     "shi_jing": {
       "type": "object",
       "additionalProperties": false,
@@ -1308,6 +2076,748 @@
         }
       },
       "description": "K14 (tongzong_dade, all scales)."
+    },
+    "ming": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "xing_bie",
+        "nian_gan_zhi",
+        "yue_gan_zhi",
+        "ri_gan_zhi",
+        "shi_gan_zhi",
+        "tian_shu",
+        "di_shu",
+        "ren_shu",
+        "shun_ni",
+        "gong_wei",
+        "shen_gong",
+        "xing",
+        "lu_zhu",
+        "shou_qi",
+        "xian",
+        "chu_shen_gua",
+        "li_ye_gua"
+      ],
+      "properties": {
+        "xing_bie": {
+          "enum": [
+            "nan",
+            "nv"
+          ]
+        },
+        "nian_gan_zhi": {
+          "$ref": "#/$defs/sexagenary_index"
+        },
+        "yue_gan_zhi": {
+          "$ref": "#/$defs/sexagenary_index"
+        },
+        "ri_gan_zhi": {
+          "$ref": "#/$defs/sexagenary_index"
+        },
+        "shi_gan_zhi": {
+          "$ref": "#/$defs/sexagenary_index"
+        },
+        "tian_shu": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 720
+        },
+        "di_shu": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 72
+        },
+        "ren_shu": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "shun_ni": {
+          "$ref": "#/$defs/shun_ni"
+        },
+        "gong_wei": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ming_gong",
+            "xiong_di",
+            "qi_qie",
+            "nan_nv",
+            "cai_bo",
+            "tian_zhai",
+            "guan_lu",
+            "nu_pu",
+            "ji_e",
+            "fu_de",
+            "xiang_mao",
+            "fu_mu"
+          ],
+          "properties": {
+            "ming_gong": {
+              "$ref": "#/$defs/branch"
+            },
+            "xiong_di": {
+              "$ref": "#/$defs/branch"
+            },
+            "qi_qie": {
+              "$ref": "#/$defs/branch"
+            },
+            "nan_nv": {
+              "$ref": "#/$defs/branch"
+            },
+            "cai_bo": {
+              "$ref": "#/$defs/branch"
+            },
+            "tian_zhai": {
+              "$ref": "#/$defs/branch"
+            },
+            "guan_lu": {
+              "$ref": "#/$defs/branch"
+            },
+            "nu_pu": {
+              "$ref": "#/$defs/branch"
+            },
+            "ji_e": {
+              "$ref": "#/$defs/branch"
+            },
+            "fu_de": {
+              "$ref": "#/$defs/branch"
+            },
+            "xiang_mao": {
+              "$ref": "#/$defs/branch"
+            },
+            "fu_mu": {
+              "$ref": "#/$defs/branch"
+            }
+          }
+        },
+        "shen_gong": {
+          "$ref": "#/$defs/branch"
+        },
+        "tian_pan": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "zi",
+            "chou",
+            "yin_branch",
+            "mao",
+            "chen",
+            "si",
+            "wu_branch",
+            "wei",
+            "shen",
+            "you",
+            "xu",
+            "hai"
+          ],
+          "properties": {
+            "zi": {
+              "$ref": "#/$defs/branch"
+            },
+            "chou": {
+              "$ref": "#/$defs/branch"
+            },
+            "yin_branch": {
+              "$ref": "#/$defs/branch"
+            },
+            "mao": {
+              "$ref": "#/$defs/branch"
+            },
+            "chen": {
+              "$ref": "#/$defs/branch"
+            },
+            "si": {
+              "$ref": "#/$defs/branch"
+            },
+            "wu_branch": {
+              "$ref": "#/$defs/branch"
+            },
+            "wei": {
+              "$ref": "#/$defs/branch"
+            },
+            "shen": {
+              "$ref": "#/$defs/branch"
+            },
+            "you": {
+              "$ref": "#/$defs/branch"
+            },
+            "xu": {
+              "$ref": "#/$defs/branch"
+            },
+            "hai": {
+              "$ref": "#/$defs/branch"
+            }
+          },
+          "description": "Ground branch to the sky branch over it (M2.3); xing_pan only."
+        },
+        "xing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "wu_fu",
+            "jun_ji",
+            "chen_ji",
+            "min_ji",
+            "si_shen",
+            "tian_yi",
+            "di_yi",
+            "zhi_fu",
+            "xiao_you",
+            "tianmu",
+            "jishen",
+            "shiji",
+            "zhu_da_jiang",
+            "zhu_can_jiang",
+            "ke_da_jiang",
+            "ke_can_jiang"
+          ],
+          "properties": {
+            "wu_fu": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "zhi",
+                "di_pan",
+                "gong"
+              ],
+              "properties": {
+                "zhi": {
+                  "$ref": "#/$defs/branch"
+                },
+                "di_pan": {
+                  "$ref": "#/$defs/branch"
+                },
+                "gong": {
+                  "$ref": "#/$defs/ming_palace"
+                }
+              }
+            },
+            "jun_ji": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "zhi",
+                "di_pan",
+                "gong"
+              ],
+              "properties": {
+                "zhi": {
+                  "$ref": "#/$defs/branch"
+                },
+                "di_pan": {
+                  "$ref": "#/$defs/branch"
+                },
+                "gong": {
+                  "$ref": "#/$defs/ming_palace"
+                }
+              }
+            },
+            "chen_ji": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "zhi",
+                "di_pan",
+                "gong"
+              ],
+              "properties": {
+                "zhi": {
+                  "$ref": "#/$defs/branch"
+                },
+                "di_pan": {
+                  "$ref": "#/$defs/branch"
+                },
+                "gong": {
+                  "$ref": "#/$defs/ming_palace"
+                }
+              }
+            },
+            "min_ji": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "zhi",
+                "di_pan",
+                "gong"
+              ],
+              "properties": {
+                "zhi": {
+                  "$ref": "#/$defs/branch"
+                },
+                "di_pan": {
+                  "$ref": "#/$defs/branch"
+                },
+                "gong": {
+                  "$ref": "#/$defs/ming_palace"
+                }
+              }
+            },
+            "si_shen": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "zhi",
+                "di_pan",
+                "gong"
+              ],
+              "properties": {
+                "zhi": {
+                  "$ref": "#/$defs/branch"
+                },
+                "di_pan": {
+                  "$ref": "#/$defs/branch"
+                },
+                "gong": {
+                  "$ref": "#/$defs/ming_palace"
+                }
+              }
+            },
+            "tian_yi": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "zhi",
+                "di_pan",
+                "gong"
+              ],
+              "properties": {
+                "zhi": {
+                  "$ref": "#/$defs/branch"
+                },
+                "di_pan": {
+                  "$ref": "#/$defs/branch"
+                },
+                "gong": {
+                  "$ref": "#/$defs/ming_palace"
+                }
+              }
+            },
+            "di_yi": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "zhi",
+                "di_pan",
+                "gong"
+              ],
+              "properties": {
+                "zhi": {
+                  "$ref": "#/$defs/branch"
+                },
+                "di_pan": {
+                  "$ref": "#/$defs/branch"
+                },
+                "gong": {
+                  "$ref": "#/$defs/ming_palace"
+                }
+              }
+            },
+            "zhi_fu": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "zhi",
+                "di_pan",
+                "gong"
+              ],
+              "properties": {
+                "zhi": {
+                  "$ref": "#/$defs/branch"
+                },
+                "di_pan": {
+                  "$ref": "#/$defs/branch"
+                },
+                "gong": {
+                  "$ref": "#/$defs/ming_palace"
+                }
+              }
+            },
+            "xiao_you": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "zhi",
+                "di_pan",
+                "gong"
+              ],
+              "properties": {
+                "zhi": {
+                  "$ref": "#/$defs/branch"
+                },
+                "di_pan": {
+                  "$ref": "#/$defs/branch"
+                },
+                "gong": {
+                  "$ref": "#/$defs/ming_palace"
+                }
+              }
+            },
+            "tianmu": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "zhi",
+                "di_pan",
+                "gong"
+              ],
+              "properties": {
+                "zhi": {
+                  "$ref": "#/$defs/branch"
+                },
+                "di_pan": {
+                  "$ref": "#/$defs/branch"
+                },
+                "gong": {
+                  "$ref": "#/$defs/ming_palace"
+                }
+              }
+            },
+            "jishen": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "zhi",
+                "di_pan",
+                "gong"
+              ],
+              "properties": {
+                "zhi": {
+                  "$ref": "#/$defs/branch"
+                },
+                "di_pan": {
+                  "$ref": "#/$defs/branch"
+                },
+                "gong": {
+                  "$ref": "#/$defs/ming_palace"
+                }
+              }
+            },
+            "shiji": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "zhi",
+                "di_pan",
+                "gong"
+              ],
+              "properties": {
+                "zhi": {
+                  "$ref": "#/$defs/branch"
+                },
+                "di_pan": {
+                  "$ref": "#/$defs/branch"
+                },
+                "gong": {
+                  "$ref": "#/$defs/ming_palace"
+                }
+              }
+            },
+            "zhu_da_jiang": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "zhi",
+                "di_pan",
+                "gong"
+              ],
+              "properties": {
+                "zhi": {
+                  "$ref": "#/$defs/branch"
+                },
+                "di_pan": {
+                  "$ref": "#/$defs/branch"
+                },
+                "gong": {
+                  "$ref": "#/$defs/ming_palace"
+                }
+              }
+            },
+            "zhu_can_jiang": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "zhi",
+                "di_pan",
+                "gong"
+              ],
+              "properties": {
+                "zhi": {
+                  "$ref": "#/$defs/branch"
+                },
+                "di_pan": {
+                  "$ref": "#/$defs/branch"
+                },
+                "gong": {
+                  "$ref": "#/$defs/ming_palace"
+                }
+              }
+            },
+            "ke_da_jiang": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "zhi",
+                "di_pan",
+                "gong"
+              ],
+              "properties": {
+                "zhi": {
+                  "$ref": "#/$defs/branch"
+                },
+                "di_pan": {
+                  "$ref": "#/$defs/branch"
+                },
+                "gong": {
+                  "$ref": "#/$defs/ming_palace"
+                }
+              }
+            },
+            "ke_can_jiang": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "zhi",
+                "di_pan",
+                "gong"
+              ],
+              "properties": {
+                "zhi": {
+                  "$ref": "#/$defs/branch"
+                },
+                "di_pan": {
+                  "$ref": "#/$defs/branch"
+                },
+                "gong": {
+                  "$ref": "#/$defs/ming_palace"
+                }
+              }
+            }
+          }
+        },
+        "lu_zhu": {
+          "enum": [
+            "jun_ji",
+            "zhu_da_jiang",
+            "ke_da_jiang",
+            "xiao_you",
+            "shiji"
+          ]
+        },
+        "fei_lu": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "qi_gong",
+            "shun_ni"
+          ],
+          "properties": {
+            "qi_gong": {
+              "$ref": "#/$defs/branch"
+            },
+            "shun_ni": {
+              "$ref": "#/$defs/shun_ni"
+            }
+          }
+        },
+        "fei_ma": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "qi_gong",
+            "shun_ni"
+          ],
+          "properties": {
+            "qi_gong": {
+              "$ref": "#/$defs/branch"
+            },
+            "shun_ni": {
+              "$ref": "#/$defs/shun_ni"
+            }
+          }
+        },
+        "hei_fu": {
+          "$ref": "#/$defs/branch"
+        },
+        "shou_qi": {
+          "$ref": "#/$defs/sexagenary_index"
+        },
+        "xian": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "yang_jiu",
+            "bai_liu",
+            "bai_liu_xiao"
+          ],
+          "properties": {
+            "yang_jiu": {
+              "$ref": "#/$defs/limit"
+            },
+            "bai_liu": {
+              "$ref": "#/$defs/limit"
+            },
+            "bai_liu_xiao": {
+              "$ref": "#/$defs/limit"
+            },
+            "da_yun": {
+              "$ref": "#/$defs/limit"
+            },
+            "da_you_zhen": {
+              "type": "array",
+              "minItems": 12,
+              "maxItems": 12,
+              "items": {
+                "$ref": "#/$defs/stay"
+              }
+            },
+            "xian_yuan": {
+              "$ref": "#/$defs/limit"
+            },
+            "zhen_yun": {
+              "$ref": "#/$defs/limit"
+            },
+            "xiao_yun": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "gan_zhi",
+                "shun_ni"
+              ],
+              "properties": {
+                "gan_zhi": {
+                  "$ref": "#/$defs/sexagenary_index"
+                },
+                "shun_ni": {
+                  "$ref": "#/$defs/shun_ni"
+                }
+              }
+            }
+          },
+          "description": "M5; the last five under xing_pan only."
+        },
+        "chu_shen_gua": {
+          "$ref": "#/$defs/gua_yao"
+        },
+        "li_ye_gua": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/gua_yao"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "liu_nian": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sui",
+            "nian_gan_zhi",
+            "san_xian",
+            "yang_jiu",
+            "bai_liu",
+            "bai_liu_xiao",
+            "liu_nian_gua",
+            "yue_gua",
+            "gua_xian"
+          ],
+          "properties": {
+            "sui": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 120
+            },
+            "nian_gan_zhi": {
+              "$ref": "#/$defs/sexagenary_index"
+            },
+            "san_xian": {
+              "enum": [
+                "chu",
+                "zhong",
+                "mo",
+                null
+              ]
+            },
+            "yang_jiu": {
+              "$ref": "#/$defs/stay"
+            },
+            "bai_liu": {
+              "$ref": "#/$defs/stay"
+            },
+            "bai_liu_xiao": {
+              "$ref": "#/$defs/stay"
+            },
+            "da_yun": {
+              "$ref": "#/$defs/stay"
+            },
+            "xian_yuan": {
+              "$ref": "#/$defs/stay"
+            },
+            "zhen_yun": {
+              "$ref": "#/$defs/stay"
+            },
+            "da_you_zhen": {
+              "$ref": "#/$defs/stay"
+            },
+            "xiao_yun": {
+              "$ref": "#/$defs/sexagenary_index"
+            },
+            "fei_lu": {
+              "$ref": "#/$defs/branch"
+            },
+            "fei_ma": {
+              "$ref": "#/$defs/branch"
+            },
+            "liu_nian_gua": {
+              "$ref": "#/$defs/gua_yao"
+            },
+            "yue_gua": {
+              "type": "array",
+              "minItems": 12,
+              "maxItems": 12,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 64
+              }
+            },
+            "gua_xian": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "gua",
+                "yao",
+                "nian"
+              ],
+              "properties": {
+                "gua": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 64
+                },
+                "yao": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 6
+                },
+                "nian": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9
+                }
+              }
+            }
+          },
+          "description": "M7; present only when the request names a year of life."
+        }
+      },
+      "description": "命法 (ming_fa.md); ming_fa only."
     },
     "board": {
       "type": "object",
@@ -1493,6 +3003,28 @@
             ]
           },
           "description": "K13.2; tongzong_dade only; sorted by code point."
+        },
+        "zhu_suan_chang_duan": {
+          "enum": [
+            "chang",
+            "duan"
+          ],
+          "description": "K9.5; tongzong_dade only."
+        },
+        "ke_suan_chang_duan": {
+          "enum": [
+            "chang",
+            "duan"
+          ],
+          "description": "K9.5; tongzong_dade only."
+        },
+        "duo_suan": {
+          "enum": [
+            "zhu",
+            "ke",
+            null
+          ],
+          "description": "K9.5; the side with the larger count, null when equal; tongzong_dade only."
         }
       }
     }
@@ -1549,7 +3081,28 @@
           "enum": [
             "local_apparent"
           ],
-          "description": "shi_jia S0.3; absent when the caller's clock is used."
+          "description": "shi_jia S0.3, ming_fa M0.2; absent when the caller's clock is used."
+        },
+        "day_count": {
+          "enum": [
+            "modern_29277"
+          ],
+          "description": "ri_jia R0.6; absent when the profile's own book is followed. Rests on no book (ADR-0016)."
+        },
+        "ming_method": {
+          "enum": [
+            "xing_pan",
+            "ming_shu"
+          ],
+          "description": "ming_fa M0.1; default xing_pan (ADR-0017)."
+        },
+        "pillar_basis": {
+          "enum": [
+            "jie_qi",
+            "shuo",
+            "named"
+          ],
+          "description": "ming_fa M0.2; default jie_qi."
         }
       }
     },
@@ -1711,6 +3264,96 @@
         "zhong"
       ],
       "description": "A trigram seat or the centre, named rather than numbered: 統宗 numbers 九宮貴神 by the 洛書, not by Tai-Yi palaces."
+    },
+    "shun_ni": {
+      "enum": [
+        "shun",
+        "ni"
+      ]
+    },
+    "gua_yao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gua",
+        "yao"
+      ],
+      "properties": {
+        "gua": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "yao": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 6
+        }
+      },
+      "description": "A 卦 by its number in the copy's list and a line from the bottom; null when the 卦 has no line of the kind asked for."
+    },
+    "limit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "qi_gong",
+        "zhu_nian",
+        "hou_nian",
+        "shun_ni"
+      ],
+      "properties": {
+        "qi_gong": {
+          "$ref": "#/$defs/branch"
+        },
+        "zhu_nian": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hou_nian": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "shun_ni": {
+          "$ref": "#/$defs/shun_ni"
+        }
+      },
+      "description": "A 限: first palace, years there, years in each later palace, direction."
+    },
+    "stay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "zhi",
+        "nian"
+      ],
+      "properties": {
+        "zhi": {
+          "$ref": "#/$defs/branch"
+        },
+        "nian": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "ming_palace": {
+      "enum": [
+        "ming_gong",
+        "xiong_di",
+        "qi_qie",
+        "nan_nv",
+        "cai_bo",
+        "tian_zhai",
+        "guan_lu",
+        "nu_pu",
+        "ji_e",
+        "fu_de",
+        "xiang_mao",
+        "fu_mu"
+      ]
     }
   }
 }

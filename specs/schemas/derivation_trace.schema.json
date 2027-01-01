@@ -18,7 +18,7 @@
         "required": ["step_id", "rule_ref", "provenance_ref", "formula", "inputs", "output"],
         "properties": {
           "step_id": {"type": "integer", "minimum": 1},
-          "rule_ref": {"type": "string", "pattern": "^(K|N|Y|R|S)[0-9]+\\.[0-9]+$"},
+          "rule_ref": {"type": "string", "pattern": "^(K|M|N|Y|R|S)[0-9]+\\.[0-9]+$"},
           "table_ref": {"type": ["string", "null"], "pattern": "^TBL-[A-Z0-9-]+$"},
           "provenance_ref": {"type": "string", "pattern": "^SRC-[A-Z0-9-]+$"},
           "formula": {"type": "string"},

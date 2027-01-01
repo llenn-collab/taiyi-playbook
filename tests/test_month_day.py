@@ -5,9 +5,10 @@ from datetime import date, datetime, timedelta
 import pytest
 
 from conftest import annual, assert_trace_accounts_for_state, hourly
-from taiyi import daily_request, hourly_request, monthly_request, port
+from taiyi import daily_request, hourly_request, kernel, monthly_request, port
 from taiyi.chart import cast
 from taiyi.tables import CYCLES, SPIRITS
+from taiyi.trace import Trace
 
 BRANCHES = CYCLES["branch_order"]
 PAIRS = [{"zi", "chou"}, {"yin_branch", "hai"}, {"mao", "xu"}, {"chen", "you"}, {"si", "shen"}, {"wu_branch", "wei"}]
@@ -182,6 +183,64 @@ def test_ding_suan():
         assert {own, partner} in PAIRS
         want = (ring.index(s["board"]["tianmu"]) + place[own] - place[partner]) % 16
         assert s["board"]["ding_ji_mu"] == ring[want]
+
+
+@pytest.mark.parametrize(
+    "host, guest, want",
+    [
+        (31, 28, ("chang", "chang", "zhu")),  # 貞觀四年 630: 主算三十一 … 客算得二十八 … 其年算長利以深入 (卷五 n14)
+        (11, 10, ("chang", "duan", "zhu")),  # 十一以上為長, 十一以下為短
+        (1, 15, ("duan", "chang", "ke")),
+        (7, 7, ("duan", "duan", None)),
+    ],
+)
+def test_long_short_and_more(host, guest, want):
+    """K9.5, 統宗 卷五 n13-n16."""
+    got = kernel.count_length({"zhu_suan": host, "ke_suan": guest}, Trace())
+    assert tuple(got.values()) == want
+
+
+@pytest.mark.parametrize(
+    "year, side, label",
+    [(385, "zhu", "chang"), (385, "ke", "duan"), (912, "zhu", "duan")],  # 主筭得三十，筭長; 客算得單四，算得短; 主算得單二 … 短
+)
+def test_long_short_of_the_dated_years(year, side, label):
+    """卷四, 釋提挾 and 釋執提 (sources/transcriptions/tongzong_shidianguji_excerpts.md)."""
+    assert cast(annual(year, "tongzong_dade")).state["board"][side + "_suan_chang_duan"] == label
+
+
+def test_long_short_on_the_printed_charts():
+    """The worked charts of 630 (卷五 n14) and of 局13 and 局16 (卷十七) call their counts 長."""
+    assert cast(annual(630, "tongzong_dade")).state["board"]["zhu_suan_chang_duan"] == "chang"
+    for count, side in ((12, "ke"), (15, "ke")):  # 客算十九長和, 客算三十三長和
+        board = cast(day(count)).state["board"]
+        assert board[side + "_suan_chang_duan"] == "chang"
+        assert board[side + "_suan"] in (19, 33)
+
+
+@pytest.mark.parametrize("date, ju", [("1999-12-22", 21), ("2000-03-23", 41), ("2004-06-01", 60)])
+def test_modern_day_count(date, ju):
+    """R0.6. 2004-06-01 is the worked day of the tutorial copied at china95.net; the others are the formula worked by hand."""
+    when = at(date + "T12:00+08:00")
+    request = daily_request(when, day_count="modern_29277")
+    state = cast(request).state
+    assert state["ju"] == ju
+    assert state["ri_gan_zhi"] == cast(daily_request(when)).state["ri_gan_zhi"]
+    assert not {"ba_men_ri", "zhi_ti"} & set(state)
+    assert "day_count" not in daily_request(when)["boundary_params"]
+
+
+def test_modern_day_count_follows_its_formula():
+    """(29277 + year) * 365.2425 days to the winter solstice that opens the year: within two days of the count used, always."""
+    for year in range(1901, 2101):
+        solstice = port._dong_zhi(year - 1).Utc() + timedelta(hours=8)
+        ours = facts(daily_request(at(f"{solstice:%Y-%m-%d}T12:00+08:00"), day_count="modern_29277"))["day_count_720"]
+        assert ((29277 + year - 1) * 365.2425 - ours + 180) % 360 - 180 == pytest.approx(0, abs=2), year
+
+
+def test_modern_day_count_needs_tongzong():
+    with pytest.raises(ValueError, match="day_count"):
+        cast(daily_request(at("2027-01-01T12:00+08:00"), "jinjing_kaiyuan", day_count="modern_29277"))
 
 
 def test_gate_verdicts():

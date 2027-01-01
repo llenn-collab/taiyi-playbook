@@ -23,8 +23,14 @@ where a month begins:
 | `named_month` | the caller names the month | fixtures |
 - source_id: SRC-TZ-IA · juan_passage: 卷一 n37–n51 (求經朔 … 定朔; 無中氣者為閏月) · evidence_tier: 2 · confidence: VERIFIED_PRIMARY · scan_check: RUN-0019
 - NOTE (INFORMATIVE): a new moon within a few minutes of midnight can put a month start on either of two days. Against the
-  sxtwl calendar tables, 1900–2100, every leap month agrees and 3 month starts differ by one day: 1906-04-23, 2057-09-28
-  and 2097-08-07.
+  sxtwl calendar tables, 1900–2100, every leap month agrees and 3 month starts differed by one day.
+
+**Y0.4 NORMATIVE.** Where a new moon falls so near midnight that the published calendar starts the month on the other day, the Port follows the
+published calendar: 1906-04-24, 2057-09-28 and 2097-08-07.
+- source_id: SRC-HKO-CAL (Hong Kong Observatory conversion tables) · scan_check: RUN-0023. The Observatory names 2057-09-28, 2089-09-04 and 2097-08-07 as the
+  cases a prediction decades ahead can get wrong by a day. The Port's own moment is 40 seconds after midnight in 2057 and 15 in 2097.
+- NOTE (INFORMATIVE): the nearest to the present is 2027-02-06 (正月朔, 23:57); all tables agree on it. No 冬至 or 夏至 of 2026–2100 falls within six
+  minutes of midnight in China.
 - **No source (GAP-021):** neither book says which count a leap month takes. The Port gives it the index of the month it follows.
 
 ## Y1. Accumulated months, 紀, 元 and 局

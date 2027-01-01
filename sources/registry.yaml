@@ -90,8 +90,8 @@ sources:
     licence: "none stated on the item pages; the scans are cited, not copied"
     relation: "the printed book behind SRC-TZ-SDG-B, whose transcription matches it wherever both were read"
     transcription_file: sources/transcriptions/tongzong_ia_passages.md
-    transcription_sha256: 26367c191368c65677dc87d49dcb8643c981e977e653568161fb8dd740a12a78
-    transcription_bytes: 4119
+    transcription_sha256: 118fc8b5e8c1b14cfd67b3fea947dc8f9f58d661628d174f9c4c60db7a5e5080
+    transcription_bytes: 4875
     confidence: VERIFIED_PRIMARY
     status: OPEN_ACCESSED
   - id: SRC-TZ-J18-19
@@ -121,7 +121,37 @@ sources:
     in_scope_findings_run19: "pp. 45-49: a 求日計 rule with the day figures of 1444, 1504 and 1564. They match 統宗 卷一 mod 360 and differ by 360 mod 720 (APP-021)."
     in_scope_findings_run20: "pp. 1-17: rules for the 十精 and a worked day, 1569-12-07 (K14, V-RJ-0005). Its day 局 conflicts with R0.3 (GAP-019)."
     in_scope_findings_run21: "p. 57: a second worked day, 1729-12-19 (雍正 written beside it). Both days use 金鏡's count (ADR-0014). pp. 46-50: by the copy's own 求日計 the 1569 day is 局54. p. 9: only 時計 turns to 陰局. pp. 19-134 hold no other dated chart."
+    in_scope_findings_run23: "pp. 23-34 and 53-56, and pp. 61-72: two methods of 命法 (ADR-0017), with two births and one life worked. pp. 34-36: what an empty palace means."
     in_scope_findings: "None for Tier 1: no dated 時計 worked example and no 陰局 立成 in palace-number form. The juan numbering of this copy does not follow the 二十卷 目錄 of SRC-TZ-SDG-A (there, 卷十八 = 七十二局立成 and 卷十九 holds 時計)."
+    confidence: PROVISIONAL
+    status: OPEN_ACCESSED
+  - id: SRC-TSJC-698
+    title: "古今圖書集成 (清 陳夢雷, 蔣廷錫 等, 1726) 博物彙編 藝術典 卷697–698, 太乙人道命法 一 and 二"
+    role: base_witness_ming_fa
+    scales: [ming_fa]
+    evidence_tier: 2
+    access_route: "text of a public transcription site; the tables and drawings as images of the print's pages"
+    urls: {page: "https://hhl.cnkgraph.com"}
+    licence: "the print is in the public domain; the site's images are cited, not copied"
+    limits: "the site lacks the images of 局 8–52, 71 and 72 of the star table, and the drawings of 卷697"
+    transcription_file: sources/transcriptions/ming_fa_passages.md
+    transcription_sha256: 6e8cd8a9b00d63b467698e5ff5b3ed66f18a058a60998bc04acd75e9efdf101e
+    transcription_bytes: 2697
+    confidence: VERIFIED_PRIMARY   # rules and worked birth; `transcription` entries of tables/meanings.yaml are text only
+    status: OPEN_ACCESSED
+  - id: SRC-HKO-CAL
+    title: "Hong Kong Observatory, Gregorian-Lunar Calendar Conversion Table, 1901–2100"
+    role: published_calendar
+    scales: [yue_jia, nian_jia, ming_fa]
+    use: "the first day of a lunar month where the new moon falls within seconds of midnight (Y0.4)"
+    confidence: VERIFIED_PRIMARY
+    status: OPEN_ACCESSED
+  - id: SRC-MODERN-COUNT
+    title: "Two present-day tutorials of 太乙 day charts: an article of 2022 and an anonymous text in circulation since at least 2005"
+    role: modern_practice
+    scales: [ri_jia]
+    evidence_tier: 4
+    use: "R0.6 only, an option that rests on no book (ADR-0016)"
     confidence: PROVISIONAL
     status: OPEN_ACCESSED
   - id: SRC-SONGSHI-103

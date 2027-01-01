@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "taiyi"
 version = "0.1.0"
-description = "Tai-Yi annual, monthly, daily and hourly chart calculator"
+description = "Tai-Yi annual, monthly, daily, hourly and birth chart calculator"
 requires-python = ">=3.11"
 dependencies = [
     "PyYAML>=6",

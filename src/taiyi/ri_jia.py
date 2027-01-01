@@ -7,7 +7,7 @@ from .trace import Trace
 
 
 def derive(
-    facts: dict[str, Any], lineage_profile: str, day_dun: str, trace: Trace
+    facts: dict[str, Any], lineage_profile: str, day_dun: str, trace: Trace, modern: bool = False
 ) -> dict[str, Any]:
     """Every ChartState field except chart_id, lineage_profile, boundary_params, scale."""
     ji_ri = facts["day_count_720"]
@@ -69,6 +69,14 @@ def derive(
     if jinjing:  # R4.3: 金鏡 states no day gate
         return state | {"board": kernel.board(ju, dun, trace)}
 
+    board = kernel.board(ju, dun, trace)
+    board.update(kernel.fixed_reckoning(board, kernel.BRANCH_ORDER[pillar % 12], heshen, trace))
+    board.update(kernel.count_length(board, trace))
+    board.update(kernel.tongzong_gates(board, trace))
+    state |= {"board": board, **spirits.shi_jing(ji_ri, dun, trace)}
+    if modern:  # R0.6: a count known only mod 360 names no day gate, which runs mod 240
+        return state
+
     gate = kernel.GATE_ORDER[(ji_ri % 240) // 30]
     trace.step(
         "R4.1",
@@ -78,13 +86,4 @@ def derive(
         {"days_mod_240": ji_ri % 240},
     )
 
-    board = kernel.board(ju, dun, trace)
-    board.update(kernel.fixed_reckoning(board, kernel.BRANCH_ORDER[pillar % 12], heshen, trace))
-    board.update(kernel.tongzong_gates(board, trace))
-    zhi_ti = kernel.zhi_ti_on_taiyi("R4.2", "ba_men_ri", gate, trace)
-    return state | {
-        "ba_men_ri": gate,
-        "board": board,
-        "zhi_ti": zhi_ti,
-        **spirits.shi_jing(ji_ri, dun, trace),
-    }
+    return state | {"ba_men_ri": gate, "zhi_ti": kernel.zhi_ti_on_taiyi("R4.2", "ba_men_ri", gate, trace)}

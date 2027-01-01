@@ -5,7 +5,7 @@ from typing import Any
 CYCLE_RULES = {"K2.1", "K3.1", "K4.1", "N2.2", "N4.1", "Y2.1", "Y4.1", "R3.1", "R4.1", "S6.1", "S6.2"}
 SPIRIT_RULES = {"K5.1", "K6.1", "K6.2", "K11.1", "K11.2", "K13.1"}
 # Clauses whose source_id is the 統宗 page scan; K7.2 keeps its transcription reference.
-TONGZONG_RULES = {"K9.1", "K9.2", "K9.3", "K9.4", "K11.1", "K11.2", "K13.1", "K13.2", "N4.3", "S6.2", "N7.5", "N7.6", "N7.7", "N7.8"}
+TONGZONG_RULES = {"K9.1", "K9.2", "K9.3", "K9.4", "K9.5", "K11.1", "K11.2", "K13.1", "K13.2", "N4.3", "S6.2", "N7.5", "N7.6", "N7.7", "N7.8", "N7.9", "N7.10", "N7.11"}
 MANUSCRIPT_RULES = {"K14.1", "K14.2"}
 
 
@@ -42,6 +42,8 @@ class Trace:
             step["table_ref"] = "TBL-KERNEL-CYCLES"
         elif rule_ref in SPIRIT_RULES:
             step["table_ref"] = "TBL-SIXTEEN-SPIRITS"
+        elif rule_ref[0] == "M":
+            step["table_ref"] = "TBL-MING-FA"
         elif rule_ref.startswith(("N7.", "K14.")):
             step["table_ref"] = "TBL-SPIRIT-CYCLES"
         else:

@@ -25,6 +25,7 @@
 - **The three dated day charts found so far (504, 1569, 1729) follow 金鏡's count, not 統宗's.** The default day chart does not
   reproduce them; `--profile jinjing_kaiyuan` does. What stands behind 統宗's day count is its own rule, the total it prints for
   1302-12-14, and the solstice figures in the handwritten copy, equal to it mod 360 (ADR-0014).
+- RUN-0023 found one dated day on 統宗's count, a worked birth of 1688-05-28 in 古今圖書集成 (ADR-0017). Three to one, where it was three to none.
 - The day duty gate (R4.1, R4.2) is PROVISIONAL (GAP-019), and is now in the default output.
 - A script that relied on the old default gets another chart and another `chart_id`. Requests that name their profile are unaffected, and
   no existing `chart_id` changes.

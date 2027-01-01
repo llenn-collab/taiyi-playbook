@@ -70,6 +70,24 @@ def test_tongzong_is_the_default_everywhere(capsys):
         assert parse(capsys.readouterr().out)["lineage_profile"] == "jinjing_kaiyuan"
 
 
+def test_birth(capsys):
+    """An invented birth."""
+    argv = ["birth", "2031-03-03T03:03+08:00", "--sex", "nv"]
+    assert main(argv) == 0
+    out = parse(capsys.readouterr().out)
+    assert (out["scale"], out["boundary_params"]["ming_method"], "liu_nian" in out["ming"]) == ("ming_fa", "xing_pan", False)
+    assert main(argv + ["--sui", "7", "--method", "ming_shu", "--pillars", "shuo"]) == 0
+    out = parse(capsys.readouterr().out)
+    assert (out["ming"]["liu_nian"]["sui"], "tian_pan" in out["ming"]) == (7, False)
+    assert main(argv[:2]) == 2
+    assert "--sex" in capsys.readouterr().err
+
+
+def test_modern_count(capsys):
+    assert main(["daily", "2004-06-01T12:00+08:00", "--count", "modern_29277"]) == 0
+    assert parse(capsys.readouterr().out)["ju"] == 60
+
+
 def test_longitude(capsys):
     argv = ["hourly", "2026-02-11T13:10+08:00", "--longitude", "116.4"]
     assert main(argv) == 0
