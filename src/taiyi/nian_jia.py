@@ -12,8 +12,6 @@ def derive(facts: dict[str, Any], lineage_profile: str, trace: Trace) -> dict[st
     """Every ChartState field except chart_id, lineage_profile, boundary_params, scale."""
     year = facts["sui_year_astronomical"]
     sexagenary = facts["sui_sexagenary_index"]
-
-    # N1.1 accumulated years
     e = year + EPOCH_OFFSETS[lineage_profile]
     trace.step(
         "N1.1",
@@ -22,8 +20,6 @@ def derive(facts: dict[str, Any], lineage_profile: str, trace: Trace) -> dict[st
         {"E": e},
         {"offset": EPOCH_OFFSETS[lineage_profile]},
     )
-
-    # N1.2 witness notation
     inclusive = lineage_profile == "jinjing_kaiyuan"
     native = e + 1 if inclusive else e
     notation = "inclusive" if inclusive else "elapsed"
@@ -34,8 +30,6 @@ def derive(facts: dict[str, Any], lineage_profile: str, trace: Trace) -> dict[st
         {"E": e, "lineage_profile": lineage_profile},
         {"ji_nian_native": native, "ji_nian_notation": notation},
     )
-
-    # N2.1 year pillar
     taisui = e % 60
     if taisui != sexagenary:
         raise ValueError(
@@ -47,8 +41,6 @@ def derive(facts: dict[str, Any], lineage_profile: str, trace: Trace) -> dict[st
         {"E": e, "sui_sexagenary_index": sexagenary},
         {"taisui": taisui},
     )
-
-    # N2.2 combining spirit
     heshen = kernel.BRANCH_ORDER[(1 - (taisui % 12)) % 12]
     trace.step(
         "N2.2",
@@ -56,8 +48,6 @@ def derive(facts: dict[str, Any], lineage_profile: str, trace: Trace) -> dict[st
         {"taisui": taisui},
         {"heshen": heshen},
     )
-
-    # N3.1, N3.2, N3.3 period, element-cycle, board number
     e360 = e % 360
     ji_sixty = e360 // 60 + 1
     trace.step(
@@ -84,8 +74,6 @@ def derive(facts: dict[str, Any], lineage_profile: str, trace: Trace) -> dict[st
         {"ju": ju, "dun": dun},
         {"E_mod_360": e360},
     )
-
-    # N4.1 annual duty gate
     ba_men_year = kernel.GATE_ORDER[(e % 240) // 30]
     trace.step(
         "N4.1",
@@ -98,11 +86,8 @@ def derive(facts: dict[str, Any], lineage_profile: str, trace: Trace) -> dict[st
     board = kernel.board(ju, dun, trace)
 
     if lineage_profile == "jinjing_kaiyuan":
-        # K12.1 host gates; written into board
         value = kernel.host_gates(board["tianmu"], board["taiyi_palace"], trace)
         board["zhu_men_ju_jiang_fa"] = value
-
-        # N4.2 執提
         zhi_ti = (ba_men_year == "kai_men" and board["taiyi_palace"] == 9) or (
             ba_men_year == "sheng_men" and board["taiyi_palace"] == 7
         )

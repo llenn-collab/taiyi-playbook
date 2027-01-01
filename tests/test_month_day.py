@@ -52,7 +52,6 @@ def every_board(profile="tongzong_dade"):
             yield cast(hourly(n, half, profile)).state["board"]
 
 
-# --- counts -------------------------------------------------------------------------------
 
 
 def test_month_count_is_continuous():
@@ -145,7 +144,6 @@ def test_jinjing_day_holds_only_what_the_book_states():
         assert jinjing["heshen"] == tongzong["heshen"]
 
 
-# --- restored rules -----------------------------------------------------------------------
 
 
 def test_count_classes():
@@ -272,7 +270,6 @@ def test_traces_account_for_state():
         assert_trace_accounts_for_state(cast(req))
 
 
-# --- calendar -----------------------------------------------------------------------------
 
 
 @pytest.mark.parametrize(
