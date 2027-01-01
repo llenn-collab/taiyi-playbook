@@ -1,0 +1,13 @@
+{"type": "object", "required": ["status", "last_run_id", "next_run_number", "updated_at", "locked_baselines", "exit_gate_metrics", "active_blocker", "remaining_to_exit"],
+ "properties": {
+  "status": {"enum": ["ACTIVE", "PAUSED_NEEDS_SOURCE", "PAUSED_NEEDS_WAIVER", "COMPLETE"]},
+  "last_run_id": {"type": "string", "pattern": "^RUN-\\d{4}$"},
+  "next_run_number": {"type": "integer"},
+  "updated_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+  "locked_baselines": {"type": "object", "additionalProperties": {"type": "object", "required": ["primary_text", "justification", "lineage_profiles"],
+    "properties": {"lineage_profiles": {"type": "array", "items": {"enum": ["tongzong_dade", "jinjing_kaiyuan"]}}}}},
+  "active_blocker": {"type": ["object", "null"]},
+  "remaining_to_exit": {"type": "array", "items": {"type": "string"}}},
+ "if": {"properties": {"status": {"pattern": "^PAUSED"}}},
+ "then": {"properties": {"active_blocker": {"type": "object"}}},
+ "else": {"properties": {"active_blocker": {"type": "null"}}}}

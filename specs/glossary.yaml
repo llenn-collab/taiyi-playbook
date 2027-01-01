@@ -253,7 +253,7 @@ terms:
   - {id: audit_note, zh: null, pinyin: null, en: "scratch-audit note (verification only)", kind: field}
   - {id: other_loci, zh: null, pinyin: null, en: "further places with the same issue", kind: field}
   - {id: severity, zh: null, pinyin: null, en: "CORE_STRUCTURAL | LINEAGE_DISPUTED | BOUNDARY_PRECISION | null", kind: field}
-  - {id: gap_id, zh: null, pinyin: null, en: "GAP_REGISTER id", kind: field}
+  - {id: gap_id, zh: null, pinyin: null, en: "gap id (state/gaps.yaml)", kind: field}
   - {id: selected_profile, zh: null, pinyin: null, en: "lineage profile whose reading is followed, or null", kind: field}
   - {id: entries, zh: null, pinyin: null, en: "apparatus entries", kind: field}
   - {id: resolution, zh: 定讞, pinyin: dìng yàn, en: "how an apparatus entry or memo was resolved", kind: field}

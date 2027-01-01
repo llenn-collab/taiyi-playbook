@@ -1,8 +1,8 @@
 import json
 
 import yaml
-
 from conftest import assert_trace_accounts_for_state, hourly, hourly_request
+
 from taiyi.chart import cast
 from taiyi.kernel import _da_jiang
 from taiyi.tables import CYCLES, SPIRITS

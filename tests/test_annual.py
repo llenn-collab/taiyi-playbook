@@ -1,4 +1,5 @@
 from conftest import annual, assert_trace_accounts_for_state
+
 from taiyi.chart import cast
 from taiyi.tables import CYCLES, HOST_GATES, SPIRITS
 

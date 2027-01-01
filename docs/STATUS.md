@@ -110,4 +110,4 @@ These work, but no book settles them. Each has a default that can be changed wit
 3. **Where a birth year turns:** 立春.
 4. **十精 after the summer solstice:** opposite their usual place.
 
-What each part rests on, with page references, is in [COVERAGE.md](COVERAGE.md). What the calculator gives up against a reading straight from the books is in [DELTA_FROM_TRADITION.md](DELTA_FROM_TRADITION.md). Open questions are in [GAP_REGISTER.md](../state/GAP_REGISTER.md).
+What each part rests on, with page references, is in [COVERAGE.md](COVERAGE.md). What the calculator gives up against a reading straight from the books is in [DELTA_FROM_TRADITION.md](DELTA_FROM_TRADITION.md). Open questions are in [state/gaps.yaml](../state/gaps.yaml).

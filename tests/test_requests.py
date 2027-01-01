@@ -1,8 +1,8 @@
 import copy
 
 import pytest
-
 from conftest import annual, hourly
+
 from taiyi.chart import cast
 
 

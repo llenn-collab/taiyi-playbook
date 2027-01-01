@@ -371,7 +371,7 @@ def board(ju: int, dun: str, trace: Trace) -> dict[str, Any]:
     result["si_guo_gu"] = si_guo_gu
 
     # K8.8 四郭杜
-    tianmu_palace = PALACE_AT[pos["tianmu"]]
+    tianmu_palace = PALACE_AT[RING_INDEX[tianmu]]
     all_generals = {result[a] for a in GENERALS} - {5}
     tianmu_with_general = (
         not tianmu_qiu
